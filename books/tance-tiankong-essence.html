@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探测天空：研究飞机与飞行突破 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">航空技术史 · 范式转移</div>
+  <h1>探测天空：研究飞机与飞行突破</h1>
+  <div class="ribbon">英文原版 · 精读蒸馏</div>
+  <p class="one-liner">当旧工具在临界点失效，就把试验场搬进真实环境——用飞行本身获取飞行数据。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书为研究飞机发展史，蒸馏仅取研究方法、工具创新与认知转变的可迁移部分；冷战背景、军事对抗叙事与试飞事故细节已剔除。</div>
+<div class="warn"><b>边界前置（二）：</b>“范式转移”“抛弃假设”须以证据为前提，不可用作轻视专业或否定既有知识的借口；本页为方法论提炼，不作现实对号。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心主张</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>范式切换时，旧工具同时失效</div>
+    <ul>
+      <li>当飞机接近音速，亚音速空气动力学规则不再适用，风洞这一标准工具也帮不上忙。</li>
+      <li>作者借科学史家的“范式转移”一词概括这场巨变——这不是修补，而是知识体系整体重铸。</li>
+    </ul>
+    <div class="quote">“The body of knowledge for the supersonic era was effectively recast and made anew.”<span class="src">——引言</span></div>
+    <div class="act">可执行：列出你所在领域正在失效的两条“旧规则”与一件“标准工具”，评估其适用边界。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>工具缺口催生新工具</div>
+    <ul>
+      <li>没有可靠的地面测量手段，工程师无法判断设计能否承受真实飞行条件。</li>
+      <li>于是研究飞机被造出来——把试验场搬进真实环境，用飞行本身获取飞行数据。</li>
+    </ul>
+    <div class="quote">“With wind tunnels incapable of providing reliable transonic-speed data, attention began to focus on building a research aircraft to provide the needed data.”<span class="src">——技术方法</span></div>
+    <div class="act">可执行：当现有工具无法给出可靠结论时，先问“能否把测试搬进真实场景”。</div>
+  </div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨方法</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>抛弃珍视的假设</div>
+    <ul>
+      <li>研究者发现，可用的情报并不可靠；他们必须拒绝珍视的假设，清醒面对新现实。</li>
+      <li>突破的前提不是积累更多旧知识，而是敢于清空过时的前提。</li>
+    </ul>
+    <div class="quote">“They discovered that they had to reject treasured assumptions and awake to new realities.”<span class="src">——引言</span></div>
+    <div class="act">可执行：写下三条你最不愿放弃的行业假设，逐条追问“若它错了会怎样”。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>革命技术须配革命设计</div>
+    <ul>
+      <li>把革命性发动机装进常规机体，等于浪费其潜能；一位研究员正是在警告这一点。</li>
+      <li>跨时代的技术突破要求系统性配套，而非单点替换。</li>
+    </ul>
+    <div class="quote">“The revolutionary turbojet engine had to be matched with an equally revolutionary airframe design.”<span class="src">——经验教训</span></div>
+    <div class="act">可执行：若引入一项颠覆性技术，同步列出它需要配套改变的三处系统。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>协同共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>问题驱动，而非好奇驱动</div>
+    <ul>
+      <li>推动研究飞机立项的，不是推进实验本身，而是高速俯冲中的坠机事故。</li>
+      <li>真实危险是最强需求牵引——问题比技术更能动员资源。</li>
+    </ul>
+    <div class="quote">“Ironically, the driving force behind the proposal was not propulsion experimentation itself, but the loss of aircraft in high-speed dives.”<span class="src">——研究缘起</span></div>
+    <div class="act">可执行：把你的研究立项理由，从“技术领先”改写为“要解决的具体痛点和证据”。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>四种品质的配比</div>
+    <ul>
+      <li>知识、投入、专业与勇气按配比混合，才酿成跨音速与超音速革命。</li>
+      <li>单一素质不足以成事——这是一份关于团队构成的配方。</li>
+    </ul>
+    <div class="quote">“Knowledge, dedication, expertise, and courage: of the mix of such was the crafting of the transonic and supersonic revolution, made manifest in the skies over the Mojave over a half century ago.”<span class="src">——引言</span></div>
+    <div class="act">可执行：为你的团队给这四项打分，找出最短的那块板。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界前提</h2>
+<div class="trap"><b>题材边界：</b>本页只取研究方法、工具创新与认知转变的可迁移部分。冷战背景、军事对抗叙事与试飞事故细节，一律不作渲染、不作现实对号。</div>
+<div class="limitation"><b>适用边界：</b>“抛弃假设”不是否定一切既有知识，而是在证据表明前提失效时才重估——不可用作轻视专业的借口。</div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+<div class="trap"><b>陷阱一·迷信标准工具：</b>再主流的工具都有失效区，把风洞当唯一依据会在跨临界区失去判断力。</div>
+<div class="trap"><b>陷阱二·旧瓶装新酒：</b>革命性部件配常规框架，性能被结构天花板吃掉——局部先进不等于系统先进。</div>
+<div class="trap"><b>陷阱三·沉溺传说：</b>“音障”一词制造了神秘叙事，真实情况是可测、可解的工程问题——警惕术语带来的认知遮蔽。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限适用</h2>
+<div class="limitation"><b>范围局限：</b>本书聚焦一批研究飞机与跨超音速转型，不覆盖航空全史，结论不宜外推到无关领域。</div>
+<div class="limitation"><b>时效局限：</b>具体机型与技术参数属特定年代，可迁移的是方法与认知框架。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走清单</h2>
+<div class="card takeaway"><div class="ct"><span class="num">陆</span>行动清单</div><ol><li>列出领域中正在失效的旧规则与标准工具，明确其适用边界。</li><li>当工具失灵时，优先考虑把测试搬进真实场景。</li><li>写下三条最不愿放弃的假设，逐条做“若它错了”推演。</li><li>引入颠覆技术时，同步规划三处系统级配套改造。</li><li>把立项理由从“技术领先”改写为“具体痛点＋证据”。</li><li>给团队的知识、投入、专业、勇气打分，补齐短板。</li></ol></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；英文原版保留英文原句，赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 旧规则失效</div>
+    <div class="quote">“With aircraft flying near the speed of sound, the old rules of subsonic aerodynamics no longer applied and the old tool of aeronautical research—the wind tunnel—no longer worked.”<span class="src">——引言</span></div>
+    <p>当环境跨过临界点，旧规律与旧工具会同时失效——识别范式切换是第一步。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 失去测量手段</div>
+    <div class="quote">“Consequently, engineers lacked the means to determine if their designs would withstand actual flight conditions.”<span class="src">——引言</span></div>
+    <p>没有可靠测量手段时，设计者无法判断方案是否成立——工具的边界就是认知的边界。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 知识体系重构</div>
+    <div class="quote">“The body of knowledge for the supersonic era was effectively recast and made anew.”<span class="src">——引言</span></div>
+    <p>范式转移不是修补旧知识，而是整体重铸——跨时代需要重建而非叠加。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 抛弃珍视的假设</div>
+    <div class="quote">“They discovered that they had to reject treasured assumptions and awake to new realities.”<span class="src">——引言</span></div>
+    <p>突破的前提是敢于丢弃自己珍视的旧假设，并清醒面对新现实。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 四种品质</div>
+    <div class="quote">“Knowledge, dedication, expertise, and courage: of the mix of such was the crafting of the transonic and supersonic revolution, made manifest in the skies over the Mojave over a half century ago.”<span class="src">——引言</span></div>
+    <p>知识、投入、专业与勇气按配比混合，才酿成一场航空革命——单一素质不足以成事。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 革命技术需配革命设计</div>
+    <div class="quote">“The revolutionary turbojet engine had to be matched with an equally revolutionary airframe design.”<span class="src">——经验教训</span></div>
+    <p>把革命性部件装进常规框架，等于浪费其潜能——技术突破要求系统性配套。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 问题驱动而非好奇驱动</div>
+    <div class="quote">“Ironically, the driving force behind the proposal was not propulsion experimentation itself, but the loss of aircraft in high-speed dives.”<span class="src">——研究缘起</span></div>
+    <p>真正推动研究立项的，往往是迫在眉睫的失败事故，而非纯粹的技术好奇。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 风洞的局限</div>
+    <div class="quote">“The wind tunnel, the aerodynamicist’s standard tool since before the Wright brothers, was of little help.”<span class="src">——技术方法</span></div>
+    <p>再标准的工具也有失效区——当工具帮不上忙，就得另造方法（研究飞机）。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 理论与试验互补</div>
+    <div class="quote">“With wind tunnels incapable of providing reliable transonic-speed data, attention began to focus on building a research aircraft to provide the needed data.”<span class="src">——技术方法</span></div>
+    <p>地面手段失灵时，把试验场搬到真实环境——用飞行本身来获取飞行数据。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 范式转移的恰当性</div>
+    <div class="quote">“In an adaptation of the wing-flow technique, a half-scale model of an airplane was attached to the upper surface of a wing.”<span class="src">——技术方法</span></div>
+    <p>当常规路径走不通，用巧劲改造既有手段——半尺度模型贴在机翼上，就是一次就地创新。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 规则由新技术改写</div>
+    <div class="quote">“The turbojet and the rocket changed the rules.”<span class="src">——引言</span></div>
+    <p>颠覆性技术的意义，在于重写整个领域的规则，而不只是提升一项指标。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 现实比传说更危险</div>
+    <div class="quote">“Thus, very suddenly, a new realm of flight loomed—mysterious, unknown, dangerous, and destructive.”<span class="src">——音障</span></div>
+    <p>陌生领域同时具备神秘、未知、危险与破坏性——敬畏来自对复杂性的诚实认知。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《探测天空：精选研究飞机及其对飞行的贡献》（英文原版全文，美国航天局官方技术史，无加密）。精读覆盖引言、跨超音速转型各章；金句为英文原句，均逐字回源、去空白比对零遗漏。<br>说明：冷战、军事与事故内容已按边界规则剔除，仅保留可迁移的方法论；本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+
+</body>
+</html>
