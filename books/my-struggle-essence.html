@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的奋斗（给剽悍的人生一个解释） · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>我的奋斗</h1>
+<div class="by">罗永浩 著 · 自序《像坏人一样勤奋》＋ 长篇自述《1972～1990，从出生到长大成人》· 含 31 组问答与 30 段演讲要点</div>
+</header>
+
+<div class="warn"><b>边界一</b> · 这是<b>自传</b>，不是方法书。叙述者就是当事人，书里所有判断都带自我辩护的口音——作者自己也承认过一点：「由于我擅长摆生活态度健康积极的造型，所以我的学生都以为我没有情绪消沉的时候。」本页只取四条可搬走的<b>动作</b>，把他的情绪、调侃与对他人行业的尖锐评价留在原书里。</div>
+
+<div class="warn"><b>边界二</b> · 书名是<b>反讽的双关</b>，不是正面的口号。作者在自序里把这件事交代得很完整：1925 年一个叫阿道夫·希特勒的德国人写了一本名为《我的奋斗》的畅销书，九年后他在一个民主国家篡夺政权，十来年造成数千万人死亡；「除了这个坏蛋，好像还没有一个好人用『我的奋斗』这个标题写过书……这个事实总能让我联想到生活的一个令人不安的真相：在这个世界上，坏人好像总是更勤奋一些。」<b>引用这本书时只提「奋斗」二字而不带这层反讽，就会把一本反例读成励志</b>。此外，书里的机构、产品、行业评价与 2008—2009 年的创业环境锁死在一地一时。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移的四件事</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">先把「成功」这两个字从标题里删掉，剩下的那部分，才是你真能一件一件做完的。</div>
+<div class="card">
+<h3><span class="num">▍</span>它到底在讲什么</h3>
+<p>自序是从一笔“不情愿的账”开始的：2008 年他和教师朋友办了英语培训机构，接下来一年多在全国几十所高校做演讲，高校不许讲商业宣传，于是「我的演讲被迫处理得非常『高尚』，大都是英语学习或人生奋斗这样比较纯洁的主题」。演讲被传到网上，像当年的「老罗语录」一样流传。2009 年秋有出版公司找他，希望以演讲内容为基础、补上成长故事，写一本励志的书。他起初「并不是特别感兴趣」，因为他列了一串当年正流行的话——「所有的小草都应该成为大树，所有一米六的矮个子都应该去打篮球……所有的人在雨天被蛮横的宝马车溅过一身泥的穷光蛋都应该发愤图强努力赚钱买宝马车然后去溅别人一身泥」。真正让他动心的是一句阵地论：「但这些阵地我们不去占领，就会被他们占领」。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三件能搬走的东西：<b>给要用的词做一次体检</b>、<b>把想要的与它给的分两行写</b>、<b>退出一条评价线之前先把养料线接上</b>。剩下的是他那一代、那条路上的土产，本页不取。</p>
+</div>
+<div class="act"><b>当天能用：</b>给一个要上线的项目、一篇要发的稿子、一个要用的说法，先问一句：这个词谁用过？它会自动替我借来什么？答不上来就先别写。</div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+
+<div class="card">
+<h3><span class="num">一</span>把「成功」从目标里拆出去，剩下的才可执行</h3>
+<p>接受写书这件事之后，他做的第一件事不是动笔，是给标题体检：「一九二五年，一个叫阿道夫.希特勒的德国人写了一本名为『我的奋斗』的畅销励志书，九年后，他在一个民主国家里篡夺了政权，在接下来的十来年里，他造成了数千万人的死亡。」然后他自己给出结论：「虽然这不足以证明任何事情，但这个事实总能让我联想到生活的一个令人不安的真相：在这个世界上，坏人好像总是更勤奋一些。」最后一句收口是全书最轻也最硬的一句——「为了尝试改变一点什么，我最后把这本书写完了，就是这样。」</p>
+<div class="quote">「坏人好像总是更勤奋一些。」</div>
+<p>他自己在演讲整理里又把这个论点的操作面说了一遍：「我注意到，基本上我接触的那些好人通常都很懒，那些正直的、伟大的很了不起的通常都很懒，我接触的很多坏蛋都很勤奋……如果这个世界上只有一个坏人用过『我的奋斗』这样的名义，我们应该找一些好人，令他们奋斗起来。」——注意用法：不是「所以我也要赢」，是<b>「所以这件事不该只由一个坏人的名字来占着」</b>。</p>
+<div class="act"><b>做法：</b>立项／起名／定标题之前做一次体检：这个词被谁用过、会自动替你借来什么联想。体检过的词，后面每省一次解释，都是白赚的。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>把动机摊开写下来，决策才真的能用</h3>
+<p>这是全书最坦白的一段，也是他反复炫耀的一点：「我这辈子做过的绝大多数看起来不错的选择，都不是完全被一个纯粹而又崇高的动机所驱使的：当我勤奋读书的时候，除了喜欢读书，我也知道这会换来一些现实的好处；当我择善固执和坚持原则的时候，除了清楚这是我希望坚持的，我也知道这会给我带来好的名声和影响力；当我努力把事情做得漂亮又敞亮的时候，除了确实想把它做好，我也知道这会让很多人喜欢上我；当我对朋友够意思、对女朋友关心体贴的时候，除了我愿意这样，我也知道这会让他们受到感动……很惭愧，我从来都不是那种浑然天成、清澈纯净而又全无自知的真人。」</p>
+<div class="quote">「很惭愧，我从来都不是那种浑然天成、清澈纯净而又全无自知的真人。」</div>
+<p>同一条原理在问答里还有更硬的一处。被问到「你的实力是什么」，他答：「我显然是因为『扯淡』的实力而不是英语方面的实力受到关注的，这个基本上是天分。当然我也付出了很大的努力，这个努力就是<b>克服自己在当众讲话这方面存在的心理障碍</b>。很少有人知道我本来是一个对着一群人讲话就会汗出如浆的人，直到在新东方教书的第五个年头，我仍然会时不时的在课堂上感到紧张。」——他既承认天分在别处，也承认痛点是练出来的，两边都不藏。</p>
+<div class="act"><b>做法：</b>重要决策前写两行：「<b>我要什么</b>（允许把虚名、面子、声望写进去）」和「<b>它给我什么</b>（含坏处、代价、放弃了什么）」。两行都写全了再决定；不肯写第二行，说明你不是在做决定，是在记账。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>退出一条评价线之前，先把养料线接上</h3>
+<p>他对「制式教育」的定义很窄也很准：「当一种教育制度要求全国几亿的青少年都认为一篇文章的中心思想是他们指定的那个的时候，我觉得这就是制式教育。」被问到退学，他的答案不乐观也不鼓励：「我不反对孩子们退学，但最好不要放弃读书和自我教育。另外父母都是文盲的家庭，孩子上学可能会好些，至少能识字。」——<b>退是可以的，断供是不行的</b>。</p>
+<div class="quote">「其实我那时候真正相信的东西和那些老师和长辈总挂在嘴上的东西是完全一致的，就是『知识改变命运』，但总是和他们产生冲突的原因是，他们实际相信的不是知识改变命运，而是学历改变命运。」</div>
+<p>他自己的养料线是怎么接上的，书里写得极具体：家里旧书看完，去父亲工作的县委机关图书室借；后来经由父亲旧识，县图书馆的工作人员「以后直接放我进书库自己挑选书籍」——「盛夏时节，一个人在巨大阴凉的书库里自由自在地徜徉翻看，是我童年时期最幸福的几个回忆之一」。同一条线也解释了他为什么不慌：他读的那些「显而易见的糟粕」（《杨家将》《兴唐传》《封神榜》《三侠五义》《大明英烈传》）「在启发智力、启发思考的方面，多半是没什么好处的」，所以他从不把它们当真本事，只当入口。</p>
+<div class="act"><b>做法：</b>想从某个评价体系里退出（一个考核、一个口径、一个平台）时，先写下「退出之后我的另一条线是什么」。写不出来就先别退，或者说你只是换了个地方等别人打分。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的四件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>给词做体检：谁用过、会借来什么</h3>
+<p>《我的奋斗》这个标题的体检结果是「只有一个坏人用过」，他于是把它改成反着用；写励志书的体检结果是「励志这个原本比较美好的字眼已经被我们的时代毁得差不多了」，于是他把书名定为「我的奋斗」而正文写的是「像坏人一样勤奋」。两次检查的结论都不是换词，是<b>把词的反噬说破，然后继续用</b>。</p>
+<div class="act"><b>拿走：</b>凡是要对外用的说法（标题、口号、产品名、栏目名），上线前查一遍它的前史。查得到反噬就明写反噬，别装不知道。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>两行写全：我要什么，它给我什么</h3>
+<p>他不把动机分成高尚和低俗，只分成「写下来的」和「藏着的」。藏着的那一半迟早会来收账，提前写下来它就不会在关键时刻改你的判断。</p>
+<div class="act"><b>拿走：</b>写不出第二行的时候（说不出这件事会让你失去什么），先别签字——说明你还没看全。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>评价线和养料线分账，别拿一条去抵另一条</h3>
+<p>他和老师长辈的真正冲突点被他自己翻译得很清楚：同一句「知识改变命运」，对方信的是学历，他信的是读书。这两件事在书里从不互相替代——他退了学，书照读；书读了然没用，他也没退回去考试。</p>
+<div class="act"><b>拿走：</b>每月给自己记一笔「这一月我进的养料」（读了什么、做了什么手艺活），和「别人给我的分」分开记。前者是你的资产，后者是别人的尺。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">4</span>把一次「例外」从自我评价里摘出去</h3>
+<p>高中时他交了一篇带冷嘲热讽的劳动作文，刘灵老师在第二天的课上「当众宣读并大加赞扬」。他写这一段时特意加了一句自我限定：「我小时候很喜欢被老师当众表扬，但遗憾的是那一次刘老师当众夸我的时候，我没有在场。那天早晨我迟到了近二十分钟，后来一路小跑冲进了教室，看到我突然冒出来，刚刚听了我的作文的全班同学顿时哄堂大笑。」他最终把稍后出版的一本杂文集献给了刘灵老师，因为「我30岁之前就知道我在文字创作上永远都达不到我希望达到的高度了，但还是很想……」。把这句翻译过来：<b>别人给的一次高分，是那一次的刻度，不是你的刻度</b>。</p>
+<div class="act"><b>拿走：</b>遇到一次特别高的评价或特别狠的差评，先给它贴个标签——「例外」还是「刻度」。贴错了，后面所有的自我校准都会歪。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>叙述者就是当事人，且知道自己在表演</h3>
+<p>「由于我擅长摆生活态度健康积极的造型，所以我的学生都以为我没有情绪消沉的时候。实际的情况是，当我面对普遍存在着的丑恶现实的时候，常常会短暂地感到厌倦，感到人生虚无。」——他把这套自我包装标了出来，但标出来不等于拆掉了。读他每一句硬话时，都默认它经过一次造型。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>年代与地域锁死在一地一时</h3>
+<p>前半本发生在吉林和龙县龙门公社、和龙镇、印刷厂胡同、体校后院的县委大院，和延吉市的北山小学、六中；后半本的语境是 2008 年的英语培训、2009 年秋的出版谈判、配套发行光盘、机场书店大屏幕电视。这些条件今天都不在了，照搬他的具体选择会错位。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>书名必须连反讽一起引</h3>
+<p>只说「我的奋斗」会把这本书读成一个正面标题；作者的完整话是「我不是要赢，我是不想让这件事只被一个坏人占着」。任何只取「奋斗」的转述，都是对本页边界的破坏。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>书里的行业评价是当时的情绪，不是跨时结论</h3>
+<p>对门户内容、对拉投资时的心理、对同行「耍流氓率」的算法、对某个机构的光环描述，都带着 2008—2009 年的火气。本页一条都不取；那些判断属原书，不属这里。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 用「励志」这两个字接活</h4><p>他一开始对这个主意「并不是特别感兴趣」，是被「阵地」论和配套光盘、机场大屏说动的。接活的原因如果不写下来，后面每次难熬都要重演一遍这次的动摇。</p></div>
+<div class="trap"><h4>陷阱二 · 把退学／退出读成放弃</h4><p>他自己把两者拆得很干净：「我不反对孩子们退学，但最好不要放弃读书和自我教育。」他还补了一句没人爱听的——家父母都是文盲的孩子，退了学「上学可能会好些，至少能识字」。</p></div>
+<div class="trap"><h4>陷阱三 · 把「知识改变命运」和「学历改变命运」当成一句话</h4><p>他说这是他和长辈冲突的真正根源：双方嘴上说的是同一句，心里信的不是同一个。</p></div>
+<div class="trap"><h4>陷阱四 · 用「我不擅长」绕开一件事</h4><p>他的痛点（当众讲话「汗出如浆」）不是短板陈述，是训练对象：「这个努力就是克服自己在当众讲话这方面存在的心理障碍。」把痛点当身份，就永远在门外。</p></div>
+<div class="trap"><h4>陷阱五 · 把一次例外当成自己的刻度</h4><p>刘灵老师那次当众宣读，他本人不在场；他30岁前就知道自己在文字上「永远都达不到我希望达到的高度了」，却仍然把书献给她。这两件事放一起，才看清哪次是例外、哪次是常态。</p></div>
+<div class="trap"><h4>陷阱六 · 拿成败当唯一的反证</h4><p>他自己也用了这套尺：「当然，我同情那些以成败论英雄的人。」同一页他给出另一把尺——「有的鸟来到世间，是为了做它该做的事，而不是专门躲枪子儿的。」两把尺同时拿着，才不会被一把夹住。</p></div>
+<div class="trap"><h4>陷阱七 · 因为怕被利用，先不作为</h4><p>「做你想做的，做你该做的，不要为了怕被利用而选择不作为。」他在另一处补了理由：「正是每一个放弃了理想的人，使得别人的人生变得更加丑恶、艰难、令人厌倦甚至是虚无的了。」</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>自传不是方法书</h4><p>全书结构就是「自序 + 一段自述 + 问答 + 演讲整理」。可迁移的只有四条动作，其余全是他这一生的样本，样本不构成方法。</p></div>
+<div class="limitation"><h4>他的「剽悍」是造型也是材料</h4><p>他自己承认擅长摆造型、承认学生因此误判他没有消沉的时候。所以书里那些锋利话，一半是性格，一半是舞台效果；照抄语气会拿错材料。</p></div>
+<div class="limitation"><h4>他给的是教师／内容／培训这条路上的解法</h4><p>英语教师、博客、出版、民办培训——四条动作在任何行业都能用，可他自己做过的那几个具体选择（百万年薪跳板、辞职闭关备课、拉投资心理、退班率口径）只在那条路上成立。</p></div>
+<div class="limitation"><h4>情绪密度高，要把它和动作分开读</h4><p>书里大量愤怒、调侃、连珠炮式的批驳。情绪是他的表达方式，四条动作是我从他情绪底下抽出来的；不要把抽出来的动作当他的全部。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>起名字、定说法、立项目之前先体检：<b>这个词谁用过？它会替我自动借来什么？</b>体检完了还要用，就把反噬明写出来——「坏人好像总是更勤奋一些」这句话本身就是他给自己的标题写的注解。</li>
+<li>决策前把两行写全——<b>我要什么</b>（虚名面子可以写进去）和<b>它给我什么</b>（代价、坏处、放弃了什么）。只肯写第一行，你不是在做决定，是在记账。</li>
+<li>要退出一条评价线，先确认<b>养料线</b>已经接上：退学可以，不读书不行；退出考核可以，断掉手艺不行。养料线没接上就别退，那只是换了个地方等别人打分。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正教的东西只有一件：<b>把「成功」从标题里删掉，把「我该做的」写进正文。</b></div>
+<div class="tags"><span>命名体检</span><span>动机摊开</span><span>评价线与养料线</span><span>例外不是刻度</span><span>反讽式命名</span><span>痛点当训练对象</span><span>自述非方法</span><span>造型即边界</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自罗永浩《我的奋斗（给剽悍的人生一个解释）》· 引文与事实请以原书为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

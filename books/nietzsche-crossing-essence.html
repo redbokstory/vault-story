@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尼采：在世纪的转折点上 · 周国平 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 哲学精读</div>
+<h1>尼采：在世纪的转折点上</h1>
+<div class="by">周国平 · 论尼采人生哲学 · 上海人民出版社 · 1986 初版（本版为磨铁纪念版）</div>
+</header>
+
+<div class="warn"><b>边界一 · 共鸣式解读非学术定论</b> · 本书是周国平四十岁时的成名作，作者自陈是“凭直觉”“凭共鸣”写就，<b>并非系统严谨的学术研究</b>；它还原的是“作者眼中的尼采”，读它“懂得了周国平”多于“懂得了尼采”——取其思想启蒙价值即可，勿当哲学史定论。</div>
+
+<div class="warn"><b>边界二 · 争议思想家，立场须清醒</b> · 尼采是被纳粹利用过的争议人物，其“超人”“强力意志”“重估一切价值”在特定历史语境遭误读；<b>书中哲学观点不得迁移为对干部、班子、组织的评价</b>，评价须依规依纪、以客观证据为准，不得凭哲学观点或叙事框架替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">尼采最关心的是人生意义问题——他主张，一个人惟有拥有健全的生命本能与超越的精神追求，才能成为优秀的自己；哲学不是给所有人的标准答案，而是投一束光进内心，促使每个人去发现真实的“自我”。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在做什么</h3>
+<p>在尼采被长期全盘否定的年代，周国平第一次旗帜鲜明地把一个“面目狰狞的政治狂人”，还原成一个<b>真诚思考人生问题的、个性鲜明的哲学家</b>。他不把尼采当学者，而当一个活生生的人来写——优点与缺点、精华与糟粕一齐呈现，请读者自己去爱和理解。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>两样东西：一是尼采人生哲学的两个支点（健全的本能、超越的精神）；二是一种读书姿态——不凭名声与舆论去评判一位重要思想家，回到原典与语境，用自己的眼睛看。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次想当然地给人或思想贴标签时，先问“我是读过原典，还是只听了名声与舆论”。</div>
+<div class="tags"><span>尼采</span><span>周国平</span><span>人生哲学</span><span>成为你自己</span><span>重估价值</span><span>健全本能</span><span>超越精神</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>还原：从“法西斯狂人”到“人生哲学家”</h3>
+<p>本书的核心工作是“去污名”。尼采之被等同于法西斯思想渊源，多因希特勒与纳粹文人的攀附。周国平据史辨明：尼采恰是德国民族沙文主义与反犹主义的<b>鲜明反对者</b>，其妹在垄断版权、篡改遗著上起了坏作用。还原之后，呈现出的是一位真诚面对人生难题、把个性完全融进哲学的思考者。</p>
+<div class="act"><b>做法：</b>评价任何被标签化的人物或思想，先查标签的来源与证据，再下判断。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>尼采其人：世纪末的漂泊者</h3>
+<p>从牧师世家的反叛、放弃神学、二十五岁任巴塞尔教授，到《悲剧的诞生》触怒正统、与学生和瓦格纳决裂、失恋辞职，最终靠微薄退休金孤独漂泊，一八八九年精神失常、一九〇〇年离世。雅斯贝尔斯说，尼采“脱出常规的生存本身就是本质的东西”——他的哲学与他的活法是一体的。</p>
+<div class="quote">通向智慧之路有三个阶段：合群时期、沙漠时期、创造时期。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>核心命题：健全的本能 + 超越的精神</h3>
+<p>周国平把尼采人生哲学归结为两点：<b>一是健全的生命本能，二是超越的精神追求</b>。本能与精神是人性两端，两端皆发育良好，才是优秀的人。尼采厌恶现代文明，正因它使“根萎缩、花朵凋谢”，人变得衰弱而平庸——这为“个人的优异”正了名。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>主要思想脉络</h3>
+<p>① <b>酒神精神到强力意志</b>：笑一切悲剧，把生命当作审美现象。② <b>上帝死了、重估一切价值</b>：传统价值崩溃，个人须独立创造价值。③ <b>成为你自己</b>：迷失的“自我”要找回，“健康的自私”是自我确立。④ <b>向理性挑战</b>：揭示科学与非理性、无意识领域的局限与纵深。⑤ <b>主人道德与奴隶道德</b>、末人与超人：价值的翻转与人的前景。</p>
+<div class="act"><b>做法：</b>读尼采别只摘金句——把每个概念放回它针对的问题里，才不被庸俗化。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>诗人哲学家：审美的人生</h3>
+<p>尼采“不是作为学者、而是作为一个活生生的人从事哲学活动”，故周国平称其为“诗人哲学家”，重其“审美的人生”“艺术化的本体”“诗意的思”。这既是尼采的特色，也解释了本书为何流畅而富于激情——它是一部有文学气质的哲学引论。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>读法自觉：共鸣而非客观研究</h3>
+<p>作者反复申明：写作时“分不清是尼采的声音通过我，还是我的声音通过尼采”，只看到尼采重要的一个方面。这份自觉是宝贵的提醒——本书的价值在<b>心灵史与启蒙</b>，不在学术史上的定论。真正读懂尼采，仍须回到他自己的著作。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>成为你自己</h3>
+<p>哲学不提供放之四海的标准答案，而是促你独立探寻自己的生活意义。可迁移为一种人生态度：不活在他人的定义与舆论里，敢于为自己的价值负责。</p>
+<div class="act"><b>拿走：</b>面对“应该怎样”的规劝，先分清那是你的选择，还是别人的期待。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>两端皆发育良好</h3>
+<p>健全的本能与高贵的精神并不矛盾，压抑任何一端都会造出平庸的人。无论个人修养还是队伍建设，都值得同时照顾“生命力”与“向上的追求”。</p>
+<div class="act"><b>拿走：</b>评判“优秀”，既看是否活得有生气，也看是否有不灭的精神追求。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>不凭名声和舆论评判</h3>
+<p>本书献给“不愿意根据名声和舆论去评判一位重要思想家的人们”。这条读书姿态，可推广到对任何被标签化的人、事、思想的判断——回到事实与原典。</p>
+<div class="act"><b>拿走：</b>下次复述一个“公认结论”前，先问自己证据在哪、来源是谁。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>别把共鸣式解读当学术定论</h3>
+<p>作者自陈凭直觉、非系统研究，只及尼采一个侧面；取其启蒙价值，深化须回到尼采原著与专业研究。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>尼采是被纳粹利用的争议人物</h3>
+<p>须辨明尼采本人反对民族沙文主义与反犹主义的立场；既不把“法西斯预言家”的误读扣他头上，也不可因此全盘照搬其概念。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>核心概念有其哲学语境，勿庸俗化</h3>
+<p>“超人”“强力意志”“重估价值”等是特定哲学命题，不是成功学口号；脱离语境引用，极易变成庸俗的“狼性”“强者逻辑”。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>兼巡察硬界限</h3>
+<p>书中哲学观点与人生主张，不得迁移为对干部、班子、组织的评价；评价须依规依纪、以客观证据为准，不得凭哲学观点或叙事框架替代调查取证与组织程序。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 仍把尼采当“法西斯思想渊源”</h4><p>沿用过时的政治标签，无视其为纳粹攀附利用、其本人反民族主义的史实；以标签代替阅读。</p></div>
+<div class="trap"><h4>陷阱二 · 把“超人”“强力意志”庸俗成功学化</h4><p>把哲学概念读成“强者通吃”“狼性竞争”，抽离其对现代文明的批判语境，沦为庸俗口号。</p></div>
+<div class="trap"><h4>陷阱三 · 凭名声与舆论评判思想家</h4><p>不读原典，只以流行评价定其好坏；要么神化要么妖魔化，两样都离原典最远。</p></div>
+<div class="trap"><h4>陷阱四 · 把本书当客观定论</h4><p>忘记这是作者四十岁时的共鸣式成名作，把“周国平眼中的尼采”当成“尼采本人”甚至“哲学史公论”。</p></div>
+<div class="trap"><h4>陷阱五 · 抽离语境引用只言片语</h4><p>摘“重估一切价值”“上帝死了”当叛逆装饰，回避其针对的传统价值崩溃问题，做口号式消费。</p></div>
+<div class="trap"><h4>陷阱六 · 把非理性主义误读为反智与虚无</h4><p>把“向理性挑战”理解成反对一切理性、否定知识；实则批的是理性的越界与科学的自负。</p></div>
+<div class="trap"><h4>陷阱七 · 用哲学观点替代现实纪律与程序</h4><p>拿“重估价值”“成为自己”为逾越规则、个人主义张目；现实评价与执纪须依规依纪、以证据为准，不与哲学混为一谈。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是心灵史与启蒙之作，非哲学史专著</h4><p>价值在把尼采引入一代人的精神生活；学术定位与系统知识，须另读尼采著作与研究专著。</p></div>
+<div class="limitation"><h4>作者只及尼采的一个侧面</h4><p>主要当作“人生哲学家”来写，其语言学成就、谱系学方法等未充分展开；勿以偏概全。</p></div>
+<div class="limitation"><h4>带有上世纪八十年代的时代印痕</h4><p>写作与轰动效应都嵌在特定的思想解放语境里；今日重读，宜体会其问题意识，而非照搬其时代情绪。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>书中观点不得迁移为对干部、班子、组织的评价；评价须依规依纪、以客观证据为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>优秀的人，是健全的生命本能与超越的精神追求两端皆发育良好的人——压抑任何一端，都会得到平庸。</li>
+<li>成为你自己——哲学不是给所有人的标准答案，而是投一束光进内心，促每个人独立探寻自己的生活意义。</li>
+<li>不凭名声和舆论去评判一位重要思想家——回到原典与语境，用自己的眼睛看，是比任何标签都可靠的读法。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是一套尼采学知识，而是一次“<b>把狂人还原成人、把标签还原成问题</b>”的示范——并邀请你用自己的头脑，重新走近那位孤独的漂泊者。</div>
+<div class="tags"><span>尼采</span><span>成为你自己</span><span>健全本能</span><span>重估价值</span><span>去污名</span><span>回到原典</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自周国平《尼采：在世纪的转折点上》· 本书为作者共鸣式、非系统研究的成名作，还原的是“作者眼中的尼采”，勿当哲学史定论；尼采为被纳粹利用过的争议思想家，须辨明立场、勿庸俗化其概念；书中观点不得迁移为对干部、班子、组织的评价，评价须依规依纪、以客观证据为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

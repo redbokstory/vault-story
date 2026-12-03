@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《气场》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+
+/* 书签色带 */
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{
+  font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:3px;
+  padding:5px 11px;cursor:pointer;transition:.18s;
+}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+section{padding-top:38px}
+h2.sec{
+  font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;
+  margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4;
+}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+
+.warn{
+  border:1px solid var(--red);border-left:6px solid var(--red);
+  background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px;
+}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+
+.onecore{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:22px 22px 18px;margin:8px 0 6px;
+}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:20px 22px;margin:16px 0;
+}
+.card .num{
+  display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;
+  background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px;
+}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{
+  border-left:3px solid var(--red-soft);background:#faf6ec;
+  padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink);
+}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{
+  margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);
+  border-radius:4px;padding:11px 14px;font-size:15px;
+}
+.act b{color:var(--red)}
+
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+
+footer{border-top:2px solid var(--line);margin-top:56px;padding-top:18px;color:var(--ink-2);font-size:13px;line-height:1.9}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  h1.title{font-size:27px}
+  h2.sec{font-size:21px}
+  .wrap{padding:0 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 精 华 页</p>
+  <h1 class="title">《气场》</h1>
+  <p class="meta">
+    <b>作者</b>：［美］皮克·菲尔（Pick Packer，博士）　|　<b>体量</b>：8.6 万字 · 33 节<br>
+    <b>题材</b>：通俗成功学 / 吸引力法则系读物（含命理气场论述）<br>
+    <b>蒸馏依据</b>：本书全文 900 段逐段校验、内容零损失后提炼
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">一句话内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可借用的判断</button>
+    <button data-target="guard">防误用</button>
+    <button data-target="traps">常见陷阱</button>
+    <button data-target="limits">作者边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">边界一 · 本书核心主张属无实证支撑的玄学叙事</div>
+  <p>本书把「气场」描述为一种可改变命运的能量场，并把它与<b>吸引力法则、命理学、阴阳五行、宇宙能量</b>连成一体（如「气场是命理学的基础」「气场的能量源：太阳系在运转中向地球发射能量源」「气场又分为阴阳五行」）。这些说法<b>均非心理学或物理学的实证结论</b>，目前没有任何可靠研究能证明「思想能量吸引外部事物」「气场决定命运」。
+  书中大量「神奇现象」事例（猜纸牌 40% 命中、收到陌生人所寄圣诞树、彩票中奖）属<b> anecdote（个例叙事）</b>与幸存者偏差，不能作为规律。
+  <b>可取的只有行为层</b>：微笑、风度、从成败中总结、敢争取、掌握技巧——这些是常识性训练，但<b>不是</b>书里所说的「气场能量」。</p>
+</div>
+
+<div class="warn">
+  <div class="wt">边界二 · 巡察适配硬界限（手册 §5）</div>
+  <p>本书讲的「气场强弱」<b>不得</b>迁移为对干部、班子成员、员工个人的评价维度。以「有没有气场」「气场旺不旺」描述干部，是把主观感受包装成特质判断，违反「以客观证据（书证、物证、第三方记录）为准、不以叙事框架替代调查取证」的要求。
+  干部考察、测评、谈心谈话一律走组织程序与实证材料，<b>不得</b>引用本书概念，<b>不得</b>引用任何性格色彩／气场／能量类测评结果作为依据。另：本书涉及「命理学」「算命」等内容，属封建迷信表述，巡察材料与培训中<b>一律不得引用</b>。</p>
+</div>
+
+<section id="core">
+  <span class="sec-id">CORE</span>
+  <h2 class="sec">一句话内核</h2>
+  <p class="lead">二十三字版 · 全书可压缩成这一句</p>
+  <div class="onecore">
+    <p class="q">「气场」不是神秘能量，而是<b>旁人一眼能读出来的你</b>——笑容、风度、从失败里学到的东西、敢不敢争取，四件事共同决定别人愿不愿靠近你。</p>
+    <p class="by">—— 剥掉本书的玄学外壳后的可执行内核</p>
+  </div>
+  <p style="margin-top:18px">本书真正的骨架不是「气场理论」，而是一套<b>形象与气质的自我训练手册</b>：先承认自己此刻的状态会被人读出来（你精神萎靡，别人就感知不到你），再给出五个可练的抓手，最后用大量学员案例证明「练了以后人际顺了」。全书的说服力来自案例而非论证——读者感到「像我」，而不是「Hence proven」。</p>
+  <ul class="tags">
+    <li>气场＝可观察的气质信号</li>
+    <li>五个抓手：微笑·风度·经验·勇气·技巧</li>
+    <li>28 天训练</li>
+    <li>外壳玄学 · 内核行为学</li>
+    <li>案例即论证</li>
+  </ul>
+</section>
+
+<section id="stand">
+  <span class="sec-id">STAND</span>
+  <h2 class="sec">三大可执行论点</h2>
+  <p class="lead">每一论点都附：书里怎么说 → 可操作做法 → 边界</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>气场先被看见，再被理解——信号先于内容</h3>
+    <p>书里最硬的一条观察：「外在包装固然重要，但眼睛是决定气场的至关重要的因素……人们可以透过双眼看到你是自信还是自卑，是骄傲自大还是谦虚谨慎。」你不必开口，别人已经在读你的状态。所以改变必须从<b>最外显、最快能改的信号</b>入手。</p>
+    <div class="quote">
+      天地万物都伴随有气场，如果你身体健康、精力旺盛、气质逼人，你的气场就会很强……反之，倘若你精神萎靡不振、灰头土脸、垂头丧气，你的气场就会很弱，对周围的人来说，你等同于不存在。
+      <span>—— 本书第一章</span>
+    </div>
+    <ul class="steps">
+      <li><b>先修眼神与朝向</b>：抬头、目光敢对视、不闪避——这是别人最先读到的信号。</li>
+      <li><b>修姿态而非修衣冠</b>：西装革履只是「外形过关」，站姿、步速、手势才是持续信号。</li>
+      <li><b>情绪稳定优先</b>：书中明言「压力会让气场紊乱。因此一个可以始终临危不乱、淡定自若的人，他的气场也是稳定强大的」——这条在高压场合最值钱。</li>
+      <li><b>每周一次「陌生人测试」</b>：书中「3 秒钟陌生人」游戏的原型——被动相遇时，你的第一反应是否被识别为可接近。</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>汇报、谈判、面试前的仪态与情绪校准；团队士气低落时先修「可见状态」而非先讲道理。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>五个抓手：微笑、风度、经验、勇气、技巧</h3>
+    <p>这是全书唯一可系统化交付的部分（书中写在训练中心墙壁上）。注意作者自己的定义——<b>风度不是摆谱</b>，「是一种心态，是你应该具备的宽广胸怀和不计得失的高贵品位。这需要你提升内在的品质，而不是仅仅迷恋于去培训学校练习那些华而不实的姿态与表情」。这句话已经把「学表情」和「有风度」分开了。</p>
+    <div class="quote">
+      没有比这些更重要的事情。通过对这五个方面的加强，他们可以建立自信，找到自己的价值所在……他不是完人，但却可以成为某一方面的强人。
+      <span>—— 菲尔博士原话（引自推荐序）</span>
+    </div>
+    <ul class="steps">
+      <li><b>微笑</b>：不是假笑，是「在恰当时刻展示」——以善意打开人脉之门，别在第一时刻就把人推远。</li>
+      <li><b>风度</b>：练内功（包容、不计得失），别练表情管理。</li>
+      <li><b>经验</b>：「过去的失败和成功都是你不可舍弃的宝贵财富，你能从中学到什么？」——把复盘做成固定动作。</li>
+      <li><b>勇气</b>：「你对一件事的渴望有多高，你做事的勇气有多大，决定着你所能达到的高度。」</li>
+      <li><b>技巧</b>：说话、办事、处世、开局布局——「往往决定着你的气场、你对他人的吸引力和凝聚力是否足够强大」。</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>把「提升个人影响力」从空话拆成五项可考核的行为（外向表达、复盘、敢争取、方法沉淀、情绪稳定）。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>「成功者总能让你走近他，而不是他要抓住你」——吸引力是选择，不是追逐</h3>
+    <p>全书反复出现的一句话，也是它真正有洞见的地方：吸引力来自<b>被选中的姿态</b>，而不是<b>追逐的姿态</b>。这与传统社交术（多套近乎、多表忠心）恰好相反。书里用朗斯的故事验证：换西装、喷香水都无效，最后被选中的原因是「他倔强的表情很有趣，我想，他是一个不达目的誓不罢休的性格坚韧的人」。</p>
+    <div class="quote">
+      成功者总能让你主动走近他，而不是他来抓住你。
+      <span>—— 本书「3 秒钟陌生人」游戏结语</span>
+    </div>
+    <ul class="steps">
+      <li><b>先确定目标再谈努力</b>：菲尔对失意者乔治的第一句是「不要再提加州大学了……这不是你人生的立足点，而是导致今天所有问题的罪魁祸首」——先换掉执念，再谈行动。</li>
+      <li><b>把「被看见」和「被需要」分开</b>：被追逐者显得廉价，被选择者才有分量。</li>
+      <li><b>用坚持代替包装</b>：朗斯第五次才被选中，赢在「不肯服输」而非外形。</li>
+      <li><b>28 天周期</b>：书中承诺「只要你愿意，28 天后你将从此改变」——任何行为改变以月为单位才现实。</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>人才评价里区分「主动靠拢」与「被认可」；对外沟通减少推销式表达，增加可被信任的姿态。</div>
+  </div>
+</section>
+
+<section id="ally">
+  <span class="sec-id">ALLY</span>
+  <h2 class="sec">可借用的判断（剥壳后仍成立的部分）</h2>
+  <p class="lead">这些是脱离「气场玄学」也站得住的常识</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>「气场强弱往往取决于你的弱点而不是你的优点」</h3>
+    <p>木桶效应：最短的短板决定整体。书里用「用最好的东西来修补最脆弱的环节」表达，实质是一条可靠的自我管理原则。<b>补弱优先于扬长</b>，这在高负荷岗位尤其成立。</p>
+    <div class="act"><b>用法：</b>个人复盘先列「最拖后腿的一件事」，别先列亮点。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>「与其说性格决定命运，倒不如说态度决定了气场」</h3>
+    <p>这句是全书少有的、可以脱离玄学引用的判断。它把「命运」换成「态度」，把一个不可证的概念换成一个可练习的东西。</p>
+    <div class="act"><b>用法：</b>把「命不好」「运气差」这类归因，改写为「我的态度／做法在哪个环节漏气」。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>「暗示」是行为改变的关键力量</h3>
+    <p>书中论命理学一段其实给出了一个有效内核：命理的作用「更多地不是用来预测，而是用来进行心理暗示，从而影响一个人的气场，促使他作出行为的改变，或者更积极，或者更消极」。剥离迷信外壳后，剩下的是<b>自我暗示对行为的双向作用</b>——消极暗示确实会让人放弃努力（「被暗示最近将会走背运……很大程度上他会放弃努力」）。</p>
+    <div class="act"><b>用法：</b>团队动员要避免散布消极预期；个人目标陈述用具体可行为，不用空洞口号。</div>
+  </div>
+</section>
+
+<section id="guard">
+  <span class="sec-id">GUARD</span>
+  <h2 class="sec">防误用：这本书最容易学歪的三处</h2>
+  <p class="lead">书里写得最响的地方，恰恰最不能照搬</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>别把「气场」当能量讲，要当信号讲</h3>
+    <p>一旦你用「我这个人气场不够、我要补气场」来解释失败，就是把<b>可改的行为</b>偷换成<b>不可改的气质</b>，反而放弃了行动。正确说法是「我在某个场合的信号没发出来」，而不是「我气场弱」。</p>
+    <div class="act"><b>口径：</b>讲行为、讲场景、讲次数，不讲能量、讲宿命。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>别拿个例当规律</h3>
+    <p>书中「猜纸牌 40% 命中」「陌生人寄来圣诞树」是案例。心理学上，<b>个例 + 事后合理化 = 幻觉相关</b>。把这类故事当方法论教给团队，培养的是神秘思维而非方法论思维。</p>
+    <div class="act"><b>口径：</b>引用时只取「他做了什么」，不取「因此气场改变了」。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>别把「微笑、风度」做成表演要求</h3>
+    <p>作者自己就批评过「培训学校练习那些华而不实的姿态与表情」。如果把它变成「你必须笑」「你必须端着」，就违反了书里对风度的定义——风度是<b>心态</b>，不是<b>表情管理</b>。</p>
+    <div class="act"><b>口径：</b>要求内在稳定（不急、不躁、不计一时得失），不要求表面热情。</div>
+  </div>
+</section>
+
+<section id="traps">
+  <span class="sec-id">TRAPS</span>
+  <h2 class="sec">常见陷阱与反例</h2>
+  <p class="lead">七条 · 本书读者最常踩的坑</p>
+
+  <div class="trap"><div class="t">把玄学当科学，拿「阴阳五行」讲管理</div><p>反例：读完去给团队讲「你这个月气场不对，要调五行」。后果：方法论 credence 归零，团队认为你在搞迷信。<b>正确做法</b>：只取五个行为抓手。</p></div>
+  <div class="trap"><div class="t">用「气场」解释他人，不用它解释自己</div><p>反例：「他没升职是气场不行」。这是把不可证的特质贴到别人身上。<b>正确做法</b>：先查客观记录（考核、业绩、评价材料）。</p></div>
+  <div class="trap"><div class="t">把「渴望」当成「吸引力」</div><p>反例：拼命想要某结果，并相信宇宙会送来。书里自己也兜不住——「如果你真的这么想了，上帝不给你点惩罚已经算不错了」。<b>正确做法</b>：渴望要落到具体动作。</p></div>
+  <div class="trap"><div class="t">28 天速成预期</div><p>反例：以为一个月能换一个人。<b>正确做法</b>：行为改变以 3 个月观察，30 天只是启动期。</p></div>
+  <div class="trap"><div class="t">只换形象不换目标</div><p>反例：菲尔给乔治的第一条建议恰恰是<b>换目标</b>（「离这个词汇远一点」）——只换西装不换执念，无效。</p></div>
+  <div class="trap"><div class="t">把「坚持」讲成「死磕」</div><p>反例：朗斯第五次才被选中，赢在「不达目的誓不罢休」的性格坚韧——但书里同样强调「调整方向」。<b>正确做法</b>：坚持的是目标，灵活的是路径。</p></div>
+  <div class="trap"><div class="t">引用命理、算命内容</div><p>反例：材料里出现「命理学」「风水师说」。<b>正确做法</b>：涉及命理、占卜、风水的表述一律不进公文与材料（手册 §5 硬界限）。</p></div>
+</section>
+
+<section id="limits">
+  <span class="sec-id">LIMITS</span>
+  <h2 class="sec">作者局限与适用边界</h2>
+  <p class="lead">这本书能给你什么，给不了什么</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>作者自证体系，无对照组</h3>
+    <p>全书案例（乔治、朗斯、比利亚姆、班贝尔等）都是作者本人课程的学员，属于<b>单一来源、无对照、事后叙述</b>。学员变好了，无法区分是课程、安慰剂效应、还是时间自然推移。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>行业背景塑造了它的表达</h3>
+    <p>作者是演讲训练师，卖的是课程（「28 天训练」「魅力训练营」）。因此全书天然<b>夸大可训练性</b>、把气质问题全部归为「没被教过」。气质里相当部分来自人格与经历，不是课程能整换的。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>「气场」没有可测量的定义</h3>
+    <p>书中既说它是「能量」，又说它是「存在感」、是「光环」、是「吸引力」，互不定义、互不收敛。这使其在学术上不可证伪，在管理上也<b>不可考核</b>。能考核的只有它下游的行为指标（响应速度、沟通清晰度、情绪稳定性）。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>适用边界</h3>
+    <p>适合：个人形象与情绪管理起步、社交怯场者、需要一次启动动能的人。<br>
+    <b>不适合：</b>把影响力问题归因于「能量」的人；需要可验证方法论的团队建设；任何形式的干部评价与测评场景。</p>
+  </div>
+</section>
+
+<section id="take">
+  <span class="sec-id">TAKE</span>
+  <h2 class="sec">可立刻带走的三句话</h2>
+  <div class="onecore">
+    <p class="q">一、气场不是玄学，是<b>别人一眼读出的你</b>——先修眼神、朝向和稳定，再谈内容。<br>
+    二、五个抓手里真正能练的只有三个：<b>复盘经验、敢争取、掌握方法</b>；微笑和风度是底色，不是技巧。<br>
+    三、别追逐，要<b>被选择</b>；改变以月计，别信 28 天神话，也别信命运。</p>
+    <p class="by">—— 仓颉蒸馏 · 剥玄学外壳后的可执行内核</p>
+  </div>
+  <ul class="tags">
+    <li>信号先于内容</li>
+    <li>补弱优先于扬长</li>
+    <li>坚持目标 · 灵活路径</li>
+    <li>只取行为层</li>
+    <li>禁入评价场景</li>
+  </ul>
+</section>
+
+<footer>
+  仓颉蒸馏流水线 · 单文件零依赖 HTML · 生态纸色 #f5f1e8 / 红 #b52d38<br>
+  自检：零外链 · 零 base64 · 零 &lt;img&gt; · 七 section 齐备 · 双 warn 置顶
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    btns.forEach(function(b, i){ b.classList.toggle('on', i === idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

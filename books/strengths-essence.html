@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>克利夫顿《幸福与成功的简单法则》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>克利夫顿《幸福与成功的简单法则》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：唐纳德·克利夫顿 / 葆拉·尼尔森（盖洛普优势理论）</span>
+    <span>中信出版社</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    让兔子教猪唱歌是徒劳的——<br>幸福与成功不是死磕短板，<br>而是<strong>发现并反复锤炼你的天生优势</strong>，<br>再用积极的<strong>关系</strong>与正确的<strong>期望</strong>，<br>把它放大成不可替代的自己。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“扬长避短 + 优势≠条件”坐标系
+  </h2>
+  <p class="section-sub">克利夫顿的第一性原理——还没分清“什么是优势、什么是条件、什么是虚假渴望”，所有努力都会按错公式，把命投进填不满的短板里。</p>
+
+  <div class="card">
+    <h3>四个必须校准的坐标</h3>
+    <p class="lead">盖洛普研究 25 万名成功销售、经理、领导人后发现：研究优势（而非弱点）能确立人性新理论、最大化生产率，并区分“良好”与“拔尖”。弱点的正确策略是“控制”，不是“无视”，更不是“死磕”。</p>
+    <ol class="steps">
+      <li><strong>扬长避短，而非死磕短板：</strong> 把时间和资源投在天赋上，弱点的正确策略是“控制”——用流程、外包或回避将它隔离，不让它拖累优势发挥。别让“补短板”挤占打磨长板的时间。</li>
+      <li><strong>区分优势与条件：</strong> MBA 学位、新车、豪宅、头衔都只是“条件”（敲门砖）；真正拉动结果的是内在优势（想象力、幽默感、识人、领导激励、竞争力）。把条件当优势，会忙错事、浪费光阴。</li>
+      <li><strong>识别虚假渴望：</strong> 渴望是优势的第一条线索，但“为权力去当经理”“只图空乘光环”“别人有利可图的建议”都属于虚假渴望，会把你引离优势轨道。真渴望经得起“是否满足、是否一学就会”的检验。</li>
+      <li><strong>不做万金油（选一把椅子）：</strong> 多项优势是“聪明人的疾病”。帕瓦罗蒂的父亲说“想坐两把椅子，会从中间摔下去”；特曼对 1400 名天才儿童的终身追踪证明：大获成功者与平庸者的差别，在于前者“选一把椅子、重点突破”，而非四处涉猎。</li>
+    </ol>
+    <div class="tags"><span class="tag">扬长避短</span><span class="tag">优势≠条件</span><span class="tag">虚假渴望</span><span class="tag">选一把椅子</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：识别优势 × 反复苦练 × 经营关系董事会
+  </h2>
+  <p class="section-sub">"staying upwind"在克利夫顿这里 = 站在自身天赋的顺风处，用五大特征找到它、用十年苦练磨尖它、用关系董事会放大它。</p>
+
+  <div class="card">
+    <h3>可操作：三条路径同时推进</h3>
+    <ol class="steps">
+      <li><strong>用五大特征识别自身优势：</strong> ① 倾听内心渴望（奥马哈指挥、莱恩·尼梅斯）；② 关注满足（满足=内在动力，厌恶的工作不是优势）；③ 关注一学就会（学得慢=缺乏才干）；④ 慧眼识真才（捕捉“闪光瞬间”，如教练发现吉姆·瑞安）；⑤ 完美无缺的表现（下意识、自动驾驶般流畅，是优势最明确标志）。</li>
+      <li><strong>反复苦练到精通：</strong> 布卢姆“人才发展研究”给出答案——世界级水平需 10–15 年（顶尖钢琴家平均 17 年）。科蒂斯·斯特兰奇每天击 2000 球、谢尔顿每天写 50 页。优势靠“反复苦练”出类拔萃，不是“稍微会点”就够。</li>
+      <li><strong>建立个人董事会与事业董事会：</strong> 画一张“生活董事会”椭圆桌，列出 3–15 个塑造你的人；再建“事业董事会”（两三位能增强你优势的人），每六个月深谈一小时。关系像酵母——对另一个人作出反应，优势才最大发挥。</li>
+      <li><strong>管理关系九原则（节选最可操作的）：</strong> 多看别人优势（最有效授权）、一对一发展关系（每周一小时“他们的”时间）、“一起做”而非“为别人做”、没有风险就没有信任、说到做到、被人喜欢很重要（当好听众）、当主动的鼓动者。同时警惕关系裂痕六线索（躲避 / 幸灾乐祸 / 专挑刺 / 过激反应 / 不愿表扬 / 相处疲惫），及时中止或控制。</li>
+    </ol>
+    <div class="tags"><span class="tag">五大特征</span><span class="tag">10–15年精通</span><span class="tag">个人董事会</span><span class="tag">关系九原则</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：控制弱点 + 分享目标 + 守住优势之路
+  </h2>
+  <p class="section-sub">最大的摩擦不是对手，而是被错误期望绑架、在消极关系里耗干、成功后偏离优势轨道。</p>
+
+  <div class="card">
+    <h3>扛住的常见操作</h3>
+    <ol class="steps">
+      <li><strong>控制而非无视弱点：</strong> 扬长避短≠无视短板。大卫·布朗识别占用 30% 时间的文书弱点，用“控制弱点”策略把它剥离，年度佣金从 50 万冲到 75 万；马科斯关闭两家低效益分店，把资源投回 8 家优势店——都是“外科手术式”的勇敢。</li>
+      <li><strong>把目标分享出去，让期望落地：</strong> “没有期望，就没有行动”。最强烈的期望产生于两个人之间（你与经理 / 合伙人 / 家人）。说出口的期望是一种承诺：“现在看你的行动了。” 跟“个人董事会”分享目标，认知的威力才启动——否则目标只是梦想。</li>
+      <li><strong>及时中止或控制消极关系：</strong> 坏关系像毒药。察觉裂痕（躲避、幸灾乐祸、专挑刺…）后，明智之举是承认并控制或中止——内部调动、改变交流方式，或尽快停止接触，别久拖到崩溃。消极关系不管理，会吞噬你的优势。</li>
+      <li><strong>警惕乐极生悲、偏离优势之路：</strong> 一个人越成功越可能偏离优势（华尔街智囊滥用特长、体育明星转拍电影、零售大王疯狂收购致破产）。持续发挥关键优势，否则最可贵的特权会随之消失——“如果不能持续发挥关键优势，那些最可贵的特权将毫无意义”。</li>
+    </ol>
+    <div class="tags"><span class="tag">控制弱点</span><span class="tag">期望落地</span><span class="tag">中止毒关系</span><span class="tag">守住优势</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把纠正弱点当成功之路</h4>
+      <p>“只要功夫深，铁杵磨成针”害死人。反例：退役军官被错误期望逼成“无法成交”，强练推销终致溃疡退场；若及早转到与优势吻合的领域，反而风生水起。“补短板”永远填不满，还会错过磨尖长板。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：多项优势当万金油</h4>
+      <p>卡里·罗斯多才多艺却“样样不精”，成了万金油。反例：特曼天才儿童终身研究——四处涉猎的半瓶醋，远不如“选一把椅子、重点突破”者成功。多才多艺很时髦，但长远只会让你陷入平庸。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：把条件当优势</h4>
+      <p>以为有 MBA、新车、豪宅、头衔就赢了。反例：继承 100 万美金是“条件”，让遗产增值的能力才是“优势”；条件至多帮你进门参加面试，内在优势才把条件转化为结果。分不清两者，会忙错事浪费光阴。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：被虚假渴望误导</h4>
+      <p>为权力去当经理、只图空乘光环。反例：表现差、18 个月就离职的乘务员只关注“飞来飞去结识名人”，而非服务旅客；“尖子”乘务员念念不忘让旅客舒服。魅力和刺激激发的虚假渴望，会引你偏离优势轨道。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：“想象家”把装饰当实力</h4>
+      <p>“帽子大，牛羊少”。反例：租奔驰、穿两万西装、吹“下一笔兼并”的人，光扮相不进角色；承认白日梦后会暂时茫然，但用真正的优势武装自己、踏上新途，生活才能满意千倍。“想象家”只有成功的装饰，后面没有内容。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：用错误期望逼人</h4>
+      <p>认定“他能推销”的错误期望几乎要了退役军官的命。反例：期望与优势相悖时（让销售代表处理文书、要孩子和兄弟姐妹一样好、认为“上过好学校就一定成功”），强烈的外部期望会毁掉一个人——除非及早转到与优势吻合的环境。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    克利夫顿的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 西方个人主义 / 职场语境</h4>
+    <p>基于盖洛普 1990s 美国样本与西方“自我实现”文化。集体导向、资源受限、体制内的场景要谨慎套用，不能当作普适人性律；在中国的组织与家庭语境中，关系与期望的边界需重新校准。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 对弱者的盲点</h4>
+    <p>过分强调“发挥优势”可能掩盖结构性不公、资源短缺与起点差异。不宜拿来为“放弃帮扶弱势群体、听任短板自生自灭”辩护——对确需补齐的基础能力（如合规、底线），不能借“扬长避短”逃避。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 巡察 / 公务场景的边界</h4>
+    <p>“扬长避短”用于团队配置、用人所长可以；但以事实与程序为准，不能借口“发挥优势”搞因人设岗、回避关键短板监督、放松纪律约束。巡察与执纪场景，原则的刚性高于“让人舒服”。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 通俗读物，非严谨学术</h4>
+    <p>多是对成功者的事后归因，存在幸存者偏差；“每个人都能做一件比一万人都好的事”“25 万成功者研究”等数字带营销色彩。作为认知框架可取，作为学术结论引用需审慎，以原书及盖洛普正式研究为准。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">别让兔子教猪唱歌——把时间和资源投在天赋上，弱点的策略是“控制”而非“死磕”。</div>
+  <div class="takeaway">用五大特征（渴望 / 满足 / 一学就会 / 闪光瞬间 / 完美表现）找到你的优势，再像世界级高手那样反复苦练 10–15 年。</div>
+  <div class="takeaway">建好“个人董事会”和“事业董事会”，把目标说给关心你成功的人听——期望一落地，行动才有燃料。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自唐纳德·克利夫顿、葆拉·尼尔森《幸福与成功的简单法则：让兔子教猪唱歌》（盖洛普优势理论普及经典）。核心依据全书四大块——优势理论：扬长避短（第 1–7 节）、了解自身所长（第 8–18 节，含优势五大特征、优势 vs 条件、选一把椅子）、优势在交往中发展（第 19–29 节，含个人 / 事业董事会、管理关系九原则、关系裂痕六线索）、没有期望就没有行动（第 30–37 节，含期望的威力、消极 / 过低 / 错误期望、认知的威力、回报是移动目标），逐节精读后提炼。如需严格引用，请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

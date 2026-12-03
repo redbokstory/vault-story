@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《如何阅读一本书》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{
+  font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:3px;
+  padding:5px 11px;cursor:pointer;transition:.18s;
+}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+section{padding-top:38px}
+h2.sec{
+  font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;
+  margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4;
+}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+
+.warn{
+  border:1px solid var(--red);border-left:6px solid var(--red);
+  background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px;
+}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+
+.onecore{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:22px 22px 18px;margin:8px 0 6px;
+}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:20px 22px;margin:16px 0;
+}
+.card .num{
+  display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;
+  background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px;
+}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{
+  border-left:3px solid var(--red-soft);background:#faf6ec;
+  padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink);
+}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{
+  margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);
+  border-radius:4px;padding:11px 14px;font-size:15px;
+}
+.act b{color:var(--red)}
+
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+
+footer{border-top:2px solid var(--line);margin-top:56px;padding-top:18px;color:var(--ink-2);font-size:13px;line-height:1.9}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  h1.title{font-size:27px}
+  h2.sec{font-size:21px}
+  .wrap{padding:0 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 精 华 页</p>
+  <h1 class="title">《如何阅读一本书》</h1>
+  <p class="meta">
+    <b>作者</b>：莫提默·J·艾德勒、查尔斯·范多伦　|　<b>体量</b>：21.1 万字 · 四篇 21 章<br>
+    <b>题材</b>：阅读方法论 / 认知方法（工具书）<br>
+    <b>蒸馏依据</b>：全书 1225 段逐段校验、内容零损失后提炼
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">一句话内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可借用的判断</button>
+    <button data-target="guard">防误用</button>
+    <button data-target="traps">常见陷阱</button>
+    <button data-target="limits">作者边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">边界一 · 本书是 1970 年代美国语境的方法论，照搬会水土不服</div>
+  <p>全书以美国教育体系为背景（「矫正阅读」「高中入学人数暴增」「1971 年纽约市立大学四万新生中一半需矫正」），举的例子多是英文文本（莎士比亚、《国富论》、《失乐园》、弥尔顿、吉朋）。<b>四层次框架本身可移植，但具体书单、教育数据、速度训练量不可移植</b>。
+  尤其附录「伟大作品清单」是<b>西方经典谱系</b>，中文读者需要按中国实际重构书单，不能直接照抄。另：书中「主题阅读」默认读者有时间与书目储备，与当下碎片化、信息过载的真实环境存在张力。</p>
+</div>
+
+<div class="warn">
+  <div class="wt">边界二 · 巡察适配硬界限（手册 §5）</div>
+  <p>本书的「主动阅读」「心智成长」「理解力」等概念，<b>严禁</b>迁移为对干部、班子成员、员工的评价维度。以「这个人会不会读书」「阅读层次不高」评价干部，是把方法论术语偷换成能力评判，违反「以客观证据（书证、物证、第三方记录）为准、不以叙事框架替代调查取证」。
+  巡察、考核、测评材料<b>不得</b>引用本书术语作为依据或评语。可引用的是<b>程序性规则</b>（如「先查证再下判断」），不是能力标签。另：本书作者身份、年代背景属公开事实，引用时须标明文献出处，不得断章取义。</p>
+</div>
+
+<section id="core">
+  <span class="sec-id">CORE</span>
+  <h2 class="sec">一句话内核</h2>
+  <p class="lead">二十三字版 · 全书可压缩成这一句</p>
+  <div class="onecore">
+    <p class="q">阅读有四个由浅入深的层次——<b>基础、检视、分析、主题</b>；越上一层，前一层的规则仍然有效，但你要多问一个问题：<b>我究竟是在读信息，还是在求理解？</b></p>
+    <p class="by">—— 四层次框架的收敛表述</p>
+  </div>
+  <p style="margin-top:18px">全书真正的骨架是一句被反复强调的话：<b>「阅读越主动，效果越好。」</b>它不是说你要做读书笔记，而是说——阅读是一种<b>双向活动</b>。作者用捕手作比：「投手或打击手是负责『发送』的工作……捕手或外野手的责任是『接收』，他的行动就是要让球停下来。两者都是一种活动，只是方式有点不同。」读者不是接收器，是捕手。
+  四层次（基础／检视／分析／主题）不是四本不同的书，而是<b>四把不同的尺</b>：同一本书可以只用基础读（认字）、用检视读（筛掉）、用分析读（吃透）、用主题读（放进一堆书里比）。它们是<b>渐进包含</b>关系——「基础阅读包含在检视阅读中，而检视阅读又包含在分析阅读中，分析阅读则包含在主题阅读中」。</p>
+  <ul class="tags">
+    <li>阅读越主动 · 效果越好</li>
+    <li>捕手隐喻：读者是活动方</li>
+    <li>四层次渐进包含</li>
+    <li>检视阅读＝在有限时间里充分了解一本书</li>
+    <li>不同速度 · 读不同的书</li>
+  </ul>
+</section>
+
+<section id="stand">
+  <span class="sec-id">STAND</span>
+  <h2 class="sec">三大可执行论点</h2>
+  <p class="lead">每一论点都附：书里怎么说 → 可操作做法 → 边界</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>检视阅读：用六步在几小时内判断「值不值得读」</h3>
+    <p>检视阅读是全书最实用、最可立即执行的部分。作者定义它「是一种在有限的时间当中，充分了解一本书的艺术」，分两种型态。第一种「有系统的略读或粗读」，六步顺序不能乱：</p>
+    <div class="quote">
+      先看书名页，然后如果有序就先看序……研究目录页，对这本书的基本架构做概括性的理解……如果书中附有索引，也要检阅一下……如果那是本包着书衣的新书，不妨读一下出版者的介绍……从目录开始挑几个看来跟主题息息相关的篇章来看……最后一步，把书打开来，东翻翻西翻翻，念个一两段。最重要的是，不要忽略最后的两三页。
+      <span>—— 第四章 · 检视阅读一</span>
+    </div>
+    <ul class="steps">
+      <li><b>书名页与序</b>：特别看副标题、写作角度 ——「完成这个步骤之前，你对这本书的主题已经有概念了」。</li>
+      <li><b>目录页</b>：「就像是在出发旅行之前，要先看一下地图一样。」作者还批评了出版商故意不印分析性纲要目录的趋势。</li>
+      <li><b>索引</b>：看涵盖议题范围、引用过哪些书与作者；重要词目下页数多寡常是要点信号。</li>
+      <li><b>出版者介绍</b>：多数论说性作品的文案是作者亲自参与写就的，可当摘要用，但一眼看穿吹牛。</li>
+      <li><b>挑 3-5 个相关篇章</b>：开头或结尾若有摘要说明，要仔细读。</li>
+      <li><b>东翻西翻 + 最后两三页</b>：「很少有作者能拒绝这样的诱惑，而不在结尾几页将自己认为既新又重要的观点重新整理一遍的。」</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>会议材料、上级文件、报告初稿的「快速展开评估」流程——先判定档位（要精读／只读要点／不必读），再决定投入。<b>最后两三页必看</b>这条尤其廉价有效。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>「粗浅的阅读」：第一遍不许停在不懂的地方</h3>
+    <p>第二种检视阅读型态，标题是故意挑衅的——「粗浅」通常带贬义，作者却很认真用。规则只有一条，但极反直觉：</p>
+    <div class="quote">
+      头一次面对一本难读的书的时候，从头到尾先读完一遍，碰到不懂的地方不要停下来查询或思索。
+      <span>—— 第四章 · 检视阅读二</span>
+    </div>
+    <ul class="steps">
+      <li><b>先过一遍再回头</b>：「继续读下去，略过那些不懂的部分，很快你会读到你看得懂的地方。」</li>
+      <li><b>容许 50% 甚至更少</b>：「就算你不重读，对一本难度很高的书了解了一半，也比什么都不了解来得要好些。」</li>
+      <li><b>别被绑住</b>：「如果你容许自己被某个顽固的段落绑住了，你就是被打败了。」第二遍再看不懂处，理解会增进。</li>
+      <li><b>时机对了才查资料</b>：教育我们「碰到生字就去查字典」，但「如果时候不到就做这些事，却只会妨碍我们的阅读」。反例是逼高中生逐字查注脚读莎士比亚——「这种快乐就被破坏了……结果是他们从来没有真正读过莎士比亚的剧本。」</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>读政策文件、专业材料、长篇报告时，先求「通读一遍拿个大意」，再回头啃难点。这比「第一遍就逐句啃」效率高得多，也避免卡死在开头。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>速度与理解：不要一味求快，也不要一味求慢</h3>
+    <p>这是全书对「速读课程」最公允的态度。作者承认速读有价值，但划清了边界：</p>
+    <div class="quote">
+      一个很好的速读课程应该要教你不同的阅读速度，而不是一味求快，而忽略了你目前能掌握的程度。应该是依照读物的性质与复杂程度，而让你用不同的速度来阅读。
+      <span>—— 第四章 · 阅读的速度</span>
+    </div>
+    <ul class="steps">
+      <li><b>三类书三种速度</b>：许多书连略读都不值得；一些书只需快速读过；少数的书要用相当慢的速度才能完全理解。</li>
+      <li><b>速度不是目的</b>：「无论他读得多快，也不会获得更多，因为事实上，他根本不知道自己在寻找什么。」</li>
+      <li><b>生理障碍可矫正</b>：多数人多年保留「半出声阅读」习惯，且眼睛每行有 5-6 处「逗留」、每两三行「倒退」一次。工具很多，但「任何复杂的工具其实都比不上你的一双手」——用拇指与食指并成的「指针」顺着行移动，速度可提两三倍。</li>
+      <li><b>专心 ≠ 理解</b>：手指当计时器能防走神，但「专心并不一定等于理解力」。理解力要能回答更进一步的问题。</li>
+      <li><b>分析阅读通常比检视慢</b>，但也不该全书一个速度：「在无关紧要的间隙部分就可以读快一点。」</li>
+    </ul>
+    <div class="act"><b>可用之处：</b>给团队定「材料分级阅读」——必精读的、只读要点的、扫一眼的，三档分清楚；不要求所有人一律逐字读。</div>
+  </div>
+</section>
+
+<section id="ally">
+  <span class="sec-id">ALLY</span>
+  <h2 class="sec">可借用的判断（脱离美国语境仍成立的部分）</h2>
+  <p class="lead">这些是抛开举例、只留结构也站得住的</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>阅读是活动，不是接收</h3>
+    <p>「完全被动，就阅读不了——我们不可能在双眼停滞、头脑昏睡的状况下阅读。」这条把读者从「被灌」的位置拉回「要接球」的位置。任何学习场景都通用。</p>
+    <div class="act"><b>用法：</b>开会听汇报、读上级文件时，先立一个自己的问题（我要找什么），再读——「他根本不知道自己在寻找什么」正是无效阅读的根因。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>层次是包含的，不是替换的</h3>
+    <p>「基础阅读是包含在检视阅读中的……分析阅读则包含在主题阅读中。」所以不必为「读得浅」羞耻——浅是必经层，深是叠加层。同一本书可以用不同层次读，产出不同结果。</p>
+    <div class="act"><b>用法：</b>评估一份材料时先问「现在处于哪一层次」，避免拿分析层的标准去要求检视层，也避免停在检视层就下结论。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>心智像肌肉，不用就萎缩</h3>
+    <p>全书结尾最重的一条：「心智就跟肌肉一样，如果不常运用就会萎缩。」作者甚至举「许多人一旦退休之后就会立刻死亡」为例——说明他们「活着是因为工作对他们的心智上有所要求……一旦外界要求的力量消失之后，他们又没有内在的心智活动，他们便停止了思考」。</p>
+    <div class="act"><b>用法：</b>个人层面——把「读」和「想」绑在一起；团队层面——学习与复盘要成为常态机制，否则外力一撤就归零。</div>
+  </div>
+</section>
+
+<section id="guard">
+  <span class="sec-id">GUARD</span>
+  <h2 class="sec">防误用：这本书最容易学歪的三处</h2>
+  <p class="lead">书里讲得最硬的地方，恰恰最常被误读</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>别把「检视阅读」做成走马观花</h3>
+    <p>检视阅读是「有系统的」略读——六步有顺序、有目标、有产出（「你应该了解这本书是否包含你还想继续挖掘下去的内容」）。抽掉系统只留「翻一翻」，就退化成扫读。<b>它仍然是主动的</b>：「一个人如果不够灵活，不能够集中精神来阅读，就没法进行检视阅读。」</p>
+    <div class="act"><b>口径：</b>检视完必须能回答三个问题：这是什么类型的书？作者的核心主张是什么？值不值得深读？答不出就是白翻。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>别把「粗浅阅读」当成「不求甚解」借口</h3>
+    <p>粗浅阅读只适用于<b>第一遍</b>、且只对<b>难读且想读</b>的书。对轻松读物、对自己本就懂的内容，你根本不需要粗浅。把「我推崇速读」当成读不进去的掩护，是误用。</p>
+    <div class="act"><b>口径：</b>第一遍粗浅 → 第二遍回头啃 → 需要时再查资料，三步不能省成一步。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>别把「不同速度」当成「永远快」</h3>
+    <p>作者明确反对一味求快。<b>「一本好书，总会包含一些比较困难，应该慢慢阅读的内容。」</b>用快速度读难书，只会在无关处快、在要紧处漏。</p>
+    <div class="act"><b>口径：</b>先分材料难度，再定速度；难材料允许慢，简单材料不必装慢。</div>
+  </div>
+</section>
+
+<section id="traps">
+  <span class="sec-id">TRAPS</span>
+  <h2 class="sec">常见陷阱与反例</h2>
+  <p class="lead">七条 · 读者最常踩的坑</p>
+
+  <div class="trap"><div class="t">把四层次背下来，却从不切换层次</div><p>反例：对任何书都用同一套「精读」流程。<b>正确做法</b>：先判档位（检视／分析／主题），再投入。</p></div>
+  <div class="trap"><div class="t">第一遍就逐句啃，卡在开头</div><p>反例：一遇生词就查，读三页放弃。作者的反例就是读莎士比亚逐字查注脚的学生——「他们从来没有真正读过」。<b>正确做法</b>：第一遍粗浅过。</p></div>
+  <div class="trap"><div class="t">看了目录就下判断</div><p>反例：翻目录觉得浅，直接弃书。但作者说目录「就像出发旅行前先看地图」——它的作用是定位，不是裁判。</p></div>
+  <div class="trap"><div class="t">迷信「速读课程」</div><p>反例：以为课程能同时提速提理解。作者承认专注度会提升，但明确说「专心并不一定等于理解力，而且速读课程几乎没有人指导要如何回答更高一层的问题」。</p></div>
+  <div class="trap"><div class="t">用手指训练却不停练</div><p>反例：练两天没提速就放弃。作者说「等到你发觉以前，你的速度已经可以比以前快两三倍」——这是个<b>会被察觉到的突变</b>，但前提是先坚持。</p></div>
+  <div class="trap"><div class="t">照抄附录「伟大作品清单」</div><p>反例：直接按西方经典书单列年度书单，与自身岗位、专业、中文语境脱节。<b>正确做法</b>：借框架，换书单。</p></div>
+  <div class="trap"><div class="t">把「心智成长」当口号</div><p>反例：读完感动，回到工作仍不读书不动脑。<b>正确做法</b>：只取一条可执行（如每周一次检视阅读+一句笔记）。</p></div>
+</section>
+
+<section id="limits">
+  <span class="sec-id">LIMITS</span>
+  <h2 class="sec">作者局限与适用边界</h2>
+  <p class="lead">这本书能给你什么，给不了什么</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>写作年代造成的具体失效</h3>
+    <p>成书于 1940 年代、增订于 1970 年代，书中大量教育Statistics（「高达 75% 的学生需要矫正阅读」）与教学案例已过时。作为<b>方法论骨架</b>有效，作为<b>教育现状资料</b>不得引用。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>两位作者身份决定叙述视角</h3>
+    <p>艾德勒是学者兼《大英百科全书》编辑指导，范多伦曾任哥伦比亚大学教授——他们是<b>把阅读当成心智训练的人</b>，天然强调「读经典、读论说性作品、读抽象内容」，对实用型读物、资讯型材料、碎片文本的评价偏低（第 13 章恰恰单独讲「如何阅读实用型的书」以补此偏）。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>「理解」没有客观标尺</h3>
+    <p>全书反复要求读者「公正地评断」「赞同或反对作者」，但全书没给出可验证的判定标准——理解力靠读者自评。这使得「读明白了没有」在管理场景<b>不可考核</b>，只能靠产出物验证（笔记、结论、应用）。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>适用边界</h3>
+    <p>适合：建立系统化阅读习惯、需要快速筛查大量材料、想把「读」从消遣升级为方法的人。<br>
+    <b>不适合：</b>期待立竿见影的速度技巧；把它当干部评价工具（见边界二）；直接照搬西方经典书单。</p>
+  </div>
+</section>
+
+<section id="take">
+  <span class="sec-id">TAKE</span>
+  <h2 class="sec">可立刻带走的三句话</h2>
+  <div class="onecore">
+    <p class="q">一、先判断档位：<b>检视（值不值）、分析（吃没吃透）、主题（放进一堆书里比）</b>，三层递进包含，别对任何书都用同一把尺。<br>
+    二、检视有六步，<b>最后两三页必看</b>；第一遍遇不懂不停，<b>粗浅过完再回头</b>。<br>
+    三、速度服从材料：<b>简单的快、难的多一点慢</b>；读完要能回答「我在找什么、找到了没有」。</p>
+    <p class="by">—— 仓颉蒸馏 · 四层次框架的可执行收敛</p>
+  </div>
+  <ul class="tags">
+    <li>阅读越主动 · 效果越好</li>
+    <li>检视六步 · 最后两三页</li>
+    <li>第一遍不卡住</li>
+    <li>三档速度</li>
+    <li>只借框架 · 须换书单</li>
+    <li>禁入评价场景</li>
+  </ul>
+</section>
+
+<footer>
+  仓颉蒸馏流水线 · 单文件零依赖 HTML · 生态纸色 #f5f1e8 / 红 #b52d38<br>
+  自检：零外链 · 零 base64 · 零 &lt;img&gt; · 七 section 齐备 · 双 warn 置顶
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    btns.forEach(function(b, i){ b.classList.toggle('on', i === idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>司马懿吃三国 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>把四朝熬成一朝的人</h1>
+<div class="by">《司马懿吃三国》（全五卷）· 李浩白 著 · 凤凰出版社 2012／同心出版社 2013</div>
+</header>
+
+<div class="warn"><b>边界一 · 小说不是史实</b> · 本书是<b>历史小说</b>，人物的对话、心理、密谋与细节多为文学创作；研究三国与魏晋，须以《三国志》《晋书》《资治通鉴》等为据，<b>不可把书中情节当作史料引用</b>。</div>
+
+<div class="warn"><b>边界二 · 权谋不是教材，评价须依规依纪</b> · 书中诈病、构陷、灭口、屠戮皆为文学情节，<b>不得当作现实职场或组织管理方法，任何以“权谋”为名的违规操作，纪法不容</b>；更不得以小说人物比附、评价现实个人尤其干部——评价以事实、书证与组织程序为准。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">六幕骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">司马懿活七十三岁，历曹操、曹丕、曹叡、曹芳四朝，两次装风瘫，一次高平陵之变，最后由子孙完成禅代。这本书写的不是“好人坏人”，而是<b>一个人如何用时间、隐忍与算计，把结构上的劣势翻成胜势</b>——以及这套本事的账单，最后由谁来付。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书是什么</h3>
+<p>李浩白所著五卷本长篇历史小说，从司马懿出生写到“三分天下，尽归于晋”。第一卷起于司马家族的异梦与“殷王玉印”，终于第五卷司马懿临终三训、司马炎受禅。全书以司马懿为轴，串起曹氏立嗣、魏代汉、抗蜀、平辽、高平陵等大事。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三个可用的视角：<b>时间是最长的杠杆</b>（他赢在熬得住）、<b>出力不出名</b>（功归上、势归己）、<b>以学为护身</b>（他自评“好学、勤学、善学”）。同时也要看清另一面：隐忍一旦越界，就变成阴谋；权谋能赢一时，赢不了长久。</p>
+</div>
+<div class="act"><b>当天能用：</b>想一想你手上那件“急不得”的事——它的胜负手，是能力，还是时间？</div>
+<div class="tags"><span>司马懿</span><span>魏晋</span><span>隐忍</span><span>时间杠杆</span><span>幕后操盘</span><span>历史小说</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>六幕骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>异梦与玉印 · 家族的野心</h3>
+<p>全书以“司马家族的异梦”开篇，一方“殷王之印”贯穿首尾，成为家族志向的信物。司马氏的家训是十六个字：<b>“肃清万里，总齐八荒，兼济天下，继往开来”</b>。后来司马懿在祖庙祭祖时高举此印、以额碰地磕九个响头，是全书第一次把“野心”摆到明面上。</p>
+<div class="act"><b>读点：</b>小说用一个物件承载几十年的动机，比千言万语的独白更省力。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>第一次装病 · 隐忍成为本能</h3>
+<p>曹操征辟，司马懿称病不出，后惧祸而仕。这一段的重点不在“骗过了谁”，而在于他把<b>示弱当成常规武器</b>：不出头、不争功、不结怨，先把命保住、把位置站稳。此后数十年，这套本能反复使用。</p>
+<div class="act"><b>读点：</b>装病只能骗一时，能骗几十年的是“从不让人看清底牌”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>幕后黑手 · 助曹丕夺嗣</h3>
+<p>魏宫立嗣之争，是全书最见“手”的一段。他为曹丕设计，去游说贾诩：先递上一封许以“杨彪之位”的绢书，是为“热药方”；再递上一封空函，逼贾诩自己去见曹操面陈，是为“寒药方”。一寒一热，逼退杨修、丁仪；青芙案发，司马孚亲手灭口，线索断尽。事成之后，出力者隐身，得位者上台。</p>
+<p>他的判断极冷：<b>曹操西征汉中必不能胜，西征无功，曹丕必被立为世子</b>。后来一一应验。丁仪到死都在找那只“幕后黑手”，却始终查不到他头上。</p>
+<div class="act"><b>读点：</b>“不站到台前”是他最锋利的本事，也是他最重的债。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>掌兵 · 从文臣到统帅</h3>
+<p>曹丕之后，他一步步拿到兵权：退吴、八日平孟达、与诸葛亮在渭水对峙（民间所谓“死诸葛吓走活司马”）、平公孙渊。书里写他打仗的路数，仍是同一套——<b>先算清对手的粮、时、心，再决定动不动</b>。文臣转统帅的关键，不是勇，是算。</p>
+<div class="act"><b>读点：</b>他与诸葛亮的对峙，本质是两个“算得极细”的人互相等对方先错。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>高平陵 · 第二次装病</h3>
+<p>曹爽专权，他再一次称病居家，装到“喝粥流一身、说话听不清”的地步，骗过探病的李胜，也骗过曹爽。待曹爽陪少帝出城谒陵，他一朝发动，闭洛阳城门、占武库、上奏罪状，曹爽束手，随即被诛，牵连三族。此后王凌、曹彪相继被平，“权倾朝野”四字落到实处。</p>
+<div class="act"><b>读点：</b>同一招用两次还能成，靠的不是演技，是对手一次比一次轻敌。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>临终 · 三训与身后</h3>
+<p>七十三岁，他在祖庙祭祖时真的中风跌倒。临终留下三条训示：<b>一是任贤爱民</b>（引《黄石公·三略》《荀子》），<b>二是爱人利人</b>（引《墨子》，并嘱子孙学荀彧之德），<b>三是任法任公</b>（引《管子》，“有能则举之，无能则下之”）。他把九曜宝刀赠司马师、紫龙玦赠司马昭，交代后事，随即薨于京师。</p>
+<p>最耐人寻味的是他与三弟司马孚的最后一席话。司马孚当面点破：<b>“你的'贞'，终究是为了那个迟早都会属于你自己的那个大魏国在'贞'”</b>。他不辩，只答：“你说得不错——现在的大魏，就是我了。”</p>
+<div class="act"><b>读点：</b>临终三训讲的全是“公”，一生的手腕用的全是“私”，这一层裂缝，才是这本书真正的看点。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把时间当杠杆</h3>
+<p>他的对手一茬一茬地换：曹操、曹丕、曹叡、曹爽、诸葛亮、陆逊，都不在了，他还在。很多局不是赢在某一手，而是赢在<b>别人先退场</b>。前提是身子骨与心气都没垮——所以他临终才说“好学、勤学、善学”是最大优点。</p>
+<div class="act"><b>拿走：</b>判断一件事值不值得做，加一条标准——五年后我还在不在这个局里？</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>出力不出名</h3>
+<p>替曹丕设计、替贾诩开方、替曹家打仗，功都归上，势都归己。这套打法在组织里确实有效，但<b>代价是“不担名”也意味着“不担责”</b>——一旦出事，最先被推出去的就是没有名分的人。用它可以，别把它当信仰。</p>
+<div class="act"><b>拿走：</b>做幕后可以，但要给自己划一条“哪些事必须署名、必须担责”的线。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>以学为护身</h3>
+<p>他一生都在读书、注书、问学，临终自评“这世上哪有什么不学而能、不习而知、不专而精的天生圣贤”。<b>装病可以装，学问装不了</b>；真本事是唯一不会被抄走的家底。</p>
+<div class="act"><b>拿走：</b>给自己留一项“越老越值钱”的硬功夫，别只练会过期的技巧。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>小说不是史实</h3>
+<p>书中的密谈、心理、毒杀、灭口多为文学创作，正史只载结果、不载这些细节。<b>引用人物言论尤须谨慎</b>——本书许多“名言”是作者代人物说的，不是史书原文。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>权谋不是教材</h3>
+<p>诈病、构陷、灭口、株连，在书里是情节，在现实里是违纪违法。<b>不得把小说当“职场厚黑学”</b>，更不得以“权谋”之名行违规之事；组织运行靠制度与规矩，不靠心眼。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>评价人物须依规依纪</h3>
+<p>不得以小说人物的“隐忍”“权术”“能熬”比附现实个人，尤其不得用于干部评价。<b>对人的评价，以事实为依据、以书证物证与组织程序为准</b>，不以叙事框架替代调查取证。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>警惕“成王败寇”的视角</h3>
+<p>小说站在胜者一侧，曹爽的庸、丁仪的狠、杨修的执、司马孚的愧，都被简化为陪衬。<b>读这类书，要给失败者留一双眼睛</b>：他们的处境与选择，往往更能说明那个时代的规则。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 读成“厚黑教科书”</h4><p>把文学情节当方法论，学诈病、学构陷、学灭口——学的不是智慧，是罪。这类书可以看“人怎么想”，不能学“事怎么做”。</p></div>
+<div class="trap"><h4>陷阱二 · 以成败论人</h4><p>只夸赢家“算无遗策”，不问代价：青芙被灭口、丁仪被族诛、成百上千人因立嗣之争而死。胜利的账单不写在胜利者名下。</p></div>
+<div class="trap"><h4>陷阱三 · 忽略虚构</h4><p>把“装病骗曹爽”“空函逼贾诩”当信史细节转述。正史只记“称疾”“诛爽”，其间的心机与对话，是小说家的创作。</p></div>
+<div class="trap"><h4>陷阱四 · 把隐忍美化成全能</h4><p>隐忍有边界：忍到“看着无辜者被杀而不出声”，就不是修养，是共谋。书中青芙一案，正是这条界线。</p></div>
+<div class="trap"><h4>陷阱五 · 混淆“制度”与“权术”</h4><p>司马氏能代魏，靠的是军权、世家网络、九品中正与时机，不只是心眼。<b>只讲权谋，会把结构性的力量误读为个人聪明</b>。</p></div>
+<div class="trap"><h4>陷阱六 · 单线归因</h4><p>把魏晋易代全归于一人之智，忽略了曹氏宗室的自我削弱、士族对曹魏的疏离、连续幼主造成的权力真空。</p></div>
+<div class="trap"><h4>陷阱七 · 忘记被牺牲的小人物</h4><p>青芙、石三郎、被“化整为零”的部曲、被株连的三族——他们连名字都留不全，却是这套权谋真正的成本。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是历史小说，非传记或史学著作</h4><p>人物对话、心理、密谋多为文学创作；要了解真实的司马懿，须读《晋书·宣帝纪》《三国志》相关传与田余庆等先生的魏晋史研究。</p></div>
+<div class="limitation"><h4>五卷本，情节有演义化加工</h4><p>为可读性，时间线有压缩、人物有合并、冲突有强化；具体年份与官职，不宜直接引用。</p></div>
+<div class="limitation"><h4>立场偏向主角</h4><p>全书以司马懿为轴，对其手段多有回护，对曹爽、丁仪、杨修等人着墨偏负面；读时须自行补上另一面的材料。</p></div>
+<div class="limitation"><h4>止于“三分归晋”</h4><p>司马炎受禅、十四年后灭吴即收束；晋室后来的内乱与南渡不在本书范围，不能据本书判断“晋制”的成败。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>时间是最长的杠杆——但熬得住的前提，是身子骨和心气都没垮。</li>
+<li>出力不出名是一种活法；可“不担名”往往也意味着“不担责”，这条线要自己划清。</li>
+<li>权谋能赢一时，赢不了长久；一个人临终讲的全是“公”，一生用的全是“私”，这道裂缝瞒不过身边最近的人。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正写的，不是“司马懿有多聪明”，而是<b>隐忍、算计与时间如何合力改写一个家族的命运</b>——以及这套本事留下的账单，最终由谁来付。</div>
+<div class="tags"><span>司马懿</span><span>隐忍</span><span>时间杠杆</span><span>幕后操盘</span><span>高平陵</span><span>魏晋易代</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下摘取自本书正文（回原文核校），逐句配一句赏析。它们多出自司马懿临终与贾诩对谈两处——全书的心事，几乎都在这两个场景里说尽了。</div>
+
+<div class="jv">
+<div class="lab">其一 · 谢对手</div>
+<div class="q">所有的朋友，所有的敌人，我都感谢。……是他们磨砺了为夫的锋芒，是他们锻炼了为夫的本领，是他们提升了为夫的境界。</div>
+<div class="a"><b>赏析：</b>这句不是豁达，是自陈——他的本事是对手一手逼出来的。承认这一点，比自诩天才诚实得多。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 自评一生</div>
+<div class="q">为父这一生当中最大的优点就是“好学、勤学、善学”这六个字而已。</div>
+<div class="a"><b>赏析：</b>权谋家临终不留锦囊，只留六个字。真正的护身符，从来不是心眼，是学问。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 破除天才论</div>
+<div class="q">这世上哪有什么“不学而能，不习而知，不专而精”的天生圣贤？</div>
+<div class="a"><b>赏析：</b>一个被后世视为“算无遗策”的人，亲口否定了天赋神话——这话由他来说，格外有分量。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 谈生死</div>
+<div class="q">生死更易，如同昼夜交替，明达之人不讳。</div>
+<div class="a"><b>赏析：</b>把生死说成昼夜，是给自己壮胆，也是给儿子减负——他一生都在替别人安排情绪。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 关键的几步</div>
+<div class="q">人，一生当中要走千步、万步的路，然而关键的只是那么两三步；人，一生当中要讲千句、万句的话，然而关键的只是那么两三句。</div>
+<div class="a"><b>赏析：</b>这句是司马孚在人生十字路口的自省——它其实也是全书的结构：几个关键时刻，决定了后面几十年。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 曹操的两难</div>
+<div class="q">治世重道德，乱世尚权术。</div>
+<div class="a"><b>赏析：</b>八个字道破立嗣之难：选仁厚的曹植怕守不住，选有谋的曹丕怕不仁。制度缺位时，选择只能靠人赌。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 贾诩的分寸</div>
+<div class="q">书不尽言，辞不尽意。</div>
+<div class="a"><b>赏析：</b>贾诩还回空函、只肯面陈——最要紧的话不落纸。这是老臣的自保，也是谋士的规矩。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 丁仪的判断</div>
+<div class="q">善忌阳，恶忌阴。</div>
+<div class="a"><b>赏析：</b>行善怕张扬，行恶怕阴深。丁仪说出这话时，正被那只“看不见的手”逼到墙角——他懂道理，却斗不过道理。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 一句自认</div>
+<div class="q">现在的大魏，就是我了；我就是现在的大魏了。</div>
+<div class="a"><b>赏析：</b>被弟弟点破“你的贞是为自己的国”之后，他不再辩，只承认。全书最坦白的一句，也是最凉的一句。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 司马孚的反问</div>
+<div class="q">你的“贞”，终究是为了那个迟早都会属于你自己的那个大魏国在“贞”！</div>
+<div class="a"><b>赏析：</b>一句话拆掉“忠臣”的外壳。说这话的人，后来替司马家看住了“不染瑕疵”的禅代之路——他自己也没能置身事外。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 两次装病</div>
+<div class="q">为父当年为骗曹操装了一次风瘫，后来为诈曹爽又装了一次风瘫，没想到末了自己这一次真的却是栽在了风瘫之疾上了！</div>
+<div class="a"><b>赏析：</b>一生以病为器，终以病为命。这类“反噬”的写法，是小说对权谋最冷的一次评断。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 盖棺之论</div>
+<div class="q">开言崇圣典，用武若通神。三国英雄士，四朝经济臣。</div>
+<div class="a"><b>赏析：</b>书中引古诗作结：“四朝经济臣”五字最准——他不是一朝的忠臣，是四个朝代的经营者。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《司马懿吃三国》（全五卷，李浩白 著，凤凰出版社 2012／同心出版社 2013）· 本书为历史小说，人物对话、心理与细节多为文学创作，不可当史料；书中权谋情节不得作为现实组织管理方法，评价人物须依规依纪、以客观证据为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

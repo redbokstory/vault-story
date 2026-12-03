@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大漠谣 · 桐华 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>大漠谣</h1>
+<div class="by">桐华 · 西汉背景历史言情（架空）· 全二册</div>
+</header>
+
+<div class="warn"><b>边界一 · 历史背景为文学创作</b> · 本书以西汉与匈奴对峙为舞台，但主要人物与情节多为虚构演绎，<b>霍去病等历史人物不得当作小说情节的史料依据</b>，考据西汉须另依正史与考古。</div>
+
+<div class="warn"><b>边界二 · 虚构非纪实</b> · 书中情感、试毒与抉择皆属文学创作，<b>勿代入现实人际关系或婚恋评判</b>；孟九“以命试毒”为虚构情节，现实中的牺牲与成全须以真实沟通与客观事实为依据。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">故事骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">六个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个被狼养大、不通人间规矩的女孩，如何在大漠与朝堂之间，找到“做自己”与“被爱”的双重自由——而这份自由，靠的是有人甘愿成全。</div>
+<div class="card">
+<h3><span class="num">▍</span>本册的统一命题</h3>
+<p>《大漠谣》写金玉从狼群走入人间，在少年战神霍去病与石舫主人孟九之间辗转。作者借大漠的辽阔与朝堂的逼仄，探讨的是<b>自由与自我的主题</b>：金玉不愿被任何人“收编”，而真正爱她的人，不是占有她，而是把选择权还给她。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一份关于“被爱不等于被束缚”的文学样本——看清健康的爱如何尊重对方的自由，以及“放手”有时比“占有”更接近成全。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次想“为对方好”而替对方做决定前，先问“这是他的需要，还是我的需要”。</div>
+<div class="tags"><span>自由与自我</span><span>成全与放手</span><span>历史言情</span><span>桐华</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>故事骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>人物：狼孩、战神与石舫主人</h3>
+<p>① <b>金玉</b>：被汉儒收养又流落狼群的女孩，不通礼数、率性天真，只想“痛痛快快活着”。② <b>霍去病</b>：少年骠骑将军，光芒炽烈、敢爱敢战，是大漠里最烈的日头。③ <b>孟西漠／孟九</b>：石舫主人，跛足而高贵、通透而克制，以“释难天”之名行侠，最终为救霍去病以身试毒、不辞而别。</p>
+<div class="quote">愿得一心人，白头不相离。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>世界：大漠、长安与西域商道</h3>
+<p>故事在匈奴草原、河西走廊与长安朝堂间展开。狼群、牧民、商队、军营构成金玉认识“人间”的全部课堂；而宫廷权斗与卫氏恩怨，则是成人世界最锋利的另一面。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>主线：一场关于选择的三角</h3>
+<p>金玉与霍去病两情相悦，却因身世、朝堂与“七日瘟”暗杀风波卷入死局。孟九假意合谋、实则以身试毒六百余次方试出解药，成全二人后留书“黄沙漠漠，各寻逍遥”。终章金玉与霍去病假死脱身，归隐祁连山。全书落点是“自由地相爱”，而非功名。</p>
+<div class="act"><b>落点：</b>孟九的告别信：“余愿已尽，君意已了……今日一别，相见无期。”——成全者的体面退场。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>爱是还权，不是收编</h3>
+<p>金玉最珍视的是“做自己”的自由，霍去病最终给的也是“天高任鸟飞”的并肩。关系提醒：<b>健康的爱尊重对方的选择权</b>。</p>
+<div class="act"><b>拿走：</b>检验“为你好”时，看它是否在替对方做决定；真爱多给选项，少给枷锁。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>成全需要分寸</h3>
+<p>孟九的牺牲极美，却也极险——他把命押上了。文学揭示：<b>过度自我牺牲会反伤彼此</b>；现实里的成全，应在保全自身前提下托举对方。</p>
+<div class="act"><b>拿走：</b>想为谁“豁出去”前，先问“这件事是否必须押上我自己”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>真心胜过套路</h3>
+<p>金玉在尔虞我诈的朝堂里，最信的仍是“他肯对我说真话”。无论大漠还是职场，<b>长期关系靠透明而非表演</b>。</p>
+<div class="act"><b>拿走：</b>想赢得长久信任，先让自己成为那个“敢说真话、也被允许说真话”的人。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>历史人名≠史实</h3>
+<p>霍去病等确为历史人物，但本书情节属演绎，<b>不得当作西汉信史或人物评价依据</b>；研究须另依《史记》《汉书》等。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>角色不可类比现实人</h3>
+<p>金玉、孟九、霍去病皆为文学形象，<b>勿将其处境或“牺牲”代入对现实中具体人的评判或期待</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>“以命试毒”是虚构桥段</h3>
+<p>七日瘟、以身试药皆为艺术夸张，现实中遇险应求助专业力量与制度，<b>绝不模仿自我伤害式的“拯救”</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>匈奴等称谓的历史语境</h3>
+<p>书中沿用古代族称，仅服务于叙事，<b>不类比现实民族或地域</b>；相关历史认知须以现代学术与考古为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>六个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把小说当西汉史</h4><p>因借用了霍去病、卫青等真人，误以为情节有史实支撑；其实三角与七日瘟皆属创作，考据须另寻正史。</p></div>
+<div class="trap"><h4>陷阱二 · 美化“为爱牺牲”</h4><p>孟九试毒被读成爱情至高形态；现实中无底线的自我牺牲常是损耗，而非动人。</p></div>
+<div class="trap"><h4>陷阱三 · 把言情当婚恋模板</h4><p>误会、失踪、假死制造张力，现实中却是消耗；拿书中剧本要求真实关系，徒增内耗。</p></div>
+<div class="trap"><h4>陷阱四 · 用角色评判现实人</h4><p>用“你怎么不像孟九那样成全”类比例子，是把文学标准强加真实关系。</p></div>
+<div class="trap"><h4>陷阱五 · 浪漫化“被狼养大”</h4><p>金玉的野性与天真被诗意化；现实里脱离人类抚育的成长伴随真实风险，不宜美化。</p></div>
+<div class="trap"><h4>陷阱六 · 误读“放手即赢”</h4><p>孟九的退场被读成“爱到极致是离开”；现实里沟通与共同解决，往往比单方面退出更健康。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是历史言情小说，不是历史著作</h4><p>可取的是情感结构与自由主题，深究西汉与匈奴须另读正史与考古成果，勿止步于小说演绎。</p></div>
+<div class="limitation"><h4>情感范式属文学夸张</h4><p>误会与牺牲被戏剧化放大，现实亲密关系以平等沟通与互信为底，不照搬书中张力。</p></div>
+<div class="limitation"><h4>价值观需读者自行校准</h4><p>角色在极端情境下的抉择不可作现实指南；健康的关系观、自我观须结合现实经验独立形成。</p></div>
+<div class="limitation"><h4>与硬界限同前</h4><p>历史人物与情节皆为虚构演绎，不得类比现实民族、地域、历史或具体个人。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>爱是还权不是收编——健康的爱尊重对方的选择权，而非替对方规划人生。</li>
+<li>成全要有分寸——在保全自身的前提下托举对方，才是可持续的，而非相互抵消。</li>
+<li>真心胜过套路——无论大漠还是职场，长期关系靠透明与真话，而非表演与试探。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正写的，不是“赢得将军的心”，而是“<b>一个女孩如何在被爱里，始终保住做自己的自由</b>”。</div>
+<div class="tags"><span>自由</span><span>成全</span><span>历史言情</span><span>桐华</span><span>虚构不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自桐华《大漠谣》（全二册）· 本书以西汉与匈奴为背景的文学创作，人物与情节多为虚构演绎，霍去病等历史人物不得当作小说情节史料依据；情感与牺牲属文学描写，不代入现实关系评判</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

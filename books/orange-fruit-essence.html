@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>橘子不是唯一的水果 · 思维模型精华</title><style>
+:root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 90px}
+header.hero{text-align:center;padding:64px 16px 40px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,40px)}
+.kicker{color:var(--muted);letter-spacing:.18em;font-size:14px;margin-top:14px}
+.ribbon{display:inline-block;margin-top:18px;padding:6px 18px;border:1px solid var(--red);color:var(--red);border-radius:20px;font-size:14px;background:var(--red-light)}
+nav.sticky{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav.sticky button{font-family:var(--serif);font-size:14px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:20px}
+nav.sticky button:hover{color:var(--red);border-color:var(--red)}
+nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+section{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:30px;margin:26px 0;scroll-margin-top:70px}
+section h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ico{width:24px;height:24px;flex:0 0 auto;color:var(--red)}
+.lead{color:var(--muted);font-size:14.5px;margin:2px 0 18px}
+.one-liner{background:var(--red-light);border-left:4px solid var(--red);padding:18px 22px;font-size:19px;font-weight:600;line-height:1.7}
+.one-liner b{color:var(--red)}
+.card{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0;background:#fffefb}
+.card h3{font-size:18px;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:0 0 auto}
+.act{margin-top:12px;padding:10px 14px;background:var(--bg);border-left:3px solid var(--red);border-radius:0 4px 4px 0;font-size:15px;line-height:1.75}
+.act b{color:var(--red)}
+.quote{border-left:3px solid var(--border);color:var(--muted);padding:8px 16px;margin:14px 0;font-size:15px;font-style:italic;line-height:1.8}
+.steps{margin:12px 0 0 22px;font-size:15px;line-height:1.8}
+.steps li{margin:5px 0}
+.trap{border-left:4px solid var(--red);background:#fff;padding:14px 18px;margin:12px 0;border-radius:0 4px 4px 0}
+.trap b{color:var(--red)}
+.limitation{background:var(--bg);border:1px dashed var(--border);border-radius:5px;padding:16px 20px;margin:14px 0;font-size:15.5px;line-height:1.8}
+.limitation b{color:var(--red)}
+.warn{border:1px solid var(--red);background:var(--red-light);padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.8}
+.warn b{color:var(--red)}
+.takeaway{background:var(--red-light);border-radius:6px;padding:22px 24px}
+.takeaway ol{margin:10px 0 0 22px}
+.takeaway li{margin:10px 0;line-height:1.8}
+.skel{border:1px dashed var(--border);border-radius:5px;padding:16px 18px;margin:16px 0;background:#fffefb}
+.skel h3{font-size:16px;color:var(--red);margin-bottom:12px}
+.skel-row{display:flex;align-items:baseline;gap:10px;margin:8px 0;font-size:15px;line-height:1.7}
+.skel-row .k{font-weight:700;color:var(--text);flex:0 0 auto}
+.skel-row .arrow{color:var(--red);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:13px;padding:4px 12px;border:1px solid var(--border);border-radius:20px;color:var(--muted);background:#fff}
+.source-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:34px;line-height:1.7}
+@media(max-width:600px){body{font-size:16px}section{padding:22px 18px}.wrap{padding:0 14px 70px}nav.sticky button{padding:6px 11px;font-size:13px}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>橘子不是唯一的水果</h1>
+<div class="kicker">珍妮特·温特森 · 半自传式成长小说 · 思维模型精华</div>
+<div class="ribbon">把自我当成一部可以重写的小说</div></header>
+<nav class="sticky" id="nav">
+<button data-target="core">一句话内核</button><button data-target="stand">立项·见剧本</button>
+<button data-target="ally">推进·重写</button><button data-target="guard">结算·和解</button>
+<button data-target="traps">陷阱与反例</button><button data-target="limits">局限与边界</button>
+<button data-target="take">带走三句</button></nav>
+
+<section id="core">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>一句话内核</h2>
+<p class="lead">一本关于“自我如何成形”的成长小说——方法论不在情节，在它拆解身份与叙事的方式。</p>
+<div class="one-liner">每个人都被安放进一套由他人写好的“唯一正确”里（“橘子就是唯一的水果”）。真正的成长是<b>先看见剧本、再重写剧本、最后与旧剧本和解</b>——把自我当成一部可以机动改写的小说。它<b>不是</b>自传式心理分析，<b>不是</b>宗教评判，也<b>不是</b>拿来评价他人与组织的模板。</div>
+<div class="skel">
+<h3>方法论骨架（立项 → 推进 → 结算）</h3>
+<div class="skel-row"><span class="k">横向三轴</span><span>立项·见剧本　·　推进·重写　·　结算·和解</span></div>
+<div class="skel-row"><span class="k">纵向逻辑链</span><span>被给定的意义系统</span><span class="arrow">→</span><span>摩擦与突围（让不一致发声）</span><span class="arrow">→</span><span>把自我当小说重写</span><span class="arrow">→</span><span>带着伤痕的完整（理解即宽恕）</span></div>
+<div class="skel-row"><span class="k">作者给的定义</span><span>“如果你不去理解就不可能去宽恕，而写作能帮你去理解……让你把自己视为一部小说去看待，那是很宽慰人心的，因为小说是机动的，既可以这样写也可以那样写。”</span></div>
+</div>
+<div class="quote">“我把自己看作变形人，拥有各种各样的人生。……当他们（昆德拉、保罗·奥斯特）这么做的时候，小说会被冠以'元虚构作品'的美名，可女作家们这样做，别人只会说是'自传体'。这真是不幸。”</div>
+<div class="tags"><span class="tag">自我叙事</span><span class="tag">元虚构</span><span class="tag">身份成形</span><span class="tag">理解即宽恕</span><span class="tag">单一叙事批判</span><span class="tag">女性成长</span></div>
+</section>
+
+<section id="stand">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>论点一 · 立项：先看见那本“别人替你写好的剧本”</h2>
+<p class="lead">你生来就被安放进一套“唯一正确”的意义系统里；第一步不是反抗，而是先看清剧本本身。</p>
+<div class="card">
+<h3><span class="num">1</span>识别强加的“唯一正确”叙事</h3>
+<p>养母的世界是彻底二分的：朋友 / 敌人、上帝 / 魔鬼、基督 / 性。她把一切塞进非此即彼的格子，用“橘子”作为唯一确凿的好——“橘子就是唯一的水果”。这种单一叙事未必来自恶意，而是人用来安顿混乱世界的简单框架。</p>
+<div class="act"><b>可操作：</b>列出你从小被反复告知“唯一正确”的几件事，逐项追问——它真的无可争议吗？还是只是某个人用来安顿自身焦虑的框架？</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>看见剧本背后的人</h3>
+<p>养母的信仰，是被“未竟的爱情”转移而来的：她曾向往独立与浪漫，却在和恋人相处时“体内常有一种陌生而怪异的感觉”，最终发现是胃溃疡——“你以为在心里的，说不定在别的器官里”。她放弃爱情、投身信仰、下嫁粗人，把自我价值建筑在虚无之上。教堂给了她身份与尊严（当年人称“耶稣美女”）。剧本的执拗，往往藏着写剧本之人的伤口。</p>
+<div class="act"><b>可操作：</b>面对一个让你窒息的“应该”，试着把它放回讲述者的处境去理解——看清来源，就不必先臣服、也不必先决裂。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>接受“你是被写进故事的”这一事实</h3>
+<p>母亲按“传教之子”的脚本规划珍妮特：研读圣经、加入救世军团、长大后远赴蛮荒传教。“我们的孤立是上帝的旨意。”被安排的人生未必是错，但必须被“看见”才能被“改写”。承认自己曾是角色，是成为作者的前提。</p>
+<div class="quote">“我想把自己塑造成一个虚构人物……我把自己看作变形人，拥有各种各样的人生。”</div>
+<div class="act"><b>可操作：</b>不急于撕掉剧本，先把它原样读一遍：哪些台词是别人写的？哪些是你后来自己接的？分离两者，才谈得上重写。</div>
+</div>
+<div class="card">
+<h3><span class="num">★</span>三步识别你的“剧本”</h3>
+<ol class="steps">
+<li>列出你从小被反复告知“唯一正确”的事（信仰、成功、性别角色……）。</li>
+<li>追问它服务于谁的身份与焦虑——是事实，还是“被讲成的故事”。</li>
+<li>在心里给它贴上标签：“这是他人剧本”，为后续改写留出空间。</li>
+</ol>
+</div>
+</section>
+
+<section id="ally">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>论点二 · 推进：在摩擦中重写，不否定来路</h2>
+<p class="lead">突围不是推倒重来，而是另写一本——让“不一致”发声，用“另一个故事”对抗单一叙事。</p>
+<div class="card">
+<h3><span class="num">1</span>让“不一致”发声</h3>
+<p>初恋让珍妮特第一次产生强烈自我意识，教会对“大爱 / 小爱”的矛盾定义开始让她难以信服——那份质疑“发自内心、源于天性”。“世界很大，不止是教堂；可以挚爱的人很多，不止是基督。”觉醒往往始于一个无法被旧脚本消化的例外。</p>
+<div class="act"><b>可操作：</b>别急着消灭“说不通”的感受。先允许一个例外存在，它会替你戳破那套过于顺滑的叙事。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>用另一个故事对抗单一叙事</h3>
+<p>书中每章末的童话 / 寓言是一种刻意的“破”：章题戏仿《摩西五经》，童话如休止符，代言那个年龄段的反思，由孩子气渐至伤感，最终融入主线。作者直言：“我总是打断自己的叙事……我喜欢有空档，有破，有立，有停顿。”第一人称则制造“似是而非的亲密感”，把读者拉进私密世界。断裂，是为了防止你被单一节奏裹挟。</p>
+<div class="quote">“我总是打断自己的叙事……我认为强迫性地打断读者的注意力很重要，因为人们总想跳过源源不断的叙事。……我总是用打断叙事的方式提醒读者们：你们在阅读。”</div>
+<div class="act"><b>可操作：</b>当你陷进一条叙事走不出来，主动引入第二个文本 / 视角作对照——另一个故事能把你从“唯一正确”里松绑。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>被逐出原体系后，在流浪中自建意义</h3>
+<p>反诘牧师、被赶出家门、孤身生活——失去旧世界的同时，珍妮特遇见了艾尔西（绝对派）、裘波莉小姐（世俗艺术）等人，在文学、童话与方言般的故事里重建坐标。离开不是终点，是自建意义的起点。</p>
+<div class="act"><b>可操作：</b>被旧体系排斥时，别只在“回去”和“彻底决裂”间二选一；去寻找能和你平等对话的“第二文本 / 第二社群”。</div>
+</div>
+<div class="card">
+<h3><span class="num">★</span>重写三步</h3>
+<ol class="steps">
+<li>允许一个“例外”存在（一段质疑、一段爱、一个说不通的感受）。</li>
+<li>引入第二文本 / 故事作为对照，松动单一叙事的垄断。</li>
+<li>在新的叙事里，为旧关系保留余温（如母亲给的橘子 = 确定的爱）。</li>
+</ol>
+</div>
+</section>
+
+<section id="guard">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>论点三 · 结算：把自我当小说，理解即宽恕</h2>
+<p class="lead">结算不是终点、不是斩断，而是带着伤痕的完整；把自我当成一部可以重写的小说，理解带来宽恕。</p>
+<div class="card">
+<h3><span class="num">1</span>与过去和解，而非斩断</h3>
+<p>作家写此书，“试图去宽恕”。“如果你不去理解就不可能去宽恕，而写作能帮你去理解——文学、以及所有艺术都能帮你去理解世界。创作能让你置身于内外……因此，你就不再受困于自己无法处置的境遇。”把自我视为小说，是因为小说是机动的，可以“这样写也可以那样写”。</p>
+<div class="act"><b>可操作：</b>想不通一段伤害时，先不求原谅，只求“理解”——把对方放回其处境，理解本身就是松绑。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>接受悲喜并存的开放结局</h3>
+<p>书末的四面体国王同时观赏悲剧与喜剧，绕戏院踱步，终于明白无价真理：“悲喜交替，没有终点。”成长不是二选一，而是两种真相长期共存——你不必在“信”与“不信”、“留”与“走”之间彻底切割。</p>
+<div class="quote">“他走了一圈又一圈，终于明白了无价真理：悲喜交替，没有终点。”</div>
+<div class="act"><b>可操作：</b>把人生从“非此即彼”改成“悲喜交替”——允许矛盾长期并存，反而能走得更远。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>守住“绝对 vs 相对”的清醒</h3>
+<p>艾尔西是绝对派：“事物一旦被创造，就永远存在。它的价值既不该贬斥也不该褒扬。”佛图夫人则是相对派，按“期待与环境”辨认事物——在她眼里，不符合场合的东西只会引发“惊慌”。两种框架都有限：“如果你在一个特殊的地点，就会期待目睹特殊的事物。”警惕用任何单一标准去审判复杂的人生。</p>
+<div class="act"><b>可操作：</b>遇到“这不对 / 这不可能”的本能审判时，先问：我此刻用的是哪一派的尺子？换一把，会不会看出另一番道理？</div>
+</div>
+<div class="card">
+<h3><span class="num">★</span>和解三步</h3>
+<ol class="steps">
+<li>把“伤害你的人”放回她的处境去理解，不求原谅先求懂。</li>
+<li>承认叙事可改写、自我可机动——你不是定稿，是草稿。</li>
+<li>保留旧世界的有用部分（如母亲给的橘子 = 确定的爱），不连根拔起。</li>
+</ol>
+</div>
+</section>
+
+<section id="traps">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>常见陷阱与反例</h2>
+<p class="lead">误读此书最危险的几种方式（半自传体最易踩坑）</p>
+<div class="trap"><b>把小说当自传 / 当真人真事：</b>主人公“珍妮特”与作者同名，是刻意的元虚构手法。温特森明言“我想把自己塑造成一个虚构人物”，“有一部分确实是自传……但又不是一切都照搬事实，而是将其改头换面，变成另一种经历”。同名 ≠ 纪实。</div>
+<div class="trap"><b>把养母当成真实传主做“原生家庭病理分析”：</b>她是文学形象，承载“信仰是未竟爱情的转移”这一主题，不是病历；顺着她去给作者下心理诊断，是把虚构当病历。</div>
+<div class="trap"><b>简单化为“反宗教宣言”：</b>书是对封闭意义系统的反思，译者称为“很纯粹的女性成长小说”；作者本人写作“依然满怀信仰和启示”。它反思的是“唯一正确”的专制，不是信仰本身。</div>
+<div class="trap"><b>忽略章末童话 / 寓言的“破”功能：</b>那些童话不是装饰，而是年龄反思的代言、对单一叙事的有意打断；跳过它们，就丢掉了作者最关键的叙事匠心。</div>
+<div class="trap"><b>把性向议题当成全书主题：</b>它是触发自我觉醒的引信，核心是“自我如何成形”；把全书读成性别议题，会窄化其关于身份与叙事的普遍方法论。</div>
+<div class="trap"><b>用书中情节影射 / 类比现实组织与人物：</b>违反 §5 巡察公务硬界限——不得凭小说 / 叙事框架替代调查取证与组织程序；书中的教会、家庭只作方法论素材，不可迁移为对真实单位、班子、干部的判断。</div>
+<div class="trap"><b>把“把自己当小说”误解为“可以为所欲为虚构事实”：</b>书中是心理隐喻（“小说是机动的”指自我可被重新理解），不是鼓励篡改现实或推卸责任。</div>
+<div class="trap"><b>把艾尔西“事物一旦被创造就永远存在”当成物理 / 实证真理：</b>这是小说人物哲学观，非科学命题，亦非价值评判依据；用作现实论据属于张冠李戴。</div>
+</section>
+
+<section id="limits">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>作者局限与适用边界</h2>
+<p class="lead">强边界：本书是小说，提炼的是“自我叙事”的方法论骨架</p>
+<div class="limitation">温特森是争议型女权作家，文体实验极强（元虚构、第一人称私密、刻意中断叙事），其“用排除与否定来表达自我”带有强烈个人立场；译后记 / 序言对作家的判词高于正文（属“作者自陈高于正文”类素材）。本页<b>只提炼“身份如何被叙事建构、又如何被重写”的方法论骨架</b>，不把主人公经历当史实，不把作者立场当定论；适用场景为<b>个人成长 / 自我叙事重建</b>，不适用于对组织与他人的评判。</div>
+<div class="warn"><b>① 题材边界说明（设定 ≠ 史实，逐项点名）：</b>本书为半自传式<b>小说</b>，以下最像考据的内容均为虚构或小说化重构——<br>
+· 主人公“珍妮特”与作者同名，系刻意选用的<b>同名虚构人物</b>（元虚构 / 变形人），非纪实自传；<br>
+· 养父母、五旬节教派家庭、兰开夏小镇均为<b>小说化重构</b>，取材早年经历但“改头换面，变成另一种经历”；<br>
+· 章节标题模拟《摩西五经》（创世记 / 出埃及 / 利未记 / 民数记 / 申命记 / 约书亚记 / 士师记 / 路得记 / 撒母耳记 / 列王纪 / 约拿书等），是<b>文学结构戏仿</b>，非圣经考据；<br>
+· 章末“童话 / 寓言”（公主与驼背老妇、四面体国王等）为作者<b>原创虚构</b>，代言年龄段反思，非民间故事或史料；<br>
+· 译后记中作者生平与获奖（1985 惠特布莱德最佳处女作奖等）是真实背景，但<b>正文叙事本身是小说</b>。</div>
+<div class="warn"><b>② 巡察适配硬界限（每本必写）：</b>干部健康信息属个人隐私，严禁涉及；不得用体质 / 心理概念评价干部；不得把对某行业的负面归因迁移到国企同类业务；对干部的评价必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>，不得凭小说 / 叙事框架替代调查取证与组织程序。</div>
+</section>
+
+<section id="take">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>可立刻带走的三句话</h2>
+<div class="takeaway">
+<ol>
+<li>你生来就被安放进一套“唯一正确”的剧本里——第一步不是反抗，而是<b>先看见剧本</b>：它服务于谁的身份与焦虑。</li>
+<li>突围不是推倒重来，而是<b>另写一本</b>：让“不一致”发声，用第二个故事对抗单一叙事，在摩擦中重建自我坐标。</li>
+<li>结算不是终点——把自我当成一部可以重写的小说，<b>理解即宽恕</b>，“悲喜交替，没有终点”。</li>
+</ol>
+</div>
+<div class="tags"><span class="tag">自我叙事</span><span class="tag">元虚构</span><span class="tag">身份成形</span><span class="tag">理解即宽恕</span><span class="tag">单一叙事批判</span><span class="tag">女性成长</span></div>
+</section>
+
+<div class="source-note">蒸馏来源：珍妮特·温特森《橘子不是唯一的水果》（豆瓣高分 EPUB 精编版，明文可读，约 3.7 万中文字）。精读覆盖：序言（张悦然）、译后记（1–6 节作家论）、正文全本（创世记→约拿书，含章末童话 / 四面体国王寓言）。本页按“读了再蒸馏”纪律精读后蒸馏；按虚构 / 叙事类规范（手册 §1.4）处理——立项 → 推进 → 结算三轴骨架、双 .warn 置顶（① 设定 ≠ 史实逐项点名虚构内容 ② §5 巡察公务硬界限）、traps 扩至 8 条含“小说当自传 / 用情节影射现实”等反例、core / take 加标签云与骨架卡片。金句（“把自己视为一部小说”“悲喜交替，没有终点”“我总是打断自己的叙事”等）均取自原书译文。已保留七 section 固定 id 与双 .warn 置顶硬约束；仅发"go"未授权上云，如须同步资料库云端 page 请回一声，我再走 §3 增量同步并回执链接。</div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script><!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body></html>

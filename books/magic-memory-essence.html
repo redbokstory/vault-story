@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《魔幻记忆100%》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>《魔幻记忆100%》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：高效能学习研究机构（记忆训练科普读物）</span>
+    <span>多年成塔 EPUB 合集</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    记忆不是天生的<strong>死天赋</strong>，<br>而是一台人人都有的<strong>魔幻记忆引擎</strong>——<br>它由「注意力 → 工作记忆（组块）→ 长期储存（阐述·编码·间隔）→ 意念连结（类比·脑力激荡·酝酿）」<br>四道工序驱动；<br>学会这四道工序，你就能从“记不住”变成<strong>“想得清、连得妙”</strong>。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“两类记忆 + 注意力 + 组块”坐标系
+  </h2>
+  <p class="section-sub">这本书反复讲的第一性原理——还没分清“记事实”和“连意义”、没搞懂注意力与组块，所有努力都会按错公式，困在“记不住”里。</p>
+
+  <div class="card">
+    <h3>四个必须校准的坐标</h3>
+    <p class="lead">魔幻记忆（magic memory）是全书的核心隐喻：它储存的是关联与意义，自动、快速、为智能提供动力；与之相对的是储存特定事实的“一般性记忆”。</p>
+    <ol class="steps">
+      <li><strong>区分两类记忆：</strong> 一般性记忆=特定事实、慢、有意识（忘车钥匙在哪）；魔幻记忆=关联与意义、快、自动（福尔摩斯一眼从外貌推导出“刚从阿富汗回来”）。练记忆要练后者，而非死记硬背。</li>
+      <li><strong>注意力的双系统：</strong> 意识性注意力像聚光灯，一次只能照一件；自动注意力在潜意识里高速运作、可训练（狙击手练“记下来”、老司机靠它开车）。别让防护罩挡住该记的资讯。</li>
+      <li><strong>工作记忆极限“神奇数字七”：</strong> 同时只能留住 7±2 个资讯（多数人约 7 个数字）。但极限可绕开——靠“组块（chunking）”把多个信息捆成一个意义单元（如 S·F·把数字串换算成跑步成绩，记忆从 8 个扩到 80 个）。</li>
+      <li><strong>多工是陷阱：</strong> 切割注意力会分散投注于每项任务的脑力，一心二用各分得不到一半；开车打电话的危险不在电话，而在分心。要事必须专注。</li>
+    </ol>
+    <div class="tags"><span class="tag">两类记忆</span><span class="tag">注意力双系统</span><span class="tag">神奇数字七</span><span class="tag">组块</span><span class="tag">拒绝多工</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：形象联想 × 储存策略 × 意念串联
+  </h2>
+  <p class="section-sub">"staying upwind"在这里 = 站在记忆引擎的进气口，用三大技法把信息变深刻、把念头连起来。</p>
+
+  <div class="card">
+    <h3>技法一：形象联想三规律</h3>
+    <p class="lead">一切记忆都始于形象；违背常理（动态、替代、夸张）的形象印象最深、记得最牢。</p>
+    <ol class="steps">
+      <li><strong>动态法：</strong> 让形象“动起来”——想象大箱子装着飞机、飞机朝你撞来。</li>
+      <li><strong>代用法：</strong> 一物代替另一物——把酒当耳环戴、木材装上轮胎飞驰。</li>
+      <li><strong>夸张法：</strong> 把一方无限放大/增多——大桔子放在小狗鼻尖、60 层大头针形状的大厦倒塌。</li>
+    </ol>
+    <div class="tags"><span class="tag">动态法</span><span class="tag">代用法</span><span class="tag">夸张法</span></div>
+  </div>
+
+  <div class="card">
+    <h3>技法二：储存四策略</h3>
+    <p class="lead">未经储存就无法记忆。让记忆井然有序、与新旧记忆产生最多连结，靠这四招。</p>
+    <ol class="steps">
+      <li><strong>阐述（Elaboration）：</strong> 把新信息与你熟知的记忆串联、编成故事、赋予意义（飓风季打油诗“六月太早…十月结束”；演员靠“体悟台词意图”而非死背）。</li>
+      <li><strong>多重编码：</strong> 同一信息用视觉、听觉、意义多种方式并存（“大象”既存文字也存图像）。视觉最强——大脑约 40% 处理视觉，尽量让事物“看得见”。</li>
+      <li><strong>位置法（loci / 心灵漫步）与钉桩法（peg）：</strong> 把待记项放在你熟悉的空间位置上（九成记忆冠军用此法）；或把数字 1–10 与面包、鞋、树等押韵物配对，挂上待记内容。</li>
+      <li><strong>间隔效应（spacing effect）：</strong> 分散学习远胜填鸭——每天 1 小时、共 50 小时，比每天 4 小时、共 80 小时记得更牢更久。像细雨渗透土壤，而非暴雨冲刷。</li>
+    </ol>
+    <div class="tags"><span class="tag">阐述</span><span class="tag">多重编码</span><span class="tag">位置法</span><span class="tag">钉桩法</span><span class="tag">间隔效应</span></div>
+  </div>
+
+  <div class="card">
+    <h3>技法三：意念串联</h3>
+    <p class="lead">魔幻记忆之所以聪明，全拜连结所赐。每个新连结为大脑开启千百条新路径。</p>
+    <ol class="steps">
+      <li><strong>类比（analogy）是跳跃核心：</strong> 忽略细节、抓共性——金手指把“黄金藏在车里”类比为“车子本身就是黄金”；比目鱼的伪装启发可变色屋顶；爱因斯坦借“光速电车上的钟”想通时间相对性。</li>
+      <li><strong>脑力激荡：</strong> 数量优先、过程中暂缓一切评判、把点子当跳板延伸、允许荒唐点子、全部记录。最好的点子往往在“再坚持五分钟”之后才浮现。</li>
+      <li><strong>酝酿（incubation）：</strong> 卡住就转身走开，让潜意识接手发酵——凯库勒梦见咬尾巴的蛇，悟出苯环结构；布拉姆斯擦鞋时、康拉德泡澡时灵感最多。投入一项需要专注的杂务，正是酝酿的温床。</li>
+    </ol>
+    <div class="tags"><span class="tag">类比</span><span class="tag">脑力激荡</span><span class="tag">酝酿</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：把记忆用起来解决问题
+  </h2>
+  <p class="section-sub">最大的摩擦不是“记不住”，而是问题一来就乱、连结断了、满足于第一个方案。四招把引擎开起来。</p>
+
+  <div class="card">
+    <h3>扛住不确定性的四项操作</h3>
+    <ol class="steps">
+      <li><strong>拆解大问题：</strong> 把庞大问题切成小问题；从答案倒推（work-backward）；过程—结果法；爬坡法（每步都离答案更近一点）。两绳绑定、蜡烛钉墙等经典题，都靠“切小+找线索”解开。</li>
+      <li><strong>重新思考问题本身：</strong> 有时真问题被伪装了。罗勃不想辞职，让猎头去挖自己的上司；清洁工乔治发现“垃圾桶都一样，不必送回原户”，路程减半；图书馆让孩子读给狗听，绕过“怕读错丢脸”的障碍。</li>
+      <li><strong>检验方案是否真解决：</strong> 泳装厂商试遍人造纤维都失败，重定义问题——九成泳装从不下水，要“经得起日晒”而非“耐水”，难题迎刃而解。别满足于只维持一个月的权宜之计。</li>
+      <li><strong>直觉 vs 理智：</strong> 直觉是微弱“迷你心智”的轻声低语，往往有经验撑腰（医生、钻井员“猜得准”）。但当后果严重且时间充裕时，放慢思考——好学生解题更慢，因为他们反复推敲。被压力逼太紧会“喘不过气”，学着像演员一样接纳错误、继续前进。</li>
+    </ol>
+    <div class="tags"><span class="tag">拆解</span><span class="tag">重新定义问题</span><span class="tag">检验方案</span><span class="tag">直觉与理智</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例（心智错误）
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：归纳过快导致错误</h4>
+      <p>魔幻记忆不免自动归纳。目击者因案发前刚看过电视访谈，把受访者的脸混进侵害者；O 和 Q 初学时极易混淆。光线、速度、恐惧都会扭曲记忆。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：薄弱 / 迟发的连结</h4>
+      <p>便利商店夜班员用透明胶带遮摄像头，忘了“透明胶带遮不住镜头”，监控仍拍下一切；三名维修工明知清洁剂易燃，却未及时连结“点火=爆炸”，酿成惨剧。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：乌比冈湖效应</h4>
+      <p>人人都以为自己比别人更洞察、更正确、更合逻辑；19% 的美国人认为自己收入在全美前 1%。聪明人之所以聪明，恰恰是因为“不太有把握”，所以更仔细检查答案。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：赌徒谬误</h4>
+      <p>误以为随机序列有模式——连出十次正面后，觉得反面概率更高；连生五子仍赌“下一胎是女儿”。转盘每一轮概率恒定，偶发事件只服从概率原则。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：验证偏差（confirmation bias）</h4>
+      <p>只寻找能证实最初结论的证据。自称“僵尸”的妇人，被针刺出血后反而说“僵尸也会流血”；人天生倾向无视反证、只记支持自己信仰的范例。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：不注意 = 不记得</h4>
+      <p>你专注什么，才记得什么。公车司机题里“司机就是你”被数字干扰而忽略；错别字题、重复字题，不加思索地读过就视而不见。记忆毛病的根源常是“未加注意”。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    本书的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 通俗科普 / 自助读物，非学术专著</h4>
+    <p>本书为译介自美国记忆训练类图书的科普读物，案例多为二手转述、故事化处理（福尔摩斯、爱因斯坦、达·芬奇等）。涉及认知神经科学结论时，请以当代研究为准，不宜当作教科书。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. “10% 大脑潜力”“记忆决定成就”等是流行说法</h4>
+    <p>序言所谓“人只发挥 10% 潜力”是现代脑科学已否定的迷思；“记忆力决定人生 80% 成败”属励志话术，学术界有争议。可当激励，不可当定论。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 记忆术不增加知识价值</h4>
+    <p>位置法、钉桩法对“益智节目式记忆”（背数字、名单）有效，但只是心智捷径，不提升信息价值。书中也承认：比不上“透过理解意义而留存的记忆”。别把记忆术当万能，理解才是根。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 案例与参考书带时代印记</h4>
+    <p>书中引用的参考书多为 1995–2002 年出版，部分案例（如快速约会、品客薯片类比）有时效。方法论框架仍稳，但举例需结合当下现实重新激活。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">记忆是引擎不是仓库——注意力是油门，组块扩容量，阐述+多重编码做归档，类比与连结点燃创意。</div>
+  <div class="takeaway">别和“神奇数字七”硬扛，用组块绕开它；别用填鸭，用间隔效应；别用多工，用专注。</div>
+  <div class="takeaway">遇到难题先“重新思考问题本身”，再用类比 / 脑力激荡 / 酝酿找新连结，最后一定检验方案是否真解决。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自《魔幻记忆100%》（高效能学习研究机构 著，多年成塔 EPUB 合集明文提取）。核心依据序言与第 1–3 章（两类记忆 / 形象联想三规律）、第 4–7 章（自测 / 注意力双系统 / 工作记忆与组块 / 储存阐述·多重编码·位置法·钉桩法·间隔效应）、第 8–10 章（意念串联·类比·脑力激荡·酝酿 / 解决问题·拆解·重新定义问题 / 创意）、第 11 章（避免心智错误：归纳、连结失当、乌比冈湖效应、赌徒谬误、验证偏差、不注意）及第 12 章（大运用案例），逐节精读后提炼。本书为通俗记忆训练读物，非认知科学专著，引用数据与“10% 潜力”等论断已在本页“局限边界”中提示，实务请以原书与当代研究为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

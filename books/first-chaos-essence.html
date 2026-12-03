@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《史上第一混乱》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{
+  font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:3px;
+  padding:5px 11px;cursor:pointer;transition:.18s;
+}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+section{padding-top:38px}
+h2.sec{
+  font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;
+  margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4;
+}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+
+.warn{
+  border:1px solid var(--red);border-left:6px solid var(--red);
+  background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px;
+}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+
+.onecore{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:22px 22px 18px;margin:8px 0 6px;
+}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:20px 22px;margin:16px 0;
+}
+.card .num{
+  display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;
+  background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px;
+}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{
+  border-left:3px solid var(--red-soft);background:#faf6ec;
+  padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink);
+}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{
+  margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);
+  border-radius:4px;padding:11px 14px;font-size:15px;
+}
+.act b{color:var(--red)}
+
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+
+footer{border-top:2px solid var(--line);margin-top:56px;padding-top:18px;color:var(--ink-2);font-size:13px;line-height:1.9}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  h1.title{font-size:27px}
+  h2.sec{font-size:21px}
+  .wrap{padding:0 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 精 华 页</p>
+  <h1 class="title">《史上第一混乱》</h1>
+  <p class="meta">
+    <b>作者</b>：张小花　|　<b>体量</b>：约 164.9 万字 · 七季（神仙预备役 / 山寨武校 / 武林大会 / 诱惑仙草 / 寻秦记 / 时光总动员 / 终极拯救）+ 418 章<br>
+    <b>题材</b>：历史穿越 / 反穿越喜剧长篇（网络连载）<br>
+    <b>蒸馏依据</b>：全书 29306 段逐段校验、内容零损失（仅 1 条封面 alt 文本）后提炼
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">一句话内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可借用的判断</button>
+    <button data-target="guard">防误用</button>
+    <button data-target="traps">常见陷阱</button>
+    <button data-target="limits">作者边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">边界一 · 纯娱乐性网络小说，不是历史读物；书中的历史细节与人物性格均为戏仿</div>
+  <p>本书是<b>连载喜剧</b>，不是历史著作。<b>荆轲的散光、项羽的粗豪、岳飞的际遇、武则天的麻将、嬴胖子的啤酒</b>——全部是<b>戏仿与虚构</b>，作者从第一章起就在用「（以上文字节选自《千年戏说史》第 N 章第二回）」这类括号自嘲。<b>严禁把它当历史知识或人物评价材料</b>；凡涉及真实历史人物，请以正史与专业研究为准。本页只提炼<b>叙事结构与作者的方法</b>。</p>
+</div>
+
+<div class="warn">
+  <div class="wt">边界二 · 篇幅巨大、口味极重；本页是骨架提炼，不是内容复述，也不做道德评价</div>
+  <p>164.9 万字、418 章，含大量粗口、荤段子与性暗示（作者本人在文中自陈并以「你咬我啊？」一类反讽消解）。<b>本页不摘录、不渲染、不评价这些内容</b>，只处理它的<b>叙事装置</b>（反穿越设定、客户制经营、七季结构、结局反转）。<b>此书不具备任何研判、说服或决策参考价值</b>；若需同类历史题材，请另取正史、纪实或严肃历史小说。</p>
+</div>
+
+<section id="core">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 1</span>一句话内核</h2>
+  <p class="lead">把「穿越」这个已经写烂的设定整个反过来，就得到了一整本书。</p>
+  <div class="onecore">
+    <p class="q">别人穿越去古代当英雄，他被古代人反穿越；<b>他不建王侯将相，只开当铺——而且收的是历史人物当客户。</b></p>
+    <p class="by">——据全书主线设定（第一章「我就不穿越了，你们来吧」）</p>
+  </div>
+  <p style="font-size:16px">设定的核心反转在<b>第一章第一句</b>：「人家穿越历史称雄称王……我却只能被反穿越。昨天刘老六领回来这个家伙居然是荆轲。」<b>由此推出的整套经营模型是：兵道（时空通道）＋ 萧公馆（营业场所）＋ 客户制（历史人物）＋ 现代服务业对接古代需求。</b>书里 526 处「育才」、129 处「兵道」，全部由这一句推演而来——<b>这是本书唯一值得学的技术：设定一旦反转，全书就有了自动生长的引擎。</b></p>
+</section>
+
+<section id="stand">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 2</span>三大论点</h2>
+  <p class="lead">从 164 万字里能提炼的，是三件结构性的事。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>设定反转：把「主角去改变历史」换成「历史来找主角」</h3>
+    <div class="quote">
+      我估计我这一辈子也就这样了——混吃等死，等哪天混不下去了就准备散伙。
+      <span>——全书对「成仙」这件事的态度</span>
+    </div>
+    <ul class="steps">
+      <li><b>起点极低</b>：萧强，27 岁，「一条经理」（他自嘲「经理多如牛毛，量词要用条」），当铺名「吉豪」——老板姓郝，诨名「第好几号（郝吉豪）当铺」。<b>全部笑点都建立在把严肃事物降格命名上。</b></li>
+      <li><b>动机不神圣</b>：他不追求一统天下，理由极务实——「你们是不缺钱，我缺」；他甚至盘算过移居海外的路线。利己不是缺陷，是引擎。</li>
+      <li><b>第一个客户是荆轲</b>：刺杀失败者，一句「为什么……为什么……」念到结尾；萧强教他洗衣服上网，还把「原来是因为我太短了」这几句卖给壮阳药公司。<b>荒诞感来自把「历史悲剧」降格成「业务纠纷」。</b></li>
+      <li><b>规则先定，再填内容</b>：兵道有限制、天道有监察、每次流通人数有上限（末章提到「只要流通人数一次不超过 1000」）——<b>先有配额和监管，后面七季才不会散架。</b></li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：写方案、做产品、搞改革时，试试把主客关系对调——<b>不是「我们要改造他们」，而是「他们要来找我们解决他们自己解决不了的事」</b>。这本书的全部商业逻辑都建立在这个对调上。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>客户制经营：把服务业接到最难搞的甲方上</h3>
+    <div class="quote">
+      我开的可是萧公馆，来的都是你得罪不起的人——你以为我这一屋子人，是好请的？
+      <span>——据萧公馆的营业逻辑</span>
+    </div>
+    <ul class="steps">
+      <li><b>甲方清单即难度分级</b>：荆轲（亡命客）、项羽（战神）、李逵（土匪）、武则天与吕后（麻将局）、宋江（一百零九人）、岳飞（名将）。<b>每个客户自带一套规矩、风险与笑点。</b></li>
+      <li><b>痛点是通用的</b>：住宿、身份、历史进程、物资、纠纷——<b>把「客户是谁」和「客户要什么」拆开，业务流就标准化了。</b>李师师要演戏、凤凤与吕后要开公司、华佗扁鹊要研发疫苗，都走同一条通道。</li>
+      <li><b>现代能力对口输出</b>：如来神不出老千的赌场、制球术（「CDM 印刷术」）、放映机与汉白玉雕像、无线寻呼机（救李逵一命）、氧气厂（拼音声母版「化工」）、<b>简体字</b>（唐人看不懂）、横幅标语、<b>经济特区</b>（吴三桂与康熙的云南规划）。<b>所谓「穿越」，本质是拿现代运营能力去解决古代无法解决的事务。</b></li>
+      <li><b>组织形态也是笑点</b>：育才文武学校（山寨武校）、梁山（黑社会）、萧公馆（各朝皇帝的临时办事处）。<b>每个客户落地后都要变成一个「机构」，机构之间再互相咬合。</b></li>
+      <li><b>权力自带暗箱</b>：朱元璋门口那场酒会，主持者是赵匡胤，徐达常遇春在场——「这酒喝前是将军，喝完以后就只能算土财主了。」<b>笑点在于它照着真实历史逻辑写，只是把荒诞处放大。</b></li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：任何组织要面对「难缠的客户」，先做一件事：<b>把他们各自要的「东西」列成一张表</b>。你会发现难的从来不是客户本人，是<b>需求与权限的错配</b>——本书里所有笑点都落在这张表上。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>结构与收束：七季铺开，一块板砖收场</h3>
+    <div class="quote">
+      只见这孩子……两只小手奋力向前抓住，呵呵而笑。……这他妈谁放的板砖！？
+      <span>——第七季第七十二章「史上第一混乱」（全文终）</span>
+    </div>
+    <ul class="steps">
+      <li><b>季的划分是节奏工具</b>：神仙预备役（69 章）→ 山寨武校（51）→ 武林大会（59）→ 诱惑仙草（54）→ 寻秦记（54）→ 时光总动员（59）→ 终极拯救（72）。<b>每季换一个战场（当铺 → 学校 → 擂台 → 感情 → 婚事 → 时光 → 收尾），旧角色不动，新客户进场。</b></li>
+      <li><b>章名全是笑点</b>：「赌神」「等着吧」「极品校长」「一呀么一板砖」「小强的屁，震天地」「岳飞抗不抗金已经没有了什么意义」——<b>章名即广告位</b>，这是连载的必要条件。</li>
+      <li><b>收束前的欢乐是刻意拉满的</b>：末章整整三段都在写「最后三天」的聚餐——秦朝泡馍、汉朝美酒、蒙古烤肉流水价上桌，俞伯牙弹钢琴、钟子期与李逵划拳、刘邦唱《秋日的私语》配《好汉歌》、凤凤与吕后的「天凤名品」服装公司、扁鹊华佗的抗癌疫苗、康熙与吴三桂约定把云南规划成经济特区。</li>
+      <li><b>然后是「名义上的生离，实质上的死别」</b>：岳家军的军号、武则天的麻将声、萧公馆的家丁去各地「化缘」；逐一道别，宋江拍胸脯「只要我在一天，梁山绝不会招安」，李世民笑问「什么时候轮到我们被小强这家伙检阅了」。<b>作者自己写道：「我忽然觉得这帮家伙挺不是东西的——他们凭什么就认为我不会难过呢？」</b></li>
+      <li><b>结局用一块板砖把史诗感彻底拆掉</b>：抓周现场，金子不看、珠花不碰，最后抓住一块四四方方红彤彤的板砖，全场哗然，主角跳脚骂「这他妈谁放的板砖」。<b>书名「史上第一混乱」在此兑现，也在此被否定。</b></li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：长篇收束的两条纪律：<b>先把欢乐写足（让读者舍不得），再用一个不体面的物件收尾（让读者记住）</b>。<b>史诗式结局负责「结束」，市井式结局负责「留印」。</b></div>
+  </div>
+</section>
+
+<section id="ally">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 3</span>可借用的判断</h2>
+  <p class="lead">四条从这本书的结构里能搬走的做法，不涉及任何内容猎奇。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>把严肃对象降格命名，笑点自动生成</h3>
+    <p style="font-size:16px;margin:8px 0 0">「吉豪当铺」「第好几号当铺」「一条经理」「仙事部（跟人事部平级）」「CDM 印刷术」「氧气厂（拼音声母版化工）」。<b>命名一降格，对象的权威感就消失了一半，而它的真实功能同时被看清。</b>做汇报、给项目起名、给新业务定代号时，这条一样成立——<b>但请只在内部使用，对外称呼要有分寸。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>「太短了」：一个荒诞误解承担整整三章</h3>
+    <p style="font-size:16px;margin:8px 0 0">萧强对荆轲大喊「你不觉得你太短了吗」，荆轲问「我哪儿短？这跟短有关系吗？」，然后掏出那把名剑——「哦，我以为你说的是我的头发呢」。<b>一个双关把刺客、凶器与一段历史悲剧全部卸力。</b>这是喜剧的<b>结构</b>：误解 → 错位 → 双方都以为自己完成了表达。<b>汇报里最难的沟通，往往就是这种双方都以为自己说清了、其实各说各话的局面。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>先立规则配额，再填内容</h3>
+    <p style="font-size:16px;margin:8px 0 0">兵道为什么不能无限用？因为有<b>天道监察</b>、有<b>一次不超过 1000 人的流量上限</b>、有<b>起始口令与进入口令</b>、有<b>「天界干涉人界」的禁令</b>。<b>规则先立，七季 418 章才不散架。</b>任何扩张型业务都是同一件事：<b>先把配额、审批与红线写下来，再去冲规模</b>——本书末期为这事吵到「道哥得且睡呢」，正是规则设计的必然摩擦。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>重逢的写法：让旧角色以新身份出现</h3>
+    <p style="font-size:16px;margin:8px 0 0">李师师要「两年一部戏」来永葆青春；颜景生一句「我要去找木兰，她说我只要能回到那边她就嫁给我」把旧角色变成新剧情发动机；末章抓周现场<b>所有旧角色按籍贯分桌</b>——<b>每个人都不是当年的那个人了，这就是重逢真正的价值。</b>任何团队多年后的回望，都适用：<b>重逢要带着位置的变化才好看，只叙旧情没有信息量。</b></p>
+  </div>
+</section>
+
+<section id="guard">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 4</span>防误用</h2>
+  <p class="lead">这本书最不该被用到的四条路径。</p>
+
+  <div class="trap">
+    <div class="t">别拿它当历史读物</div>
+    <p>荆轲的散光、项羽的教师梦、岳飞的下场被「金兀术从中斡旋」、康熙与吴三桂的「经济特区」、武则天打麻将——<b>全部是戏仿</b>，作者用括号自嘲与假托史书体等方式反复提示。<b>涉及真实历史人物的评价与史实，请一律走正史与专业研究渠道。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别拿它去评价任何人</div>
+    <p>本书<b>不含任何可迁移的人格判断依据</b>。它对历史人物的处理是喜剧化的类型化表演。<b>严禁</b>把「书里写秦桧如何如何」当作对现实中的任何人（含干部、员工、企业负责人）的评价隐喻——那是小说叙事，<b>既非调查取证，也不替代组织程序</b>（手册 §5 硬界限）。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别把「反穿越」当成人本方案</div>
+    <p>萧强的世界观是<b>纯利己的</b>——他帮武则天、帮宋江、帮岳飞，都各有算计（他在末章还盘算「幸亏我两手准备」）。<b>不劝人为善，也不承担道义。</b>把它读成「淡泊名利」「成人之美」会完全失真。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别拿它给「历史虚无」或「历史无用」背书</div>
+    <p>这本书的荒诞是<b>技术性的</b>（回不去、改不了、只能对接需求），<b>不是历史虚无主义的论证</b>。它从未讨论历史有无意义，只是不停演示「历史人物在现代服务业面前有多狼狈」。<b>这不是一种世界观，是一种喜剧装置。</b></p>
+  </div>
+</section>
+
+<section id="traps">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 5</span>常见陷阱</h2>
+  <p class="lead">六条读这本书时最常踩的误解。</p>
+
+  <div class="trap">
+    <div class="t">以为「史上第一混乱」是「史上最混乱的历史书」</div>
+    <p>书名是<b>双关</b>：既指「历史被打乱」，也指主角萧强的别名<b>「小强」（蟑螂）</b>——他自述因《唐伯虎点秋香》改名。理解这一点，全书的荒诞基调就定了。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">把七季当成七个独立故事</div>
+    <p>七季共用同一批角色（<b>小强 824 处、包子 2396 处、项羽 2651 处、木兰 872 处</b>），季只是换战场。<b>把它当系列短篇读，会丢掉「旧人变新人」这条真正的主线。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为「兵道」是无限使用的</div>
+    <p>恰恰相反，全书最要紧的悬念就是<b>它有限、有配额、要口令、受天道监察</b>，甚至末章因为「流通人数一次不超过 1000」才没出事。<b>把设定当无限资源去理解后续情节，会读错。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">被「兵道关闭倒计时」牵着走，以为要集体大逃亡</div>
+    <p>末章明写：客户们的「房间几乎无一例外地成为了该朝的临时办事处」，关门日期是「明天中午 12 点」；但真正的落点<b>不是危机，是聚餐与抓周</b>。<b>这本书的高潮是散伙饭，不是逃亡。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为作者在影射现实政治</div>
+    <p>「山寨武校」「育才」「经济特区」「CDM 印刷术」等词大量出现，但<b>它们是喜剧道具与时代产物</b>（本书连载于 2000 年代中期），并非对现实的评价。<b>把每一处名词检索出来当「暗讽」解读，是最伤这部小说的一种读法。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为 164 万字等于 164 万字的信息量</div>
+    <p>七季章数在 51~72 之间，每季 21~23 万字，<b>其中大量是可跳过的过场与荤段子</b>。真正撑起结构的是<b>设定反转、兵道规则、七季战场切换、末章散伙与板砖</b>这五件。<b>当休闲读物读就好，不要当信息产品读。</b></p>
+  </div>
+</section>
+
+<section id="limits">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 6</span>作者边界</h2>
+  <p class="lead">这本书自己划出的四条线。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>体裁边界：这是连载喜剧，不是严肃作品</h3>
+    <p style="font-size:16px;margin:8px 0 0">作者自陈「就用第一人称写书，你咬我啊？」，全书大量自嘲式插话、假托史书的括号说明、网络流行语与粗口。<b>它的价值在于结构示范，不在于内容。</b>把它列入书单的理由应该是「叙事装置好玩」，而不是「有思想含量」。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>时代边界：2000 年代中期的网络连载</h3>
+    <p style="font-size:16px;margin:8px 0 0">书中的 200 万字体量、七季连载结构、笑点密度、乃至「穿越」这个题材本身，<b>都属于网络连载的黄金期产物</b>。今天同类题材的读者结构、口味与出版节奏已完全不同。<b>用今天的尺度评价它（节奏太慢梗太旧）会失焦。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>内容边界：不适合多数场合引用</h3>
+    <p style="font-size:16px;margin:8px 0 0">书中含粗口、荤段子、性暗示，且大量历史人物被写成Funny形象。<b>不适用于正式场合、对外材料、培训课堂或家庭共读。</b>本页已把全部相关内容抽象为结构描述，<b>任何引用都请限于本页这层抽象，不要回到原文去找情节。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>完整性边界：这是全本，但只有一个「结局」</h3>
+    <p style="font-size:16px;margin:8px 0 0">本 EPUB 含全部七季 418 章，末章即全书终（抓周抓板砖）。<b>作者还留了一个未兑现的钩子</b>：刘老六留下的一条新兵道与「进入口令」，主角靠<b>骂了一句「刘老六你这个老王八」</b>才把门喊开——即口令是骂人。<b>这个梗是全书最后一次结构性玩笑，也是最见性格的一处。</b></p>
+  </div>
+</section>
+
+<section id="take">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 7</span>带走三句</h2>
+  <div class="onecore">
+    <p class="q">一、把主客关系对调：不问「我们要改造什么」，只问「<b>他们为什么非要来找我们</b>」。<br>二、先立规则配额，再冲规模——<b>兵道有限、有口令、受监察</b>，所以七季 418 章才不散架。<br>三、长篇的收尾要「先给足欢乐，再给一个不体面的物件」：<b>散伙饭写得越暖，最后那块板砖越记得住。</b></p>
+    <p class="by">——仓颉蒸馏 · 据张小花《史上第一混乱》七季主线（仅取结构，不取内容）</p>
+  </div>
+  <ul class="tags">
+    <li>反穿越设定</li>
+    <li>降格命名</li>
+    <li>客户制经营</li>
+    <li>需求与权限错配</li>
+    <li>规则先立</li>
+    <li>季即战场</li>
+    <li>章名即广告位</li>
+    <li>旧人变新人</li>
+    <li>先欢乐后拆台</li>
+    <li>板砖收场</li>
+  </ul>
+</section>
+
+<footer>
+  <p>仓颉蒸馏 · 单文件阅读页（零外链 · 零 base64 · 零 &lt;img&gt; · 七 section 齐备 · 双 warn 置顶）</p>
+  <p>底本：《史上第一混乱》EPUB 清洗稿 29306 段，逐段校验零损失（仅删 1 条封面 alt）；本页仅提炼叙事结构，历史与人物一律以正史为准。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t=document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

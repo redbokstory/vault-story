@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青蛇 · 李碧华 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>青蛇</h1>
+<div class="by">李碧华 著 · 香港天地出版公司 1986 年初版（内地版本见人民文学出版社 1995、天津人民出版社 2005、新星出版社 2013 及 2021）· 重述白蛇传 · 女性视角下的情欲、欲望与修行</div>
+</header>
+
+<div class="warn"><b>边界一 · 不轻佻化、不消费女性情欲</b> · 小青与素贞的欲望、嫉妒与眷恋，是<b>女性主体性的文学书写</b>，<b>不是可供调侃或消费的“红颜祸水”叙事</b>。读它，当看见古典故事里被压低的女性声音，<b>不替任何物化女性、轻佻化情欲的视角背书</b>。</div>
+
+<div class="warn"><b>边界二 · 不替代现实的两性认知</b> · 本书对男人（许仙）的懦弱、法海的执念、情欲与修行的拉扯，是<b>文学化的寓言</b>，<b>不替代现实中健康关系、性别认知与情感支持的判断</b>；小说是镜子，不是情感教科书。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一条一千三百岁的青蛇，以第一人称重讲白蛇传。在李碧华笔下，许仙不再是深情书生，而是一个懦弱、被欲望与恐惧来回拉扯的平庸男人；法海也不再是单纯反派，而是把情欲压成执念的苦行者；素贞的牺牲与小青的直白，反而成了最清醒的声音。全书真正写的是：人间的“情”与“修炼”原是一回事——我们都在欲念里打转，谁也修不成正果。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾对“经典爱情”起过疑心的人，也写给所有想直视自身欲望、又怕承认的人。它把白蛇传拆开，让我们看见：所谓“传奇”，底下全是普通人的怯懦、贪恋与不放。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是去魅——把被浪漫化的男人、被妖魔化的“妖”、被神圣化的“道”都放回地面；二是自问——你修炼的，究竟是要成“仙”，还是只是不愿承认自己也不过是个会动情的凡物。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你在某个关系里忽然看清对方也不过是个普通人时，不必失望——看清“神坛下都是人”，才是情欲与关系里最省力的清醒。</div>
+<div class="tags"><span>李碧华</span><span>重述白蛇传</span><span>女性视角</span><span>情欲与修行</span><span>去魅</span><span>时间的虚无</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>小青：直白的欲望与修炼</h3>
+<p>叙事者，一条一千三百岁的青蛇。“我是一条青色的蛇”——她不遮掩自己的妖身，也不遮掩对情与利的直白计较。她的清醒，是全书的刀刃。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>白素贞：深情与牺牲的背面</h3>
+<p>为许仙盗草、水漫金山、最终被镇雷峰塔。她的“伟大”在李碧华笔下被轻轻挑破：深情若落到不值得的人身上，便只是执念。素贞换到的，小青换不到。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>许仙：被欲望与恐惧拉扯的平庸男人</h3>
+<p>“名是虚幻，利才实在”——他不是恶人，只是怯懦。雄黄酒前动摇、法海一激便疑，是千百年故事里被美化了的“良人”最本来的样子。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>法海：把情欲压成执念的苦行者</h3>
+<p>“他要许仙？”——法海追的从来不是除妖，而是自己压不住的执。金身之下是凡心，镇了白蛇，也镇住了自己。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“回忆有什么好处呢？在回忆之际，不若制造下一次的回忆吧。”——小青的这句话，送给所有困在旧情旧事里的人；也提醒：与其反复咀嚼失去，不如把力气拿去制造新的相遇。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾对“经典爱情”起疑</h3>
+<p>许仙的平庸、素贞的错付，像一面凉薄的镜。书不劝你变得犬儒，只让你看见：浪漫叙事底下，常站着个会怕、会贪、会躲的普通人。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾直视自己的欲望又害怕承认</h3>
+<p>小青不羞于谈“得到”与“失去”。她的坦然，是对“女性应当含蓄”最轻巧的反叛——想，就说想；要，就承认要。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你看透了某些人的“光环”</h3>
+<p>法海的金身、许仙的书生皮，都是壳。书教人辨认：真正可靠的，往往是那个不装、直说“我也动情”的声音。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不轻佻化、不消费女性情欲</h4>
+<p>小青与素贞的欲望、嫉妒、眷恋，是<b>女性主体性的严肃书写</b>，<b>不可读作“红颜祸水”或可供调侃的消费素材</b>；更不可借小说为物化女性、轻佻化情欲的视角背书。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代现实的两性认知</h4>
+<p>书中对男人懦弱、法海执念、情欲与修行拉扯的书写，是<b>文学寓言</b>，<b>不替代现实中健康关系、性别认知与情感支持的判断</b>；面对关系困顿，现实中的沟通与专业支持，优先于文学共鸣。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把书读成“狗血三角恋”</h4>
+<p>只盯着小青—素贞—许仙的感情线当噱头，会漏掉书名真意：它重述经典，是为了拆穿浪漫。把书读成争风吃醋，是对它最浅的误读。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把小青读成“第三者”</h4>
+<p>用世俗道德给小青贴“抢姐夫”的标签，等于退回了书想推翻的视角。她的直白与眷恋，恰恰是对“女性应当克制”的反写，不是道德瑕疵。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把法海读成单纯反派</h4>
+<p>只把法海当“棒打鸳鸯的恶僧”，会错过李碧华最锋利的一笔——他的执念，与被他镇压的“妖”其实同源。反派与圣僧，是一枚铜钱的两面。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>对经典叙事做去魅式重读；借女性视角反思情欲、欲望与主体性的书写；在关系里练习“看清人再谈爱”的清醒；理解“修行”与“动情”本是一体。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>把女性情欲轻佻化、消费化或当作谈资；把小说当情感教科书或两性判断依据；借“妖/道”二元宣泄对他人的道德审判。小说是镜子，不是处方，也不是判决书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>浪漫叙事底下，常站着个会怕、会贪、会躲的普通人——把“良人”请下神坛，关系才看得清。</li>
+<li>深情若落到不值得的人身上，便只是执念；素贞换到的，小青换不到，区别只在是否清醒。</li>
+<li>与其反复咀嚼失去，不如把力气拿去“制造下一次的回忆”——回忆没有好处，往前走才有。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">我今年一千三百多岁。</div><div class="a">小青的开场白。一个被压缩成“妖”的存在，用近乎平淡的口气报出年龄，瞬间把白蛇传从传奇拉回凡尘——她只是活得久、看得多、不肯装。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我是一条青色的蛇。</div><div class="a">一句自白，毫不遮掩。李碧华让“妖”自己开口认领身份，比任何“人妖殊途”的叹息都更有力：我是什么，我自己说了算。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">修炼下去，又有什么好处？</div><div class="a">全书最凉的诘问。修行千年，仍动情、仍执念、仍得不到——所谓“正果”，到底是安慰还是空忙？这句话，戳破了所有自我感动式的坚持。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">名是虚幻，利才实在。</div><div class="a">借一场官司里小青的洞明。许仙们的怯懦，从来不为名节，只为利害。把浪漫滤镜摘掉，人性底色往往朴素得近乎冷。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">身如棋盘走卒，只进不退。</div><div class="a">小青动情时的自况。爱上一个人，像卒子过河——没有回头路，只能往前。李碧华把“痴”写得既潇洒又无可奈何。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">他要许仙？</div><div class="a">法海追白蛇，追的却不是妖，而是自己压不住的执。三个字，把“圣僧”的金身轻轻敲出一道缝——反派与苦行者，同源。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">西湖水平，江湖不起；雷峰塔倒，白蛇出世。</div><div class="a">法海的偈语，也是宿命的判词。一塔镇住的不只是白蛇，还有世人对“不安分”的恐惧；塔若倒，被压住的从来不止一条蛇。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">回忆有什么好处呢？在回忆之际，不若制造下一次的回忆吧。</div><div class="a">小青收尾的心法。与其困在旧事里反复腌渍自己，不如把力气拿去制造新的相遇。一句，把整本书的“放下”说尽了。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《青蛇》（李碧华 著，香港天地出版公司 1986 年初版；内地版本有人民文学出版社 1995、天津人民出版社 2005、新星出版社 2013 及 2021 年收入《李碧华作品》合集）· 本书借重述民间传说写女性主体与欲望，属文学寓言，不轻佻化、不消费女性情欲，不替物化女性或“红颜祸水”的旧叙事背书 · 对情欲、修行与宗教人物（法海、寺院）的处理是文学想象，不替代宗教认知，亦不构成现实两性关系、性别认知与情感支持的判断依据 · 含直白情欲描写，请按年龄适配阅读　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

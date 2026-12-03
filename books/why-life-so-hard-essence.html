@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日子为什么这么难 · 思维模型精华</title><style>
+:root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 90px}
+header.hero{text-align:center;padding:64px 16px 40px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,40px)}
+.kicker{color:var(--muted);letter-spacing:.18em;font-size:14px;margin-top:14px}
+.ribbon{display:inline-block;margin-top:18px;padding:6px 18px;border:1px solid var(--red);color:var(--red);border-radius:20px;font-size:14px;background:var(--red-light)}
+nav.sticky{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav.sticky button{font-family:var(--serif);font-size:14px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:20px}
+nav.sticky button:hover{color:var(--red);border-color:var(--red)}
+nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+section{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:30px;margin:26px 0;scroll-margin-top:70px}
+section h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ico{width:24px;height:24px;flex:0 0 auto;color:var(--red)}
+.lead{color:var(--muted);font-size:14.5px;margin:2px 0 18px}
+.one-liner{background:var(--red-light);border-left:4px solid var(--red);padding:18px 22px;font-size:19px;font-weight:600;line-height:1.7}
+.one-liner b{color:var(--red)}
+.card{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0;background:#fffefb}
+.card h3{font-size:18px;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:0 0 auto}
+.act{margin-top:12px;padding:10px 14px;background:var(--bg);border-left:3px solid var(--red);border-radius:0 4px 4px 0;font-size:15px;line-height:1.75}
+.act b{color:var(--red)}
+.quote{border-left:3px solid var(--border);color:var(--muted);padding:8px 16px;margin:14px 0;font-size:15px;font-style:italic;line-height:1.8}
+.steps{margin:12px 0 0 22px;font-size:15px;line-height:1.8}
+.steps li{margin:5px 0}
+.trap{border-left:4px solid var(--red);background:#fff;padding:14px 18px;margin:12px 0;border-radius:0 4px 4px 0}
+.trap b{color:var(--red)}
+.limitation{background:var(--bg);border:1px dashed var(--border);border-radius:5px;padding:16px 20px;margin:14px 0;font-size:15.5px;line-height:1.8}
+.limitation b{color:var(--red)}
+.warn{border:1px solid var(--red);background:var(--red-light);padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.8}
+.warn b{color:var(--red)}
+.takeaway{background:var(--red-light);border-radius:6px;padding:22px 24px}
+.takeaway ol{margin:10px 0 0 22px}
+.takeaway li{margin:10px 0;line-height:1.8}
+.skel{border:1px dashed var(--border);border-radius:5px;padding:16px 18px;margin:16px 0;background:#fffefb}
+.skel h3{font-size:16px;color:var(--red);margin-bottom:12px}
+.skel-row{display:flex;align-items:baseline;gap:10px;margin:8px 0;font-size:15px;line-height:1.7}
+.skel-row .k{font-weight:700;color:var(--text);flex:0 0 auto}
+.skel-row .arrow{color:var(--red);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:13px;padding:4px 12px;border:1px solid var(--border);border-radius:20px;color:var(--muted);background:#fff}
+.source-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:34px;line-height:1.7}
+@media(max-width:600px){body{font-size:16px}section{padding:22px 18px}.wrap{padding:0 14px 70px}nav.sticky button{padding:6px 11px;font-size:13px}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>日子为什么这么难</h1>
+<div class="kicker">郎咸平 · 经管时评 · 思维模型精华（方法论骨架萃取）</div>
+<div class="ribbon">不是定论，不是政策依据，只是看本质、对制度、前置风险的方法论样本</div></header>
+<nav class="sticky" id="nav">
+<button data-target="core">一句话内核</button><button data-target="stand">论点一·本质显影</button>
+<button data-target="ally">论点二·制度对照</button><button data-target="guard">论点三·火山预警</button>
+<button data-target="traps">陷阱与反例</button><button data-target="limits">局限与边界</button>
+<button data-target="take">带走三句</button></nav>
+
+<section id="core">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>一句话内核</h2>
+<p class="lead">一部把“日子为什么这么难”归结为被表面现象掩盖的本质问题的时评集——方法论不在立场，在它“如何看问题”的方式。</p>
+<div class="one-liner">郎咸平把诸多民生与经济难题，归结为决策只看表面现象、未触及本质与制度根源。它<b>不是</b>官方定论、<b>不是</b>政策依据、<b>不是</b>可直接评价现实组织与个人的工具，而是一位经济学者基于个人观察提出的“看本质、对制度、前置风险”的方法论样本。</div>
+<div class="skel">
+<h3>方法论骨架（本质显影 → 制度对照 → 火山预警）</h3>
+<div class="skel-row"><span class="k">横向三轴</span><span>本质显影化　·　制度对照化　·　火山预警化</span></div>
+<div class="skel-row"><span class="k">纵向逻辑链</span><span>看见现象</span><span class="arrow">→</span><span>追问本质与真实驱动链</span><span class="arrow">→</span><span>用国际制度当镜子</span><span class="arrow">→</span><span>把风险当火山前置疏导</span></div>
+<div class="skel-row"><span class="k">作者给的定义</span><span>“不是我们的干部不聪明、不能干，而是他们在作决策的时候总是只看到表面现象，奉行的原则也是头痛医头、脚痛医脚，从来不去想怎么才能一劳永逸地解决本质的问题。”</span></div>
+</div>
+<div class="quote">“我认为这种为官心态的根本原因就在于干部的权力傲慢，这些干部总是更愿意比较简单地透过'严打思维'从表面上解决问题，例如打压房价、要开征房产税等就是最好的例子，最后就只能落得老百姓的抱怨。”</div>
+<div class="tags"><span class="tag">看本质</span><span class="tag">定价权</span><span class="tag">产业链</span><span class="tag">国际对照</span><span class="tag">利益制衡</span><span class="tag">风险前置</span></div>
+</section>
+
+<section id="stand">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>论点一 · 本质显影化：越过现象，看清真实驱动链</h2>
+<p class="lead">郎咸平认为，多数难题的“表面病因”与“真实病因”并不重合；方法论的第一步，是把被批评的环节与真正拿走了利益的环节分开。</p>
+<div class="card">
+<h3><span class="num">1</span>拒绝“头痛医头”，先分现象与本质</h3>
+<p>郎咸平指出，许多决策“总是只看到表面现象，奉行的原则也是头痛医头、脚痛医脚”。方法论上，面对任一争议议题，先把“这是现象还是本质”拆开：被舆论集中讨伐的，往往只是末端执行者，而非源头。</p>
+<div class="quote">“不是我们的干部不聪明、不能干，而是他们在作决策的时候总是只看到表面现象，奉行的原则也是头痛医头、脚痛医脚，从来不去想怎么才能一劳永逸地解决本质的问题。”</div>
+<ol class="steps">
+<li>写下“表面现象是什么、被指责的是谁”。</li>
+<li>追问“谁掌握了定价权、渠道或规则制定权”。</li>
+<li>把“末端执行者”与“上游受益者”两栏分开，不混为一谈。</li>
+</ol>
+<div class="act"><b>可操作：</b>任何问题先写一句“表面是X，真实驱动可能是Y”，Y 拿不出证据前，不轻易下归因结论。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>识别真正的“黑手”与定价权归属</h3>
+<p>郎咸平以代工产业为例说明，制造环节利润微薄，绝大部分价值被掌控品牌、渠道与原料定价权的一端拿走；读懂一条产业链，关键是看清利润最终停在哪一环。</p>
+<div class="quote">“前有狼、后有虎，金融资本好比是狼，产业资本好比是虎，具体点说，就是购买原材料时，是金融资本在控制着我们的价格；我们销售时，是产业资本控制着我们的价格，我们就这样被夹在了中间，它们一起把我们剥削得干干净净。”</div>
+<ol class="steps">
+<li>画出“从原料到零售”的全链条，标出每一环的加价。</li>
+<li>找出“说了算”的环节（定价、渠道、标准）。</li>
+<li>把“谁在承担成本、谁在留存利润”做成对照表。</li>
+</ol>
+<div class="act"><b>可操作：</b>读一份行业报告，先问“这条链上利润最厚的环节归谁”，再判断问题根源。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>堵不如疏，把“地下”转为“阳光”</h3>
+<p>郎咸平认为，对黑色产业链“光靠堵是堵不住的”，因为利益太大；真正解法是用疏导把利益转成合法产业链。这一条可迁移为：凡涉及巨大利益的顽疾，先设计“出口”再谈封堵。</p>
+<div class="quote">“光靠堵是堵不住的，这么巨大的利益在里面，你要彻底解决问题的话，就要疏导，怎么疏导？就是不管是一次性筷子也好，地沟油也好，不能让它回流到我们的胃里。”</div>
+<ol class="steps">
+<li>列出该问题的“堵点”与“利益规模”。</li>
+<li>设计一条合法、可核查的“疏导出口”。</li>
+<li>用激励（而非仅靠罚款）让从业者自愿转入阳光。</li>
+</ol>
+<div class="act"><b>可操作：</b>对任何治理难题，强制并列写“堵方案/疏方案”，疏方案缺位则不算完整方案。</div>
+</div>
+</section>
+
+<section id="ally">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>论点二 · 制度对照化：用国际制度当镜子</h2>
+<p class="lead">郎咸平大量援引美、德、日、港案例作对照。方法论上，“对照”不是照搬，而是借他者制度反衬自身缺陷与可借鉴的机制设计。</p>
+<div class="card">
+<h3><span class="num">1</span>用“斩断利益挂钩”检验改革是否触及本质</h3>
+<p>郎咸平以医改为例指出，改革要成功须把药厂与处方权切割；评价一项改革，看它有没有真正把“利益集团”从决策回路里挪开。</p>
+<div class="quote">“其实，只要不把药厂跟医生挂钩的问题解决掉的话，医改问题就永远解决不了。”</div>
+<ol class="steps">
+<li>列出该领域被保护的利益集团。</li>
+<li>判断现有方案有没有“切割”动作（而非新增监管口号）。</li>
+<li>若只惩罚末端、不碰源头，预判其长期失效。</li>
+</ol>
+<div class="act"><b>可操作：</b>对任何改革方案，先画“利益流向图”，看切割点落在哪一环。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>用“坏人监管坏人”设计利益制衡</h3>
+<p>郎咸平举莱茵河治污为例：三家排污企业合股建厂、互为股东，把监管成本转成共同利益，比政府单向监管更管用。方法论核心是：让有动机者互相监督。</p>
+<div class="quote">“坏人监管坏人是最好的。”</div>
+<ol class="steps">
+<li>找出流程中“谁有动机监督谁”。</li>
+<li>把监督义务与共同利益绑定（股权/分成）。</li>
+<li>用透明披露替代单纯道德自律。</li>
+</ol>
+<div class="act"><b>可操作：</b>设计协作机制时，先问“若无人监督，谁最想作弊”，再把那个人放进互相牵制的格子。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>用“以学生/以受众为中心”检验规模扩张</h3>
+<p>郎咸平批评教改“不以学生为中心注定失败”，并推崇“小就是美”。方法论可迁移为：任何扩张、合并、求大方案，先确认最终被服务者是否受益。</p>
+<div class="quote">“不以学生为中心的任何教育改革都是注定要失败的。”</div>
+<ol class="steps">
+<li>写出该组织的“核心服务对象”是谁。</li>
+<li>检验每一项扩张动作是否让其直接受益。</li>
+<li>当规模与质量冲突时，优先保质量（小就是美）。</li>
+</ol>
+<div class="act"><b>可操作：</b>审一份“做大做强”提案，先逼问一句“最终受益人拿到什么”，答不出即退回。</div>
+</div>
+</section>
+
+<section id="guard">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>论点三 · 火山预警化：把风险当火山，疏导而非压制</h2>
+<p class="lead">郎咸平用“火山理论”解释泡沫：岩浆是累积的隐患，导管是放大的制度口子。方法论是——风险来临前先疏解源头，而不是事后压一块大石头。</p>
+<div class="card">
+<h3><span class="num">1</span>识别你系统的“两根导管”与“岩浆”</h3>
+<p>郎咸平认为，泡沫来自经营环境恶化与产能过剩（岩浆），又经制度口子（导管）放大爆发。迁移到任何组织：先定位“让小风险被放大的制度”与“长期累积的隐患”。</p>
+<div class="quote">“地产泡沫、股市泡沫所象征的，就是未来危机的开始，就是火山开始爆发。”</div>
+<ol class="steps">
+<li>列出本系统的“导管”：哪些规则让风险加倍放大。</li>
+<li>列出“岩浆”：长期未被处理的隐患清单。</li>
+<li>对每一项标注“是否已封口 / 仍在泄漏”。</li>
+</ol>
+<div class="act"><b>可操作：</b>做一张“火山图”，导管栏与岩浆栏各列三条，作为风险例会固定议程。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>警惕“事后大石头”式压制</h3>
+<p>郎咸平指出，简单把大石头压在火山口只能短期生效、最终失败。方法论对应：出现问题先疏解源头，而不是临时加压、掩盖。</p>
+<div class="quote">“过去为什么楼价调控都失败？那就是因为政府总是想把一块大石头直接压在火山口，堵住火山岩浆。”</div>
+<ol class="steps">
+<li>把“临时压制动作”与“源头疏解动作”分两栏。</li>
+<li>评估压制动作是否在制造新隐患（如加压于其他薄弱点）。</li>
+<li>优先安排“斩断导管 + 稀释岩浆”的组合步骤。</li>
+</ol>
+<div class="act"><b>可操作：</b>每次危机处置后复盘：本次是“堵”还是“疏”，疏的部分占几成。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>把“藏富于民”当作可核查的长期链条</h3>
+<p>郎咸平对比他国“取之于民、用之于民且透明可查”的税与公共服务，强调长期链条优于一次性补贴。方法论：任何加税/收费，须回答“钱去哪了、能否反向增值”。</p>
+<div class="quote">“美国房产税是为了让房产升值，从而藏富于民，让老百姓获得更高的价值。”</div>
+<ol class="steps">
+<li>任何新增负担，先写“用途 + 去向 + 公开机制”。</li>
+<li>验证受益是否可反向回流到缴纳者。</li>
+<li>缺透明、缺回流的，标记为“高风险政策”。</li>
+</ol>
+<div class="act"><b>可操作：</b>评估一项收费，三问：取之于谁、用之于谁、能否上网逐笔查；任一答不上即暂缓。</div>
+</div>
+</section>
+
+<section id="traps">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>常见陷阱与反例</h2>
+<p class="lead">误读这本书最危险的方式，都是把它当成它能但不是的东西。</p>
+<div class="trap"><b>陷阱一 · 把“个人观点”当“官方定论 / 政策依据”。</b>本书为作者个人观察与公开演讲整理，引用须标注“据郎咸平观点”；直接当作事实结论或政策凭据，是最危险的误用。</div>
+<div class="trap"><b>陷阱二 · 把书中对具体企业 / 行业的批评，迁移类比到国有企业同类业务。</b>书中对民企、外企、地方现象的归因，不得照搬到国企同类业务，否则构成违规迁移。</div>
+<div class="trap"><b>陷阱三 · 用书中叙事框架替代对干部 / 组织的调查取证与组织程序。</b>本书的任何“黑手论”“权力傲慢论”都只是作者个人归因，不能替代书证、物证、第三方记录与组织程序。</div>
+<div class="trap"><b>陷阱四 · 把“火山理论”等比喻直接当房地产预测或投资依据。</b>火山是解释泡沫成因的文学化模型，不是预测工具，据此买卖资产等于把比喻当数据。</div>
+<div class="trap"><b>陷阱五 · 把“产业链整合”“藏富于民”等概念脱离前提照搬。</b>这些概念都依附特定制度条件（如反垄断执法、透明财政），缺前提照抄会得出相反结果。</div>
+<div class="trap"><b>陷阱六 · 把对国际规则双重标准的批判，当作对外交往的立场或行动指南。</b>书中相关表述属作者时评，不构成任何对外政策或行动建议。</div>
+<div class="trap"><b>陷阱七 · 把“本质显影”误解为“凡事都有幕后黑手”的阴谋论。</b>方法论是“追问真实驱动链”，不是“预设有人在操纵一切”；落不到证据链的归因应被丢弃。</div>
+<div class="trap"><b>陷阱八 · 把作者个人化归因（如对某些群体的定性）当作事实结论。</b>凡“郎咸平认为/指出”的个体化归因，均属个人见解，引用须标注且不得当作定论。</div>
+</section>
+
+<section id="limits">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>局限与边界</h2>
+<div class="warn"><b>边界一（题材与定位）：</b>《郎咸平说：我们的日子为什么这么难》是郎咸平 2010 年前后公开演讲与专栏的整理，属<b>个人观点与时评</b>，<b>非官方定论、非政策依据、非学术定论</b>。本书涉及大量对民生、产业、国际规则的个体化归因，引用任何内容均须标注“据郎咸平观点”；其中对干部、企业、地方、外企的负面归因与结论，均不代表事实认定，更不得迁移评价现实组织或个人。本页只萃取其“看本质、对制度、前置风险”的方法论骨架，不展开、不背书其具体敏感细节与立场判断。</div>
+<div class="warn"><b>边界二（巡察公务硬界限）：</b>本页内容<b>不得</b>用于任何公职评价、干部考察、组织诊断或巡察取证；<b>不得</b>用书中任何负面案例或归因评价现实组织、企业、个人；<b>不得</b>把对民企 / 外企 / 地方的批评迁移类比到国有企业同类业务；对干部的评价必须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不得以本书叙事框架替代调查取证与组织程序；干部健康信息属隐私，严禁涉及。本页不构成任何调查、鉴定或定性意见。</div>
+<div class="limitation"><b>作者局限：</b>本书为面向大众的时评与演讲整理，立场鲜明、例证取舍服务于论证，缺乏严谨的对照研究与数据溯源；大量结论属个体化归因，未经独立验证。<br><b>适用边界：</b>本页方法论（本质显影化、制度对照化、火山预警化）仅适用于“如何拆解一个复杂公共议题”这一件事（阅读、汇报、议题分析）；不适用于干部评价、组织诊断、具体政策落地等需要实证与法定程序的场合。<br><b>版本边界：</b>本页据已清洗入库的全本（前言 + 16 章 + 五部分）通读萃取，不代表原书全部细节，也不代表作者完整立场；原文少量讹误未作订正。</div>
+</section>
+
+<section id="take">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>可立刻带走的三句话</h2>
+<div class="takeaway"><ol>
+<li><b>看见现象先分“末端”与“源头”。</b>被舆论讨伐的常是执行末端；追问谁掌握定价权、渠道与规则，才算触到本质——且所有归因须标注“据郎咸平观点”，落不到证据链的就丢弃。</li>
+<li><b>改革与治理，用“利益制衡”检验。</b>真正的切割是挪开利益集团、让有动机者互相监督（坏人监管坏人），而非新增一句监管口号；规模扩张须以被服务者受益为中心。</li>
+<li><b>风险当火山，疏导优于压制。</b>先封“导管”、稀释“岩浆”，再谈处置；任何新增负担都要回答“钱去哪了、能否反向增值、能否公开查”，事后压大石头只会短期有效。</li>
+</ol>
+<div class="tags"><span class="tag">本质显影</span><span class="tag">利益制衡</span><span class="tag">国际对照</span><span class="tag">火山预警</span><span class="tag">疏优于堵</span><span class="tag">证据优先</span></div></div>
+</section>
+
+<div class="source-note">底本：《郎咸平说：我们的日子为什么这么难》（郎咸平 著，2010 年前后公开演讲与专栏整理），据本地已清洗入库全文（前言 + 16 章 + 五部分，约 40 万字节）通读萃取。本页仅提炼“本质显影化·制度对照化·火山预警化”方法论骨架，不代表原书全部章节与作者完整立场，所引论点均表述为“郎咸平认为/指出”。金句取自原书正文，未改动文意。<br>生成：仓颉蒸馏 + 单文件 HTML（零外部依赖，图标为内联 SVG）。</div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script><!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body></html>

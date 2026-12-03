@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我在高盛的经济预测法 · 埃利斯 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>我在高盛的经济预测法</h1>
+<div class="by">〔美〕埃利斯 著 · 经济周期预测方法论 · 任曙明 等译</div>
+</header>
+
+<div class="warn"><b>边界一 · 方法论边界</b> · 本书是作者基于美国上世纪七十余年数据的经验框架，结论是“各轮周期高度相似”，但<b>历史相关不等于未来必然</b>；把它当万能公式，恰恰会犯书中所批的“这次不同于以往”式错误。</div>
+
+<div class="warn"><b>边界二 · 非投资建议</b> · 书中内容用于理解经济因果与周期位置，<b>不构成任何证券买卖、择时或投资指令</b>；市场有风险，决策须结合自身情况与持牌专业意见。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">五个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">别再被每天互相矛盾的经济头条牵着走。用“图表加常识”把一条因果链——消费支出驱动工业生产、再驱动资本支出与公司利润，最后才到就业——画出来，盯住最前端的“实际单位时间收入”，你就能走在曲线之前。</div>
+<div class="card">
+<h3><span class="num">▍</span>作者凭什么说话</h3>
+<p>作者在高盛做了二十五年零售行业分析师，常年领跑同业预测。他的方法不靠复杂模型，而靠把几十年数据画在一张图里，看清“谁领先谁”的因果次序，再用同比变化率滤掉噪声。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走这套“看因果次序、分领先滞后、用长期背景滤噪”的框架思维。它既是读经济的工具，也是任何领域做判断的通用方法。</p>
+</div>
+<div class="act"><b>当天能用：</b>再看到“失业率上升＝经济要完”这类头条，先问一句：就业是滞后指标，它确认的是已经发生的转折，不是前兆。</div>
+<div class="tags"><span>经济周期</span><span>消费支出驱动</span><span>领先指标</span><span>同比变化率</span><span>图表法</span><span>高盛</span><span>常识预测</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>战胜“臆测经济学”</h3>
+<p>大多数人靠每日新闻报道的摘要与传闻做判断，只看结论、看不到数据间的长期关系。作者主张抛开这套，转而去追踪可被验证的因果次序。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>经济周期时间表</h3>
+<p>因果链清晰且跨周期稳定：个人实际收入→消费支出→工业生产与服务→资本支出→公司利润→股票市场→就业。消费支出占经济总量三分之二以上，是位于最前端的引擎。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>用同比变化率绘图滤噪</h3>
+<p>作者改用“经济追踪变化率法”：以与前一年相比的变化率衡量序列，替代“与前一季度或前一月相比”。后者制造大量短期波动，掩盖真实趋势；前者让因果次序清晰浮现。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>分清领先与滞后</h3>
+<p>实际单位时间收入是消费支出的最佳领先指标；消费支出领先于工业、资本支出与利润；而就业、资本支出是滞后指标，常在转折后才动，最具欺骗性。</p>
+<div class="act"><b>读法：</b>掌握领先指标用来预测，忽略滞后指标用来确认——别把确认当预警。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>框架思维：先找“谁领先谁”</h3>
+<p>任何复杂系统里，先厘清因果的先后次序，再谈预测。把“A领先B、B领先C”画成图，比记住一堆孤立数字有用得多。</p>
+<div class="act"><b>拿走：</b>遇到一团乱麻的指标，先问“哪个是因、哪个是果、谁先动”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>用长期背景滤噪</h3>
+<p>单月数据脱离几十年序列单独看，必定误导。把当前数据放进长图，噪声自现、信号自明。这条对读任何“最新消息”都成立。</p>
+<div class="act"><b>拿走：</b>看到惊人头条，先去翻它的长期曲线，再决定要不要慌。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>警惕“这次不同于以往”</h3>
+<p>这是评价周期时最危险的一句话。作者用四十年数据证明：各轮周期的相似，远超其差异。对“时代变了、老规律失效”的断言，默认先怀疑。</p>
+<div class="act"><b>拿走：</b>任何“这次不一样”的兴奋宣言，先当它是情绪而非事实。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>相关不等于必然</h3>
+<p>历史中稳定的因果次序，是预测的有力依据，但不是铁律；外部冲击会改写剧本。框架帮你“走在曲线之前”，但不保证每次都对。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>消费支出不是唯一</h3>
+<p>政府支出、净出口、外部冲击与重大事件也起作用，只是通常不主导周期。把“消费驱动”当“只有消费驱动”，会漏掉真正的拐点诱因。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>滞后指标别当驱动</h3>
+<p>就业、资本支出滞后于经济转折，容易让人“越过峰顶仍乐观、走出谷底仍悲观”。认错方向，比没有指标更危险。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>不是投资建议</h3>
+<p>本书教你理解周期位置，不替你择时买卖。据此操作须自负风险，并结合自身情况与持牌意见。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>五个误区</h2>
+<div class="trap"><h4>误区一 · 迷信“这次不同于以往”</h4><p>用一句情绪化的断言否定全部历史规律，是人最易犯的错，也是作者反复警告的“最危险一句话”。</p></div>
+<div class="trap"><h4>误区二 · 用环比衡量趋势</h4><p>盯“与前一季度相比”的波动，等于在噪声里找信号，必然看花眼；应改用同比变化率。</p></div>
+<div class="trap"><h4>误区三 · 把就业上升当复苏信号</h4><p>就业滞后于经济，它好转时复苏往往已走过一段；拿它当“要回暖了”的前兆，会慢半拍甚至反向。</p></div>
+<div class="trap"><h4>误区四 · 凭心理指标预测</h4><p>消费者信心、情绪调查高度受个别事件驱动、难以预测，作者实证未发现其可用于预测的有效证据。</p></div>
+<div class="trap"><h4>误区五 · 把衰退当首要信号</h4><p>衰退是经济增长放缓的滞后指标，通常被确认时，大部分损失早已形成；盯消费支出拐点，才走在曲线之前。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>美国数据背景</h4><p>全书基于美国经济与数据体系，因果次序在他国可能不同；作者另章讨论了加、法、德、日、英的适用性，跨市场须重新验证。</p></div>
+<div class="limitation"><h4>样本截至本世纪初</h4><p>书中图表多截至二〇〇四年，之后金融结构、政策与全球化环境已有变化；框架可复用，具体阈值须更新。</p></div>
+<div class="limitation"><h4>心理因素难量化</h4><p>行为经济学、突发事件的心理冲击确有影响，但作者认为其高度不可预测、对操作性预测助益有限，故未纳入。</p></div>
+<div class="limitation"><h4>需花功夫，非速成</h4><p>方法易懂但要求持续追踪与绘图；“不需高深学位”不等于“不费力气”，懒于更新数据则失效。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>看经济先找因果次序：消费支出驱动一切，实际单位时间收入是最佳领先指标，就业与资本支出是滞后的“确认者”而非“预报者”。</li>
+<li>用同比变化率画长图滤噪，永远对“这次不同于以往”保持怀疑——历史相关不等于必然，但相似远多于差异。</li>
+<li>这是理解周期的方法，不是买卖指令；据此决策须结合自身情况与持牌专业意见，风险自担。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是预测未来的水晶球，而是一套“看清谁领先谁、用长期背景滤噪”的常识框架——<b>它让人少被头条牵着走，把判断权拿回自己手里</b>。</div>
+<div class="tags"><span>经济周期</span><span>消费驱动</span><span>领先滞后</span><span>同比变化率</span><span>滤噪</span><span>框架思维</span><span>非投资建议</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下十二句均回本次提取稿核校，保留原文措辞。赏析只取其中可讨论的方法论含义；涉及投资与市场的表述，不构成任何买卖或择时建议。</div>
+
+<div class="jv">
+<div class="lab">其一 · 最危险的一句话</div>
+<div class="q">评价经济和股票市场周期时，最危险的一句话莫过于“这次不同于以往”！</div>
+<div class="a"><b>赏析：</b>全书题眼。情绪化地否定历史规律，是预测者最常掉进去的坑；作者用四十年数据反证：相似远多于差异。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 经济并非随机</div>
+<div class="q">经济事件并非如预想的那样是随机和不可预测的。</div>
+<div class="a"><b>赏析：</b>这句话给了框架以信心：只要关系稳定、可重复，预测就非空想——前提是老老实实画长图。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 图表即理解</div>
+<div class="q">通过绘制、观察图表来“理解经济运行”是可能的。</div>
+<div class="a"><b>赏析：</b>方法的核心就在这句。把几十年序列画在一张图里，因果关系会自己浮现，胜过千言万语的新闻摘要。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 拐点即全局</div>
+<div class="q">如果我们能够预测消费支出的拐点，就能成功地预测整个经济以及股票市场的转折点。</div>
+<div class="a"><b>赏析：</b>抓最前端的引擎，便牵住了整条链。这是“提纲挈领”在经济预测上的具体化。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 就业的滞后</div>
+<div class="q">事实上，就业是一个滞后指标，经济有可能在就业还未增加之前就已经开始复苏。</div>
+<div class="a"><b>赏析：</b>一语拆穿“就业好转＝要复苏”的错觉。滞后指标确认过去，不能预报将来。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 科学而非艺术</div>
+<div class="q">预测经济和股票市场的周期及其拐点，与其说是艺术，不如说是一门科学</div>
+<div class="a"><b>赏析：</b>作者把预测从“天赋直觉”拉回“统计与经验方法”。这不是贬低艺术，而是强调可验证、可复用。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 小雨与大雨</div>
+<div class="q">消费支出下小雨，整个经济下大雨</div>
+<div class="a"><b>赏析：</b>最形象的比喻。消费这端轻微起伏，会沿需求链放大成宏观与市场的倾盆；故须紧盯最前端的细雨。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 滤噪之法</div>
+<div class="q">根据与前一年相比的变化率来追踪和分析经济数据序列，有助于我们提高运用这些序列预测未来经济走势的能力。</div>
+<div class="a"><b>赏析：</b>方法论的关键操作。把“环比”换成“同比”，噪声退场、趋势登场——一条人人可做的改法。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 真正的领先指标</div>
+<div class="q">实际单位时间收入：真正的领先指标</div>
+<div class="a"><b>赏析：</b>全书最该记牢的一句。剔除通胀后的时薪，比失业率、信心指数更前置于消费支出，是预测链的源头。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 市场的贴现本质</div>
+<div class="q">股票市场上的各行业部门及整个股票市场就是一种灵敏的贴现机制</div>
+<div class="a"><b>赏析：</b>价格先于业绩变动。理解这一点，才不会被“利好出尽”或“利空兑现”的反常所惑。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 消费的主导地位</div>
+<div class="q">消费支出在美国经济中的比重仍然是最大的，它驱动着其他经济部门中各指标的增长率发生变化。</div>
+<div class="a"><b>赏析：</b>为什么一切从消费者开始：体量决定权重，权重决定因果次序的起点。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 少看心理，多看工资</div>
+<div class="q">我们不应该考虑心理分析，而应该继续研究如何运用消费者的实际工资，有效地预测处于经济周期最前端的消费支出何时上升和下降。</div>
+<div class="a"><b>赏析：</b>取舍鲜明：抛开难以预测的情绪，回到可被验证的实际收入。这既是方法，也是定力。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自本次《我在高盛的经济预测法》源文件提取稿（〔美〕埃利斯著，任曙明等译）· 书中内容用于理解经济因果与周期位置，不构成任何证券买卖、择时或投资指令，市场有风险、决策须结合自身情况与持牌专业意见　·　金句均回正文核校、保留原措辞（正文含英文术语与机构名，本页蒸馏转以中文表述）</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少女小渔 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>少女小渔</h1>
+<div class="by">严歌苓 · 中篇小说 · 异国身份交易与亲密关系控制中的善良与体面</div>
+</header>
+
+<div class="warn"><b>边界一 · 不浪漫化假结婚 / 身份交易</b> · 本书以“假结婚换取居留身份”为核心情节，这是<b>违法且高风险</b>的真实行为。读它当看作<b>边缘移民处境的文学虚构</b>，<b>不替假结婚、身份买卖正当化或提供可行暗示</b>；现实中的身份与居留问题，须以法律与正规途径为准。</div>
+
+<div class="warn"><b>边界二 · 不美化控制型关系</b> · 书中男友江伟的嫉妒、羞辱与精神控制，<b>不是“爱”的浪漫表达</b>。读它当用于<b>识别亲密关系中的控制与精神暴力</b>，<b>不替代现实中对控制型关系的判断与求助</b>；若身在其中，现实求助优先于文学共情。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">二十二岁的小渔，漂在异国，为拿到一张能落脚的身份，花钱与一位潦倒的老意大利移民假结婚；把她推向这笔交易的，是男友江伟——一句“你去嫁个老外吧”的玩笑，真成了交易，又在他嘴里变成羞辱她的把柄。在荒诞的假婚姻里，小渔的善良与老头最后的体面，反而成了最真的人性。严歌苓写的是：当身份要靠买卖、爱要靠控制，人的尊严究竟往哪儿放。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在异乡被身份卡住、在关系里被“为你好”包装的羞辱拿捏过的人。小渔不是不聪明，是她不肯把人往坏里想；而正是这份不肯，让她既成了交易里的善，也成了控制里的软。书要我们看的，是善与弱之间那条细线。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看身份——当一张纸决定人能否落脚，买卖的荒诞会逼出最真实的尊严与卑微；二是看关系——把“玩笑”变成枷锁的那个人，往往就坐在你身边。读它，是把“笑得毫无想法”的人，重新看见。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你发现亲密关系里有人用“开玩笑”掩盖控制、用羞辱表达不安时，停一秒——那不是爱，是借用你的善良在泄自己的火。</div>
+<div class="tags"><span>严歌苓</span><span>移民文学</span><span>身份与尊严</span><span>亲密关系控制</span><span>女性叙事</span><span>边缘处境</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>小渔：被“笑得毫无想法”定义的善良</h3>
+<p>人夸她“笑得特别好，就因为笑得毫无想法”。她不是没心眼，是不防人、不肯把人往坏里想。这份善，在交易里显得笨，在控制里显得软，却是全书最干净的底色。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>江伟：把玩笑变成枷锁的控制者</h3>
+<p>“你去嫁个老外吧”从一句调侃，变成真交易，又变成他羞辱她的凭据——逼她擦掉口红、当众撕她脸。他的不安，全靠消耗小渔来平；这不是爱，是借亲密关系泄私愤。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>老头：潦倒到“卖他自己”的弱者</h3>
+<p>曾是乐团小提琴手，穷到被中介当假结婚道具，连染发、租西装都要从小渔这儿“赖”走一百元。可他最后把角色演得比真的还真，还对着小渔生出真怜惜——卑微者也要体面。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>假结婚的荒诞：合伙糊弄“不是他们自己的政府”</h3>
+<p>“小渔花钱，老头卖人格，他俩合伙糊弄反正也不是他们自己的政府。”一句话拆穿交易的本质：是弱者对制度的合伙糊弄，也是彼此尊严的互相消费。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“她没挣扎，她生怕一挣扎他心里那点憋屈会发泄不净。”——被最亲的人羞辱，第一反应竟是替对方着想；这句话，送给所有在控制型关系里学会了隐忍、把对方的火当成自己错的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在关系里被控制</h3>
+<p>江伟用“为你好”和玩笑包装的羞辱、猜忌，是控制型关系的典型样貌。书不替受害者找借口，却替被拿捏的善良留了一面镜子：你的软，不是你该道歉的理由。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾为身份或生存被迫低头</h3>
+<p>小渔的困境是真实的移民处境：一张纸决定能否落脚，于是买卖、将就、忍让都有了“理由”。书让人看见，尊严在制度缝隙里如何被挤压，又如何不肯碎。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过“善良被当软弱”</h3>
+<p>“笑得毫无想法”在旁人眼里是傻、是好欺。小渔让我们看清：不防人，不等于该被啃；把善当软的人，往往自己先丢了分寸。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不浪漫化假结婚 / 身份交易</h4>
+<p>假结婚是<b>违法且高风险</b>的真实行为，书中是边缘处境的文学虚构。<b>不可当作可行暗示或正当化依据</b>；现实中的居留与身份问题，须以法律与正规途径为准，文学共鸣不能替代法律判断。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不美化控制型关系</h4>
+<p>江伟的嫉妒、羞辱、精神控制，<b>不是“爱”的浪漫表达</b>。读它当用于识别亲密关系中的控制与精神暴力，<b>不替代现实中对控制型关系的判断与求助</b>；身处其中者，现实求助优先。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“少女嫁老外”的狗血言情</h4>
+<p>只看见年龄差与反转，会漏掉全书的真重力——身份焦虑与控制暴力。把书读成猎奇的言情，恰恰辜负了它对“善与弱”的诘问。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把江伟的占有当深情</h4>
+<p>把“吃醋、羞辱、撕脸”读成“太爱你”，是最危险的混淆。书中的痛，正是控制被美化成爱的后果；分清控制与爱，是这本小说给读者的清醒剂。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把老头当“可爱怪老头”</h4>
+<p>只看见他的滑稽与温情，会忽略底层移民被中介盘剥的悲凉。他的“赖一百元”“演得比真的还真”，是被时代碾过的自卫，不是可供消费的趣味。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思身份焦虑与制度缝隙中的人性；识别亲密关系中的控制与精神暴力；在自身善良被拿捏时，借小渔的处境找回对“善”与“弱”的清醒判断。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作假结婚、身份买卖的正当化依据或可行暗示；当作控制型关系的浪漫化想象；替代对移民法律、居留途径与控制型关系求助的现实认知。小说是镜子，不是操作手册，也不是判决书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>身份不该靠买卖，爱不该靠控制——小渔的困境，是这两样同时压在一个人身上。</li>
+<li>“笑得毫无想法”不是软弱，是她不肯把人往坏里想；可世界常把这份善，当成好欺的记号。</li>
+<li>最潦倒的人把假角色演得最真，反而照出身边“正常”人的算计与凉薄。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">小渔花钱，老头卖人格，他俩合伙糊弄反正也不是他们自己的政府。</div><div class="a">一句话拆穿假结婚的本质：是弱者对制度的合伙糊弄，也是彼此尊严的互相消费。荒诞里，藏着移民处境最真实的卑微与算计。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">人说小渔笑得特别好，就因为笑得毫无想法。</div><div class="a">善被看见成“傻”。不防人的人，常被当作好拿捏——这句是全书对“善良与软弱”之别的轻轻一问。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">不懂的东西是不过心的，仅在唇舌上过过，良知卧得远远，一点没被惊动。</div><div class="a">江伟把“嫁老外”当嘴皮子玩笑，良知缺席，伤人才不自知。这句写尽：很多伤害，始于“我不过随口一说”。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她没挣扎，她生怕一挣扎他心里那点憋屈会发泄不净。</div><div class="a">被最亲的人羞辱，第一反应竟是替对方着想。控制型关系里受害者的隐忍，最让人心惊——这也是全书最刺痛的一句。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">他卖他自己。</div><div class="a">老头潦倒到把自身当货。五个字，写尽底层移民被中介盘剥的悲凉；尊严被标价，是他这一生的注脚。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">这辈子他都不会有这个指望了，所以他才把这角色演得那么真，在戏中过现实的瘾。</div><div class="a">假婚姻里老头演得比真的还真，因为现实从没给过他体面。卑微者借一场戏，过一回被尊重的瘾。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">当小渔睁开眼，看到老头眼里有点怜惜，似乎看谁毁了小渔这么个清清洁洁的少女，他觉得罪过。</div><div class="a">两个被交易的人，反而在彼此眼里照见洁净与罪过。温情在荒诞里长出——这是全书最温柔也最唏嘘的一笔。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">无论如何，这生这世有哪一刻拥有过它，就是夸口、吹牛皮，也不是毫无凭据。</div><div class="a">老头借一张“奔驰”前的合影，给潦倒一生找一点凭据。卑微者也要尊严的影子——这句，是弱者给自己留的最后一点体面。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

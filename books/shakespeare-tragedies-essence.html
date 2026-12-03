@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>莎士比亚悲剧集 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>五部悲剧里的人性深渊</h1>
+<div class="by">《莎士比亚悲剧集》· 莎士比亚 著 · 朱生豪 译 · 北京燕山出版社 2010 年第 4 版</div>
+</header>
+
+<div class="warn"><b>边界一 · 戏剧虚构非现实</b> · 五部悲剧是舞台艺术，人物、情节与台词均为艺术创造，<b>不是历史记录，也不是现实案例</b>；引用史实须回史料，评价现实人事须依规依纪、以客观证据为准。</div>
+
+<div class="warn"><b>边界二 · 悲剧情节的硬界限</b> · 剧中暴力、自杀、情欲、疯狂等属文学表现与人性勘探，<b>不得模仿，更不得当作行为或心理指导</b>；现实中若遇心理危机与健康问题，须求助专业医疗与心理支持，本页不替代任何专业帮助。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">五部悲剧骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">五部悲剧反复勘探同一个问题：人在命运、激情、权力与猜疑面前，如何一步步走向失控与毁灭。读悲剧不是为了绝望，而是在看清人性的深渊之后，仍选择清醒与怜悯。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本集子收了什么</h3>
+<p>朱生豪译五部悲剧代表作：《罗密欧与朱丽叶》（1595）、《哈姆莱特》（1601）、《奥瑟罗》（1604）、《李尔王》（1605）、《麦克白》（1606）。就所提社会问题与心理问题的深度广度、性格描写的精细深刻而言，这些作品代表莎士比亚悲剧的最高成就。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“看清动机—激情—后果链条”的读法：悲剧往往不是坏人作恶，而是<b>好人在特定处境里被自己的性格与误判推着走</b>。它适用于任何需要理解“人为什么会走错”的场合——从一次冲突失控，到一个组织慢慢滑向错误。</p>
+</div>
+<div class="act"><b>当天能用：</b>遇到一次冲突失控，先问一句“是哪一步的误判，把局面推到了不可收拾”。</div>
+<div class="tags"><span>悲剧</span><span>人性勘探</span><span>激情与误判</span><span>权力与奉承</span><span>清醒</span><span>怜悯</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>五部悲剧骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>罗密欧与朱丽叶 · 世仇下的爱</h3>
+<p>两家世仇、一次舞会、一场私婚、一个未能送达的假死消息，把一对恋人推向殉情；死亡最终换来两家和解。悲剧的引信不是“坏人”，而是<b>信息没送到</b>与<b>冲动先于商量</b>。</p>
+<div class="act"><b>读点：</b>越是相爱，越要留一条“消息能送达”的后路。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>哈姆莱特 · 思虑与行动的裂缝</h3>
+<p>王子得知父王被叔父毒杀，却一再延宕：装疯、试探、独白。他太会想，反而迟迟不能做；“生存还是毁灭”的犹疑，正是<b>思想者的困境</b>。最终一场宫廷比剑，毒酒毒剑，众人同归于尽。</p>
+<div class="act"><b>读点：</b>过度的审慎会把“决心的赤热”盖上一层灰色，让大事逆流而退。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>奥瑟罗 · 猜疑的自我实现</h3>
+<p>将军奥瑟罗听信旗官伊阿古的谗言，从信任到猜疑，从猜疑到杀妻；等真相大白，他已亲手毁掉最爱的人。<b>“绿眼的妖魔”嫉妒，不需要证据就能自我繁殖</b>。</p>
+<div class="act"><b>读点：</b>当一个人开始“先定罪、再找证据”，悲剧就已经开场。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>李尔王 · 权力的退场与人的还原</h3>
+<p>老王按女儿们口头表忠分国土，被两个奉承的女儿逐出，流落暴风雨荒野，才第一次看清“人不过是赤裸的两条腿的动物”。<b>剥去身外之物，才见人的本来面目</b>。</p>
+<div class="act"><b>读点：</b>听奉承分家产，是把判断权交给了最会说话的人。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>麦克白 · 野心的加速度</h3>
+<p>女巫的预言点燃野心，夫人在旁推波，麦克白弑君篡位，从此以更多血腥维护血腥，最终众叛亲离。<b>野心一旦启动，就要求更多罪行来掩盖前一个罪行</b>。</p>
+<div class="act"><b>读点：</b>第一次越界之后，每一步都在为“不让前一步暴露”而付出更大代价。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>看动机与后果的完整链条</h3>
+<p>悲剧少有纯粹恶人，多是<b>性格＋处境＋误判</b>的连锁。复盘冲突时，把“谁有动机、谁被误判、哪一步信息断了”列清楚，比简单归罪一个人更有用。</p>
+<div class="act"><b>拿走：</b>复盘时专列一栏——“这一步，本来哪条信息能拦住它”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>警惕激情与猜疑的自我实现</h3>
+<p>奥瑟罗的嫉妒、罗密欧的冲动，都是“<b>先有情绪、再找证据</b>”。当情绪上头时，先停一步、先核事实，往往能截断一场本会失控的悲剧。</p>
+<div class="act"><b>拿走：</b>情绪最强的那一刻，只做一件事——核实，不做决定。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>在权力与奉承中保持清醒</h3>
+<p>李尔爱听奉承而错判真心，麦克白被预言冲昏而失控。<b>位置越高，越要分清“说好话的人”与“说真话的人”</b>。</p>
+<div class="act"><b>拿走：</b>每次听到一致称赞，主动去找一个敢说“不”的人。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>戏剧非史实</h3>
+<p>五部剧多为改编旧题材的艺术创造，人物情节不可当历史；引用历史须回史料与考古证据，不以舞台叙事替代事实。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>悲剧情节不可模仿</h3>
+<p>自杀、暴力、情欲、疯狂属文学表现，现实中心理危机须求助专业；不得以剧中行为作示范，更不得把殉情或复仇浪漫化。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>不做简单的道德审判</h3>
+<p>悲剧的价值在于理解复杂性，而非给人物贴“好人／坏人”标签后了事；把伊阿古、麦克白夫人扁平化为“纯恶”，反而丢了作品的分量。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>译本有时代印记</h3>
+<p>朱生豪译笔优美，个别语汇带民国白话痕迹；理解宜以通行注释本与演出传统为参照，不把单一句读当作唯一正解。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 只记名言不读全剧</h4><p>摘句易失语境——“生存还是毁灭”放进全剧的延宕结构里，才见其分量。</p></div>
+<div class="trap"><h4>陷阱二 · 把悲剧当宿命论</h4><p>剧中“命运”常是性格与选择的累积，不是完全被动；读成“命中注定”，就丢了人的主动性。</p></div>
+<div class="trap"><h4>陷阱三 · 用现代观念硬套</h4><p>忠贞、荣誉、父权是当时语境，直接套今日伦理，容易得出脱离时代的误读。</p></div>
+<div class="trap"><h4>陷阱四 · 把反派扁平化</h4><p>伊阿古、麦克白夫人的动机复杂，简化为“纯恶”，就错过了莎士比亚对人性的勘探。</p></div>
+<div class="trap"><h4>陷阱五 · 忽略喜剧性与民间性</h4><p>莎士比亚常以弄人、丑角调剂，只读“沉重”，会漏掉他多声部的丰富。</p></div>
+<div class="trap"><h4>陷阱六 · 只读译本不看演出</h4><p>戏剧是演的，节奏、停顿与身体在舞台上才完整；只读文本，容易失掉剧场感。</p></div>
+<div class="trap"><h4>陷阱七 · 以剧中情节指导现实</h4><p>把殉情、复仇、猜疑当行为范本，是对悲剧最大的误读——它本是要人看清，不是要人效仿。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是选本，非全集</h4><p>只收五部悲剧，不含喜剧、历史剧与传奇剧；要见莎士比亚全貌，须另读《威尼斯商人》《理查三世》《暴风雨》等。</p></div>
+<div class="limitation"><h4>译本与版本有差异</h4><p>朱生豪译本为经典但非唯一，不同版本的注释、删改与校订不同；关键处宜对读原文或权威注释本。</p></div>
+<div class="limitation"><h4>舞台解读多元</h4><p>同一剧本可有截然不同的导演处理，不存在“唯一正确”的演法；把某一种解读当定论，反而窄化了作品。</p></div>
+<div class="limitation"><h4>不做现实个案诊断</h4><p>剧中人物心理属艺术刻画，不得迁移为对现实个人尤其干部的评价；现实评价以客观证据与组织程序为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>悲剧多是“好人在处境里被自己的性格与误判推着走”——看懂链条，比归罪一个人更有用。</li>
+<li>情绪上头时先停一步、先核事实：嫉妒与冲动最爱“先有结论、再找证据”。</li>
+<li>位置越高越要分清说好话的人与说真话的人——李尔与麦克白的教训都在这里。</li>
+</ol>
+</div>
+<div class="onecore">这本集子真正给的，不是“命运无常”的叹息，而是一副“<b>看清动机—激情—后果的链条，在看懂深渊之后仍选择清醒与怜悯</b>”的眼睛。</div>
+<div class="tags"><span>悲剧</span><span>动机链条</span><span>激情与猜疑</span><span>权力清醒</span><span>不模仿</span><span>清醒与怜悯</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 朱生豪译文原句</h2>
+<div class="lead">以下摘取自本书正文台词（回原文核校），逐句配一句赏析，看五部悲剧如何用一句话说透一种人性。</div>
+
+<div class="jv">
+<div class="lab">其一 · 名的桎梏</div>
+<div class="q">罗密欧啊，罗密欧！为什么你偏偏是罗密欧呢？否认你的父亲，抛弃你的姓名吧；也许你不愿意这样做，那么只要你宣誓做我的爱人，我也不愿再姓凯普莱特了。</div>
+<div class="a"><b>赏析：</b>爱要对抗的不是彼此，而是姓氏背后的世仇——一句话把“身份”与“人”劈成两半。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 爱的悖论</div>
+<div class="q">爱情是叹息吹起的一阵烟；恋人的眼中有它净化了的火星；恋人的眼泪是它激起的波涛。它又是最智慧的疯狂，哽喉的苦味，吃不到嘴的蜜糖。</div>
+<div class="a"><b>赏析：</b>用一串矛盾的意象写爱——最智慧又最疯狂，甜与苦同在，正是少年之爱的真相。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 生死之问</div>
+<div class="q">生存还是毁灭，这是一个值得考虑的问题；默然忍受命运的暴虐的毒箭，或是挺身反抗人世的无涯的苦难，在奋斗中扫除这一切，这两种行为，哪一种更高贵？</div>
+<div class="a"><b>赏析：</b>把“活”拆成“忍”与“抗”两条路——思想的重量，正在于它让人迟迟无法选择。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 思虑的代价</div>
+<div class="q">这样，这种理智使我们全变成了懦夫，决心的赤热的光彩，被审慎的思维盖上了一层灰色，伟大的事业在这一种考虑之下，也会逆流而退，失去了行动的意义。</div>
+<div class="a"><b>赏析：</b>过度思虑反成枷锁——这是哈姆莱特的病，也是所有“想得太多、做得太少”者的镜子。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 嫉妒的形状</div>
+<div class="q">啊，主帅，您要留心嫉妒啊；那是一个绿眼的妖魔，谁做了它的牺牲，就要受它的玩弄。</div>
+<div class="a"><b>赏析：</b>“绿眼的妖魔”从此成为嫉妒的代名词——它不靠证据，只靠想象就能吞人。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 疑心的裂口</div>
+<div class="q">我想我的妻子是贞洁的，可是又疑心她不大贞洁；我想你是诚实的，可是又疑心你不大诚实。我一定要得到一些证据。</div>
+<div class="a"><b>赏析：</b>一句话写尽猜疑的自我撕裂——理智说要证据，情绪早已定了罪。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 人的还原</div>
+<div class="q">难道人不过是这样一个东西吗？……人类在草昧的时代，不过是像你这样的一个寒碜的赤裸的两条脚的动物。脱下来，脱下来，你们这些身外之物！</div>
+<div class="a"><b>赏析：</b>剥去王袍与随从，才见“人”本身——权力的幻觉在暴风雨里被彻底剥光。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 命运的戏弄</div>
+<div class="q">天神掌握着我们的命运，正像顽童捉到飞虫一样，为了戏弄的缘故而把我们杀害。</div>
+<div class="a"><b>赏析：</b>一句冷到骨头的比喻，道出李尔王世界里弱者的无力与天道的无情。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 虚无的独白</div>
+<div class="q">人生不过是一个行走的影子，一个在舞台上指手画脚的拙劣的伶人，登场片刻，就在无声无臭中悄然退下；它是一个愚人所讲的故事，充满着喧哗和骚动，却找不到一点意义。</div>
+<div class="a"><b>赏析：</b>野心走到尽头，只剩虚无——这段话是麦克白对自己一生的判决。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 时间的蹑步</div>
+<div class="q">明天，明天，再一个明天，一天接着一天地蹑步前进，直到最后一秒钟的时间；我们所有的昨天，不过替傻子们照亮了到死亡的土壤中去的路。</div>
+<div class="a"><b>赏析：</b>“明天”被重复成丧钟——时间不再带来希望，只把一切推向终点。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《莎士比亚悲剧集》（莎士比亚 著，朱生豪 译，北京燕山出版社 2010 年第 4 版）· 五部悲剧为艺术创作非史实；剧中暴力、自杀、情欲等情节属文学表现，不得模仿，现实心理与健康问题须求助专业</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

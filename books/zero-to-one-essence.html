@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彼得·蒂尔《从0到1》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>彼得·蒂尔《从0到1》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：Peter Thiel / Blake Masters《Zero to One》</span>
+    <span>中信出版社 2015</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    真正的进步不是从 1 到 n 的<strong>复制</strong>，<br>而是从 0 到 1 的<strong>创造</strong>；<br>而所有做到从 0 到 1 的企业，<br>本质上都是某个小市场里的<strong>垄断者</strong>——<br>用秘密、复利与清晰规划，避开竞争，创造不可替代的价值。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“反主流 + 垄断 + 幂次法则”坐标系
+  </h2>
+  <p class="section-sub">蒂尔反复强调的第一性原理——还没想清楚“反主流问题、垄断逻辑、幂次法则”，所有努力都会按错公式，困在竞争里。</p>
+
+  <div class="card">
+    <h3>三个必须校准的坐标</h3>
+    <p class="lead">从 0 到 1 的本质是垂直创新（创造新事物），而非水平进步（复制已知）。而创新能否变现，取决于你是否跳出了“竞争=健康”的错觉。</p>
+    <ol class="steps">
+      <li><strong>回答反主流问题：</strong> “在什么重要问题上你与其他人有不同看法？” 好答案的模式是“大多数人相信 X，但事实却是 X 的对立面”。这是发现机会的起点，也是检验你是否在独立思考的标尺。</li>
+      <li><strong>垄断 &gt; 竞争：</strong> 所有成功的企业都是不同的（垄断），失败的企业都败给竞争。创造性垄断=新产品既让大众受益、又给创造者带来长期利润。竞争意识是陷阱，它会把利润吞噬殆尽。</li>
+      <li><strong>幂次法则：</strong> 世界不遵循正态分布，而遵循幂次法则——少数公司/人取得绝大多数成果。把资源压在能指数级增长的事物上，而非“撒网式”平均下注。</li>
+      <li><strong>你不是一张彩票：</strong> 明确乐观主义（有计划地创造未来）胜过不明确乐观主义（靠“精益演化”碰运气）。未来靠规划，不靠概率。</li>
+    </ol>
+    <div class="tags"><span class="tag">反主流问题</span><span class="tag">垄断逻辑</span><span class="tag">幂次法则</span><span class="tag">明确乐观</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：找秘密 × 占小市场 × 造垄断特征
+  </h2>
+  <p class="section-sub">"staying upwind"在蒂尔这里 = 站在无人关注、却藏有秘密的角落，用垄断特征把小市场做成自己的地盘。</p>
+
+  <div class="card">
+    <h3>可操作：三条路径同时推进</h3>
+    <ol class="steps">
+      <li><strong>相信并寻找秘密：</strong> 商业版反主流问题——“哪些有价值的公司还没有人创建？” 每个正确答案都是秘密：重要却无人知晓、困难却可为。探索秘密的最佳处所，是无人关注的常规知识盲区。</li>
+      <li><strong>占领极小的利基市场：</strong> 完美的起步市场是“特定的一小群人，且几乎没有竞争者”。先在小市场做到主导，再扩张到相邻市场。任何大市场都已是红海，千万别想着“拿下 1000 亿市场的 1%”。</li>
+      <li><strong>打造四大垄断特征：</strong> ① 专利技术（比替代品好 10 倍）；② 网络效应（从小规模起步才有价值）；③ 规模经济（边际成本趋零）；④ 品牌优势（必须有实力支撑，不能只靠广告）。</li>
+      <li><strong>不要搞“破坏”：</strong> 迷恋破坏式创新，是透过旧企业的眼睛看自己，容易选打不赢的仗。创新本身远比“颠覆旧势力”重要——能避开竞争就避开。</li>
+    </ol>
+    <div class="tags"><span class="tag">秘密</span><span class="tag">利基垄断</span><span class="tag">10倍改进</span><span class="tag">避开竞争</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：打好基础 + 帮派文化 + 股权绑定
+  </h2>
+  <p class="section-sub">最大的摩擦不是对手，而是起步时选错人、分错权、用错激励，以及被竞争叙事分散了注意力。</p>
+
+  <div class="card">
+    <h3>扛住早期不确定性的四项操作</h3>
+    <ol class="steps">
+      <li><strong>蒂尔定律——基础决定命运：</strong> 开头选对人（合伙人如结婚，需有深厚交情）；董事会越小越好，3 人最理想、上市前不超 5 人；要么上车要么下车，用全职+股权绑定，避免兼职与外聘咨询师。</li>
+      <li><strong>打造帮派文化：</strong> 招聘是核心能力，不能外包。雇真正喜欢一起共事的人（“PayPal 黑帮”的由来），提供“不可替代的工作机会”——回答“为什么第 20 个员工要放弃谷歌来你这”。</li>
+      <li><strong>现金不是王道，股权才是：</strong> 创始人年薪应设上限（有 VC 注入的初创 CEO 不超 15 万美元），高薪会把人变成政客而非创始人；股票报酬才让员工为未来创造价值。</li>
+      <li><strong>守住长期规划：</strong> 抵御“精益演化”的诱惑。没有明确计划的修正，只能做到局部最优，无法实现从 0 到 1 的跨越。</li>
+    </ol>
+    <div class="tags"><span class="tag">蒂尔定律</span><span class="tag">帮派文化</span><span class="tag">股权绑定</span><span class="tag">长期主义</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：陷入竞争意识</h4>
+      <p>把竞争当健康状态，在红海里厮杀，利润归零。反例：微软与谷歌互相盯防、针锋相对，结果苹果崛起压制两者；Pets.com 等网络宠物店烧光 3 亿美元后破产。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：一上来就瞄准大市场</h4>
+      <p>想着“占据 1000 亿市场的 1%”不现实——大市场已有竞争者，难达那 1%，且残酷竞争吞噬利润。反例：把市场定义成交集（英式∩餐厅∩帕洛阿尔托）来假装独特，往往是因为根本没有需求。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：把“破坏”当目标</h4>
+      <p>迷恋破坏式创新，透过旧企业的眼睛看自己，选打不赢的仗。反例：Napster 挑战唱片业，登上《时代》封面仅一年半就破产；破坏性企业常主动惹上麻烦。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：不明确乐观 + 精益演化</h4>
+      <p>只做 MVP 反复修正、倾听焦点小组，期待“演化”出成功，本质是把过程当目标。反例：Zynga、Groupon 短期增长掩盖长期脆弱；生物技术靠随机组合分子碰运气，几十年未达预期。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    蒂尔的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 硅谷 / 风险投资视角</h4>
+    <p>全书建立在硅谷初创与 VC 经验之上。幂次法则、垄断叙事对非营利组织、大型成熟企业、发展中国家语境要谨慎套用，不能当作普适律。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 垄断叙事的浪漫化</h4>
+    <p>把垄断视为创新动力，对其负面社会外部性（租金、壁垒、对消费者的锁定）着墨较少。涉及监管、公共利益时，需要补上反垄断视角。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 精英主义与强规划前提</h4>
+    <p>高度依赖创始人的强规划能力与天才小团队。对资源匮乏、体制受限、必须协同大组织的创业者，可操作性有限，不宜照单全收。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 案例的时代性</h4>
+    <p>2014 年成书的案例（PayPal、Facebook、惠普、雅虎、比特币前夜）有时效。如“雅虎必然失败”等论断，需用当下现实重新校准。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">问反主流问题：大多数人相信 X，但事实是 X 的对立面——秘密与垄断机会，都藏在这道缝隙里。</div>
+  <div class="takeaway">先在一个小市场做到垄断，再扩张；避开竞争，因为竞争只会吞噬利润。</div>
+  <div class="takeaway">你有能力规划明确的未来，你不是一张彩票——长期主义胜过精益演化。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自彼得·蒂尔、布莱克·马斯特斯《从0到1：开启商业与未来的秘密》（中信出版社）。核心依据第 1 章（未来的挑战 / 反主流问题）、第 3–5 章（垄断 / 竞争意识 / 后发优势）、第 6–8 章（成功不是中彩票 / 幂次法则 / 秘密）、第 9–10 章（基础决定命运 / 帮派文化）及结语，逐节精读后提炼。如需严格引用，请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

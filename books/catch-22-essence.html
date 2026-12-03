@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《第二十二条军规》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">J O S E P H　H E L L E R</div>
+    <h1>第二十二条军规</h1>
+    <p class="sub">一个人如何被困在一个由掌权者自行定义、自行解释、自行裁判的闭环里</p>
+    <div class="ribbon">识别闭环 · 拆解解释权 · 保全第三条路</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="loop">识别闭环</button>
+    <button data-target="interpret">拆解解释权</button>
+    <button data-target="exit">第三条路</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是一本教人“怎么反抗”的书，是一份关于“圈套如何成立”的结构说明书</p>
+    <div class="one-liner">
+      “第二十二条军规”不是一条具体的军规，而是一个<b>结构</b>——当规则的<b>制定者、解释者、裁判者</b>同为一方时，受规则约束的人永远无法用规则本身证明自己应当被豁免。约塞连的困境（想停飞 → 须自证疯 → 自证即理智 → 必须继续飞）就是这种闭环的范本。真正可迁移的不是“怎么反抗”，而是三件事：<b>识别自指闭环、把解释权拆出来、在必输格局里保住行动主体（退出权）。</b>
+    </div>
+    <div class="quote">
+      “凡是想逃脱作战任务的人，绝对不会是真正的疯子。”——丹尼卡医生对约塞连说完这句，补了一句：“这第二十二条军规，实在是个了不起的圈套。”约塞连深受感动，肃然吹了声口哨：“第二十二条军规用的是螺旋式的诡辩。”
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个闭环，三种变形</h3>
+      <p>全书 42 章（01 得克萨斯人 ～ 42 约塞连），约 108 万字符，是约瑟夫·海勒 1961 年出版的反战讽刺小说。书里没有哪一条叫“第二十二条军规”的条文真被写下来过——它像幽灵一样出现在每个人口中，用来堵死任何试图脱身的人。本页只提炼它作为<b>认知模型</b>的那部分：自指性制度陷阱的构造与识别，不复述情节、不评价人物。</p>
+      <div class="act"><b>可执行：</b>读这类“以概念命名”的作品，先抓住作者借角色之口给出的那句定义——本书的“定义”散落在第 5 章（丹尼卡与约塞连）、第 39 章（罗马老妇）、第 40 章（科恩的“交易”），合起来才是完整的圈套结构。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">自指闭环</span>
+      <span class="tag r">解释权垄断</span>
+      <span class="tag r">退出权</span>
+      <span class="tag">螺旋式诡辩</span>
+      <span class="tag">概念偷换</span>
+      <span class="tag">认知模型</span>
+    </div>
+  </section>
+
+  <section id="loop">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      论点一 · 识别：看穿“自指闭环”
+    </h2>
+    <p class="lead">圈套成立的第一步，是“谁定规则、谁解释规则、谁裁判规则”三者合一</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>三条角色指向同一方时，规则就不再是规则，而是枷锁</h3>
+      <p>约塞连想停飞，得由丹尼卡医生判定他疯；但丹尼卡说：“凡想逃脱作战任务的人，绝对不会是真正的疯子。”于是——<b>定规则的是卡思卡特（要更多飞行），解释规则的是丹尼卡（“你想逃就是疯”），裁判你是否豁免的还是同一批人。</b>三条角色指向同一小圈子，约塞连无路可走。</p>
+      <div class="quote">“奥尔是疯了，可以获准停止飞行。他必须做的事，就是提出要求；然而，一旦他提出要求，他便不再是疯子，必须继续执行飞行任务。”</div>
+      <p>约塞连的反应值得记一辈子：他没骂人，而是说“<b>这第二十二条军规，实在是个了不起的圈套</b>”。先认出它是圈套，才谈得上下一步。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>识别信号：只有定规则的人能判定你符不符合规则</h3>
+      <p>闭环最隐蔽的形态，是“判定标准由被判定者掌握”。罗马城里，老妇问兵：“你们就没有叫他们念一念吗？”“他们没有给你看看第二十二条军规吗？”——答案是没有，因为<b>那条军规根本不存在于任何文本，只存在于权威的口</b>。谁能念出来，谁就掌握规则；谁掌握规则，谁就不必把它写下来。</p>
+      <div class="act"><b>可执行（日常体检）：</b>每月挑一条你“不得不遵守却说不清为何”的规定，拆成三栏——<b>谁定的 / 谁解释的 / 谁裁判我符不符合</b>。若三者指向同一人或同一小圈子，标记为高风险，进入下一论点的拆解动作。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>画一张“权力闭环图”</h3>
+      <p>把抽象的压迫感变成纸上的三个圈。多数时候人们卡住，不是因为某条具体条款，而是因为从未把“定—解释—裁判”三件事分开看。<b>一旦分开，闭环就暴露了。</b></p>
+      <ol class="steps">
+        <li><b>列要求。</b>写下那条让你进退两难的规定（例如“必须执行更多任务才能回国”）。</li>
+        <li><b>标三权。</b>分别标出它的制定方、解释方、豁免裁判方。</li>
+        <li><b>查重合。</b>三者若重合或互为上下级，即为自指闭环，先定性为“圈套”而非“误会”。</li>
+        <li><b>记信号。</b>把“只有对方能判定你符不符合”这句话贴在旁边——它是闭环的通用指纹。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="interpret">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      论点二 · 拆解：把“解释权”从一个人手里拆出来
+    </h2>
+    <p class="lead">模糊条款是圈套的燃料；把解释权变成可复核、可证伪的明文，是第一抓手</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>警惕概念偷换：把“我们”说成“祖国”</h3>
+      <p>科恩中校逼约塞连接受“卑鄙交易”时，关键一招是概念吞并——</p>
+      <div class="quote">“你怎么能把我们和祖国分开呢？”“你要么为我们而战，要么对抗你的祖国，这两条路你只能选一条。”</div>
+      <p>“我们（卡思卡特和科恩）”被悄悄等同于“祖国”。于是拒绝送死，就等于“叛国”。<b>解释权的垄断，往往先从概念的定义权开始。</b>约塞连当场识破：“你和卡思卡特上校跟我的祖国有什么关系？你们完全是另一回事。”但科恩不在乎他信不信——“别人都会相信的。”</p>
+      <div class="act"><b>可执行：</b>遇到“为大局/为组织/为祖国就得怎样”的论证，逐项还原：这里的“大局”具体指谁的利益？“组织”是机构本身，还是某几个人的意志？<b>把被偷换的概念拆回原词，圈套就少了一层遮蔽。</b></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>事实也可以被按需裁剪</h3>
+      <p>约塞连拒绝交易后，丹比少校摊牌：有两份互相矛盾的“官方报告”——一份说他是被纳粹刺客所伤，一份说他在黑市交易中被姑娘刺伤、还卷入破坏活动。</p>
+      <div class="quote">“他们想准备多少份官方报告就可以准备多少份，这样一来，在任何一种特定情况下，他们需要哪份就可以选用哪份。”</div>
+      <p>当事实的记载权、解释权归同一方，同样的事件可以任意翻转。<b>拆解办法只有一种：要求书面、留痕、可复核，拒绝“口说无凭”的定性。</b></p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>把模糊权力变成可证伪的判定标准</h3>
+      <p>圈套靠“说不清”存活。老妇那句“你们就没有叫他们念一念吗”点破了一切：<b>一条真规则经得起被念出来、被对照、被证伪；念不出来的，就不是规则，是权威的即兴。</b></p>
+      <ol class="steps">
+        <li><b>要出处。</b>“按规定办”时，要求书面条文与判定标准，不接受“历来如此”“你懂的”。</li>
+        <li><b>交第三方。</b>把“你是否符合”的判定，争取交中立方或留双签痕迹，避免一人独裁。</li>
+        <li><b>写下来。</b>口头要求一律转为可复核的明文；你写下的，对方就难以事后改写。</li>
+        <li><b>证伪测试。</b>拿一条反例问：“这种情况算不算符合？”答不上来的标准，本身就有问题。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exit">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 保全：在必输的二元里找第三条路
+    </h2>
+    <p class="lead">当“服从/反抗”都被设死，先保住行动主体，再寻系统外的出口</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>消极逃避动不了结构</h3>
+      <p>约塞连早期装病赖在医院、把审查的信件删得只剩冠词、给陌生军官署“华盛顿·欧文”——这些是小聪明，零结构改变。它们能拖延，不能破局。<b>识别圈套不等于摆脱圈套；停留在抱怨与装傻，只是把代价往后推。</b></p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>收编比惩罚更隐蔽：当心“卑鄙交易”</h3>
+      <p>卡思卡特和科恩不枪毙约塞连，而是用“送你回国”换他公开站台与沉默——“你要么接受，要么接受军法审判”。丹比少校的劝法是更软的收编：“抬头看大局”“尽量不去想这类事”“像株植物那样生活”。</p>
+      <div class="quote">约塞连：“这笔交易我不能做。让那个娼妇捅了一刀，这算是我所经历过的最好的事情了。”</div>
+      <p><b>圈套的高阶形态，不是逼你服从，而是把你变成它的合伙人。</b>书中米洛、温特格林最终都进了“MM 辛迪加”——最早清醒的人，也可能被利益收编。识别这一点，比识别压迫更难，也更关键。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>第三条路在系统之外：先保住主体，再谈改善</h3>
+      <p>约塞连最终的判断，是把“为谁而死”这层概念拆穿——</p>
+      <div class="quote">“如果我现在战死了，那就不是为国捐躯，而是替卡思卡特和科恩送死。所以，在此期间，我要交回我的轰炸瞄准器。从现在起，我只考虑我自己。”</div>
+      <p>他撕毁交易、拒绝当工具，并最终选择开小差去瑞典——一个<b>系统之外的出口</b>。这不是“反抗”的姿态，而是保全行动主体后的理性撤离：<b>在必输格局里，先把“能行动的人”保住，出口才可能出现。</b></p>
+      <div class="act"><b>可执行：</b>当正面博弈必输（二元逼迫：服从/对抗皆被设死），列一张“系统外选项清单”，区分<b>“保命/保主体”</b>与<b>“同流合污”</b>。先确认主体尚在，再寻出口，而非困在情绪里空耗。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书最容易被误用的地方，恰恰在它最像“现实指南”的那一刻</p>
+
+    <div class="trap"><b>把小说当现实指南。</b>最大的误用，是读完后以为“所有组织都是第二十二条军规”。这是把文学夸张当管理结论——本书人物多为扁平讽刺符号，现实组织有程序、有监督、有纠错通道，二者不可类比。</div>
+
+    <div class="trap"><b>用“反抗情绪”代替结构分析。</b>只骂不公，不画闭环、不拆解释权、不找出口。情绪是识别的起点，不是破局的终点；约塞连若停在骂，依旧困在医院里。</div>
+
+    <div class="trap"><b>混淆“识别圈套”与“拒不执行”。</b>识别出来是为了更有策略地保全与破局，不是为消极对抗找理由。把“第二十二条军规”当口头禅否定每一项具体制度，恰恰落回书里那种“概念偷换”的窠臼。</div>
+
+    <div class="trap"><b>反例：约塞连早期的装病与删信。</b>消极逃避，零结构改变，只是把代价后推——证明“识别圈套”不等于“摆脱圈套”。</div>
+
+    <div class="trap"><b>反例：丹比少校的“植物哲学”。</b>“像株黄瓜或胡萝卜那样生活”——把放弃判断自我美化为“超脱”。这是合谋型麻痹，不是第三条路。</div>
+
+    <div class="trap"><b>反例：被收编的清醒人。</b>米洛、温特格林从最早看穿荒谬的人，变成“MM 辛迪加”合伙人。提醒：在荒诞系统里，<b>最早清醒的人也最容易被利益收编</b>，收编比惩罚更隐蔽。</div>
+
+    <div class="trap"><b>反例：把“我们=祖国”的偷换当真。</b>约塞连一度差点被“你要么为我们而战，要么对抗祖国”绕进去。概念一旦被吞并，拒绝的成本就被人为抬高。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比情节更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 本页为小说（反战讽刺文学）的概念蒸馏，非史实、非管理学结论、非组织诊断报告。</b>书中所写为虚构的二战美军基地场景，“设定 ≠ 史实”。约瑟夫·海勒以夸张、循环、荒诞的笔法服务于反战主题，人物与情节均为文学构造，<b>不得据以形成对任何真实机构、制度或人群的判断</b>。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁迁移叙事框架。</b>严禁将本书“体制荒诞 / 规则自相矛盾”的叙事框架，迁移到对所在单位、领导班子或干部的现实判断；<b>不得用“内部全是圈套”“上级必不合理”的想象解读真实工作</b>；对组织与干部的评价必须依规依纪、以事实为依据，不得以“第二十二条军规”“圈套”“荒谬”等概念作主观评判或否定具体制度。
+    </div>
+
+    <div class="limitation"><b>作者立场是荒诞悲观的文学夸张，不是组织行为学结论。</b>海勒写的是“体制必然把人逼成荒谬”的寓言。现实中的组织有章程、有层级监督、有申诉与纠错机制，其复杂性与可改进性远非小说可比。<b>把寓言当诊断，本身就是一种误读。</b></div>
+
+    <div class="limitation"><b>人物多为扁平讽刺符号。</b>卡思卡特、科恩、米洛等是某种机制的化身，不是真实管理者的样本；约塞连是反英雄式的观察者，不是“正确做法”的代言人。<b>不宜从单个人物身上直接抽取管理经验。</b></div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件为全书 42 章 / 4766 行 / 1.09MB，本页精读第 1 章（开篇设定）、第 5 章（经典定义）、第 39–40 章（罗马老妇与“交易”）、第 41 章（斯诺登）、第 42 章（结局）；中段大量人物章（米洛的黑市辛迪加、随军牧师、阿费等）未逐章提炼，<b>不得以本页概括全书</b>。</div>
+
+    <div class="limitation"><b>适用边界：用其“形”，不用其“判”。</b>本模型适用于识别具体场景里的<b>自指性制度陷阱、模糊授权、责任下沉、概念偷换、事实按需裁剪</b>等结构问题；<b>不适用于否定整个组织、否定上级决策的合法性，或作为不执行决定的理由。</b>识别出的圈套，应导入合规、可申诉、可复核的渠道去解决，而非个人对抗。</div>
+
+    <div class="limitation"><b>给巡察公务的适配（可用与不可用）。</b><br>
+      <b>可用五条：</b>① <b>识别闭环</b>——复盘问题时查“谁定 / 谁解释 / 谁裁判”三者是否合一；② <b>拆解释权</b>——把模糊要求落到书面判定标准，拒绝“口说无凭”；③ <b>还原概念偷换</b>——专门检查“我们 / 组织 / 大局”是否被偷换为个别人意志；④ <b>留痕防裁剪</b>——关键定性要求书面、可复核、可双签；⑤ <b>保全主体</b>——在受限条件下先保住可行动的人与事，再图改善。<br>
+      <b>硬界限五条：</b>① <b>严禁</b>将本书“体制荒诞”框架类比国内组织、班子或干部；② <b>不得</b>据本书推定“上级必不合理”“内部全是圈套”；③ <b>不得</b>把“第二十二条军规”当口头禅用于否定某项具体制度或决定；④ <b>不得</b>用书中对军队的讽刺理解现实军营或国防；⑤ 对干部的评价必须依规依纪、以事实为依据，<b>不得</b>用“圈套”“荒谬”等概念作主观评判。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这个圈套，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>凡是“只有定规则的人能判定你是否符合规则”的安排，先假设它是圈套。</b>约塞连的教训是：这不是规则，是闭环——认出它是圈套，才谈得上下一步。</li>
+        <li><b>把“解释权”从一个人手里拆出来，是破局的第一抓手。</b>要求白纸黑字、可复核、可证伪；拒绝“我们 / 组织 / 祖国”的概念偷换，逐项还原原词。</li>
+        <li><b>真正的第三条路，往往不在“服从 / 反抗”里，而在系统之外。</b>当二元都被设死，先保住行动主体，再列“系统外选项清单”寻出口——而非困在情绪里空耗。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">自指闭环</span>
+      <span class="tag r">解释权</span>
+      <span class="tag r">退出权</span>
+      <span class="tag">概念还原</span>
+      <span class="tag">留痕防裁剪</span>
+      <span class="tag">保全主体</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：[美]约瑟夫·海勒《第二十二条军规》（Catch-22，1961；源文件掌上书苑版 EPUB 转制，全书 42 章 / 4766 行 / 1.09MB，正文完整，无遗漏）<br>
+    精读覆盖：版本说明（NCX 仅列至第 40 章，正文 41「斯诺登」、42「约塞连」经核对完整）→ 内容简介 → 第 1 章《得克萨斯人》（开篇设定：医院、删信、圈套初现）→ 第 5 章（丹尼卡与约塞连：经典定义“凡想逃脱者必非真疯”、螺旋式诡辩）→ 第 39–40 章（罗马老妇“你们没叫他们念一念吗”、科恩的“交易”与“你要么为我们而战要么对抗祖国”）→ 第 41 章《斯诺登》→ 第 42 章《约塞连》（撕毁交易、“替卡思卡特和科恩送死”、“我只考虑我自己”、开小差去瑞典）<br>
+    说明：<b>本页为小说的概念蒸馏，提炼“自指性制度陷阱”这一认知模型，非史实、非管理学结论、非组织诊断报告；设定 ≠ 史实。</b>书中所写为虚构二战美军基地场景，人物多为讽刺符号，现实组织有程序、监督与纠错通道，二者不可类比；<b>严禁将本书叙事框架迁移到对真实组织、班子或干部的判断，对干部评价必须依规依纪、以事实为依据。</b><br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为全书 42 章，本页仅精读核心篇章；书中设定不得作为现实判断依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

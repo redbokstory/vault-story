@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廊桥遗梦 · 罗伯特·詹姆斯·沃勒 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>廊桥遗梦</h1>
+<div class="by">〔美〕罗伯特·詹姆斯·沃勒 著 · 资中筠 译 · 译林出版社（2020 年英汉对照版 ISBN 978-7-5447-7293-8；该社另有 2010、2012、2016 年版）· 爱情中篇小说 · 四天、一座廊桥，与一生的回望</div>
+</header>
+
+<div class="warn"><b>边界一 · 不浪漫化、不鼓励婚外情</b> · 弗朗西丝卡与罗伯特·金凯的相遇是<b>文学中的激情叙事</b>，<b>不替代、不美化现实婚姻中的责任与忠诚</b>。现实中婚外关系的代价，远非四天浪漫所能抵消，请勿把小说当情感范本。</div>
+
+<div class="warn"><b>边界二 · 不把短暂激情误读为“永恒之爱”</b> · 书中把一次相逢写成“遗梦”，是<b>抒情的需要</b>；<b>不可据此认为短暂激情高于长久相守</b>。激情易逝，责任与陪伴才经得起时间。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一九六五年，麦迪逊县，家庭主妇弗朗西丝卡在丈夫与孩子们离家的四天里，遇见了为拍廊桥而来的摄影师罗伯特·金凯。四天之后，她选择留下、他却离去；此后的余生，她把那段短暂而炽烈的爱珍藏成“遗梦”。沃勒用极简的笔，写尽了中年人最深的命题：当责任与激情正面相撞，人该如何选择，又该如何与选择和解。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在“应该过的日子”与“想过的日子”之间拉扯过的人——未必是出轨，更多是那种“我本可以另一种活法”的怅惘。它把这种怅惘，写得温柔而克制。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是承认“选择的重量”——留下或离开都有代价；二是理解“遗梦”的本质，是对未走之路的永久回望，而非对现实的否定。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你为“如果当初”懊恼时，记得弗朗西丝卡最终把遗憾活成了对家人的更深照料——未走之路，可以停在梦里，不必拆掉脚下的桥。</div>
+<div class="tags"><span>罗伯特·詹姆斯·沃勒</span><span>爱情小说</span><span>中年婚外情</span><span>责任与激情</span><span>麦迪逊县</span><span>选择与遗憾</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>弗朗西丝卡·约翰逊：被家务吞没的女主人</h3>
+<p>四十二岁，农夫之妻，聪明、好相处，却“除了要自由之外，什么要求也没提”。她把自我藏进厨房与田埂，直到金凯的出现把“另一种可能”照进窗内。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>罗伯特·金凯：大路般的远游客</h3>
+<p>“他年已五十二岁，而浑身都是瘦肌肉，行动敏捷有力，只有艰苦劳动而又自爱的人才能保持这样。”——一个永远在路上的摄影师，“我是大路，是远游客，是所有下海的船”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>四天：被无限拉长的瞬刻</h3>
+<p>从问路、拍照到厨房烛光里的起舞，再到卡车离去。四天浓缩了一生级别的亲密，也正因为短，才被封存成“遗梦”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>麦迪逊县的廊桥：选择的地标</h3>
+<p>廊桥既是他们相遇的地点，也是两个世界的界碑——桥这边是责任与家庭，桥那边是自由与远方。她最终留在了桥这边。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“那是一个疯狂地爱上了正在照相的男子的女人的脸。”——弗朗西丝卡望向镜中自己的那一刻，是每个曾在关系中弄丢过“被看见”的人的回声。送给所有在日复一日里，偶尔想起“我原本是谁”的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在责任与自我间两难</h3>
+<p>弗朗西丝卡的困境不是“该不该出轨”，而是“我是否只剩角色、没了本人”。许多人读到的，是自己的那点不甘。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你正在回望一条未走之路</h3>
+<p>“遗梦”之所以动人，是因为它停在未完成处。承认它的美，同时不让它吞噬现有的生活，是成年人最难的功课。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 区分文学抒情与现实抉择</h4>
+<p>小说用全知与日记把激情写得神圣，是艺术许可。现实中任何一段关系都嵌套在他人（配偶、子女）的真实人生里，抉择的代价由具体的人承担。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把“被看见”外包给陌生人</h4>
+<p>弗朗西丝卡的痛点，是长期在婚姻里“不被注视”。但把自我确认的钥匙交给一场偶遇，是危险的代偿。长期关系的问题，须回到关系内部解决。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把四天当爱情范本</h4>
+<p>没有地基的燃烧，美在短暂也止于短暂。把它当成“真爱就该如此”的标准，会让人轻视需要经营的平常之爱。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 认为“留下”才是错过、“离开”才是勇敢</h4>
+<p>弗朗西丝卡留下，是综合了孩子、名誉与责任后的选择，并非怯懦。勇敢与否，不在姿势，在是否诚实地承担后果。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 用“真爱”消解责任的重量</h4>
+<p>书中最动人的，恰恰是她最终没有抛下家庭。“爱”若以他人的崩塌为代价，便不再是爱，而是任性。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>它擅长什么</h4>
+<p>把中年人的渴望、克制与怅惘，凝练成几场戏与几句话；对“瞬间即永恒”的抒情，几乎抵达通俗文学的顶峰。</p>
+</div>
+<div class="limitation">
+<h4>它不负责什么</h4>
+<p>不提供婚姻经营的方法，不替任何一方辩护，也不讨论更广阔的女性处境。它只把一次心动钉在时间里，供人凭吊。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li><b>未走之路可以珍藏，不必践行</b>——“遗梦”的价值在回望，不在复制；把遗憾留在梦里，是对现有生活的基本诚实。</li>
+<li><b>选择的重量，由承担者称量</b>——留下或离开都没有标准答案，关键是你是否准备好接住自己的后果。</li>
+<li><b>自我确认别外包给偶遇</b>——真正的“被看见”，先要自己看见自己，而非等一个路人递来镜子。</li>
+</ol>
+</div>
+<div class="act"><b>留一句话：</b>你今天脚下这座桥，是否值得你既是过客、也是守桥人？</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">壹</div><div class="q">她除了要自由之外，什么要求也没提。</div><div class="a">弗朗西丝卡对丈夫理查德的全部“索取”，只是一点自由。一句写尽她在婚姻里的空洞——她要的很少，却从未被给到。</div></div>
+<div class="jv"><div class="lab">贰</div><div class="q">严酷的现实迫使她认识到自己的选择有限。</div><div class="a">不是不想，是不能。女性在特定年代与处境里的选择半径，被现实悄悄收窄，这是“遗梦”真正的底色。</div></div>
+<div class="jv"><div class="lab">叁</div><div class="q">他年已五十二岁，而浑身都是瘦肌肉，行动敏捷有力，只有艰苦劳动而又自爱的人才能保持这样。</div><div class="a">金凯的“自爱”藏在肌肉里——一个不依附、不自弃的人，才有资格说“我是大路”。这是他最性感也最孤独的注脚。</div></div>
+<div class="jv"><div class="lab">肆</div><div class="q">那是一个疯狂地爱上了正在照相的男子的女人的脸。</div><div class="a">镜中的弗朗西丝卡第一次“被自己看见”。爱上别人，先是重新爱上自己——这句戳中无数在关系里走失的人。</div></div>
+<div class="jv"><div class="lab">伍</div><div class="q">他坐在厨房餐桌旁，两条长腿伸在前面，用两只手拢头发，她知道他在注视着她。</div><div class="a">全书最温柔的镜头：厨房、烛光、被注视。平凡场景里的一刻专注，抵得过千万句情话。</div></div>
+<div class="jv"><div class="lab">陆</div><div class="q">我是大路，是远游客，是所有下海的船。</div><div class="a">金凯的自我定义，也是他对“无法被留住”的预先告别。他给得起四天，给不起一生——这句话替他说明了。</div></div>
+<div class="jv"><div class="lab">柒</div><div class="q">但是他们认为，在千金之诺似已粉碎、爱情只不过是逢场作戏的方今之世，这样一个不寻常的故事还是值得讲出来的。</div><div class="a">叙事者替这个故事辩护：在一个怀疑爱情的时代，仍有人愿为一次真心动笔。这是全书最克制的宣言。</div></div>
+<div class="jv"><div class="lab">捌</div><div class="q">他拍照，装胶卷，换镜头，换相机，接着又拍，一边工作一边轻声跟她谈话，总是告诉她他觉得她多么好看，他多么爱她。</div><div class="a">爱意藏在“一边…一边”的琐碎里。最打动人的，从不是誓言，而是一个人认真记录你的样子。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 单文件零依赖 · 罗伯特·詹姆斯·沃勒《廊桥遗梦》精华页 · 本页仅作阅读索引，不替代原著；引用请以实际所据译本为准（中译本见资中筠 译，译林出版社）　·　弗朗西丝卡与金凯的相遇是文学中的激情叙事，不浪漫化、不鼓励婚外情，也不美化现实婚姻中的责任与忠诚；现实中此类关系的代价远非四天浪漫所能抵消，请勿把小说当情感范本　·　短暂激情不等于“永恒之爱”，激情易逝，责任与陪伴才经得起时间；书中情感抉择不替代现实中的婚姻沟通、家庭协商与专业心理支持　·　人物属虚构，不得对应、影射现实中的个人与家庭</footer>
+</div>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>b.classList.toggle('on',b.dataset.target===id));}});},{rootMargin:'-45% 0px'});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});}));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

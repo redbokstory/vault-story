@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风港 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .steps{counter-reset:s;list-style:none;margin:10px 0;}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin:9px 0;}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 科幻寓言 · 雨果奖/星云奖提名作</div>
+  <h1>风港</h1>
+  <div class="sub" style="margin-top:14px;color:var(--muted);font-size:14px;letter-spacing:.5px;">〔美〕乔治·R·R·马丁、丽莎·图托 合著 · 林南山 译 · 重庆出版社（2010 版 ISBN 9787229030926，287 页；2015 年 10 月“独角兽书系”版 ISBN 9787229099275，368 页；电子书所据版本未锁定，以版权页为准）· 原作 Windhaven · 仓颉蒸馏</div>
+  <div class="ribbon">身份认同 · 选择代价 · 无损抗争</div>
+  <p class="one-liner">在一群靠“飞翼”定义身份的群岛上，失去翅膀的人如何重新定义自己——它不是航海冒险，而是一部关于“我是谁、由谁说了算”的科幻寓言。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书为〔美〕乔治·R·R·马丁与丽莎·图托合著的<b>科幻幻想小说</b>（林南山译，重庆出版社），“飞行者／单翼／黑飞者／星际航行者”等设定<b>纯属虚构</b>，与现实中的航空、地理、族群无关。本页只提炼身份与选择的叙事骨架，<b>设定≠现实</b>，不得当作科学或社会事实。</div>
+<div class="warn"><b>边界前置（二）：</b>书中“血统说明一切”“岛民就是岛民”等是<b>反面角色的偏见台词</b>，故事本身正是在批判这种血统论与身份歧视。本页明确拒绝任何形式的血统与族群刻板叙事；责任只落具体个人与制度，不落群体。情节中的惩戒、绞刑等系虚构冲突，勿对号现实。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这本书在讲什么</h3>
+  <p>故事发生在一片风暴不息的群岛：飞行者凭一副飞翼获得特权与身份。女主角玛丽斯在一次任务中失去飞翼，从“飞行者”沦为“单翼”，在爱人、学院与旧身份之间重新抉择；与此同时，被排斥者以“黑飞者”的无声哀悼，对抗岛长的强权。全书的核心是：当外在标识被剥夺，身份究竟由谁定义。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>方法论骨架：身份 → 选择 → 抗争</div>
+    <ul>
+      <li><b>身份（起）：</b>外在标识（飞翼）被拿走，逼出“我到底是谁”的根本问题。</li>
+      <li><b>选择（承）：</b>每一个选择都有代价——想家、孤独，都是选择的结果。</li>
+      <li><b>抗争（合）：</b>用不携带武器、不威胁任何人的方式，让强权在恐惧中自我瓦解。</li>
+    </ul>
+  </div>
+  <p>本页取走的是一套“失去标签之后”的自我重建法：先松开标识，再认领选择，最后用无损的方式守住尊严。</p>
+  <div class="tags"><span class="tag">身份认同</span><span class="tag">选择代价</span><span class="tag">无损抗争</span><span class="tag">反血统论</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>身份化：把“我是谁”从外在标识里拿回来</div>
+    <ul>
+      <li>飞翼可以是被剥夺的，但“飞行者”的身份认同不必随之消失。</li>
+      <li>承认自己是“半个”并不可怕，关键问题是“是哪半个”——定义权在自己手里。</li>
+      <li>别人用“单翼”给你贴标签时，用自我叙述重新接管定义。</li>
+    </ul>
+    <div class="quote">“我只是半个飞行者，永远只是半个。”<span class="src">——玛丽斯自陈：坦然接受残缺，不被他人的分类彻底定义。</span></div>
+    <div class="quote">“不过我想，最重要的问题在于，是哪半个。”<span class="src">——紧承上句：把定义权从“是不是”转向“是哪一种”。</span></div>
+    <div class="act">可执行：写下别人给你的一顶“标签帽”，再补一句“但我是哪一种，由我定义”。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>选择化：认领代价，而不是只认领收益</div>
+    <ul>
+      <li>赛蕾拉选择争取飞翼，同时清醒地接受“想家、孤独”的代价。</li>
+      <li>玛丽斯选择留下照顾爱人，就放弃回到飞行者学院的机会。</li>
+      <li>把“逃避”也当作一种诚实的选择——先承认需要，再谈下一步。</li>
+    </ul>
+    <div class="quote">“我需要这种逃避，来继续我的生活，我无法忍受时时被提醒起我失去了什么。”<span class="src">——玛丽斯对朋友的坦白：承认需要喘息，是重建的前提。</span></div>
+    <div class="act">可执行：为正在犹豫的选择，写出“我愿意接受的代价”三条，能接受才叫真的选择。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>无损抗争化：不携带武器，也能让强权恐惧</div>
+    <ul>
+      <li>黑飞者不做任何攻击，只是无声哀悼，却动摇了岛长的统治基础。</li>
+      <li>不给对手任何“镇压借口”，用道德上的无可指摘消解其合法性。</li>
+      <li>让恐惧从施暴者心里生长——“你的屋子将成为你的囚笼”。</li>
+    </ul>
+    <div class="quote">“黑飞者没有携带任何武器，没有威胁任何人，甚至没有降落在泰雅斯岛，”<span class="src">——叙述点明抗争的性质：无武器、无威胁、无占领。</span></div>
+    <div class="quote">“他们只是哀悼者，除此之外再无其他。”<span class="src">——正因为“只是哀悼”，强权反而无法应对。</span></div>
+    <div class="act">可执行：面对不公，优先选择“不给对方借口”的表达方式——用事实与公开记录替代对抗性语言。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <h3>与什么共鸣</h3>
+  <p>与成长小说、身份政治、社会组织与权力批判、非暴力抗争叙事同频；与一切“被剥夺标识后如何重建自我”的故事共振。</p>
+  <h3>适合谁读</h3>
+  <p>经历身份转换、职业变动或标签脱落的人；关注个体如何面对权力与偏见的读者；幻想文学与女性成长叙事爱好者。</p>
+  <div class="steps">
+    <div class="li">先读“身份”：把定义权从标签里拿回来。</div>
+    <div class="li">再读“选择”：认领代价，把逃避也纳入诚实。</div>
+    <div class="li">最后读“抗争”：学会用无损方式守住尊严。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <h3>读了再蒸馏的纪律</h3>
+  <p>本书是科幻寓言，群岛、飞翼、飞行者议会均为虚构设定。本页只作阅读索引，金句均为小说原文或人物对白的摘取，<b>不可脱离虚构语境当作现实主张</b>。</p>
+  <h3>逐项点名的虚构内容</h3>
+  <p><b>其一</b>，飞行者靠飞翼飞行的能力是幻想设定，不对应任何现实技术；<b>其二</b>，“星际航行者遗留飞船”的世界观纯属背景虚构；<b>其三</b>，“血统说明一切”是反派偏见台词，故事立场是批判它，绝非赞同；<b>其四</b>，黑飞者的无声哀悼是文学化的抗争寓言，不等于现实行动指南。以上均须与现实区分。</p>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <h3>误读此书的最危险方式</h3>
+  <div class="trap"><b>一、把飞行设定当现实科技。</b>飞翼、飞岛、星际飞船都是幻想元素，不可当科学事实引用。</div>
+  <div class="trap"><b>二、把反派的血统论当作者立场。</b>“血统说明一切”是被批判的偏见，切不可断章取义当作书中主张。</div>
+  <div class="trap"><b>三、把“逃避”读成鼓励躺平。</b>书中的喘息是为了重建，不是放弃责任，二者须分清。</div>
+  <div class="trap"><b>四、把无损抗争读成软弱。</b>黑飞者的“不携带武器”是有力的策略选择，不是无能。</div>
+  <div class="trap"><b>五、只看爱情线不看权力线。</b>埃文与玛丽斯的情感是线索，群岛的制度与偏见才是主题。</div>
+  <div class="trap"><b>六、把伤痛经历读成宿命。</b>失去飞翼是情节起点，不是人物终点；故事重心恰是重建。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>类型局限：</b>科幻寓言以隐喻折射现实，人物与制度高度象征化，不能直接对应具体群体或事件。</div>
+  <div class="limitation"><b>视角局限：</b>故事主要跟随玛丽斯的视角展开，对岛长、议事会等对立面的内心着墨有限。</div>
+  <div class="limitation"><b>版本局限：</b>本页依据的是二〇一〇年中文译本，译名与用词以该版本为准，与其他译本可能不同。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <h3>如果只带三句话走</h3>
+  <div class="takeaway"><ol>
+    <li>哪怕你没有了飞翼，你仍然是个飞行者——标识可被拿走，身份由自己续写。</li>
+    <li>最重要的问题在于，是哪半个——别困在“是不是”，去回答“是哪一种”。</li>
+    <li>他们只是哀悼者，除此之外再无其他——最有力的抗争，有时是不给对手借口。</li>
+  </ol></div>
+  <h3>本页用法</h3>
+  <p>把本页当“身份重建三问卡”：我被拿走的标识是什么？我愿意为这个选择承担的代价是什么？我能否用无损方式守住尊严？</p>
+  <div class="tags"><span class="tag">身份</span><span class="tag">选择</span><span class="tag">代价</span><span class="tag">无损</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <div class="quote">“法律神圣不可侵犯。”<span class="src">——反派科姆的台词：当规则被盲目遵从，故事开始追问“谁的法律、为谁”。</span></div>
+  <div class="quote">“飞行者们拥有无限的诚信，”<span class="src">——瓦尔的自述：一个群体的信用，是它在乱世里的通行证。</span></div>
+  <div class="quote">“你玷污了天空。”<span class="src">——玛丽斯痛斥羞辱者：把道德指控落在对方最在意的价值上。</span></div>
+  <div class="quote">“我只是半个飞行者，永远只是半个。”<span class="src">——自我认知的诚实：先承认局限，才谈得上重建。</span></div>
+  <div class="quote">“不过我想，最重要的问题在于，是哪半个。”<span class="src">——全书的身份密钥：定义权从“完整与否”转向“何种取向”。</span></div>
+  <div class="quote">“哪怕你没有了飞翼，你仍然是个飞行者——你一直都是，将来也是。”<span class="src">——朋友对玛丽斯的确认：身份的根在认同，不在标识。</span></div>
+  <div class="quote">“我需要这种逃避，来继续我的生活，我无法忍受时时被提醒起我失去了什么。”<span class="src">——对伤痛的坦白：承认需要喘息，是重建的诚实起点。</span></div>
+  <div class="quote">“他们只是哀悼者，除此之外再无其他。”<span class="src">——无损抗争的精髓：正因毫无威胁，反而令强权无法应对。</span></div>
+</section>
+
+<footer class="source-note">仓颉蒸馏 · 单文件零依赖 · 素材来源电子书本地提取，未上云 · 金句均回正文逐字核校　·　本书是架空世界的科幻小说，“飞行者／岛民”等设定纯属虚构，与现实航空、地理、族群无关；“血统说明一切”等系反派偏见台词，故事立场是批判血统论与身份歧视，本页拒绝任何形式的血统论与族群刻板叙事；“无损抗争”等表述仅为虚构世界内的叙事策略，不得迁移类比任何现实机构、治理与个体行为。</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const btns=Array.from(nav.querySelectorAll('button'));
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+btns.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) btns.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+secs.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>追风筝的人 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>追风筝的人</h1>
+<div class="by">[美] 卡勒德·胡赛尼 著 · 长篇小说（虚构 · 背叛、救赎与阿富汗）</div>
+</header>
+
+<div class="warn"><b>边界一 · 小说≠自传/史实</b> · 本书是胡赛尼创作的<b>长篇小说</b>，人物、情节均为虚构；书中对阿富汗历史、族群（普什图/哈扎拉）、战乱的描写是<b>文学再现</b>，非历史或民族志定论，勿当事实记录。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 书中对阶级、族群、战争创伤的文学刻画，<b>不得迁移为对现实民族、地区、群体的评价</b>；评价须依规依纪、以客观证据为准，不得凭小说叙事替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个关于背叛与救赎的故事：为赢得父亲的爱，懦弱地背叛了待自己如兄弟的哈桑；成年后，用一次奋不顾身的回去，赎回当年那只被自己放走的风筝。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：关系即镜子 → 背叛的牢笼 → 救赎须重返</h3>
+<p><b>喝同一乳汁长大的主仆如兄弟</b>，阿米尔的怯懦映出他对父爱的渴求。<b>背叛的代价是内疚的牢笼</b>——赶走哈桑后，余生被愧疚追着跑。<b>救赎需亲身重返</b>：成年回到故国，救下哈桑之子索拉博，才把那只风筝重新放飞。三者合起来，是一条“看见—承认—行动”的赎罪路径。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一种照见自己“那只风筝”的参照——我们都有为讨好权威而辜负的挚友或同伴；小说给的不是答案，是一面关于勇气与愧疚的镜子。</p>
+</div>
+<div class="act"><b>当天能用：</b>想起一个你曾为“合群/讨好/自保”而辜负的名字，先承认，再想——还能为它做点什么。</div>
+<div class="tags"><span>背叛与救赎</span><span>父子之爱</span><span>阶级与族群</span><span>勇气</span><span>阿富汗</span><span>胡赛尼</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>关系即镜像 · 喝同一乳汁的兄弟</h3>
+<p>① 阿米尔与哈桑“喝过同样的乳汁”，在同一院子、同一草坪迈出第一步；阿米尔先会说的词是“爸爸”，哈桑先会说的是“阿米尔”——名字互为对方的起点。② 这种近乎兄弟的羁绊，使后来的背叛更显沉重。③ 父亲对两人态度微妙不同，埋下阿米尔“要用成绩换爱”的执念。</p>
+<div class="quote">哈桑跟我喝过同样的乳汁。我们在同一个院子里的同一片草坪上迈出第一步……我说的是“爸爸”。他说的是“阿米尔”。</div>
+<div class="act"><b>做法：</b>看清你生命里“喝同一乳汁”的人——那些你本该守护却因怯懦辜负的关系，是救赎的起点。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>背叛的代价是内疚的牢笼</h3>
+<p>① 风筝比赛后的那桩惨事，阿米尔因懦弱没有挺身而出，反过头来逼走哈桑以逃避良心。② “我逃跑，因为我是懦夫”——他坦承自己宁可相信是出于软弱。③ 此后二十多年，噩梦与“那双羊的眼睛”反复出现，愧疚成为无形的牢笼。</p>
+<div class="act"><b>做法：</b>背叛不会因“假装没发生”而消失；回避只会把内疚养成习惯，越早面对，牢笼越松。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>救赎须亲身重返</h3>
+<p>① 成年后的阿米尔始终无法原谅自己，直到为不幸的好友尽最后一点心力，才踏上暌违二十多年的故乡。② 救赎不是忏悔，是“回去”——把当年逃跑的巷子重新走一遍，救出哈桑的儿子。③ 结尾“我追”的风筝，象征赎罪从被动承受转为主动承担。</p>
+<div class="act"><b>做法：</b>真正的弥补是行动不是内疚；找到那件“只有你能做”的事，亲自去做。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>父权的尺 · 罪行只有一种</h3>
+<p>① 父亲信奉非黑即白，“什么是黑、什么是白，全然由他说了算”。② 他用一句话定义全部罪行：“罪行只有一种，那就是盗窃，其他罪行都是盗窃的变种”——杀害偷走生命，谎言偷走真相，诈骗偷走公平。③ 这套绝对化的尺，既塑造了阿米尔的自我审判，也压出了他的怯懦。</p>
+<div class="quote">罪行只有一种，那就是盗窃，其他罪行都是盗窃的变种。当你杀害一个人，你偷走一条性命……当你说谎，你偷走别人知道真相的权利。</div>
+<div class="act"><b>做法：</b>辨认你心里那把“父辈的尺”——它未必是你的罪；把上一代的评判与自己的价值分开。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>阶级与族群是底色</h3>
+<p>① 哈桑是哈扎拉人（什叶派），阿米尔是普什图人（逊尼派），前者长期被后者压迫。② 书中借少年读到的史书点出：普什图人曾“以罄竹难书的暴行镇压”哈扎拉人。③ 友谊横亘于阶层与族群之上，却终被时代与暴力碾碎——这是悲剧的深层结构。</p>
+<div class="act"><b>做法：</b>读关系时看见它脚下的结构；个人善意再真，也别假装看不见系统的重量。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>识别你生命里的“哈桑”</h3>
+<p>那个待你如兄弟、却因你的怯懦或自保被辜负的名字。看见他，是救赎的前提。</p>
+<div class="act"><b>拿走：</b>别让“合群、讨好、自保”替你做抛下同伴的决定；事后复盘时先问“我当时为什么不动”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>救赎靠回去与行动，不靠内疚空转</h3>
+<p>愧疚是信号不是解法；解法是你重新走进那场景、为当事人做一件具体的事。</p>
+<div class="act"><b>拿走：</b>把“我很抱歉”升级为“我来做什么”；行动一旦发生，牢笼才开始松动。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>父辈的尺不是你的罪</h3>
+<p>把上一代的“黑与白”“唯一标准”与自己的价值分开；你可以尊敬，不必内化为自我审判。</p>
+<div class="act"><b>拿走：</b>面对权威式评判，先确认“这是他的尺，还是我的错”，避免把别人的尺当自己的罪。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>虚构小说，人物情节非史实</h3>
+<p>阿米尔、哈桑、索拉博均为虚构人物；其经历是文学构造，勿当真实事件或自传素材。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>对阿富汗族群/战乱的描写是文学再现</h3>
+<p>书中对普什图/哈扎拉、战乱的刻画服务于叙事，非学术或民族志结论，引用须回原书语境。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>个人救赎叙事不可等同现实政治</h3>
+<p>“救赎”是道德与情感主题，不提供任何现实民族、地区政策的凭证或建议。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>书中文学刻画不得迁移为对现实民族、地区、群体的评价；评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把小说当阿富汗史教材</h4><p>它是文学作品，对历史与族群的描写服务于人物，当教材用即失真；任何引用须回原书语境。</p></div>
+<div class="trap"><h4>陷阱二 · 把哈桑的“忠诚”浪漫化成无条件的仆从美德</h4><p>哈桑的忠诚是人物弧光，不是对阶层秩序的颂扬；浪漫化会掩盖其下的压迫结构。</p></div>
+<div class="trap"><h4>陷阱三 · 把阿米尔的懦弱合理化</h4><p>“环境所迫”“孩子嘛”不能洗白背叛；小说正借他的余生代价警示这一点，别替他开脱。</p></div>
+<div class="trap"><h4>陷阱四 · 把救赎简化为“回去一次就解脱”</h4><p>救赎是长期承担而非一次性仪式；结尾“我追”是姿态不是终点，创伤不会因一念而消失。</p></div>
+<div class="trap"><h4>陷阱五 · 把父权式“黑白分明”当真理尺度</h4><p>父亲“世界只有黑和白”是人物局限，不是作者给出的判准；照单全收会复制其专制逻辑。</p></div>
+<div class="trap"><h4>陷阱六 · 把族群压迫叙事迁移到现实民族评价</h4><p>小说对普什图/哈扎拉的历史指认是文学语境下的，切勿迁移为对现实民族、地区的评价。</p></div>
+<div class="trap"><h4>陷阱七 · 只盯情节，忽略对“谎言与隐瞒”的批判</h4><p>书中一条暗线是父亲隐藏的真相如何塑造两代人的自我欺骗；只追剧情会错过这层反讽。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是小说，给情感与道德镜鉴，不是操作手册</h4><p>可取的是“看见辜负、承认、行动”的救赎参照，不是任何现实行动方案；读它是为了照见自己。</p></div>
+<div class="limitation"><h4>主题的普适与局限</h4><p>关于“背叛—愧疚—救赎”的洞察可迁移到自我觉察与关系修复，但落到组织、公务须换制度与证据语言。</p></div>
+<div class="limitation"><h4>不提供行动方案</h4><p>书以“我追”的姿态收尾，不给配方；它给的是一面镜子与一只待追的风筝。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对民族、地区、群体的评价必须抛开文学滤镜，以书证／物证／第三方记录为准，不得凭小说叙事替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>我们都有为讨好权威而背叛的“哈桑”，<b>先看见他，救赎才有个起点</b>。</li>
+<li>救赎靠回去与行动，<b>不靠内疚空转</b>；把“我很抱歉”升级为“我来做什么”。</li>
+<li>父辈的尺不是你的罪；<b>勇敢是重新选择做那个好人</b>，哪怕迟了二十年。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是阿富汗的苦难，而是一面镜子——<b>你当年放走的那只风筝，要不要、能不能，再追一次。</b></div>
+<div class="tags"><span>背叛与救赎</span><span>喝同一乳汁的兄弟</span><span>内疚的牢笼</span><span>救赎须重返</span><span>父辈的尺</span><span>阶级与族群</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《追风筝的人》（[美]卡勒德·胡赛尼，长篇小说，虚构·背叛与救赎）· 书中人物、情节均为虚构，对阿富汗历史与族群的描写属文学再现，引用须回原书语境，勿当事实记录或现实评价</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

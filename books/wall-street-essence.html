@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《华尔街》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">华 尔 街　·　资 本 市 场 史 / 纪 录 片（七 集 叙 事）</div>
+    <h1>华尔街</h1>
+    <p class="sub">央视纪录片《华尔街》图书版（1776–2008 美方资本市场三百年）——本页只提炼“复杂系统如何运转、为何失控、怎样制衡”的可迁移认知骨架，并标注美方特定语境的边界</p>
+    <div class="ribbon">复杂系统镜鉴 · 反欺诈与制衡 · 美方语境非中国依据</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="system">系统枢纽化</button>
+    <button data-target="value">估值真实化</button>
+    <button data-target="guard">守界制衡化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这本书能用的，是“复杂系统运转与失控”的通用认知；不能用的，是把特定制度下的人性故事当普世结论、当中国依据</p>
+    <div class="one-liner">
+      华尔街三百年的核心故事，是一面<b>“人性放大器”</b>——<b>资本、创新、监管</b>三股力量反复博弈；贪婪与恐惧、信任与背叛永在其中，而<b>每一次危机都源于“挣脱束缚”</b>（放松监管、利益冲突、评级失灵、杠杆失控）。本页提炼的是<b>“复杂系统如何运转、为何失控、怎样制衡”</b>的可迁移认知：看清枢纽与脆弱点、不被光环与评级迷惑、把制度建在“环境会诱发坏行为”的假设上。<b>这不是投资建议，更不是中国制度或干部定性的依据——它是一面观察系统的镜子，镜中是美国特定历史。</b>
+    </div>
+    <div class="quote">
+      “华尔街是一个数千家金融机构组成的庞大产业……但驱动这一切的却是非常小的群体。”——第一集。任何复杂系统都一样：少数枢纽节点主导全局，集中带来效率，也埋下脆弱。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书的骨架：七集 = 一部“系统如何被人性推动又如何失控”的编年史</h3>
+      <p>全书（源文件 1272 行 / 214KB，七集完整、译文完整、正常换行、无图示残损）依序讲：曼哈顿的一天（资本之网与脆弱）→ 梧桐树下（市场从阿姆斯特丹漂到纽约、1792 梧桐树协议）→ 镀金时代（野蛮生长与监管萌芽）→ 投资之道（价值投资、指数、基金、LTCM 失败）→ 拯救危机（历次崩盘与政府救助）→ 人性之弱（麦道夫、惠特尼、安然）→ 明暗创新（金融创新双刃、次贷危机）。其<b>可迁移内核</b>是“复杂系统的枢纽—脆弱点—制衡”框架，与组织治理、风险管控、巡察监督高度相通；但其<b>外壳</b>是美方特定制度与时代，必须剥离使用。</p>
+      <div class="act"><b>可执行：</b>把本书当“系统失灵案例库”读——重点取“枢纽在哪、边界何时被突破、制衡如何补上”三条线；凡涉及对中国制度、对干部的评价，一律先看下方两条红框。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">系统枢纽化</span>
+      <span class="tag r">估值真实化</span>
+      <span class="tag r">守界制衡化</span>
+      <span class="tag">人性放大器</span>
+      <span class="tag">美方语境</span>
+    </div>
+  </section>
+
+  <section id="system">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+      论点一 · 系统枢纽化：先看“枢纽在哪里、杠杆在哪里、脆弱点在哪”
+    </h2>
+    <p class="lead">任何复杂系统都由少数节点驱动；识别枢纽与三处薄弱面，比记住结论更重要</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>少数枢纽节点驱动全局</h3>
+      <p>第一集点明：纽交所席位（报价曾翻 10 万倍）、地下 25 米纽约联储金库（占全球黄金 30%）、美联储（控制美元投放与利率）、“华尔街巨人”（高盛、美林、大摩等十余家顶投）、机构投资者（占成交 80%）。<b>理解任何复杂系统，先找“枢纽”</b>——谁掌握资金、规则、信息、人事的决定权，谁就是系统真正的震中。</p>
+      <div class="act"><b>可执行：</b>接手一项工作，先画“权力—信息—资金”三张图，标出枢纽节点；把精力放在枢纽上，而非平均用力在枝叶。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>集中即高效，也意味着脆弱</h3>
+      <p>开篇那道算式“24 美元 × 370 年 = 300 亿美元”说明财富能被网络快速聚集；但“几乎每 10 年一次危机”“华尔街总是首块多米诺骨牌”说明<b>枢纽越集中、传导越快</b>。脆弱点通常三处：依赖单一链条（次贷全链依赖华尔街短期融资）、信息断层（评级盖章替你背书）、情绪共振（牛市贪婪 / 熊市恐惧互相传染）。</p>
+      <div class="act"><b>可执行：</b>问自己“如果这条链断了呢”“如果最信任的人/机构出问题呢”——把单点依赖、信息黑箱、群体情绪列为必查的三类薄弱面。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>信息与技术的双刃</h3>
+      <p>华尔街上“风向标总是从市场波动走进投资者心里，也渗透到华盛顿的声音”——技术（电报、电话、电子交易）让效率翻倍，但“数据传输背后的终端仍是人”。系统的效率靠信息，<b>系统的盲区也藏在信息断层里</b>：评级公司盖章、内部人掌握不对称信息、普通投资者看不到底层资产。</p>
+      <div class="act"><b>可执行：</b>凡结论依赖“别人替我看过的”，都追问“他看到了什么、他的利益是什么、他会不会犯错”；不让信息中介替代你自己的核验。</div>
+    </div>
+  </section>
+
+  <section id="value">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      论点二 · 估值真实化：不盲信光环、评级与稳定回报，只认可独立核验的证据
+    </h2>
+    <p class="lead">价值投资、猴子选股、LTCM——三则故事共同指向：别信表面、别信权威、别信模型，要看底层与证据</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>买“企业的一部分”，价格远低于内在价值才买</h3>
+      <p>格雷厄姆（“华尔街教父”）的方法论：购买股票就是购买企业的一部分，<b>当股价远低于内在价值时坚决买进</b>。经典案例“北方石油管道”——市值仅 280 万美元，年报里却藏着价值 360 万美元的铁路债券，捡到被市场严重低估的资产。他更给投资下定义：“基于全面分析、确保本金安全和满意回报的操作是投资，其余是投机。”</p>
+      <div class="act"><b>可执行：</b>对人或事做判断时，区分“表面标价”与“真实价值”；多问“隐藏了什么、没说出来的是什么”，而非只看对方亮出的数字。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>市场不可完全预测，模型有边界</h3>
+      <p>《华尔街日报》“猴子选股”实验（100 次）：专家赢 61 次、猴子赢 39 次，但猴子组合收益率 4.5% 还低于市场平均 6.8%——说明<b>专家略优但不神，市场远非可完全预测</b>。LTCM（诺贝尔经济学奖得主的数学模型）更惨：建立在历史数据上的模型遇“俄罗斯违约”小概率事件，100:1 杠杆下 150 天亏掉 90%。<b>历史 ≠ 未来，小概率会击穿模型。</b></p>
+      <div class="act"><b>可执行：</b>别把“过去一直稳”当“永远稳”；给任何方案加一道“黑天鹅压力测试”，问“最坏的小概率一旦发生，扛不扛得住”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>光环、评级、稳定回报——三类最易骗人的信号</h3>
+      <p>麦道夫的基金“如犹太人的国债”，月 1% 精准如钟摆、需引荐 + 百万门槛制造特权感，实为庞氏；评级公司自承“模型有先天缺陷”却给次贷盖章；惠特尼“好名声”掩护监守自盗。<b>可迁移：看基本面与证据，不看来头、不盲信“权威 / 评级 / 头衔”、不被“稳定高回报”催眠。</b></p>
+      <div class="act"><b>可执行：</b>遇到“权威背书 + 稳定回报 + 神秘门槛”三件套，先假设是陷阱；要求看到底层资产与可独立核验的凭证，拿不到就止步。</div>
+    </div>
+  </section>
+
+  <section id="guard">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      论点三 · 守界制衡化：制度要建在“环境会诱发坏行为”上，而非“靠好人”
+    </h2>
+    <p class="lead">每一次危机都倒逼补一个漏洞，但补丁总在事后——制衡是系统的“制动装置”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>监管与制衡是制动装置，缺口总在“挣脱束缚”时出现</h3>
+      <p>1907 无央行、危机靠 J.P. 摩根一人救市 → 1913 美联储诞生；1929 崩盘 → 1940《投资公司法 / 顾问法》；安然造假 → 2002《萨班斯法案》（SOX）。<b>规律：危机倒逼制度补漏洞，但补丁永远在事后。</b>两个教训：① 没有中央协调机制的系统，会在恐慌中瞬间失速；② 放松监管 + 利益冲突 + 评级失灵 + 杠杆失控，是每一次崩盘的同一组前奏。</p>
+      <div class="act"><b>可执行：</b>别等出事才设防；把“谁在监督、监督者受谁供养、失控了怎么办”作为任何机制的必答题，提前布制动装置。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>利益冲突必须隔离，核查者不能与被核查者同源</h3>
+      <p>安然之祸的链条：审计机构安达信“周付 100 万审计费 + 同时做咨询 + 86 人跳槽安然”，界限全糊；斯基林要求 CFO“做假账”；“聪明的会计可以改变企业的现实”成公司信念（把狗染成鸭子就是鸭子）。<b>可迁移：审查不能受被审查方供养，关键岗位不能“自己人”一肩挑，核查者与被核查者必须同源隔离。</b></p>
+      <div class="act"><b>可执行：</b>凡“既当裁判又当运动员”“自己审自己”的安排，视为高危；把独立第三方核验写进流程，而不是信任口头承诺。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>信息披露 + 分权，是复杂系统不失控的止血阀</h3>
+      <p>SOX 的本质是“假设市场中所有人都可能变坏、设高标监视”——争议在于“误伤好人”，但片中教授点破：“<b>人无好坏，只是在某种环境中会采取或好或坏的行为。</b>”把制度建在“环境会诱发坏行为“的假设上，用分权、披露、独立审计去约束环境，比指望”靠好人”可靠得多。</p>
+      <div class="act"><b>可执行：</b>设计机制时先问“把好人放进这个环境，会不会也被诱发犯错”；用分权与透明降低诱发概率，而非靠个人操守担保。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书最珍贵的部分，是它用真实崩盘把“系统如何失灵”演给你看</p>
+
+    <div class="trap"><b>盲信权威 + 稳定回报幻觉 = 庞氏。</b>麦道夫：纳斯达克前主席、“犹太人的国债”、月 1% 精准如钟摆、需引荐 + 百万门槛制造特权感——本质与 100 年前波士顿庞兹同一出戏（45 天给 50% 回报，8 个月穿帮）。“非请莫入的神秘 + 稳定高回报 + 权威光环”三件套，是骗局的通用配方。</div>
+
+    <div class="trap"><b>监守自盗 + 好名声滥用 = 惠特尼。</b>1929 救市英雄，1938 却盗用客户、哈佛、妻子信托、退休基金，“我是交易所，交易所承担不起我破产”——双重身份（华尔街重量级 + 骗子）利用的是人们对“人物”的盲目崇拜。骗术都不高明，高明的是光环。</div>
+
+    <div class="trap"><b>把“狗变鸭子”的会计操纵 = 安然。</b>公允价值（Mark to Market）极端化、把长期合同未来收益确认当期、表外负债、交易室造假（秘书扮交易员忙忙碌碌）、安达信审计合谋、“聪明的会计改变现实”——当“规则由被监管者参与制定、审计由被审者供养”，数字就成了剧本。</div>
+
+    <div class="trap"><b>模型崇拜 + 高杠杆 = LTCM。</b>诺贝尔经济学奖得主的数学模型建立在历史数据，100:1 杠杆放大收益也放大亏损；俄罗斯违约这个“被忽略不计的小概率”150 天亏掉 90%。教训：历史 ≠ 未来，模型会漏掉它没见过的世界。</div>
+
+    <div class="trap"><b>证券化把风险分散成“无人负责” = 次贷。</b>贷款经纪人造假 → 投资银行打包 → 评级盖章 → 全球投资者接盘；美林“无论你有什么我们都要了”；零首付诱惑 Bob；对冲基金 30:1 杠杆；最终“四分之三次级贷款不稳定且有欺诈”。当责任被切得太碎，就没有人为任何一块负责。</div>
+
+    <div class="trap"><b>反例：把“市场有效 / 专家必胜”当真理。</b>猴子选股说明专家不总优于随机；巴菲特“在别人贪婪时恐惧、在别人恐惧时贪婪”反的是群体盲动。靠近群体情绪（牛市狂热、熊市怨恨）做决策，是普通人最常掉进去的坑。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本书的边界，比它的技巧更重要——请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 美方特定制度语境，非中国金融体系 / 监管 / 干部定性或类比依据。</b>本书是 1776–2008 美国资本市场史纪录片，其制度、法律、监管逻辑、危机成因均属<b>美国特定历史语境与时代</b>；中国实行的是中国特色社会主义市场经济与迥异的金融监管框架。<b>严禁</b>把书中“华尔街贪婪 / 资本阴谋 / 市场原教旨”叙事，用作对中国金融体系、国有企业、监管部门或干部的定性、类比与影射；本书<b>不构成投资建议、不构成政策依据</b>，书中具体数据多处为“待查”占位，非精确统计。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁把“市场贪婪 / 资本逐利 / 人性堕落”框架迁移到对真实组织、班子、干部的判断。</b>可借鉴其“独立核查、分权制衡、不信头衔信证据、识别利益冲突”等方法论，但<b>严禁</b>据本书给组织、班子或干部贴“人性本贪 / 逐利无底线”等预设标签、<b>严禁</b>用“人性放大器”叙事替代调查取证与组织程序；对干部评价、问题定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>。
+    </div>
+
+    <div class="limitation"><b>纪录片的叙事视角。</b>央视纪录片采取“观察 + 批判”视角，重点落在“人性 + 危机 + 监管”；部分数据原文为“待查”占位（如具体百分比、公司名"XX"），个别采访为“大致内容”转述，非逐字精确记录，引用须审慎。</div>
+
+    <div class="limitation"><b>时代与样本局限。</b>聚焦美国市场（纽交所、纳斯达克、美联储、投行），不覆盖其他经济体；以 2008 次贷为收尾案例，未及后续监管演变；本书是普及性纪录片文本，非学术金融史，论断不可当定论。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 1272 行 / 214KB（七集完整、译文完整、正常换行、无图示残损、无遗漏）。本页精读：第一集（设定 / 资本之网与脆弱）→ 第四集（投资之道：价值投资、道氏理论、猴子选股、LTCM、共同基金）→ 第六集（人性之弱：麦道夫、惠特尼、安然、SOX）→ 第七集（明暗创新：金融创新双刃、次贷证券化、评级失灵）；第二、三、五集（梧桐树下 / 镀金时代 / 拯救危机）仅取“资本史脉络、监管演进、危机规律”论断，<b>未逐集穷尽</b>，不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“系统认知”，不用其“特定制度结论”。</b>本模型适用于提升对<b>复杂系统的枢纽识别、风险脆弱点排查、独立核验、分权制衡</b>的认知；<b>不适用于</b>任何对中国制度、市场、组织、干部做“华尔街式”定性，也不提供任何可替代专业金融判断的“投资指南”。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本，能改的只有这三件——“美国故事”那部分，请留在镜子里</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>任何复杂系统都先看“枢纽与脆弱点”。</b>少数节点驱动全局，集中即高效也脆弱；识别依赖单一链条、信息断层、情绪共振三处薄弱面，比记住任何结论都重要。</li>
+        <li><b>不盲信光环、评级与稳定回报——只认可独立核验的证据。</b>麦道夫的“犹太人的国债”、安然的“狗变鸭子”、LTCM 的诺奖模型，都栽在“信表面、信权威、信模型”；估值真实化，就是凡结论要求看到底层资产与可独立核验的凭证。</li>
+        <li><b>制度要建在“环境会诱发坏行为”的假设上，而非“靠好人”。</b>分权、独立核查、信息披露、隔离利益冲突，是复杂系统不失控的制动装置；但这是美方历史镜鉴，<b>绝不作中国制度与干部定性的依据</b>——评价须依规依纪、以事实与客观证据为准。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">系统枢纽化</span>
+      <span class="tag r">估值真实化</span>
+      <span class="tag r">守界制衡化</span>
+      <span class="tag">人性放大器</span>
+      <span class="tag">美方语境非中国依据</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：央视纪录片《华尔街》创作团队（图书版；多年成塔 EPUB 合集转制，1272 行 / 214KB，七集完整、译文完整、正常换行、无图示残损、无遗漏）<br>
+    精读覆盖：第一集（曼哈顿的一天 · 资本之网与脆弱）→ 第四集（投资之道 · 价值投资 / 道氏理论 / 猴子选股 / LTCM / 共同基金）→ 第六集（人性之弱 · 麦道夫 / 惠特尼 / 安然 / 萨班斯法案）→ 第七集（明暗创新 · 金融创新双刃 / 次贷证券化 / 评级失灵）。第二、三、五集（梧桐树下 / 镀金时代 / 拯救危机）仅取“资本史脉络、监管演进、危机规律”论断，未逐集穷尽。<br>
+    说明：<b>本页为“复杂系统运转与失控”的可迁移认知精华，已标注美方特定制度语境边界。</b>书中属 1776–2008 美国资本市场史，其制度、监管、危机逻辑不可用作中国金融体系、国企、监管或干部的定性 / 类比依据；不构成投资建议、不构成政策依据。巡察场景中，可借鉴“独立核查、分权制衡、不信头衔信证据、识别利益冲突”方法论，但严禁据本书对组织、班子、干部做“人性贪婪”式预设定性——评价须依规依纪、以事实为依据、以客观证据为准。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为七集纪录片文本，本页仅精读核心集章；美方语境边界已置顶，相关结论不作中国制度与干部定性依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

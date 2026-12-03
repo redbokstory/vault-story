@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暗恋·橘生淮南 · 八月长安 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>暗恋·橘生淮南</h1>
+<div class="by">八月长安 著 · 时代文艺出版社 2011 年初版《橘生淮南·暗恋》，另有湖南文艺出版社 2014 年上下册、北京联合出版公司 2020 年精装纪念版 · 青春成长长篇小说 · 一场漫长暗恋与自我的和解</div>
+</header>
+
+<div class="warn"><b>边界一 · 不美化卑微式暗恋、不鼓励自我消磨式付出</b> · 洛枳的暗恋里有清醒也有卑微，书中也写尽内耗；这<b>不是“痴情万岁”的范本</b>，<b>不鼓励为任何人长期消磨自我、把等待浪漫化为牺牲</b>。暗恋的价值，终要落在“成为更好的人”。</div>
+
+<div class="warn"><b>边界二 · 青春文学虚构不替代现实情感认知</b> · 本书对青春、暗恋、自尊与成长的书写，是<b>文学化的青春记录</b>，<b>不替代现实中亲密关系、自我价值与情感支持的判断</b>；面对真实的关系困顿，现实中的沟通与专业支持，优先于文学共鸣。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">洛枳从高中到大学，默默喜欢盛淮南很多年。她成绩顶尖、外表安静，却在暗恋里把自己缩得很小；而盛淮南是被光环包围的男孩，同样有怯懦与犹疑。八月长安借“橘生淮南则为橘，生于淮北则为枳”作喻：同一个人，因环境、时机与自我，会结出完全不同的果实。全书真正写的，不是“追到那个人”，而是“在漫长暗恋里，把自己重新长成一个人”。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾默默喜欢一个人很多年的人，也写给所有在“配不配得上”里反复内耗过的人。它不美化暗恋的苦，也不贬低它的意义——苦是真实，长成自己也是真实。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是辨认——暗恋里最该守住的，是自己的尊严与成长，而非对方的一个回眸；二是和解——“我成了很好的人，然后拉着他一起，成为更好的人”，爱的前提，是先站好自己的位置。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你在一段没说出口的关系里越缩越小，停一秒——提醒自己：喜欢一个人，不该是把自己删掉的理由。</div>
+<div class="tags"><span>八月长安</span><span>青春成长</span><span>暗恋</span><span>自我价值</span><span>振华三部曲</span><span>爱情与独立</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>洛枳：清醒又卑微的暗恋者</h3>
+<p>成绩极好、表面简单干净，却在喜欢里把自己藏得很低。“她一直都很能装”——她装的不是冷漠，是怕被人看穿那份小心翼翼。她的成长，是从“为对方活”到“为自己活”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>盛淮南：光环下的普通男孩</h3>
+<p>被很多人仰视，自己却也有怯懦、犹疑与算计。书中的他不是“男神”符号，而是一个会被现实推着走、也会在感情里笨拙的年轻人。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>江百丽：闺蜜线与另一面镜子</h3>
+<p>洛枳最好的朋友，热烈、直白、也跌跌撞撞。她的感情线是洛枳的对照——同样在爱里摸索，方式却完全不同，照见青春里友谊的分量与各自的迷茫。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>叶展颜与张明瑞：暗恋的对照面</h3>
+<p>一个把感情当筹码，一个把喜欢说得太轻。他们像洛枳的镜中影，提醒：同样的心动，有人长成执念，有人长成清醒。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“快过来找到我们吧。”——洛枳对那个孤单的高中自己说的话，也送给所有曾在暗恋里独自撑过岁月的人：你终会走到光亮里，把秘密变成可以拥抱的过去。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾默默喜欢一个人很多年</h3>
+<p>那种“不敢说、不敢靠近、又不敢忘”的拉扯，洛枳替你写尽了。书不嘲笑这份笨拙，只把它的重量轻轻接住。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在暗恋里丢失又找回自己</h3>
+<p>“我成了很好的人，然后拉着他一起，成为更好的人”——这是暗恋最体面的出口：先把自己长好，再去爱，才有平等可言。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在“配不配得上”里内耗过</h3>
+<p>洛枳的“装”与“空白”，是许多人青春里共有的自我怀疑。书让人看见：你以为的“不够好”，往往只是还没轮到属于你的时机。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不美化卑微式暗恋</h4>
+<p>洛枳的卑微与内耗，是<b>真实的青春困境</b>，<b>不可读作“痴情万岁”或值得歌颂的自我消磨</b>；更不可把长期的单向等待，浪漫化为一种美德。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代现实情感认知</h4>
+<p>书中对暗恋、自尊、成长的书写，是<b>文学化的青春记录</b>，<b>不替代现实中亲密关系、自我价值与情感支持的判断</b>；面对真实关系困顿，现实中的沟通与专业支持，优先于文学共鸣。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把暗恋读成“痴情万岁”</h4>
+<p>只看见洛枳多年的坚持，当励志范本，会漏掉书里写尽的苦与内耗。暗恋的意义不在“熬”，而在熬的过程中有没有把自己长好。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把洛枳读成“恋爱脑”</h4>
+<p>用一句“不就是暗恋吗”打发掉她的清醒、成绩与克制，是对角色最大的低估。她最动人的，恰恰是能在卑微里守住自尊。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 忽略“成为更好的人”的主线</h4>
+<p>只盯着盛淮南这条线，会错过书名真意：橘生淮南的隐喻，说的是环境与人如何互相塑造。书的主角始终是“长成自己”这件事。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思暗恋里的自尊与自我价值；理解青春内耗的来源与和解的可能；借文学照见“先长好自己，再去爱”的秩序；辨认关系中“卑微”与“清醒”的分界。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>把卑微式暗恋当范本或美德来宣扬；把小说当情感教科书或关系判断依据；借“青春”之名合理化任何自我消磨或情感绑架。小说是镜子，不是处方。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>橘生淮南则为橘，生于淮北则为枳——同一个人，因环境、时机与自我，会结出完全不同的果实；别急着给现在的自己下定论。</li>
+<li>暗恋里最该守住的，是自己的尊严与成长，不是对方的一个回眸；喜欢一个人，不该是把自己删掉的理由。</li>
+<li>先把自己长成很好的人，再去爱才有平等——“我成了很好的人，然后拉着他一起，成为更好的人”。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">橘生淮南则为橘，生于淮北则为枳。</div><div class="a">全书题眼，也是书名出处。一句古语，道尽环境与人互相塑造的无奈与可能——你成为谁，常取决于你落在哪片水土。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她一直都很能装。</div><div class="a">洛枳的注脚。她装的不是冷漠，是怕被看穿那份小心翼翼的喜欢。三个字，写尽暗恋者共有的体面与逞强。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">说白了就是一片空白。</div><div class="a">对“简单干净”的洛枳最直白的拆解。外人眼里的素净，内里或许是还没被点燃、也还没被填满的空白——青春里多少人如此。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">爱情其实永远是男人和男人的战争。</div><div class="a">借江百丽的清醒一语。暗恋与争夺的背面，常是男性之间的较量；这句话把“爱情”从浪漫叙事里轻轻拎出来，露出它的另一副骨架。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">规矩是一种最容易被破坏的东西，因为不遵守规矩会带来额外的利益。</div><div class="a">购票队伍里的观察，却像一句人生注脚。八月长安总在小事里藏大道理：所谓体面，往往在利益面前最不经碰。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">谁能知道每个庄重得像中年人的照片主人们笑起来时候是……</div><div class="a">洛枳望着光荣榜上的证件照发出的轻叹。那些被“庄重”框住的人，笑起来是什么样子，没人知道——我们每个人都藏着照片外的另一面。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">快过来找到我们吧。</div><div class="a">洛枳对那个孤单的高中自己说的话。一句温柔的召唤，把漫长暗恋的苦，最终化成了对自身的和解与接纳。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我成了很好的人，然后拉着他一起，成为更好的人。</div><div class="a">全书最体面的收尾。爱的前提是先站好自己的位置——先长成自己，再去爱，才有平等，也才配得上重逢。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《暗恋·橘生淮南》（八月长安 著，时代文艺出版社 2011 年初版，湖南文艺出版社 2014 年、北京联合出版公司 2020 年再版）· 不美化卑微式暗恋、不鼓励为任何人长期消磨自我，暗恋的价值终要落在“成为更好的人” · 青春文学的虚构书写不替代现实中亲密关系、自我价值与情感支持的判断；若长期陷于情绪低落，现实中的沟通与专业帮助优先于文学共鸣　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

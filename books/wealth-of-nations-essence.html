@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《国富论》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">亚 当 · 斯 密　·　古 典 经 济 学 奠 基（1776 / 五 篇）</div>
+    <h1>国富论</h1>
+    <p class="sub">一部追问“国民财富从哪里来、怎样才能持续增长”的古典巨著——本页只提取其可迁移的认知模型：分工放大产出、真实价值驱动交换、生产性积累再投资，并由个体自利在规则下自发协调</p>
+    <div class="ribbon">财富来源的古典认知模型 · 古典框架历史局限 · 巡察适配硬界限</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="fen">分工拆解化</button>
+    <button data-target="value">价值真实化</button>
+    <button data-target="accum">积累生产性化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这本书回答的是“国富之源”，不是教你投资、也不是政策说明书</p>
+    <div class="one-liner">
+      国民财富的真正来源，是<b>分工带来的生产率跃升</b> + <b>以真实价值（劳动与年产物）为锚的交换</b> + <b>把资源持续投向生产性活动的积累</b>；在这三者之上，无数个体在规则下追求自身利益，会被一只“看不见的手”引导到比刻意指挥更有效的地方。《国富论》是 1776 年的<b>古典经济学奠基</b>，提供的是一套看穿“财富从何而来、增长靠什么”的认知模型——<b>本页的立场：取其分析框架，不把它当投资指南、不把它当现实政策依据、不据其对组织与干部定性。</b>
+    </div>
+    <div class="quote">
+      “一个劳动者，如果对于这职业没有受过相当训练……纵使竭力工作，也许一天也制造不出一枚扣针……但按照现在经营的方法……这十个人每日就可成针四万八千枚。”——第一篇第一章，全书的方法论起点：把复杂工作拆成专门环节，整体产出能放大成百上千倍。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书的骨架：五篇 = 一套“国民财富从哪来、怎么增长”的分析框架</h3>
+      <p>全书（源文件 3516 行 / 2.71MB，正常换行、五篇结构完整、无图示残损）分五篇：第一篇论分工与商品价格（劳动生产率与价值）；第二篇论资本积累与生产性 / 非生产性劳动；第三篇论财富在各国的发展差异；第四篇批判重商主义、提出“看不见的手”；第五篇论君主收入、赋税与公债。其可迁移内核是<b>一套关于“生产率、价值、积累、协调”的认知模型</b>，至今仍是理解市场与制度的起点；但它的具体结论（劳动价值论、地租理论、对殖民地的论述）带有 18 世纪历史语境，须辩证看待。</p>
+      <div class="act"><b>可执行：</b>把本书当“经济学思维的训练母本”读——学会用“分工 / 真实价值 / 生产性积累”三副眼镜看问题；凡涉及具体政策、投资、对人与组织的评价，一律先看下方红框与边界段。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">分工拆解化</span>
+      <span class="tag r">价值真实化</span>
+      <span class="tag r">积累生产性化</span>
+      <span class="tag">看不见的手</span>
+      <span class="tag">古典框架</span>
+    </div>
+  </section>
+
+  <section id="fen">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      论点一 · 分工拆解化：把复杂工作拆成专门环节，整体产出倍增
+    </h2>
+    <p class="lead">第一篇第一~三章：分工是劳动生产力最大增进的根源，其程度受市场范围限制</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>分工三因：熟练 + 省转换 + 机械发明</h3>
+      <p>斯密点明分工增进生产力来自三点：① 劳动者技巧因业专而日进；② 由一种工作转到另一种工作常损失时间，分工可免除；③ 许多简化劳动的机械发明，起因于分工（注意力集中到单一事物，更容易发现更便利的方法）。扣针工厂把制针分成十八种操作，十人一日产四万八千枚，而各自独立“绝对不能一日制造二十枚”——这就是拆解的力量。</p>
+      <div class="act"><b>可执行：</b>面对复杂任务，先拆成可重复、可专人化的环节；每环节追求“熟练 + 省切换 + 找更优方法”。组织与个人都一样：专业化深度决定产出上限。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>分工源于交换倾向，靠“利己心”而非“仁爱”驱动</h3>
+      <p>引出分工的，不是人类的智慧，而是“互通有无、物物交换、互相交易”的倾向。关键论断：“我们每天所需的食料和饮料，不是出自屠户、酿酒家或烙面师的恩惠，而是出于他们自利的打算。”人们通过刺激他人的利己心来达成协作，比依赖恩惠可靠得多。由此推得：<b>天赋差异大多是分工的结果，不是原因</b>——交换倾向把不同才能结成一个共同资源。</p>
+      <div class="act"><b>可执行：</b>设计协作时，把“对方能得到什么”说清楚，比讲情怀更有效；先让各方在交换中各得其所，协作才稳。别指望靠“应该帮忙”维持长期合作。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>分工受市场范围限制：先拓市场，再深分工</h3>
+      <p>“分工起因于交换能力，分工的程度，总要受市场广狭的限制。”市场过小，就养不活终身专务一业的人。水运开拓了比陆运广阔得多的市场，所以产业改良与分工“自然而然都开始于沿海沿河一带”，再慢慢普及内地。这是一条可迁移规律：<b>市场 / 需求半径，决定了专业化能走多深</b>。</p>
+      <div class="act"><b>可执行：</b>想深化专业分工（个人或团队），先问“市场 / 需求够不够大”；容量不够时强行细分，反而养不活。先拓渠道、扩需求，再谈更细的分工。</div>
+    </div>
+  </section>
+
+  <section id="value">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      论点二 · 价值真实化：用“劳动 / 年产物”看透名义与金银幻象
+    </h2>
+    <p class="lead">第一篇第五~六章 + 第四篇：劳动是衡量交换价值的真实尺度；财富在年产物不在金银；让自利在规则下自发协调</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>真实价格（劳动） vs 名义价格（货币）</h3>
+      <p>“劳动是衡量一切商品交换价值的真实尺度。”一人是贫是富，看他能支配多少劳动。要注意“价值”有二义：使用价值（效用）与交换价值（购买力）——“水的用途最大，但我们不能以水购买任何物品；金钢钻虽几乎无使用价值，却须有大量其他货物才能与之交换”。看问题要看<b>真实购买力 / 真实生产率</b>，别被名义数字（金银、账面）迷惑。</p>
+      <div class="act"><b>可执行：</b>判断一件事值不值，先问“它背后凝结 / 能换来多少真实劳动与产出”，而非“标价多高、账上多好看”。名义繁荣不等于真实富裕。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>价格最终分解为工资、利润、地租三收入</h3>
+      <p>“无论在什么社会，商品价格归根到底都分解成为那三个部分或其中之一”——工资（劳动）、利润（资本）、地租（土地），是“一切收入和一切可交换价值的三个根本源泉”。斯密特别纠正一个误读：资本利润<b>不是监督工资</b>，它受资本总量支配，与雇主操心多少不成比例。这套“收入分配三源泉”框架，至今是分析价值归属的起点。</p>
+      <div class="act"><b>可执行：</b>分析一笔收入 / 一项成本，追到“它最终是劳动、资本还是土地的回报”；分清“老板的钱”里哪些是资本回报、哪些只是他自己干活的工资，避免把利润当成个人的全能功劳。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>财富在年产物不在金银；“看不见的手”优于刻意指挥</h3>
+      <p>第四篇正面批倒“财富 = 金银、要靠贸易差额囤金”的重商主义：金银只是交易的媒介与尺度，一国真实财富是“土地和劳动的年产物”。限制输入、奖励输出这套管制，“往往是无用的或有害的”——因为个人比政治家更清楚资本该投向哪。著名论断：“他受着一只看不见的手的指导，去尽力达到一个并非他本意想要达到的目的……他追求自己的利益，往往使他能比在真正出于本意的情况下更有效地促进社会的利益。”<b>让自利在规则下自发协调，比自上而下的指令更可靠。</b></p>
+      <div class="act"><b>可执行：</b>识别“自我循环论证式保护”（用管制制造独占、再辩称“保护本国”）；在能放的场合，用规则 + 激励让各方自利指向共同目标，少做“替人决定资本投向”的微观指挥。注意：这只适用“市场能有效协调”的领域，公共品与国防另论。</div>
+    </div>
+  </section>
+
+  <section id="accum">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+      论点三 · 积累生产性化：节俭生出资本，资本投向生产性劳动
+    </h2>
+    <p class="lead">第二篇第三~五章 + 第五篇第三章：资本增加的直接原因是节俭；生产性劳动固化价值、非生产性劳动随生随灭；举债会侵蚀根本</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>资本增加的直接原因是节俭，不是勤劳</h3>
+      <p>“资本增加，由于节俭；资本减少，由于奢侈与妄为。”勤劳创造物，但若只勤劳不储蓄，资本不能加大。个人把收入中节省的部分转为资本，就设置了“一种永久性基金”，持续供养更多生产性劳动者。推到社会：<b>每年节省下来的，和每年花费掉的一样都被消费，但消费者不同</b>——节俭养生产者（再生产并利润），奢侈养不生产者（消费完算数）。</p>
+      <div class="act"><b>可执行：</b>个人与组织的财富增长，靠“收入 − 消耗后的再投资”，不是靠赚得多。把一部分资源稳定转成“能再生价值的基金”，比一次性花掉更关键。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>生产性劳动 vs 非生产性劳动</h3>
+      <p>“制造业工人的劳动，通常会把维持自身生活所需的价值与提供雇主利润的价值，加在原材料上”——它固化在商品上、可贮存再售出；反之家仆、君主官吏、海陆军等的劳动“随生随灭，不能保留起来供日后雇用等量劳动之用”。“雇用许多工人，是致富的方法，维持许多家仆，是致贫的途径。”推而广之：<b>一个社会把年产物中多大比例用于生产性劳动，决定它是走向富裕还是衰朽</b>。</p>
+      <div class="act"><b>可执行：</b>区分“固化价值、能再售出的活动”与“即时消耗、不留存的活动”；把资源优先投向前者。注意：这是 18 世纪的分类口径，现代“服务 / 知识劳动”的价值不应被此框架低估，用其“留存 vs 消耗”的洞察，不照搬其职业高低判断。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>公债陷阱：举债把资本从生产性转成非生产性</h3>
+      <p>第五篇论公债：战费等非常开支若靠举债，国家“既有资本的一部分，必逐年受到破坏”，原本养生产者的年产物被转去养不生产者。公债增大到一定程度，“公公道道地完全偿还了的实例，我相信几乎没有”，最后多靠倒账（明言或假偿还）解除。“举债的方策，曾经使采用此方策的一切国家，都趋于衰弱。”这是一条制度层面的硬警告：<b>把一时便利变成永久负担，会侵蚀根本</b>。</p>
+      <div class="act"><b>可执行：</b>警惕“借债过日子 / 靠新增债务补旧缺口”的模式——个人或组织都如此；制度设计要避免“把当前便利转成后代永久负担”。能当年收支平衡的，别轻易举债。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本最容易被误读的地方，是把它当投资圣经、当政策手册、或当对人与组织的诊断工具</p>
+
+    <div class="trap"><b>把重商主义当真理的反面教材，自己却掉进“财富 = 数字”的坑。</b>斯密好不容易驳倒“财富在于金银、要靠贸易差额囤金”，但今天仍有人用“账面 / 市值 / 存款数字”代替“真实生产率与年产物”来判断贫富。看价值的锚，要回到劳动与真实产出，不被名义数字带跑。</div>
+
+    <div class="trap"><b>公债幻觉：“右手支给左手，国家不会更穷”。</b>书中已批这是“基于重商学说的诡辩”——公债利息只是把一国某阶级收入转给另一阶级，且公债有很大一部分是外国人投资；更关键的是举债消耗的是资本本身。别用“反正钱还在国内”自我安慰而忽视资本被侵蚀。</div>
+
+    <div class="trap"><b>把国家当家庭，用“君主节俭”类比治国。</b>斯密自己就写“在未开化社会，君主也奉行蓄积所必要的节约”，但这是历史类比，不是可照搬的治理公式。国家财政与家庭账本规模、约束、目标截然不同；用“过日子”的直觉理解宏观财政，容易得出错误结论。</div>
+
+    <div class="trap"><b>反例：对殖民地的论述是 18 世纪殖民语境，不得作民族 / 殖民立场依据。</b>第四、五篇大量涉及美洲、东印度、爱尔兰等殖民地（如“美洲人未保有金银”“爱尔兰归并”），是作者所处殖民时代的视角与措辞。本页<b>不采纳其殖民叙事</b>，只取其中的“市场 / 税收 / 协调”分析逻辑；任何关于民族、殖民、领土的结论，须以现代国际法与历史定论为准，不以本书为准。</div>
+
+    <div class="trap"><b>反例：把“看不见的手”读成“放任一切、政府无用”。</b>斯密批判的是“政治家指导私人资本投向”的僭越与重商主义管制，但他<b>明确主张</b>国防、司法、公共工程等须由国家负担（第五篇），也主张对国防必需的产业可加保护。正确读法是“市场能有效协调处少干预，公共品与规则底线国家必须兜”，不是“无政府”。</div>
+
+    <div class="trap"><b>反例：劳动价值论的古典框架已被发展修正。</b>“劳动是衡量一切商品交换价值的真实尺度”是古典起点，但现代经济学已用边际效用、供需、博弈等工具大幅发展；地租、赋税的具体论断也带 18 世纪局限。取其“看穿真实价值与收入分配来源”的洞察，不把 1776 年的具体结论当现代真理。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看红框</p>
+
+    <div class="warn">
+      <b>巡察公务场景的硬界限：严禁把本书的经济叙事迁移到对真实组织、班子、干部或地区的判断。</b>严禁将“看不见的手 / 自利协调 / 生产性劳动 / 公债陷阱”等框架，<b>类比、影射或解读现实中的组织、班子、干部或个人</b>；<b>不得</b>据本书给干部贴“不生产 / 消耗型 / 公债式”等标签；对干部的评价、对问题的定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>。书中对美洲、东印度、爱尔兰等<b>殖民地的论述是 18 世纪殖民语境</b>，<b>不得</b>将其作为民族、殖民、领土立场或历史定论的依据；相关结论须以现代国际法与权威历史定论为准。
+    </div>
+
+    <div class="limitation"><b>古典框架的历史局限。</b>本书 1776 年成书，是古典经济学奠基，许多具体论断已被后世发展或修正：劳动价值论被边际效用与供需分析补充；地租、赋税、公债的具体机制随现代财政与货币理论演进；“生产性 / 非生产性劳动”的二分带时代口径（现代服务与知识劳动的价值不应被低估）。取其分析框架，不把 1776 年的具体结论当现代真理、当投资或政策依据。</div>
+
+    <div class="limitation"><b>非投资指南、非政策手册。</b>本书是理论著作，不是个股、行业或宏观政策的操作建议；具体经济决策须结合当代数据与专业判断。把“看不见的手”读成“放任一切、政府无用”是误读——作者明确主张国防、司法、公共工程由国家负担，并对国防必需产业可加保护。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 3516 行 / 2.71MB（五篇结构完整、正常换行、无图示残损、无遗漏），正文完整。本页精读：序论及全书设计 → 第一篇第一~七章（分工、货币、真实价格、价格组成、自然与市场价格）→ 第二篇第三~五章（生产性 / 非生产性劳动、贷出取息、资本四用途）→ 第四篇第一~二章（重商主义原理、限制输入、看不见的手）→ 第五篇第三章（公债）。第三篇（各国财富发展）及第一、二、四、五篇未精读章仅取论断，<b>不得以本页概括全书</b>。</div>
+
+    <div class="limitation"><b>适用边界：用其“财富来源的认知模型”，不用其具体历史结论。</b>本模型适用于提升自身对<b>分工、真实价值、生产性积累、自发协调</b>的理解；<b>不适用于</b>对真实人物、组织、地区做经济或政治定性，也不提供任何投资、政策或殖民 / 民族立场的结论。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本，能留下的只有这三件认知——具体结论请留给 1776 年</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>财富来自分工、真实价值与生产性的积累，不是来自账面数字。</b>把复杂工作拆成专门环节能放大产出成百上千倍（扣针工厂）；判断价值要看“背后凝结 / 能换来的真实劳动与年产物”，不被名义价格、金银或市值带跑；价格最终归于工资、利润、地租三收入。</li>
+        <li><b>增长靠“节省后的再投资”，不靠赚得多。</b>资本增加的直接原因是节俭而非勤劳；把资源投向能固化价值、再生产出的活动（生产性劳动），避开即时消耗；警惕“借债补缺口”——举债会侵蚀根本，最终多靠倒账收场。</li>
+        <li><b>让自利在规则下自发协调，常比自上而下指挥更有效——但公共品底线国家必须兜。</b>“看不见的手”批判的是重商主义管制与“替人决定资本投向”的僭越，不是“无政府”；国防、司法、公共工程仍须国家负担。这本是 1776 年的古典框架、带殖民语境，可作思维训练，不作投资、政策或对人与组织的定性依据。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">分工拆解化</span>
+      <span class="tag r">价值真实化</span>
+      <span class="tag r">积累生产性化</span>
+      <span class="tag">看不见的手</span>
+      <span class="tag">古典框架历史局限</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：亚当·斯密（Adam Smith）《国富论》（An Inquiry into the Nature and Causes of the Wealth of Nations；多年成塔 EPUB 合集转制，3516 行 / 2.71MB，五篇结构完整、正常换行、无图示残损、无遗漏）<br>
+    精读覆盖：序论及全书设计 → 第一篇第一~七章（分工三因与扣针案例、分工原由与交换倾向、市场范围限制、货币起源、真实价格与名义价格、价格分解为工资 / 利润 / 地租三收入、自然价格与市场价格）→ 第二篇第三~五章（生产性 / 非生产性劳动、贷出取息资财、资本四种用途）→ 第四篇第一~二章（重商主义原理、限制输入、看不见的手）→ 第五篇第三章（公债侵蚀资本、倒账史）。第三篇及未精读章仅取论断，未通读全五篇。<br>
+    说明：<b>本页为“国民财富来源的古典认知模型”精华，已剥离其历史语境中的具体结论。</b>本书 1776 年成书，劳动价值论、地租、赋税、公债等具体论断已被现代经济学发展修正；对美洲、东印度、爱尔兰等殖民地的论述是 18 世纪殖民语境，<b>不得</b>作民族 / 殖民 / 领土立场依据。<b>严禁</b>据本书对干部 / 组织 / 地区做经济或政治定性——评价须依规依纪、以事实为依据、以客观证据为准。本页非投资指南、非政策手册。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为五篇核心章，本页仅精读核心篇章；古典框架带历史局限，殖民地论述不作立场依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《蔡康永的说话之道》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>蔡康永的说话之道</h1>
+  <div class="sub">道高于术 · 少说“我”字 · 说得准好过说得多 — 四十篇短文的方法骨架</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">定位</button>
+  <button data-target="upwind">方法</button>
+  <button data-target="friction">场面</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">说话是最划算的练习，因为它不需要额外的时间与器械</p>
+    <div class="one-liner">
+      你说什么样的话，你就是什么样的人。而“说话之道”高于“说话之术”——术是技术，道是透过说话搞清楚自己和别人的关系、搞清楚自己在想什么、别人在想什么。落点只有一句：<b>透过说话，懂得把别人放在心上</b>。
+    </div>
+    <div class="quote">
+      “乡间老农一句话，常常比庙堂之上大人物百分钟的演讲动人，因为老农那一句话里面的'生命含量'很高。”
+    </div>
+    <div class="card">
+      <h3><span class="num">为什么</span>练说话比练什么都划算</h3>
+      <p>报告、开会、道歉、要求加薪、演讲、倾听诉苦，全都只跟一件事有关——你会不会说话，有没有能力想象听你讲话的人是什么心情、想听到什么。健身、练歌、整形、赚大钱都用不上这些场合，而说话“你根本不用专门去上课，或者找医生”。作者用段誉的“凌波微步”作比：既不必练气、也不必举重，只要一直练走路就好了——反正本来就每天都得走路。</p>
+      <div class="act"><b>可执行：</b>把说话当“走路”练。每天挑一句自己说出的话，找个空当在心头玩味一番——“我为什么说出这句话？我为什么会用这个态度说？”这一件事，比背任何话术都接近“道”。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">道高于术</span>
+      <span class="tag r">把别人放在心上</span>
+      <span class="tag">You are what you say</span>
+      <span class="tag">凌波微步</span>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      论点一 · 定位：开口之前，先决定你要扮演什么人
+    </h2>
+    <p class="lead">话是“果”，也是“因”——它会倒过来塑造别人看你的方式</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>你说的话会反过来定义你</h3>
+      <p>古古绊到阿男脱下的球鞋，可以推理（“你昨晚一定又喝醉了”）、可以怨叹（“这双鞋的钱够我买微波炉”）、也可以撒娇（“被你的球鞋绊到了啦！痛痛捏……”）。<b>她会说什么样的话，决定于她要在阿男的眼中扮演什么样的人</b>——扮欧巴桑就说欧巴桑的话，扮未婚妻就说未婚妻的话。</p>
+      <p>更关键的是倒过来的那一层：当古古大吼“你想害我摔死”，阿男心里就给她贴上一张便利贴，写着“被害妄想者”；下次吵架，“被迫害”就成了阿男抱怨她的新依据。话不但是果，还会倒过来变成因，引导你身边重要的人这样看你。你嘴上爱抱怨，你就成为怨女；你嘴上爱耍贱，你就成为贱嘴——“虽然，我们都知道你骨子里可能并不是这样的人”。</p>
+      <div class="act"><b>可执行：</b>开口前先问一句“我这句说完，对方会给我贴什么标签”。若不想被贴，先换说法。另可从极小处入手订规矩：例如规定自己每周三中午发一条问候简讯，对方回信后必再回一句加油——订你真的做得到的事。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>把无谓的胜利让给对方</h3>
+      <p>古古有位同事，一流大学毕业、辩才纵横、逻辑清晰，每次开会都能侃侃而谈很有想法——可惜大家都觉得他很讨厌，别的部门很少愿意配合。<b>他没怎么，他就只是跟别人意见不同时，老是把对方讲到哑口无言而已</b>。上司们原本也算欣赏他，但发现他人缘太差、事情做不成、没法打团队战时，对他的评价就大大降低了。</p>
+      <p>理由在“每个人都是自己那片小领土的国王”：国王的特色是偶尔乐意听听别人的意见——当别人的意见刚好和自己相同的时候。所以不同意时不必硬要对方认输，可以语带保留、可以迂回提醒；反过来遇到非逼你认输不可的人，<b>如果认输不会伤害你的原则，就笑着把那个无谓的胜利让给他</b>。</p>
+      <div class="act"><b>可执行：</b>情侣吵架是最典型的成本核算——吵到他低头认输、恼羞成怒摔门飙车出去，你会整晚睡不好焦急等他回来，“这样你赢了吗？应该是宁愿输更好吧”。判定标准只有一条：<b>认输是否伤害原则</b>。不伤害，就让。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>别人并不是为了伺候你而存在的</h3>
+      <p>朋友兴高采烈打电话约周六吃日本料理，古若直接答“啊，可是我不吃日本料理耶”，很像“唰”一声把大刀拔出刀鞘——她要么逼对方为她改订餐厅并一一通知别人，要么逼对方说“那你这次就先别来了”。</p>
+      <p>换个顺序就完全不同：“喔，那我会吃饱再去餐厅跟你们会合，因为我不吃日本料理”；或“我来帮大家订另外一家新开的泰国菜好不好？因为我不习惯吃日本料理”。<b>少给别人找麻烦的方法，就是把麻烦在自己手上就解决掉。</b></p>
+      <div class="act"><b>可执行：</b>判断语序的那把尺只有一句——别人并不是为了伺候你而存在的。凡需要对方为你额外动作的表述，都在自己手上先解决掉再开口。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">先定角色再说</span>
+      <span class="tag r">无谓的胜利让出去</span>
+      <span class="tag">麻烦在自己手上解决</span>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      论点二 · 方法：把球传给对方，让话接得下去
+    </h2>
+    <p class="lead">每个人都活在自己的世界里——聊天时，每个人都想聊自己</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>十分钟不说“我”字</h3>
+      <p>世界的真相是：每个人都活在自己的世界里。阿男投资惨赔五十万的那一晚，如果古古正因为生理期整晚肚子痛，那么不管两人多努力关心对方，真正最让他们痛苦的仍是各自的痛处——阿男的五十万、古古的肚子。</p>
+      <p>所以“最上道的朋友”的最高原则极简单：<b>尽量别让自己说出“我”字</b>。每次想说“我”时，改成“你”字或“他”字。你可以试试跟朋友聊十分钟不说“我”——会发现原本不断说着“我昨天……我觉得……我买了……”的自己，忽然变成一个不断把话题丢给对方、让对方畅所欲言的人。</p>
+      <div class="quote">“你的朋友们，也不是在陪酒、做牛郎啊，他们凭什么要永远让你畅所欲言？”</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>问得越具体，对方越省力</h3>
+      <p>“你喜欢去什么样的国家旅行？”比不上“你旅行时有被骗过钱吗？”；“你喜欢什么样的男生？”比不上“你喜欢王力宏那样的男人吗？”。因为前一类问题需要对方做归纳整理，费对方的脑力，不擅归纳的人只会回“我也不知道耶”“都好啊”。</p>
+      <ol class="steps">
+        <li><b>先给退路</b>：问的问题最好自己也接得住——就算对方答“没被骗过钱”，你也要有相关的趣事可讲；你自己也没被骗过，就改问“有没有搭错车过”这类你自己有故事可说的题目。</li>
+        <li><b>先是非题、选择题探路</b>，把对方有兴趣聊的范围摸出来，再用申论题往下问。比如先探出她觉得某政治人物很迷人，就知道她的路数不是迷偶像那型。</li>
+        <li><b>万能推进句</b>：完全不必担心问题没深度——“为什么？”“怎么会？”“真的喔？”“我都不知道耶？”“那怎么办？”“后来呢？”“原来是这样！”话题再高深，这些问句都够用。</li>
+        <li><b>抓关键词复述</b>：来不及细听时，重复对方句中最具体的字眼就能过关——“你们副总？”“跟秘书？”“外遇喔？”对方都会觉得你感兴趣而继续讲下去。</li>
+      </ol>
+      <div class="act"><b>可执行：</b>把“你喜欢什么样的……”一律改写成“你有没有遇到过……”；准备好两句自己能接的故事再问。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>不说 GAME OVER 的话，把话题接向生活</h3>
+      <p>初次约会，小戈说“每次下注只要有湖人队我就赌湖人赢”。古古若回“喔，我觉得篮球最无聊了”，画面立刻浮现 GAME OVER。不必急着抵抗，也不必假装感兴趣——<b>把对方热衷的话题，轻巧地连接到一个很生活的方向</b>：“那你一定常常熬夜看球赛啰？”（可聊生活作息）、“那你都下多大的注？”（可聊金钱观）。</p>
+      <p>话题卡住就换，不要恋栈。杀手发现枪里没子弹，会改用拳脚进攻，很少坚持拿着空枪去敲敌人的头；卡住的话题“就让它摔破在地上，用脚扫到沙发底下就结了”。两小时里你有三次让对方开心地笑，对方绝对不会记得你提过几个无聊话题。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>留空当、造悬疑、把爆点放前面</h3>
+      <ol class="steps">
+        <li><b>空当比内容更值钱</b>：老派上海人认为电动洗牌麻将桌是本末倒置——每把之间搓洗牌的时间，正好用来随口探问某件事的进度。没有空当的说话者，连续讲三分钟就让听的人太阳穴狂跳。改用“拉弓→放箭，拉弓→放箭”。</li>
+        <li><b>悬疑式说话</b>：每讲几句就稍停，看对方会不会问“然后哩？”“后来呢？”。会追问，说明你的叙述吸引人；对方直接转去别的话题，就换个顺序重讲一遍试试。</li>
+        <li><b>爆点别藏在太后面</b>：介绍画家常玉，不说“他年轻时家里花钱送他去巴黎”，而说“我手上这本书只比鼠标垫大一点，但这么大面积如果是常玉的油画，市价大概台币两三百万”。石头和白水能煮出好喝的汤？两个手掌大的画能卖两三百万？——报纸的标题就是整则新闻的爆点。</li>
+        <li><b>数字要配画面</b>：“我出生那年，迈克尔·杰克逊出了那首《Beat It》”比报一个年份好记；被问收入，“如果去迪拜住那家帆船旅馆，大概只够住一个礼拜吧”——既不算隐瞒，也能把话题转向旅行。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>台上别把人当西瓜：每十五分钟只讲清一件事</h3>
+      <p>“上台紧张就把台下都想成西瓜”是最糟的建议——演讲动人的人，谁会天真到把听众当西瓜？他们设身处地以台下立场来想：是被学校逼着在寒风中发抖的毕业生？是刚吃完中饭昏昏欲睡的企业家？还是被病痛所苦的病人？</p>
+      <p>关键节奏：<b>人能集中精神“听事情”的单位，大概只有十五分钟</b>。每十五分钟之内，对方能听进去一件你要告诉他的事（只有一件），剩下十几分钟可以听闲话、扯淡、你问我答。一场演讲能让人记住三件事，已经是非常好的内容。</p>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">十分钟不说“我”</span>
+      <span class="tag r">问具体的题</span>
+      <span class="tag">不 GAME OVER</span>
+      <span class="tag">留空当</span>
+      <span class="tag">爆点前置</span>
+      <span class="tag">十五分钟一件事</span>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 场面：尖锐、交涉、赞美、安慰、道歉
+    </h2>
+    <p class="lead">高难度对话不是靠嘴快，是靠把立场拆细、把话说具体</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>尖锐问题倒推两三步</h3>
+      <p>小戈判断老同学在吸毒，但直问既尖锐又得不到诚实回答。做法是<b>把心里假设的事，倒推回去两三步来问</b>：吸毒是因为不快乐吗？不快乐是因为离婚吗？——于是先问“离婚以后，是不是过得很痛苦？”这句话听起来是朋友问的，不像审判者。若推论大体正确，再问到“所以你在吸毒？”，对方就不会那么难以承受，因为他知道你是关心，不是在审问。</p>
+      <ol class="steps">
+        <li><b>公事上拿“抽象的第三方”当替死鬼</b>：“老板，全省的经销商他们叫我来请问您，如果您海报印这么大，他们要贴在哪里？”</li>
+        <li><b>把审判性字眼换成具体陈述</b>：“同事都在传你的论文是抄袭的”→“我们收到这份英国学术期刊，上面这篇论文跟你上个月发表的那篇，内容重叠大概有五千字”。用字较多，但不像指责，而是要求就事论事。</li>
+      </ol>
+      <div class="quote">“什么都不问，放给它烂……这才是懒得管你去死的冷漠吧。人生难免出现尖锐的问题。逃得过就逃，这是我们的天性，但逃不过的话，就处理吧。”</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>交涉前先“自问自答”演练一遍</h3>
+      <p>古古想请同事代班，开口就问“周末你帮我值班好不好”，被打枪。她享受了三秒钟的“想一想很麻烦”，结果整个周末的轻松泡汤。<b>这是交涉，性质跟“贵国明年起必须每年从我国购买三十架飞机”是一样的</b>——国际贸易谈判双方一定先各自演练，才知道底限定在哪。</p>
+      <p>演练后就有下一句：“周末你帮我值班好不好？下个月换我帮你。”对方仍可能拒绝，但“起码你不会显得像是个完全以自我为中心的讨厌鬼”。被人借钱借怕了的人也由此学出应对：“我太太生病了”→“我所有的钱都是交给我妈妈在管的，我只能借你两万”。</p>
+      <div class="act"><b>可执行：</b>重要请求前一人分饰两角预演一遍。但注意代价——若演练是为了设陷阱让对方无路可退（先问“周末你有没有事呀”再提出请求），单次交涉会成功，<b>而对方可能从此不再把你当“可能的朋友”</b>。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>找人帮忙要“大事化小”</h3>
+      <p>阿女和妮可请古古帮同样的忙，古古总答应阿女、躲着妮可。差别只在说法：阿女说“礼拜天我们一起去跳舞，你顺便把杰瑞约出来，我这边也帮你约一两个不错的”——像邀她一起做对双方都好的事；妮可说“你都不帮我介绍人，赶快帮我约啦”——黏答答，像把古古当保姆。<b>一个像并肩作战的伙伴，一个像婴儿。</b></p>
+      <p>第二个重点是别把整件事“轰”一声砸过去，要拆成具体小步骤、先提最小要求：想找附近店家共同参与促销，先问“我们印传单时可不可以把你们店名店址一并印在地图上”（白捡的宣传，通常欣然答应）→ 传单印好后，自然答应在收银台摆放 → 再谈同步播放音乐、协调车位就容易多了。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>赞美要命中对方最渴望被称赞的那部分</h3>
+      <p>古古有位嘴超甜的同事，上司头发烫得像欧巴桑他也能赞“像欧洲古堡走出来的公主”，老板胖到快进不去电梯他也能说要请教如何健身——结果被赞的人常常笑得很尴尬，“要他们相信太离谱的赞美，有点强人所难”。</p>
+      <p>日本出版圈的见城彻有句杀手锏：称赞大牌作家时，都努力称赞到那位作家<b>“最渴望被人称赞的那部分”</b>，做到这一点，那个作家就忘不了你。线索其实摆在明面上：</p>
+      <ol class="steps">
+        <li><b>看桌面与墙面</b>：桌上相框、电脑桌面展示什么照片，就是他愿意让人看到、也渴望被提到的部分——放与高官巨贾的合照，赞他人脉之广；放与子女的合照，就问候并盛赞孩子。</li>
+        <li><b>看他“多余的动作”</b>：大美女去演脸烂掉的女鬼、话说不清的偶像挑战饶舌、歌坛天王去跑马拉松、身材完美的女星为演老鸨增胖十五公斤——那些不靠本色取胜的选择，正暴露他想被肯定的地方。</li>
+      </ol>
+      <div class="act"><b>可执行：</b>推己及人——“别人赞美你一句，你就回一句赞美，这就叫社交”。不熟的表妹夫说你像金城武，你回一句“你才像周杰伦咧”，气氛立刻热络。（只说“谢谢”是落落大方，但那通常适合被赞美到麻痹的人。）</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>安慰不说“我懂你的苦”，道歉要有自我反省</h3>
+      <p>古古很会安慰人，每次都说“我懂……你真的很倒霉……我知道那种感觉”。但调查显示<b>一半以上的人不领这个情</b>——“你根本不可能了解我所受的苦！”她只需要你听，也许需要一点建议，但不需要另一个人宣称懂她的苦；痛苦折磨得她快死了，她不会觉得这种痛苦是“可替代”的。</p>
+      <p>要区分另一种“引蛇出洞”式的诉苦——那是撒娇。同学说“我头发烫坏了丑死了”，你要立刻表明“不会啊，很好看啊”。</p>
+      <p>道歉同理：小戈被妈妈逼着说“对不起”留下童年阴影，长大后不拖到最后关头不肯道歉，给上司很坏印象。那位“超级会道歉”的女生第一招是先发制人把对方捧上天——“全公司只有你最会处理我这种白痴犯的错了”——这是洒狗血，<b>只适合千钧一发、对方只差一公分就要枪毙你的时候</b>。常规做法应是：先在脑子里过滤自己的过错造成多大麻烦、想好补救措施有哪些，再勇敢说明犯了什么错、有多清楚给对方添了多少困扰，然后等着挨骂；对方骂到一个段落，再献上解决之道，“让对方感觉你不是百分之百的浑蛋”。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span>观察之后必须加推论；具体胜过抽象</h3>
+      <p>古古在意大利进了一家半夜两点仍灯火通明、服务粗鲁、菜味普通的高级餐厅，什么也没看出来——那是黑手党开的：二十四小时营业不符成本，但小弟们要随时动员、窝着打牌，有事老大叫一声就能赶赴现场，账目还能洗黑钱。<b>古古和我们很多人很像，有观察但没推论。</b></p>
+      <p>初次见面时观察加推论能抓对方向：开跑车的人不一定比开小货车的人有钱，但总是比较希望别人认为他有钱；若还要把车钥匙特地放在咖啡桌上，那就是要“确定”别人以为他有钱。由此你听他提到营业额多大、人脉多广，就会知道可能比实际“虚荣”一点，对接下来那个“太好赚的机会”也就有所保留。约见时若墙上有镜子，让对方坐在照得到镜子的位置——<b>看他在谈话过程中是对你比较有兴趣，还是对镜子里的自己比较有兴趣</b>。</p>
+      <p>最后一课落在结尾第 40 篇：小戈送古古五十二张“古古专用礼券”，一星期用一张，可以叫他剪一次脚指甲、买一次消夜、一次不回嘴、一次陪看哭哭啼啼的韩剧。<b>“永远爱你”很抽象，“爱你到海枯石烂”其实大家也没见过，“五十二张礼券、一个礼拜用一张”非常具体，一听就很甜蜜。</b>结论：说得多，或者一直说，都比不上说得准，做得到。</p>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">倒推两三步</span>
+      <span class="tag r">抽象第三方</span>
+      <span class="tag r">大事化小</span>
+      <span class="tag">自问自答演练</span>
+      <span class="tag">命中渴望的赞美</span>
+      <span class="tag">观察＋推论</span>
+      <span class="tag">具体胜过抽象</span>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书自己就把陷阱写在故事里——以下十条多出自原书反例</p>
+
+    <div class="trap">
+      <b>1. 把辩论当胜利。</b>那位辩才纵横的同事“厉害是厉害，但讨人厌”，口头败给他的人心里都期待他出洋相；上司发现他人缘太差、事情做不成、没法打团队战，对他的评价就大大降低了。
+      <div class="counter">反例校正：赢了对错，输了人缘；而事情是要靠人做成的。</div>
+    </div>
+
+    <div class="trap">
+      <b>2. 抢答与不懂装懂。</b>“生活又不是有奖金的抢答竞赛，请问，你一直抢答做什么呢？”对方才说两句你就下结论，三次以后他就会认为你“根本不懂装懂”。在高手面前，装懂是没用的，只会自曝其短。
+      <div class="counter">唯一的例外：对方说到一半想不起名字、痛苦挣扎时，你替他说出来——“他一定舒服得像有人帮他掏出了大块耳屎一样”。这是说话的人最愿意被帮忙的时刻。</div>
+    </div>
+
+    <div class="trap">
+      <b>3. 交浅言深踩地雷。</b>小戈对漂亮同学说“刚刚那个统计学教授长得好奇怪，整个人像马铃薯一样”——“他是我爸爸。”地雷区有两类：一是对方容易有苦衷、不便对不熟的人说的（财务、病情、感情、小孩成绩）；二是对方容易有强硬立场、一谈就起争执的（球队、明星、宗教、饮食立场）。
+      <div class="counter">原书自警：“电视上的访谈节目，应该打上警示语：危险动作，请勿模仿。”主持人有工作身份做护身符，录完影还能剪辑；现实世界一言既出，是没办法剪辑的。</div>
+    </div>
+
+    <div class="trap">
+      <b>4. 拿罐头笑话当幽默。</b>大家正热络地讨论奥斯卡谁穿得最美，你忽然插一句“世界上哪种鸡跑得最慢？”——“有九成的机会，让原本热络的谈话立刻冷却下来”。
+      <div class="counter">原书比喻：幽默像走路，讲笑话像翻跟斗。翻得好不好姑且不说，很少有人喜欢跟个没事就翻跟斗的人一起走路。能在谈话中带动话题的，是有趣的生活故事，不是现成的笑话。</div>
+    </div>
+
+    <div class="trap">
+      <b>5. 硬生生报数字。</b>哪一年毕业、哪一年出生、赚多少钱——都是听过就忘的数字。
+      <div class="counter">改成带画面的说法（“我毕业那年《阿凡达》刚上映，我们全班毕业大头照都做成蓝色纳美人”），或用“乌贼喷烟雾”式的不具体回答回避尴尬提问。</div>
+    </div>
+
+    <div class="trap">
+      <b>6. 用“我懂你的苦”当安慰。</b>一半以上的人不领情，巨大的伤痛不需要被“宣称理解”。
+      <div class="counter">分清真诉苦与“引蛇出洞”式撒娇——后者要立刻给肯定答案，别笨到去“理解她被岁月摧残”。</div>
+    </div>
+
+    <div class="trap">
+      <b>7. 道歉靠洒狗血。</b>把对方捧上天、把自己贬成蛆，这招“其实没什么格调”，只能偶尔用在极端时刻。
+      <div class="counter">常规道歉靠“自我反省的理性气氛”：说明错在哪、说清给对方添了多少麻烦、挨骂到段落再献上解决之道。</div>
+    </div>
+
+    <div class="trap">
+      <b>8. 用钱不用心地待客。</b>小戈选了全城最贵的法国餐馆、点了第三贵的酒，席间背了一大堆上网查来的葡萄酒知识，结果散会后大家又去吃了一顿羊肉火锅，得出结论：“那个小戈真是个啰嗦鬼呀！”
+      <div class="counter">“用钱不用心地招待客人，花再多钱大概就只是六十分。反过来，用心不用钱地招待客人，就算只是吃饺子或意大利面，也很容易就会创造出一个满分融洽的聚会。”关心的核心是<b>给他机会倾诉</b>——倾诉和饿了必须吃东西一样，是人的生存本能。</div>
+    </div>
+
+    <div class="trap">
+      <b>9. 说话像网球发射机。</b>只要使用太多“业界”用语、流露太多行业习性，一般人就会闻到“不够生活”“不够真心”的气味——从老派致词人的“敝人今日十分荣幸”，到记者的“为您做一个转播的动作”，再到满口的“基本上”。
+      <div class="counter">“把话用你有感觉的方式讲出来，不要偷懒地依赖你那个行业里所有业界人士讲话的套路，即使不流畅、多费字句，都没关系的。”</div>
+    </div>
+
+    <div class="trap">
+      <b>10. 被“知己感”骗。</b>愉快的谈天像灵魂被按摩过，会让你以为终于遇到知己——被你的问题引导的人不太会察觉你在掌控什么。
+      <div class="counter">作者自己点破：“知己有时只是个有明确目的、要利用你的人。十年不见的老同学，和你讲了十次愉快的电话之后，终于告诉你，希望你买她推荐的保养品，成为她在直销公司的下线。”这条既是警惕别人，也是警惕自己——同样的方法，用来让人舒适是体贴，用来套取信息就是操控。</div>
+    </div>
+
+    <div class="trap">
+      <b>11. 赢了单次交涉，输掉关系。</b>古古用“周末你有没有事呀”做陷阱请同事代班，成功了，但“同事可能会不再像以前那样把古古当'可能的朋友'看待，这是古古在人际关系上付出的代价”。
+      <div class="counter">“人跟人之间是有一本账，只是每个人，计算的方式不同。”用“我妈妈在管”搪塞掉借十万的人，借到两万的那位也许就再也不还了。</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者局限与适用边界
+    </h2>
+    <p class="lead">这本书以“讨人喜欢”为默认目标——这个目标本身就有适用范围</p>
+
+    <div class="limitation">
+      <div class="label">一 · 样本偏差</div>
+      作者是电视主持人，全书案例集中在他熟悉的场域：综艺访谈、娱乐圈、都市社交、KTV 与派对。以小戈、古古、阿男、妮可等虚构人物贯穿示范，属“风格示范”而非实证。<b>全书无数据、无引用、无论证链</b>，唯一被引用的“美国有个调查说一般人最喜欢的字是自己姓名里的字”也只是道听途说式的转述。
+    </div>
+
+    <div class="limitation">
+      <div class="label">二 · 目标函数的分歧</div>
+      全书默认目标是“讨人喜欢”。但有些职责恰恰要求你不讨人喜欢——需要当众指出问题、需要坚持立场、需要在不得罪人与说出事实之间选后者。<b>“把无谓的胜利让给对方”自带前提：不伤害原则</b>。作者自己划了这条线，读者容易忽略。
+    </div>
+
+    <div class="limitation">
+      <div class="label">三 · 部分招式带操纵色彩</div>
+      “被你的问题所引导的人，其实不太会察觉你在掌控什么，因为气氛很愉快，他脑中就不会有警铃响起”——悬疑式说话、爆点前置、环境推论、恭维命中渴望，这些技术本身中立。用于让人放松是体贴，用于套取信息、引导表态、营造虚假亲近则是操控。原书自己也承认“知己有时只是个有明确目的，要利用你的人”。
+    </div>
+
+    <div class="limitation">
+      <div class="label">四 · 载体已过时，原理仍成立</div>
+      成书于 2010 年前后：简讯、KTV、电视访谈、博客。具体载体今天已被微信、短视频、线上会议替代，但底层原理未变——把球传给对方、问具体的题、留空当、具体胜过抽象、关注对方渴望被肯定的部分，这些不随媒介更迭。
+    </div>
+
+    <div class="limitation">
+      <div class="label">五 · 娱乐化的表达降低了可检验性</div>
+      全书是“断言 + 小故事”体，几乎每一条都给不出反例条件（何时不该用？对谁无效？）。读者若照单全收，容易把“风格”误当“方法”。<b>建议按“场景—对象—代价”三问过滤后再采用。</b>
+    </div>
+
+    <div class="warn">
+      <div class="label">巡察公务场景适配 · 可用与硬界限</div>
+      <p><b>可直接迁移的六条：</b>① 尖锐问题倒推两三步，避免审判口吻；② 用“抽象的第三方”降低对立（“基层反映……”“台账显示……”）；③ 把审判性字眼改为具体陈述（不说“你违规了”，说“这份合同第几条与制度第几条不一致”）；④ 十五分钟只讲清一件事，控制谈话与汇报节奏；⑤ 整改要求“大事化小”，拆成可执行的小步骤先落地；⑥ 个别谈话提纲里带上具体姓名与具体事——名字是最有力的词，圣诞夜上百条罐头简讯里，只有三则写了名字的像“三块小金砖躺在一整片沙漠上”。</p>
+      <p><b>硬界限（不可逾越）：</b>① 个别谈话是执纪工作，不是社交破冰——“把对方看在眼里”不等于投其所好、套近乎；② “适度挑衅”“把胜利让给对方”不适用于谈话取证与问题定性，事实与定性不让步；③ 不得用“环境推测”“观察加推论”替代证据，推论只能作线索方向，不能作结论依据；④ 不得借用“转述他人赞美”编造或夸大对干部的评价；⑤ 对干部的评价必须依规依纪、以事实为依据，不得以“讨人喜欢”“人缘好”等印象替代事实认定。</p>
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M12 2v7"/><path d="M6.5 6.5 12 2l5.5 4.5"/><path d="M5 13a7 7 0 0 1 14 0v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li><b>先定角色，再开口。</b>你说什么样的话，你就是什么样的人——古古绊到球鞋时有三种说法，选哪一句取决于她要在阿男眼中扮演什么人。话还是“因”：它会倒过来塑造别人看你的方式。开口前问一句“这句说完对方会给我贴什么标签”。</li>
+        <li><b>十分钟不说“我”字，把球传给对方。</b>每个人都活在自己的世界里，聊天时每个人都想聊自己。问得越具体，对方越省力，就越有力气跟你聊下去；“为什么”“怎么会”“后来呢”“原来是这样”就够用，完全不必担心问题没深度。</li>
+        <li><b>说得多或一直说，都比不上说得准、做得到。</b>每十五分钟只讲清一件事；具体的事胜过抽象的道理——“永远爱你”不如五十二张礼券，一个礼拜用一张。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：蔡康永《蔡康永的说话之道》（40 篇短文，全本无缺章；电子版为 OCR 转制，散见错字如「凄趣」「枪答」「自已」等均按原文保留）<br>
+    精读覆盖：序 + 正文 01–40 篇全部，重点章节包括——你说什么样的话你就是什么样的人、把无谓的胜利让给对方、把对方看在眼里放在心里、不会 GAME OVER、话题卡住了就换话题、问的问题越具体、每个人都想聊自己、问题很尖锐可以倒推回去两三步、打麻将就该用手洗牌、悬疑式说话、把故事爆点藏在太后面、幽默像走路讲笑话像翻跟斗、完全不必担心问题没深度、别急着抢答、赞赏观察对方最渴望的部分、自问自答站在对方立场来想、在台上把人当西瓜就糟了、如果碰到对方要求你站在同一阵线、一个人很难了解另一个人所受的苦、开口找人帮忙要大事化小、求饶有诀窍、只听字面意思机会就跑掉了、黑手党为什么要开餐厅、炒热气氛需要练习、别只用钱不用心、说话别像网球发射机、传达感情不只要会说<br>
+    说明：本书为艺人视角的随笔体实用书，以“讨人喜欢”为默认目标，与需要坚持立场、公开表态的职责场景存在目标分歧；采用时需按“场景—对象—代价”三问过滤<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。书中招式本身中立，用于让人舒适是体贴，用于套取信息则为操控。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

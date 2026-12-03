@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚空放生 · 龙树初发心 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>虚空放生</h1>
+<div class="by">龙树初发心 · 佛教居士随笔集 · 戒杀放生主题</div>
+</header>
+
+<div class="warn"><b>边界一 · 宗教与信仰内容</b> · 本书为佛教居士个人随笔，所述因果、感应、神通、菩萨加持皆属信仰体验与宗教叙述，<b>非科学事实，亦非可验证证据</b>；请以信仰／文化视角阅读，勿当医学、生物或历史定论。</div>
+
+<div class="warn"><b>边界二 · 健康与生态硬界限</b> · 书中含“放生对治恶疾绝症”“放生改命”等医疗宣称，此类说法<b>无科学依据，绝不可替代正规就医</b>；另“放生”若盲目放归外来或危险物种，反伤生态。涉及健康与生态，请遵科学、法律与专业意见。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">实践骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">这是一部以“戒杀放生”为实践核心的佛教居士随笔，借一次次救赎动物的故事，申说慈悲、因果与轮回的信仰体系。价值在“护生”情怀，边界在“以信代证”与“以放代医”。</div>
+<div class="card">
+<h3><span class="num">▍</span>本相</h3>
+<p>全书约二十三则“放生纪实”，从救狗、放蝎、放鳖到为癌症患者放生，贯穿一条信仰逻辑——生命可贵、杀生造业、放生积德、因果不虚。它首先是一部“劝善”的文本，把日常所见之残忍，转化为修行与慈悲的入口。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>把书中可敬的“护生悲悯”与不可当事实的“感应因果”<b>分开读</b>：情怀可迁移为公益与动物保护，论断须留在信仰与文化的边界之内。读它，学的是“对生命不忍”的态度，不是“放生能改命”的许诺。</p>
+</div>
+<div class="act"><b>当天能用：</b>读到任何“放生治癌／改命”的宣称，先停一秒——这是信仰叙事，不是医嘱。</div>
+<div class="tags"><span>戒杀放生</span><span>慈悲</span><span>因果</span><span>轮回</span><span>居士随笔</span><span>护生</span><span>信仰边界</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>实践骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>见苦：一切行动的起点</h3>
+<p>目睹屠宰之惨（狗肉摊放血、巨鳖剖腹、蝎子困瓶），触发“不忍之心”。作者反复写待宰动物的眼神——哀怨、祈求、含泪，把陌生生命推到读者面前，使“见苦”成为道德自觉的开端。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>救赎：出资买命与妥善安置</h3>
+<p>出资解救、套链运送、为伤畜医治、替无主生命寻可靠收养或合规放归。其中“为孕母狗医治并寻家”“与寺院合作收留”等细节，构成最朴素也最动人的行动链。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>仪轨：把善行纳入修行框架</h3>
+<p>念诵佛号、回向功德，使“救一命”不止是善举，更成为解脱道上的资粮。仪轨让零散的同情获得稳定的意义结构。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>印证：以“感应／报应”自我闭环</h3>
+<p>屠户之子坠伤、菩萨加持示现、病者得愈等“印证”叙事，使信仰体验回证信仰本身。这一步是全书最需警惕处——<b>以体验证体验，缺乏可检验的外部标准</b>。</p>
+<div class="act"><b>读法：</b>把“印证”当作作者的信仰体悟来读，而非可推广的因果定律。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>护生情怀：对弱小生命的不忍</h3>
+<p>对生命痛苦的敏感、对残忍的拒绝，可迁移为动物保护、公益与生命教育的底色。这份“见苦而心动”的能力，是任何时代都稀缺的柔软。</p>
+<div class="act"><b>拿走：</b>遇到“习以为常的残忍”时，先问自己是否还能感到不忍。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>小善笃行：把善意落到具体</h3>
+<p>“坚持做小而确定的善”的行动习惯——不是宏大口号，而是一次次买命、送医、找家。可执行、可坚持，比感动自己更有力量。</p>
+<div class="act"><b>拿走：</b>想做善事，从一件小到不会失败的事开始，做满一百次。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>共业反省：对结构性之恶的警觉</h3>
+<p>书中对偷狗、毒狗、地下狗肉产业链的揭示，可迁移为对“系统性之恶”的反思：许多残忍并非个人之恶，而是产业链与沉默共谋的结果。</p>
+<div class="act"><b>拿走：</b>看到普遍伤害时，先找结构，再责个人。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>信仰体验≠科学证据</h3>
+<p>感应、梦境、神通属个人信仰体验，不能当作可验证的事实或医学结论。尊重信仰，不等于放弃求真。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>不可代医</h3>
+<p>任何“放生对治恶疾绝症”的宣称都越界。有病请就医，把信仰当疗法，延误救治风险极大，伤心也伤身。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>放生有生态风险</h3>
+<p>盲目放归外来或危险物种、不当选址会破坏本地生态，善意反成伤害。现代动保强调“科学放归、合法合规”。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>不道德审判</h3>
+<p>因果报应叙事用于自省可，外推为对他人的道德审判与恐吓则越界。信仰的自由，内含“不强加于人”的底线。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把感应当证据</h4><p>把梦境、巧合、身体变化解读为“菩萨示现”，以主观体验充当客观证明，逐步把信仰变成封闭体系。</p></div>
+<div class="trap"><h4>陷阱二 · 以放生替代就医</h4><p>相信“放生改命治病”，放弃正规治疗；这是全书最危险的误导，可能造成不可逆的健康后果。</p></div>
+<div class="trap"><h4>陷阱三 · 神通附体当事实</h4><p>将“附体报通”“修证神通”等叙述当作真实现象陈述，混淆宗教象征与经验事实。</p></div>
+<div class="trap"><h4>陷阱四 · 善有善报绝对化</h4><p>把复杂人生简化为“行善必得福、作恶必遭殃”的机械公式，忽略了随机、结构与个人责任。</p></div>
+<div class="trap"><h4>陷阱五 · 放生变生态破坏</h4><p>不计后果的“放生”可能引入入侵物种、扰乱生态，把“护生”做成“害生”。</p></div>
+<div class="trap"><h4>陷阱六 · 以信仰名义道德绑架</h4><p>用因果恐吓、用功德要挟，把劝善变成压迫；善意一旦裹挟他人，便失其本心。</p></div>
+<div class="trap"><h4>陷阱七 · 个人体验当普适真理</h4><p>把作者一家一时的经历，推成人人适用的通则；信仰的个体性被误读为放之四海皆准的法则。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是居士随笔，非佛学系统论述</h4><p>全书为网络博客结集，重故事轻义理；欲深究戒杀放生，须另读佛学原典与当代动保研究，勿止步于随笔。</p></div>
+<div class="limitation"><h4>医学宣称无实证</h4><p>所有“放生愈疾”的叙述均属个人见证，无对照、无统计、无可重复性，不能当作医学依据。</p></div>
+<div class="limitation"><h4>放生须守法与生态</h4><p>现代语境下，放生应遵野生动物保护法规与科学指引；盲目放归不仅无效，还可能违法。</p></div>
+<div class="limitation"><h4>信仰内容个人化</h4><p>因果、轮回、加持是信仰选项而非公共真理，尊重个人选择，亦不强加于他人。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>护生情怀值得尊重，但“以信代证”会把善意引向迷信；分两层读，情怀可取，论断须止于信仰。</li>
+<li>任何“放生治病／改命”的宣称都越界，健康请就医——这是不可让步的底线。</li>
+<li>真慈悲含对生态与法律的敬畏，放生须专业合规，善意需以知识与规矩托底。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“放生能改命”的许诺，而是一份“对生命不忍”的朴素伦理；读它，要分两层——<b>情怀可敬，论断不可当事实</b>。</div>
+<div class="tags"><span>护生</span><span>慈悲</span><span>信仰边界</span><span>不可代医</span><span>生态合规</span><span>因果</span><span>分两层读</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下十一句均回本次提取稿核校，保留原文措辞。赏析只取其中可讨论的伦理与行动含义；涉及信仰、功德、因果的表达，不作为科学事实或医疗依据。</div>
+
+<div class="jv">
+<div class="lab">其一 · 善行不是一时冲动</div>
+<div class="q">放生狗是件很麻烦的事，需要极大耐心。</div>
+<div class="a"><b>赏析：</b>这句朴素的话比许多宏大的功德叙事更有分量：救助还包括医治、运送、安置与后续责任，付款只是开始。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 施助者也受教</div>
+<div class="q">当下不是人在救狗，而是狗儿在度化我们这些放生之人啊！</div>
+<div class="a"><b>赏析：</b>这是宗教语境中的反身表达。剥离轮回预设，仍可读出谦逊：帮助弱者不是居高临下的施舍，也是在校正自己的冷漠。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 慈悲的伦理力量</div>
+<div class="q">挥向所有物命的屠刀，最终伤害的都将是我们自己！</div>
+<div class="a"><b>赏析：</b>可把它读作伦理警示：对痛苦的麻木会侵蚀人的同理心与社会信任；不应把它理解成可验证的报应定律。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 小事即行动</div>
+<div class="q">毕竟举手之劳就救了一条性命！</div>
+<div class="a"><b>赏析：</b>善意未必需要宏大仪式。可迁移之处，是在能力范围内完成一件具体、负责任的小善事，而非只被故事感动。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 不把善行当交易</div>
+<div class="q">但做好事，莫问前程！</div>
+<div class="a"><b>赏析：</b>它把行动的重心从回报拉回行动本身。不过，不求个人回报不等于拒绝核验结果，公益仍应评估真实成效。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 全书最应留下的底线</div>
+<div class="q">一个最起码、最基本的原则就是：不能影响他人正常生活，更绝对不能危害公共安全！</div>
+<div class="a"><b>赏析：</b>这是全书最具公共性的自我约束。任何善意都不能凌驾于他人安全之上，更不能以发心良好免除实际责任。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 善意必须认识风险</div>
+<div class="q">以上事件足以说明，放生蛇类是件多么复杂危险的事！放生人又该多么小心谨慎！</div>
+<div class="a"><b>赏析：</b>作者用放蛇入村、入公路等后果承认善行可能致害。这里只取风险意识；具体动物救助与放归应交主管部门和专业机构，不照书操作。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 对复杂现实保持谦逊</div>
+<div class="q">现实生活永远比戏剧更富戏剧性！</div>
+<div class="a"><b>赏析：</b>生活中的巧合与反常确实可能超出想象，但“戏剧性”不是神异解释的证据，越是非常故事，越需要独立核验。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 愿力和修为要分开</div>
+<div class="q">尽管愿力甚大，但修心很差！</div>
+<div class="a"><b>赏析：</b>这是难得的自我拆台：做了善事不等于成了完人。承认脾气、偏见与隐恶，比借善行塑造道德形象更诚实。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 自愿选择，不居功</div>
+<div class="q">既然是自愿，就别提什么功德，更别嚷嚷什么苦和累，这是你自己选择的生活！</div>
+<div class="a"><b>赏析：</b>它强调自愿服务的担当：不拿付出索取赞美，也不把辛苦转成道德债。但组织者仍须尊重参与者，不能以自愿为由拒绝监督。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 对建议保持开放</div>
+<div class="q">善意的提醒和建议，能接受的一定接受，不能接受的只能表示感谢。</div>
+<div class="a"><b>赏析：</b>听取建议是善行纠偏的必要条件。放到公共公益中，还应更进一步：账目、决策与后果都要公开透明、允许质疑、可以核验。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自本次《虚空放生》源文件提取稿，与既有《虚空放生——龙树初发心》正文同源，复用原蒸馏并新增金句赏析 · 本书所述因果、感应、神通属信仰体验与宗教叙述，非科学事实，亦非医学／生物／历史定论；“放生对治恶疾”等宣称无科学依据，绝不可替代正规就医，动物救助与放归须遵生态、法律与专业指引</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

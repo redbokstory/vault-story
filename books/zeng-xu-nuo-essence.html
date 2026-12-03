@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曾许诺 · 桐华 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>曾许诺</h1>
+<div class="by">桐华 · 长篇小说（全二册）· 神话架空奇幻</div>
+</header>
+
+<div class="warn"><b>边界一 · 神话架空虚构</b> · 本书为基于《山海经》等神话素材的架空奇幻小说，人物、部族、战争均属艺术虚构，<b>非历史记载、非民族志、非宗教经典</b>；请勿当作史实或神话考据阅读。</div>
+
+<div class="warn"><b>边界二 · 不类比现实</b> · 书中族群、战争、权谋属文学想象，<b>不得迁移为对现实民族、国家或组织的影射与评价</b>；涉及现实议题，须以事实与证据为准。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">故事骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">六个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">曾许诺把中国上古神话重写为一部“诺言的悲剧”——在族群战争与个人情爱之间，每个人都守住了某种承诺，却又因承诺彼此伤害；它写的是“重然诺”的壮美，也是“两全法不可得”的苍凉。</div>
+<div class="card">
+<h3><span class="num">▍</span>本相</h3>
+<p>大荒世界三分天下：神农以仁治国、高辛以礼治国、轩辕以法治国。九夷之主蚩尤、轩辕之主阿珩、高辛之主少昊，在族群仇恨与个人情缘的纠缠中，各自许下诺言，又各自被诺言所困。第二册《曾许诺·殇》把战火、生死与“世间并无双全法”推向终局。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>它最珍贵的不是神力与征伐，而是对“一诺重千钧”的当代重述：当情与义、私与公彼此撕扯，没有完美解，只有各自担起的后果。读它，学的是在不可能两全时，如何诚实地选择并承担。</p>
+</div>
+<div class="act"><b>当天能用：</b>下一个两难里，别急着找“两全法”，先想清楚你愿意为哪条诺言负责。</div>
+<div class="tags"><span>神话架空</span><span>重然诺</span><span>情义两难</span><span>山海经</span><span>悲剧美学</span><span>族群战争</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>故事骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>世界观：三族鼎立的大荒</h3>
+<p>神农（仁）、高辛（礼）、轩辕（法）三分天下，神、人、妖混居，天梯可达神山。开篇以祝融剿杀九夷“兽王”的残酷，铺陈强权对小族的碾轧，也埋下蚩尤崛起的伏笔。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>主线一：阿珩与蚩尤、少昊的三角情缘</h3>
+<p>轩辕公主阿珩（西陵珩）周旋于九夷之主蚩尤与高辛之主少昊之间——一人是族仇下的知己与爱，一人是政治联姻中的温润与守护。情爱始终被族群利害绑架。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>主线二：《殇》的战火与“双全法不可得”</h3>
+<p>第二册把和平撕碎：战争爆发，生死契阔，人物在“桃花落，生别离”“山河破碎风飘絮”的章节里逐一走向各自的命定。结局不提供救赎式的圆满，只留下“曾因国难披金甲，死生契阔与子成说”的苍凉回响。</p>
+<div class="act"><b>读法：</b>把“虐”读作作者对“诺言之重”的称量，而非为虐而虐。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>重然诺的古典价值</h3>
+<p>“一诺千金”在书中被推到极致：人物宁可身死也不负诺。它提醒我们，承诺的重量，正在于它常要拿别的东西去换。</p>
+<div class="act"><b>拿走：</b>许诺前先想，这笔债我愿用什么是偿还。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>情与义张力的诚实书写</h3>
+<p>私情与公义、家族与族群从不对立得干净。小说拒绝廉价和解，呈现成年人世界里“两难”的真实重量。</p>
+<div class="act"><b>拿走：</b>遇到两难，先承认“没有完美解”，再谈取舍。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>神话再创造的想象力</h3>
+<p>把《山海经》的碎片重组成一个有血有肉的情感宇宙，展示了“旧神话、新讲述”的文学可能——传统素材可以被重新点亮。</p>
+<div class="act"><b>拿走：</b>面对古老素材，试着问“它今天还在讲什么”。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>神话架空非历史</h3>
+<p>人物部族虽借神话之名，却为艺术虚构；不能当作上古史实或神话考据的依据。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>不类比现实民族国家</h3>
+<p>三族争雄属文学想象，不得迁移为对现实民族、国家或地缘政治的影射。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>战争生死按适龄阅读</h3>
+<p>书中含大规模战乱、伤亡与离别描写，未成年人宜在指导下接触。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>架空权谋非现实指南</h3>
+<p>族群博弈、计谋算计为戏剧服务，不能当作现实政治或组织运营的方法论。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>六个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把神话当信史</h4><p>将蚩尤、神农、轩辕的文学形象等同于历史或神话定论，混淆艺术创作与典籍原貌。</p></div>
+<div class="trap"><h4>陷阱二 · 把角色命运当民族隐喻</h4><p>给虚构部族硬套现实族群标签，把文学冲突读成现实对立，越界且危险。</p></div>
+<div class="trap"><h4>陷阱三 · 把“虐恋”当爱情范本</h4><p>误以为爱必以撕心裂肺为证，忽略健康关系本可沟通、可成全，而非彼此消耗。</p></div>
+<div class="trap"><h4>陷阱四 · 简化“诺言”为盲目守信</h4><p>书中角色常为诺言赴死，但现实里承诺须与良知、后果权衡，不可机械照搬。</p></div>
+<div class="trap"><h4>陷阱五 · 忽略女性角色的主动</h4><p>阿珩周旋族群与情缘之间，有谋略有担当；只把她读作“被争夺的对象”，便矮化了人物。</p></div>
+<div class="trap"><h4>陷阱六 · 把悲剧宿命化</h4><p>结局的苍凉是人物选择的结果，而非“命该如此”；读懂选择，才读懂悲剧的重量。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>同人架空非考据</h4><p>本书是借神话母题的二次创作，欲究神话本源须另读《山海经》注本与考古研究。</p></div>
+<div class="limitation"><h4>情感极端，非关系指南</h4><p>书中情爱多置于族群仇恨的极端情境，现实关系宜以沟通与彼此尊重为底。</p></div>
+<div class="limitation"><h4>非历史教材</h4><p>所有政治、战争描写均为虚构推演，不能替代对真实历史与社会的认知。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>书中族群、战争、权谋均属虚构，不得迁移为对现实民族、国家或组织的影射与评价。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>诺言之所以重，正因它常要拿别的东西去换——许诺前先想清代价。</li>
+<li>情与义的两难里，没有完美解，只有各自担起的后果；先承认这点，再谈取舍。</li>
+<li>最古老的神话仍在讲人最现代的困局：我们如何在不可两全时，诚实地选择与承担。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是神力与征伐的爽感，而是一句沉甸甸的提醒——<b>“曾许诺”三字，写尽人间最难的两全</b>。</div>
+<div class="tags"><span>重然诺</span><span>情义两难</span><span>神话重写</span><span>悲剧美学</span><span>不类比现实</span><span>诚实取舍</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自桐华《曾许诺》（全二册，神话架空奇幻小说）· 本书人物部族均属艺术虚构，非历史记载、非民族志、非宗教经典，不得迁移为对现实民族、国家或组织的影射与评价；含战乱与离别描写，按适龄阅读</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

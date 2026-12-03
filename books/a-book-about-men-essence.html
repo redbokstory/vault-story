@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《男人一本书》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:3px;padding:5px 11px;cursor:pointer;transition:.18s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+section{padding-top:38px}
+h2.sec{font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+.warn{border:1px solid var(--red);border-left:6px solid var(--red);background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.onecore{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:22px 22px 18px;margin:8px 0 6px}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px 22px;margin:16px 0}
+.card .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{border-left:3px solid var(--red-soft);background:#faf6ec;padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink)}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);border-radius:4px;padding:11px 14px;font-size:15px}
+.act b{color:var(--red)}
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+.num3{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.num3 div{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:15px 16px}
+.num3 .n{font-family:"楷体","KaiTi",serif;font-size:15px;color:var(--red);font-weight:700;margin-bottom:6px}
+ol.tl{padding-left:20px}
+ol.tl li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:16px;font-size:13px;color:var(--ink-2)}
+@media (max-width:600px){
+  body{font-size:16px}
+  h1.title{font-size:26px}
+  .wrap{padding:0 15px 70px}
+  nav.toc .inner{padding:0 15px}
+  nav.toc button{font-size:13px;padding:4px 9px}
+  .card,.onecore{padding:16px 15px}
+  .onecore .q{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+
+<div class="wrap">
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 思 维 模 型</p>
+  <h1 class="title">《男人一本书》<br>它的本事不是教你做事，是示范了什么叫「筛选」</h1>
+  <p class="meta">
+    <b>（德）奥古斯丁 等</b> 著 · 朱刘华 译 · 男性生活技能百科（六章 / 一百余条目）<br>
+    抽样精读 前言 + 各章条目骨架 · 本页只取<b>编辑与选材方法</b>，不取任何操作结论<br>
+    <b>题材处置：含危险操作与现代法规冲突内容，按手册 §1.4 置双警示</b>
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可用工具</button>
+    <button data-target="guard">落地守卫</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b52d38" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    题材硬边界 · 手册体，含危险操作
+  </div>
+  本书是 1990 年代前后的<b>德译生活技能百科</b>（含拆弹雷管、狩猎、采蘑菇、性病诊断、醉酒处置等条目），属<b>技能清单而非系统方法论</b>。其中部分操作在现代已不适用或具危险性，<b>务请按现行法规与安全规范处置，不得照抄照搬</b>。本页只抽取其编辑方法（筛选、访谈、边界声明），<b>不</b>复述任何具体操作。
+</div>
+
+<div class="warn">
+  <div class="wt">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b52d38" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    巡察适配硬界限 · 手册 §5
+  </div>
+  <b>严禁</b>把书中任何生活分类、性别化条目用于评价、区分、推断任何干部或同事（「会很多／懂得杂」不得作为秤）。干部的健康、疾病、家庭、生活细节<b>属隐私，一律不得涉及</b>；不用体质、心理、兴趣、性格概念评价干部。评价须<b>依规依纪、以事实为依据、以客观证据（书证／物证／第三方记录）为准</b>，不得凭技能清单式的印象替代调查取证与组织程序。
+</div>
+
+<section id="core">
+  <span class="sec-id">SEC 01 · CORE</span>
+  <h2 class="sec">一句话内核</h2>
+  <p class="lead">一百多个条目，真正值钱的是前言里那几段自我交待：它怎么选、为什么这么选、什么不写。</p>
+  <div class="onecore">
+    <p class="q">这本书的真正本事不是教你做事，而是示范了什么叫「筛选」——什么值得占三页，什么必须另出一本书。</p>
+    <p class="by">——前言：薄薄几页纸不可能展示这些世界</p>
+  </div>
+  <div class="card">
+    <span class="num">核</span><h3>前言里藏着的四句话，就是整本书的编辑器</h3>
+    <ul class="steps">
+      <li>先承认无知：「男人知道的事情虽然千差万别，他们却很少精确地了解什么。」——把起点定在「我不知道」。</li>
+      <li>然后跨行业找人问：飞行员、厨师、意大利人、足球运动员、匠人、挖土机司机、医生。</li>
+      <li>最难的是筛选：用「三页纸能不能讲清」当尺子。</li>
+      <li>最后划边界：self-declared「本书当然不包含男人必须知道的一切」，不懂的行当明说「另买一本书」。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="stand">
+  <span class="sec-id">SEC 02 · STAND</span>
+  <h2 class="sec">三大可执行论点</h2>
+
+  <div class="card">
+    <span class="num">1</span><h3>用「三页纸能不能讲清」当唯一的筛选尺子</h3>
+    <div class="quote">“薄薄几页纸不可能展示这些世界。对绘画感兴趣的，至少必须再买一本书。反过来，如何降落一辆波音 747 飞机则可以在几页纸上解释。”<span>——前言</span></div>
+    <ul class="steps">
+      <li>对每一个议题问同一句：<b>三页纸能不能讲清楚？</b>讲得清就进，讲不清就分流。</li>
+      <li>讲不清的（歌剧、绘画、深度理论）直接判给「另出一本书」，<b>不硬塞、不几页带过</b>。</li>
+      <li>讲得清的也只写到<b>决策点</b>：此刻面对这件事，下一步做什么——不写背后的原理长链。</li>
+      <li>把篇幅当稀缺资源分配：先分真核，再分边角，不许平均用力。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>把你手上最厚的一份材料拆开，用这把尺标出「真核三节／可合并两节／该另附五节」，写出哪几节该从正文里拿掉。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span><h3>先写出「我确实不知道」，再去跨行业找人问</h3>
+    <div class="quote">“我们同专家们交谈，同飞行员、厨师、意大利人、足球运动员、匠人、挖土机司机和医生，同无数拥有特殊知识的专业人员交谈。这些专家有些是知名人物，甚至因他们的知识而大名鼎鼎，但大多数都是掌握了很多知识的无名之辈。”<span>——前言</span></div>
+    <ul class="steps">
+      <li>开工前先列<b>「我不精确了解什么」清单</b>，作为访谈提纲的第一版。</li>
+      <li><b>刻意跨职业</b>：不问同行，问三个不同行业的人——同行的说法最容易互相传染。</li>
+      <li>重视「无名之辈」：书名、职级、头衔不进入提问，只问流程与细节。</li>
+      <li>拿一手说法回验自己的常识，验不上就改，不圆谎。</li>
+      <li>只留<b>能当场演示</b>的（能走一遍流程的），讲不出演示的退回清单。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>列出三件你一直「想当然」的事（流程、口径、时间），各自找一名非本行业的人当面问一遍，写回你原本的判断改没改。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span><h3>覆盖要全（顾到每一类人），落点要窄（每人只给能立刻用的）</h3>
+    <div class="quote">“本书里当然不包含男人必须知道的一切，但书里现有的内容兼顾了各种男人：猎人和收藏家，高尚人士，麻烦青少年，帮忙者和善于倾听的人，英勇无畏的人，安静和谦虚的人，吵吵嚷嚷的人，生性羞怯的人，清教徒和飞黄腾达者，犹豫不决者，特别懒惰的家伙，思想家，冒险家，甚至绅士们。”<span>——前言</span></div>
+    <ul class="steps">
+      <li><b>先把读者群画出来</b>：猎人和收藏家、麻烦青少年、帮忙者、思想家……切到能一一对应的颗粒度。</li>
+      <li>每一类只给<b>当下就能用</b>的那两三条，不做全景式陈列。</li>
+      <li>不懂的行当<b>明写「另出一本书」</b>，不装懂、不硬凑——这是全书最专业的一处取舍。</li>
+      <li>把边界写进正文：开头就声明「不包含一切」，读者才知道这份清单的适用范围。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>给手头那份材料做同样的读者群切分：谁会被它漏掉？漏掉的这部分，你是写一句「其他情况另附」，还是直接不管？</div>
+  </div>
+</section>
+
+<section id="ally">
+  <span class="sec-id">SEC 03 · ALLY</span>
+  <h2 class="sec">可借用的工具</h2>
+  <div class="card">
+    <ul class="steps">
+      <li><b>三页纸尺</b>：三页讲得清才写进正文，讲不清就分流——最直接的材料瘦身工具。</li>
+      <li><b>跨职业访谈法</b>：不问同行，问三个行业的人；头衔不进提问，流程与细节才是题目。</li>
+      <li><b>读者群切分表</b>：把受众切到能一一对应的颗粒度，每一类只给能立刻用的两条。</li>
+      <li><b>边界声明句</b>：「本书当然不包含……的一切」——把适用范围写在开头，比写在免责页有用。</li>
+      <li><b>演示验收法</b>：任何一条知识/要求，能被人当场走一遍流程才算写明白。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="guard">
+  <span class="sec-id">SEC 04 · GUARD</span>
+  <h2 class="sec">落地守卫</h2>
+  <div class="card">
+    <ul class="steps">
+      <li><b>它是手册，不是方法论库</b>：本页抽取的是编辑方法（筛选／访谈／边界），不是那三百个条目本身；条目不可照抄。</li>
+      <li><b>危险内容一律不落地</b>：拆弹雷管、狩猎、野生动物处理、药物与性病处置，现代须按现行法规与专业资质执行。</li>
+      <li><b>时代褪色</b>：1990 年代德译本，部分技术与术语已过时（火车停车、砍圣诞树、某些工具用法），当作时代样本读，不当常青知识用。</li>
+      <li><b>迁移时的转译</b>：三页纸尺子用在材料上、跨职业访谈用在调研上，但<b>不得</b>迁移成「谁会的东西多所以谁更可靠」这类评价。</li>
+      <li><b>隐私红线</b>：书中大量条目与身体、疾病、饮酒、家庭相关，这些内容<b>一律不得</b>进入工作台账或评价材料。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="traps">
+  <span class="sec-id">SEC 05 · TRAPS</span>
+  <h2 class="sec">常见陷阱与反例</h2>
+  <div class="trap"><div class="t">把「会很多」当成「懂」</div><p>前言自己就否了这一点：男人知道得千差万别，却很少精确了解什么。<b>广博的目录不等于深度的掌握</b>，看条目数量判断一个人是错觉。</p></div>
+  <div class="trap"><div class="t">用目录式的广博替代论证</div><p>全书是说明书体，条目之间几乎无论证链条。拿它当「体系」引用，是把清单误读成框架。</p></div>
+  <div class="trap"><div class="t">把「什么都得会」当成一种气质</div><p>前言说「在大众教育方面区分男女将是极其沙文主义的」「薄薄几页纸不可能展示这些世界」——等于自我否定。把广博当优点，正是它提醒你要警惕的那个念头。</p></div>
+  <div class="trap"><div class="t">逐条罗列而无优先级</div><p>一百多个条目平铺，读者记不住也用不上。作者靠「三页纸尺」解决了这一点，<b>照条列而不筛，就丢了全书最核心的取舍</b>。</p></div>
+  <div class="trap"><div class="t">把过时技术当常青知识</div><p>「让一列火车停下来」「亲手砍一棵圣诞树」是 1990 年代的日常，今天不是。不标注时代背景就照用，会显得不专业。</p></div>
+  <div class="trap"><div class="t">危险操作无安全前置</div><p>「去掉一颗炸弹的雷管」这类条目，在手册里缺前置的专业资质与现场风险提示。任何手册条目照搬到现实，都要先过法规这一关。</p></div>
+  <div class="trap"><div class="t">无出处、无版本说明</div><p>通篇条目式陈述，不交待信息来源、验证方式与修订记录。作为资料引用时，无法回溯核验。</p></div>
+</section>
+
+<section id="limits">
+  <span class="sec-id">SEC 06 · LIMITS</span>
+  <h2 class="sec">作者局限与适用边界</h2>
+  <ul class="steps">
+    <li><b>来源</b>：多人合著、多人翻译的实用手册，性质是编辑产物而非原创研究；作者群为记者／编辑身份的写手。</li>
+    <li><b>体例</b>：条目体，每节约七八百字，无脚注、无数据出处、无修订记录。</li>
+    <li><b>版本</b>：所用为中译本（原书德文，2002 年前后中文版）；译本中对部分术语的译法已与现行规范不同。</li>
+    <li><b>时代</b>：面向 1990 年代德国男性读者，性别分工假设与现代职场高度脱节；其中「如何成为罗马教皇系领带」一类条目已属趣味陈列。</li>
+    <li><b>可取与不可取</b>：可取的是筛选尺、跨行业访谈、边界声明三种编辑方法；不可取的是任何条目操作本身，以及以「懂得杂」为标准的评价。</li>
+  </ul>
+</section>
+
+<section id="take">
+  <span class="sec-id">SEC 07 · TAKE</span>
+  <h2 class="sec">可立刻带走的三句话</h2>
+  <div class="num3">
+    <div><div class="n">一</div>用「三页尺」筛材料：三页讲不清的，别硬塞，另立一份。</div>
+    <div><div class="n">二</div>先写「我不精确了解什么」，再跨三个行业找人问一遍。</div>
+    <div><div class="n">三</div>把边界写进开头——「另出一本书」比硬凑更专业。</div>
+  </div>
+  <ul class="tags">
+    <li>选材判断</li>
+    <li>跨职业访谈</li>
+    <li>边界声明</li>
+    <li>手册体局限</li>
+    <li>隐私红线</li>
+    <li>§5 硬界限</li>
+  </ul>
+</section>
+
+<footer>
+  仓颉蒸馏 · 单文件零依赖阅读页 · 六项自检：img=0 / base64=0 / 外链=0 / section=7 / warn=2 / nav 一一对应。<br>
+  全文入库节点见资料库；精华页为本地产物，云端同步需另行授权。
+</footer>
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 140, cur = 0;
+    for (var i=0;i<secs.length;i++){ if (secs[i] && secs[i].offsetTop <= y) cur = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===cur); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if (t) window.scrollTo({top: t.offsetTop - 70, behavior:'smooth'});
+    });
+  });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) sync(); });
+    }, {rootMargin:'-70px 0px -70% 0px', threshold:0});
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑色法则 · 延北老九 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>黑色法则</h1>
+<div class="by">延北老九 · 刑侦悬疑长篇小说 · 八桩凶案改写，重案二探组群像</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构非纪实</b> · 本书为刑侦悬疑<b>小说</b>，人物、案件、机关均为虚构创作，所谓“杀人专家的准则”是文学设定，<b>并非真实刑侦手册或法律指引，不可当事实或操作范例</b>。</div>
+
+<div class="warn"><b>边界二 · 暴力血腥描写非教学</b> · 书中含凶案、尸检、刑讯式惊悚描写，属情节渲染；<b>绝不可模仿、亦不可作任何现实行为的参考</b>，心理承受弱者慎读。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">书名“黑色法则”指向恶之机制——但全书真正立住的，是一组重案刑警的逆向信条：在诡谲与黑暗面前，<b>真相唯一、证据为王、宁漏案不冤案</b>。</div>
+<div class="card">
+<h3><span class="num">▍</span>这是一本什么书</h3>
+<p>作者以第一人称刑警“李峰”的口吻，串讲八桩离奇凶案（自陈“改写”）。明线是层层反转的悬念：十字架女尸、折翼天使、行尸、钩舌案……表面越像灵异，越在结尾被理性拆解。暗线是一支重案二探组的群像——邋遢探长刘千手、沉稳的杜兴、硬朗的女警大玲子，以及始终“真相帝”式的推理。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>剥去惊悚外壳，这本书可提炼出一套<b>面对复杂迷局时的调查心智</b>：先假设、重物证、抗结案率压力、对“看似灵异”保持怀疑。它虽是小说，其“以证据驯服直觉”的逻辑，对任何要拆解难题的人都值得借镜。</p>
+</div>
+<div class="act"><b>当天能用：</b>遇到一团乱麻的事，先别急着编因果，先列“已知物证”与“待证假设”两栏，让假设等证据，别让证据迁就假设。</div>
+<div class="tags"><span>刑侦悬疑</span><span>真相唯一</span><span>证据优先</span><span>不冤案</span><span>反直觉</span><span>群像叙事</span><span>文学虚构</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>刘千手的“不冤案”原则</h3>
+<p>一探组追求高破案率，刘千手却说“宁可不要嘉奖、不要破案率，只求没有冤案”。这是全书的价值锚点：<b>结案不等于破结案率，真相才是目的</b>。面对疑点（十字架、诡笑、结痂）他宁可顶着压力不结，也不草率定罪。</p>
+<div class="quote">不管疑点多怪多矛盾，真相总是只有一个，我们要做的，就是务必还这女尸一个清白。</div>
+<div class="act"><b>做法：</b>把“能否经得起反证”当结案标准，而不是“是否说得通”——说得通不等于真，经得起推翻才算稳。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>物证优先于口供与直觉</h3>
+<p>法医小莺用血迹形态、颈动脉喷溅方向、尸僵与失禁时间推断死亡经过；刘千手从伤口角度、刀痕深浅判断“自刎收手”的矛盾。全书反复示范：<b>先让现场说话，再让口供对位</b>，任何“鬼上身”“恶鬼”的解释都被物证逐一推翻。</p>
+<div class="act"><b>做法：</b>遇到互相矛盾的说法，回到“谁能拿出可检验的痕迹”——痕迹比故事可信。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>对“超自然解释”的怀疑链</h3>
+<p>封门村鬼上身、半夜嘻嘻笑的孩童、引魂灯、吹笛人、马蜂围攻……每个灵异桥段，最终都落回人为布置（机关、心理暗示、团伙作案）。作者的“黑色法则”之一恰是：<b>越像巧合与神怪，越要先查人为动机与手法</b>。</p>
+<div class="act"><b>做法：</b>听到“没法解释”的论断时，把它翻译成“我还没找到人为机制”，继续查，而非停在神秘里。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>对手的“法则”：狡猾、残忍、怪癖</h3>
+<p>书里反派（所谓“杀人专家”）的共性被概括为狡猾、手段残忍、处理尸体有怪癖、案件诡异。这提醒读者：<b>极端恶行往往有一套自洽的“仪式化逻辑”</b>，破解它的钥匙，是跳出凶手设定的叙事、从利益与痕迹倒推。</p>
+<div class="act"><b>做法：</b>分析任何反常结果，先问“谁从中获益、留下了什么痕迹”，再谈动机叙事。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>假设要等证据，别让证据迁就假设</h3>
+<p>工作和生活中，我们常先有结论再找支撑。刘千手的做法反过来：结论悬置，让物证排列，矛盾不消就不收口。这个顺序能挡掉大量“想当然”。</p>
+<div class="act"><b>拿走：</b>写方案或下判断前，先列“若我错了，证据会在哪”——说不出反证路径的，先标“待证”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>用“结案率思维”对抗“真相思维”的侵蚀</h3>
+<p>小说里体制压着破案率，现实中我们也被“进度率、通过率、好评率”推着走。清醒者是先问“这件事的标准究竟是完成还是正确”。</p>
+<div class="act"><b>拿走：</b>把关键任务的验收锚定在“对不对”，而非“快不快、达不达标”，必要时敢为正确顶住指标。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>把惊悚当训练场，练“迟钝的怀疑”</h3>
+<p>书里每次“最像真相”的线索最后都翻车。可练一种能力：对最顺手的解释保持钝感，对最微弱的矛盾保持敏感。</p>
+<div class="act"><b>拿走：</b>下次直觉“就是他干的”冒出来时，强制补一句“还有哪条线索和这结论不匹配”。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>它是小说，不是刑侦教材</h3>
+<p>案情、技战法、法医细节皆为文学虚构与夸张，<b>不能当真实办案流程或法律知识的来源</b>；真要学，须读正规教材与法制文本。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>反派“法则”仅供识别，不可研习</h3>
+<p>书中对犯罪手法的描写是让读者“看懂诡计”，<b>绝非教授或鼓励任何现实中的越轨行为</b>；此类内容仅作文学消费。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>血腥描写需自我设防</h3>
+<p>尸检、惊悚桥段密集，阅读时当作情节机制而非感官刺激；心理承受弱者、未成年人应在监护人判断下选择性跳读。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>勿把文学“正义观”当现实程序</h3>
+<p>小说里“真相帝”式个人英雄很解气，但现实执法讲程序、讲证据链、讲权利保障；<b>正义靠制度与程序实现，不靠孤胆推论</b>。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 先入为主编因果</h4><p>一看到十字架、鬼笑就认定“恶鬼上身”，把超自然当解释；现实中则是用熟悉叙事套未知现象，跳过查证。</p></div>
+<div class="trap"><h4>陷阱二 · 结案率绑架真相</h4><p>为了指标和“上级催得紧”草率收口，把疑点摁下去；用“完成了”掩盖“没查清”。</p></div>
+<div class="trap"><h4>陷阱三 · 口供优于物证</h4><p>拿到一个说得通的说法就松口气，忘了它能不能被痕迹检验；故事好听不等于事实成立。</p></div>
+<div class="trap"><h4>陷阱四 · 被凶手设定的叙事带跑</h4><p>反派故意制造灵异与误导，旁观者顺着对方的剧本推理，越推越偏；主动跳出对方框架才能看清。</p></div>
+<div class="trap"><h4>陷阱五 · 小样本当成定律</h4><p>一本书、一个案子的“规律”被读者推成人生信条；文学巧合≠社会规律。</p></div>
+<div class="trap"><h4>陷阱六 · 英雄叙事替代程序</h4><p>迷恋“孤胆神探”式结局，忽视制度、协作与权利保障；把爽感当正义的实现方式。</p></div>
+<div class="trap"><h4>陷阱七 · 把惊悚当知识</h4><p>读完以为懂了刑侦、懂了人性暗面，实则只消费了悬念；真知须另读严谨文本，小说只是入口。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是悬疑读物，不是专业文本</h4><p>可借其“证据优先、抗指标压力”的心智训练，但刑侦、法医、法律细节不可作真；严肃需求须另读权威资料。</p></div>
+<div class="limitation"><h4>案例均为虚构，不宜外推社会结论</h4><p>“警察都如何”“罪犯都如何”的小说印象，不能替代对真实群体的认知；具体事以事实与数据为准。</p></div>
+<div class="limitation"><h4>含惊悚与暴力，需读者自判承受力</h4><p>未成年人与心理敏感者应在监护人判断下阅读，可跳读或止步，不勉强通读。</p></div>
+<div class="limitation"><h4>其“正义观”属文学价值，非现实程序指南</h4><p>现实的正义靠制度、程序与权利保障落实，不靠个人英雄式推论。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>真相唯一，证据为王——把“能否经得起反证”当结案标准，而不是“是否说得通”。</li>
+<li>越像巧合与神怪，越要先查人为动机与手法；让假设等证据，别让证据迁就假设。</li>
+<li>别让任何“率”绑架“对不对”——关键任务验收锚定在正确，必要时敢为正确顶住指标。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“犯罪的法则”，而是一组<b>在黑暗与混乱面前守住清醒的调查心智</b>——虚构的外壳下，是被反复验证的常识：让物证说话。</div>
+<div class="tags"><span>证据优先</span><span>反直觉</span><span>不冤案</span><span>抗指标</span><span>刑侦悬疑</span><span>文学虚构</span><span>慎读惊悚</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自延北老九《黑色法则》（刑侦悬疑长篇小说）· 本书为虚构创作，人物案件机关均属文学设定，不可当真实刑侦手册或法律指引；含暴力血腥描写，绝不可模仿或作现实行为参考</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

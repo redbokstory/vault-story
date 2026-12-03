@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饥饿游戏（三部曲） · 苏珊·柯林斯 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>饥饿游戏（三部曲）</h1>
+<div class="by">〔美〕苏珊·柯林斯 著 · 耿芳 译 · 作家出版社《饥饿游戏》三部曲（典藏版 2013 年 10 月，ISBN 9787506371537；单册另见 2012 年版 ISBN 9787506363044、2013 年版 ISBN 9787506368513）· 反乌托邦青少年小说 · 权力、媒体奇观与反抗</div>
+</header>
+
+<div class="warn"><b>边界一 · 不把血腥竞技当娱乐</b> · 书中的“饥饿游戏”是极权以娱乐包装的杀戮，是<b>隐喻而非爽感</b>，<b>不消费其暴力为阅读快感</b>。读者须保持对“以节日之名直播死亡”的批判距离，而非代入“大女主通关”的兴奋。</div>
+
+<div class="warn"><b>边界二 · 不替代现实政治与暴力议题</b> · 反乌托邦寓言<b>不替代对现实战争、极权、媒体操控的专业认知与行动</b>；青少年读者尤须区分虚构装置与现实。书里的一切残酷，是用来醒觉的镜子，不是用来模仿的剧本。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">十二区少女凯特尼斯·伊夫狄恩，为替妹妹波丽姆顶替贡品名额走进竞技场。在那里，二十四名少年互相猎杀，而全国被强制围坐观看，把这当成节日。她机缘巧合被塑造成“燃烧的女孩”，与本区贡品皮塔组成“明星恋人”供人消费。三部曲从一场生存游戏，走向对凯匹特暴政的全面反抗——凯特尼斯最终成了象征希望的“嘲笑鸟”。苏珊·柯林斯用一个被制成全民娱乐的生死装置，逼读者追问：当人的生死被搬上荧屏，反抗，从哪一刻开始？</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾感到“规则由别人定、而我只是棋子”的人，也写给所有在镜头与舆论面前被迫表演“被期待的自己”的人。它把权力、媒体奇观与个体的尊严，压进一个青少年也能读懂的寓言里。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是警觉——当苦难被包装成节目、当反抗被收编成符号，保持清醒比喊口号更难也更重要；二是勇气——改变往往始于一个人拒绝配合那套“大家都照办的残忍”。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你身处一套“人人都照做、却心知不对”的规则时，记住凯特尼斯的拒绝——不向游戏规则屈服，有时只需要一个人先停下配合。</div>
+<div class="tags"><span>苏珊·柯林斯</span><span>反乌托邦</span><span>媒体奇观</span><span>个体反抗</span><span>权力与尊严</span><span>青少年文学</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>凯特尼斯：从贡品到嘲笑鸟</h3>
+<p>十二区猎人的女儿，替妹妹顶下死签。她本是想活命的少女，却被时代推成反抗的符号。她最大的力量，不是射术，而是“不愿照剧本演”的倔强。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>皮塔：被表演的“恋人”</h3>
+<p>本区另一名贡品，与凯特尼斯被捆绑成“明星恋人”供全国消费。他的温柔与牺牲，既是真情，也是被镜头放大的表演——真实与表演的边界，全书反复撕扯。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>黑密斯与盖尔：两种引路人</h3>
+<p>黑密斯是醉酒却清醒的导师，只反复叮嘱“一定要活着”；盖尔是林中的猎伴、旧日情谊与另一种反抗路径。两人代表生存与抗争之间，不同的重量。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>波丽姆与嘲笑鸟：被守护者与象征</h3>
+<p>波丽姆是凯特尼斯全部勇气的来处——“这世上我唯一爱着的人”。嘲笑鸟本是模仿人声的小鸟，最终成为反抗凯匹特的图腾：被禁的声音，终会彼此传唱。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“只有一人能够存活。”——这八个字写完整个暴政的逻辑。它让我们照见自己处境的隐喻：多少时候，我们也被放进某种“只允许一个赢家”的局里，被告知这理所当然。凯特尼斯的拒绝，是每个普通人都能借用的姿态。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在规则面前感到无力</h3>
+<p>抽签日那天，凯特尼斯的人生被一句宣告改变。书把“个体在庞大机器前的渺小”写得具体：规则由别人定，而你只是被推进场的棋子。这种无力感，许多人并不陌生。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你看清过“被表演的自己”</h3>
+<p>皮塔与凯特尼斯被绑成“明星恋人”供全国消费。书撕开一种现代处境：在镜头与舆论前，人常常被迫演出“被期待的自己”，真实的自己反而成了道具。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在乎“一个人是否值得被牺牲”</h3>
+<p>“我怎么能离开波丽姆，这世上我唯一爱着的人。”——书始终把具体的生命放在宏大叙事之上。它提醒我们：任何以“大局”为名、轻飘飘牺牲个体的逻辑，都值得警惕。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不消费暴力为爽感</h4>
+<p>竞技场里的猎杀、追踪与死亡，是<b>极权暴力的文学呈现</b>，<b>不可读作“大女主通关”的娱乐快感</b>。书本身正是对这种“把他人生死当节目”的控诉，读者若反过来消费它，便恰好落进它要揭穿的陷阱。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代现实政治与暴力议题</h4>
+<p>反乌托邦是<b>寓言而非田野报告</b>，<b>不替代对现实战争、极权、媒体操控的专业认知与行动</b>。青少年读者尤须区分：书里的反抗是装置，现实里的正义需要的是认知、方法与责任，而非模仿其中的暴力。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 当“大女主爽剧”读</h4>
+<p>只盯着凯特尼斯开挂通关当高潮，会漏掉书真正想问的：当生死被制成节目，旁观者的“看得开心”本身就是共谋。把书读成爽文，是对它最彻底的反向消费。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把皮塔的“明星恋人”当真爱范本</h4>
+<p>那段被全国围观的“恋情”是生存策略与镜头表演的混合物。书刻意模糊真情与表演，正是要读者警惕：被消费的亲密，未必是真实的亲密。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把革命浪漫化、无视代价</h4>
+<p>只看见“推翻暴政”的燃，而看不见银色降落伞、波丽姆之死这些被牺牲的普通人。书到第三部毫不避讳：每一次“胜利”都钉着具体的生命。浪漫化革命，是对代价最轻佻的省略。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思权力与个体的关系、媒体如何把苦难制成奇观；警觉“人人照做却心知不对”的规则共谋；在镜头与舆论前，辨认“被期待的自己”与真实的自己。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>消费其中的暴力为阅读快感；当作现实政治、战争或极权的专业依据与行动方案；把革命浪漫化而无视其代价，或模仿书中的对抗方式。小说是醒觉的镜子，不是模仿的剧本。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>当苦难被包装成节目、旁观者看得开心，沉默的围观本身就是共谋。</li>
+<li>改变往往始于一个人拒绝配合那套“大家都照办的残忍”——不向游戏规则屈服。</li>
+<li>被禁的声音终会彼此传唱；但每一次“胜利”都钉着具体的生命，清醒比燃更重要。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">我伸出手想试探一下波丽姆留在被子里的余温，结果只摸到了粗糙的帆布被单，她准是又做了噩梦，爬到妈妈被窝里去了。</div><div class="a">全书第一句，温柔得令人心碎。在将要被抽去生死签的世界里，姐姐最先感知的，是妹妹被窝的凉。这一“余温”的落空，立起了凯特尼斯全部勇气的来处。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">只有一人能够存活。</div><div class="a">竞技场最冷的规则，八个字写完整个暴政的逻辑：把少年变成互相猎杀的武器，只留一个“胜者”。它也是全书一切悲剧与反抗的总开关。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">燃烧的女孩。</div><div class="a">凯特尼斯被镜头塑造的标签。一个想隐没求生的女孩，被燃成万众瞩目的符号——书名与命运的互文：被点燃的，究竟是她，还是时代？</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">一定要活着。</div><div class="a">黑密斯唯一的叮嘱，朴素到近乎全部智慧。在一切宏大的反抗叙事之前，先“活着”——这是个体面对吞噬性规则时，最本分也最倔强的底线。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我不愿尝试新路线。</div><div class="a">凯特尼斯对林子的执拗。那片“凯匹特影响不到的地方”是她仅有的自由，也是全书暗线：人总要有那么一处，规则的手伸不进去。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我要做嘲笑鸟。</div><div class="a">第三部里凯特尼斯的宣言。从被命名的“女孩”到主动认领“嘲笑鸟”——被禁的声音选择彼此传唱，被动的符号，终于成了主动的反抗者。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我怎么能离开波丽姆，这世上我唯一爱着的人。</div><div class="a">全书最柔软也最坚硬的支点。所有赴险、所有拒绝，都系在这一句上：爱不是软肋，恰恰是反抗最实在的理由。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">对于饥饿游戏，我们不得不开些玩笑，因为饥饿游戏能让人吓破胆。</div><div class="a">十二区孩子的求生幽默。用玩笑给恐惧包边，是被压迫者仅有的铠甲——也反衬出：当恐惧大到只能靠笑来消化，规则早已畸形到何种地步。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《饥饿游戏（三部曲）》（〔美〕苏珊·柯林斯 著，耿芳 译，作家出版社）· 书中的“饥饿游戏”是极权以娱乐包装的杀戮，属反乌托邦寓言与隐喻，不是可供代入的爽感剧本，阅读须保持批判距离　·　作品为虚构，不得据帕纳姆、凯匹特、十三区等设定类比或评价现实中的国家、制度、媒体、组织与干部；现实中的战争、极权与舆论操控，须以权威史料与专业研究认知，不据小说下判断　·　含未成年人生死竞技、暴力与创伤描写，青少年读者请在成年人指导下阅读，并区分虚构装置与现实；书中反抗情节不可模仿，现实中的矛盾与诉求应通过合法途径解决，若阅读后出现持续不适，请暂停并寻求专业支持　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

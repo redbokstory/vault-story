@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老师好美 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>老师好美</h1>
+<div class="by">严歌苓 · 小说 · 师生边界失守与“模拟”时代的冰冷寓言</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构与师生边界</b> · 本书为<b>文学虚构</b>，以成年女教师与青年男学生之间越界的情感为题材，是对师生边界失守的<b>伦理勘探与警示</b>，<b>不是对师生恋的浪漫化或正当化</b>；不替代对师生关系的现实规范、校规与法律边界。</div>
+
+<div class="warn"><b>边界二 · 不回避真实后果</b> · 书中少年将“模拟杀戮”变成真实谋杀、最终站上被告席，是<b>对模糊边界之代价的严肃书写</b>。读它当取“边界不可玩忽职守”的警醒，而非对暴力或越界关系的猎奇。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">《老师·好美》以一场法庭审判为框架，回望成年女教师丁佳心与青年男学生刘畅之间那段“经不起细想”的情感。刘畅把丁老师当作“模拟的心儿”，在“什么都能模拟”的青春里，连游戏里的杀戮都当成了可重来的剧情——直到他背着二十八厘米的厨刀走向同学天一，模拟杀手与现实杀手合二为一，一个活生生的少年变成尸体，他自己站上了被告席。严歌苓写的不是一段“师生恋”，而是一则关于边界、责任与“模拟”如何吞噬真实的冰冷寓言。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有手握他人信任的人——老师、长者、被托付者。丁佳心明知关系“经不起细想”却选择不去细想，以“美”与“心”为名玩忽职守；书要我们看见的，是越界往往始于一次自我纵容的“不去细想”。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看边界——任何以爱、以心为名的亲近，一旦错位就是债；二是看“模拟”——当一代人把战争、爱情、杀戮都当成可重来的剧情，真实的刀锋落下时，模拟世界会“严实地关上门”。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你身处被信任的位置、却觉察一段关系“经不起细想”时，别对自己说“不去细想”——那恰恰是最该停下来的地方。</div>
+<div class="tags"><span>严歌苓</span><span>师生边界</span><span>成长小说</span><span>模拟与真实</span><span>责任与代价</span><span>伦理勘探</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>丁佳心：最美的老师，最晃的边界</h3>
+<p>她明知“那关系是多么经不起细想”，却让自己不去细想；以“心”为名的教学论文写得通透，落到自己身上却玩忽职守。美，在这一刻成了危险的掩护——越界的开始，常是一次次“不去细想”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>刘畅：被“模拟”喂养的一代</h3>
+<p>“这是个什么都能模拟的时代”，游戏机与手机里模拟战争、爱情、杀戮、生死；当真实与模拟的边界被磨平，刀锋刺出时，“模拟世界对你严实地关上了门”。他不是天生的凶手，是分不清剧情与真实的受害者兼加害者。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>“心”的隐喻：生命的生命</h3>
+<p>丁老师在论文里写“心…连你的梦它都要，因此它是生命的生命”；而她自己，恰恰成了刘畅“肉体存在之外的一切存在”。师生关系一旦越界，“心”就从最通透的教言，变成了最沉的债。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>天一之死：模拟的尽头是真实</h3>
+<p>“你趁天一转身抽刀刺向他脊背，此刻模拟杀手和现实杀手合二为一。”一条命，让所有“可以重来”的幻觉碎成血——这是全书最冷的一笔，也是它对“模拟时代”最重的判决。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“我让自己不去细想我们之间的关系，那关系是多么经不起细想，我最清楚。”——所有越界的开始，都是一次“不去细想”的自我纵容；这句话，送给每一个手握他人信任、却选择模糊界线的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是老师 / 长者 / 被托付的人</h3>
+<p>丁佳心的“不去细想”，会让所有身处被信赖位置的人照见自己的危险时刻。信任是别人交给你的，含糊一寸，代价可能是一生还不清的债。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是“什么都能模拟”的一代</h3>
+<p>刘畅的困境属于整个被屏幕喂养的世代：当杀戮与爱情都能一键重来，真实的分量反而被磨平。书不指责青春，而是指出那条容易滑过去的界线。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过“不去细想”如何变成回不去</h3>
+<p>天一的血流了一地，模拟世界关上门——许多关系的崩坏，都是从一句“先不想了”开始的。看见它，是避免回不去的第一步。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不把越界读成浪漫</h4>
+<p>书中师生之间的情感是<b>被审视、被警示的对象</b>，不是可供倾慕的恋情模板。读它<b>不能把成年教师与未成年/青年学生的越界关系浪漫化、正当化</b>；现实中的师生边界，有校规、伦理与法律的硬杠。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把暴力当剧情</h4>
+<p>刘畅的谋杀是<b>真实后果，不是游戏结局</b>。读它<b>不能把书里的血当成“模拟”的余兴</b>；对真实暴力、生命与法律后果，须保持清醒的敬畏，而非对情节的猎奇消费。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“女教师×男学生”的言情</h4>
+<p>只看见年龄差与暧昧，会彻底错过这本书的重力——它写的是边界失守如何养出悲剧，不是一段值得向往的禁忌之恋。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把“模拟”当脱罪的借口</h4>
+<p>“他分不清真假”不是免罪牌。书恰恰要我们看见：把真实当可重来的剧情，正是灾难本身，而非对灾难的开脱。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把刘畅的悲剧全推给老师</h4>
+<p>丁佳心有她玩忽职守的部分，但把一切归咎于一个“美”的老师，会漏掉“模拟时代”与家庭、同侪、自我对整个少年的共同塑造。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思师生、长幼、上下级等权力错位中的边界意识；理解“模拟文化”对真实感的磨损；在自身被信任的位置上练习“该细想时不逃避”。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作师生恋或年龄差情感的浪漫化范本；当作对具体师生关系、校园事件的定性；替代对暴力、心理健康与法律后果的严肃认知。小说是镜子，不是判决书，也不是恋爱指南。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>越界往往始于一句“不去细想”——所有经不起细想的关系，最该停下来的恰恰是那句自我纵容。</li>
+<li>当一代人把杀戮与爱情都当成可重来的剧情，真实的刀锋落下时，模拟世界会严实地关上门。</li>
+<li>美不是越界的掩护；手握他人信任的人，含糊一寸，可能要还一生的债。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">心，并不指心脏，心是一个生命除了肉体存在的一切存在。那个存在不跟你要吃的、要喝的，但它要除了吃喝之外的一切，连你的梦它都要，因此它是生命的生命。</div><div class="a">丁佳心教学论文里的通透定义。可讽刺的是，正是这句话，后来成了她与刘畅越界关系的注脚——当老师把“心”给错了人，“生命的生命”便成了最沉的债。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">过去的一年，丁佳心老师就是被告刘畅肉体存在之外的一切存在，是他生命的生命。</div><div class="a">全书最揪心的一句定位。师生关系一旦错位，老师便从引路人变成少年“除肉体之外的一切”——这份重量，正是越界必须被严肃对待的原因。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我让自己不去细想我们之间的关系，那关系是多么经不起细想，我最清楚。</div><div class="a">丁佳心的自我坦白。所有越界的裂缝，都是这样一句“不去细想”撑大的——清醒地糊涂，才是最危险的玩忽职守。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">这是个什么都能模拟的时代。</div><div class="a">小说的中轴命题。从钢琴演奏到爱情杀戮，皆可复制重来；当真实被磨成可选项，悲剧便在“以为还能重来”里悄然成熟。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">到终了，游戏和现实，不知谁模拟了谁。现在你站在被告席上，一切都真真切切，模拟结束了。</div><div class="a">审判框架下的收束。从“模拟”到“被告席”，一字之差是两条命——严歌苓用这口气，把青春的游戏感钉成了现实的判决。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">你趁天一转身去厨房时抽刀刺向他脊背，此刻模拟杀手和现实杀手合二为一。</div><div class="a">全书最冷的一笔。游戏里的恶魔猎人，与厨房里的少年合体——“模拟”不再是借口，它成了凶器本身。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">可怜天一的血流了一地，你活生生的同学在你眼前变成一具尸体，你也许认识到，模拟世界对你严实地关上了门，你回不去了。</div><div class="a">一条命换一个“回不去”。严歌苓不让读者替刘畅开脱：血是真的，门是关死的，成长的代价从此再无重来键。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">事情早就乱了，在你第一次给我发短信的时候就开始乱了，也许更早。</div><div class="a">丁老师回望时的溯源。越界没有某一刻的“开始”，它早就在每一次“只是回条信息”里悄悄铺开——乱，从来不是突然的。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

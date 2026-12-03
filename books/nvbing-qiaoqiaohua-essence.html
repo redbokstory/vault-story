@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一个女兵的悄悄话 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>一个女兵的悄悄话</h1>
+<div class="by">严歌苓 · 长篇小说 · 文革军旅中的女兵成长独白</div>
+</header>
+
+<div class="warn"><b>边界一 · 不戏说历史 · 不美化体制</b> · 本书以特殊年代军旅宣传队为舞台，是<b>回望与自省的文学反思</b>，写少女在纪律与改造里的磕绊。<b>不把那个年代浪漫化、不替任何体制背书</b>；读它当照见个体在宏大叙事里的真实委屈与幽默自愈，而非怀旧或站队。</div>
+
+<div class="warn"><b>边界二 · 不把“青春苦难”审美化</b> · 女兵的“不达标”“改造不过关”是真实的精神碾压，<b>不是可供把玩的文艺伤痕</b>。读它当看见一个少女如何用自嘲保住自己，<b>不替代对那段历史与个体命运的现实认知</b>；小说是镜子，不是 怀旧。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">文艺女兵陶小童，在生命垂危时把一生的“悄悄话”倒出来：怎么锻炼都难以成熟，怎么改造都难以达标，于是被推进更苦的锻炼、更严的改造。她记着班长的笑、团支书的爱情说教、自家藏了多年的身世秘密，也记着自己在规矩里一次次笨拙地“不达标”。严歌苓写的是：一个不肯被改造的少女，如何用幽默的自审，把时代的碾压活成了只属于自己的、轻轻的自传。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾被“达标”二字卡住、在被要求成熟的世界里固执地不长大的普通人。陶小童的“不达标”，不是懒，是她不肯把鲜活的自个儿，折成标准件。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看自嘲——当世界要你改造，幽默是自保的最后的体面；二是看秘密——每个人家里都有一处一碰就谦卑的角落，那才是人最软也最真的地方。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你又被“你怎么还不懂事”压着时，想想陶小童——不达标，未必是错；不肯被折成标准件，也是一种清醒。</div>
+<div class="tags"><span>严歌苓</span><span>女性叙事</span><span>成长独白</span><span>特殊年代</span><span>自嘲与自愈</span><span>军旅青春</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>陶小童：怎么改造都难“达标”的少女</h3>
+<p>“你这人啥都不缺，就缺思想改造”——别人这样判她。她不是孬种，只是不肯把自个儿折成标准件。临终还笑：死得多妙，像活着一样。这份不合时宜的鲜活，是全书最倔的底色。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>孙煤：班长、好友、保护人，也是情敌</h3>
+<p>“她曾是我的班长、好友、保护人和情敌。”明朗健美，笑起来让人发一笔精神大洋财，却夜夜隔三天准时“梦游”出窗。她的神秘，是那个年代里另一种说不出口的挣扎。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>团支书们：爱情说教与威信的滑稽</h3>
+<p>“他一谈爱情就失去了威信。”在爱情以外的领域无懈可击，一谈恋爱就露了怯。严歌苓拿这类“正确的人”开涮，写出规矩与真情之间的荒诞落差。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>镜子与秘密：每个人自己的倾斜</h3>
+<p>一面能把矮胖抻长的镜子，照见人如何自己骗自己；一个一碰就让人谦卑的家秘，照见人如何藏着不敢说的前半生。书里最妙的，是把“真实”和“以为的真实”并排摆给你看。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“每个女孩在她十四岁的时候都爱过一个人，假如她不说谎，她就承认，她爱过。”——青春里那点说不清的心动，不分年代。这句话，送给所有曾在规矩与秘密之间，悄悄长成大人的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾是被“达标”卡住的那一个</h3>
+<p>陶小童的“不达标”是那个年代的特殊压，却也是普遍的成长痛。书让人看见：在被要求懂事的世界里，保留一点不合时宜的笨拙，未必是失败。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你家里也有一处“不能碰”的秘密</h3>
+<p>“一碰，阿爷就变得极谦卑。”很多家庭都有这样一扇关着的门。书不逼你打开它，却让你懂得：那扇门后的谦卑，是一个人最真实的软。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你学会用自嘲保住自己</h3>
+<p>陶小童拿自己开涮，是为了不被世界涮垮。书给所有在重压下学会苦中作乐的人，递了一面温和的镜子。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不戏说历史 / 不美化体制</h4>
+<p>特殊年代军旅是本书的<b>反思舞台</b>，不是怀旧对象。<b>不可把那个年代浪漫化，也不可替任何体制或纪律体系背书</b>；读它当照见个体在宏大叙事里的真实委屈与幽默自愈，而非站队或 怀旧。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把“青春苦难”审美化</h4>
+<p>女兵的“改造不过关”是真实的<b>精神碾压</b>，<b>不是可供把玩的文艺伤痕</b>。<b>不可把苦难审美化或消费化</b>；读它当看见自嘲之下的护己本能，不替代对历史与个体命运的现实认知。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“年代怀旧”的青春剧</h4>
+<p>只看见军装、号音、宣传队的浪漫，会漏掉全书对“改造”的锋利不信任。把书读成 怀旧，恰恰辜负了它轻里藏沉的自省。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把陶小童的“不达标”当真懒</h4>
+<p>她不是不肯长进，是不肯被折成标准件。把“不达标”读成性格缺陷，会看不见一个少女在规矩洪流里，如何笨拙地护住自个儿。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把孙煤的“梦游”当悬疑噱头</h4>
+<p>班长夜夜翻窗，是那个年代里一种说不出口的挣脱。只当谜团消费，会错过严歌苓借它写出的：连“出走”都得借着梦游的名义。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思“达标”焦虑与个体在宏大叙事里的位置；辨认自嘲背后的护己本能；在家庭的秘密与镜子前，照见真实的自己。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作特殊年代的怀旧消费或浪漫化想象；当作任何体制、纪律体系的背书；替代对那段历史与个体命运的现实认知。小说是镜子，不是宣言，也不是 怀旧。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>不达标未必是错：陶小童不肯被折成标准件，是她最倔也最真的底色。</li>
+<li>每个人心里都有一面能把自己抻长的镜子，和一处一碰就谦卑的家秘——真实与以为的真实，常常两样。</li>
+<li>自嘲是重压下的自保：当世界要你改造，幽默是最后一点体面。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">她曾是我的班长、好友、保护人和情敌。</div><div class="a">一句话把一段关系的全部张力压进四个身份。亲密与对立竟是同一个人——这句是全书对“关系”最利落的拆解。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">冲谁一笑，谁就等于发了一笔精神大洋财。</div><div class="a">写女班长的笑有多珍贵。匮乏年代里，一个明朗的笑就是硬通货——严歌苓用半句玩笑，照出青春里被渴慕的暖。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">他一谈爱情就失去了威信。</div><div class="a">正确的人一碰真情就露怯。规矩与恋爱之间的落差，被这一句说尽；越“无懈可击”，越经不起说爱。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">你这人啥都不缺，就缺思想改造。</div><div class="a">一句时代的判词，也是陶小童被卡的死穴。它让人听见：多少鲜活，曾被“改造”二字轻轻判了不及格。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">到目前为止，我对死还如此无所谓，这证明我不是孬种。</div><div class="a">临终的少女，拿“无所谓”给自己发了一张勇敢的证。轻飘飘一句，藏着不肯认输的倔——读来心口发酸。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">每个女孩在她十四岁的时候都爱过一个人，假如她不说谎，她就承认，她爱过。</div><div class="a">把“爱情”剥回最本真的样子。不分年代，十四岁那点心动人人有份；诚实，才是它唯一的名字。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">这是我家一个秘密，无论谁触到这个秘密，阿爷就会变得极谦卑。</div><div class="a">一扇关着的门，照见一个家的软肋。秘密不是罪，是人在时代里藏起来的、不敢摊开的半生。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她矮胖，但镜子却能把她抻长，浑身还尽是曲线。</div><div class="a">一面会骗人的镜子，照见人如何自己哄自己。我们都曾借一面歪镜子，把不够好的自己，看成刚好。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

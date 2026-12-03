@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寂静的春天 · 蕾切尔·卡逊 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>寂静的春天</h1>
+<div class="by">〔美〕蕾切尔·卡逊 著 · 许亮 译 · 北京理工大学出版社</div>
+</header>
+
+<div class="warn"><b>边界一 · 科普非医疗建议</b> · 本书是科学调查与环保呼吁，书中“化学品—疾病关联”是群体流行病学与毒理学结论，<b>非个体健康指导</b>；个人健康、用药与防护请遵医嘱，不从此书取医学建议。</div>
+
+<div class="warn"><b>边界二 · 科学立场与时代语境</b> · 书中立场鲜明批判农药滥用，直接推动了滴滴涕禁用与现代环保运动；读者宜结合<b>当代监管科学与风险—收益权衡辩证看待</b>，既不把书中论断当无条件绝对真理，也不因噎废食、否认虫害防控的必要性。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">人类妄图“征服自然”的每一滴化学药剂，最终都会沿着食物链回到自己体内；真正的出路不是更毒的农药，而是另一条路——与生态共生的节制与替代。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在做什么</h3>
+<p>一九六二年出版，以“明天的寓言”开篇：一个曾鸟语花香的美国小镇，因人们自己喷洒的白色粉末而陷入死寂的春天。卡逊用广博的实地调查与文献，揭示有机氯杀虫剂（以滴滴涕为代表）如何在土壤、水体、动物与人体中累积，并通过食物链层层放大，最终反噬人类自身。它被誉为现代环保运动的起点。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“系统思维+证据警觉”的方法：一个环节的干预会在链条上传导回自身；任何号称“无害”的便利，都要追问它最终落在谁身上。它不只用于环境议题，也适用于任何牵涉长期代价与系统后果的公共或组织决策。</p>
+</div>
+<div class="act"><b>当天能用：</b>面对一个“短期见效”的方案，先问一句“它的代价会沿着什么链条，在什么时候回到我们自己身上”。</div>
+<div class="tags"><span>蕾切尔·卡逊</span><span>环境保护</span><span>滴滴涕</span><span>食物链富集</span><span>系统思维</span><span>生物防治</span><span>风险收益</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>“明天的寓言”：一个死寂的春天如何由人自己造成</h3>
+<p>卡逊先用虚构小镇的意象把读者拉进后果，再逐章揭示机制。她指出，问题不在于“有没有昆虫”，而在于控制手段以现实为依据还是凭主观臆想；办法必须不把人连同昆虫一起毁灭。这个“先图景、后机制、再出路”的叙事结构，本身就是说服的方法。</p>
+<div class="quote">不是巫术，也不是敌人的行动侵袭了这个世界，让新的生命无法复生。一切都是人们自己造成的。</div>
+<div class="act"><b>做法：</b>讲清一个复杂问题，先让人“看见后果”，再给“为什么会这样”，最后给“我们能做什么”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>化学品的生物学机制：富集、放大、穿透</h3>
+<p>以滴滴涕为代表的有机氯杀虫剂，特性令人警醒：它在富含脂肪的器官中富集，食物中千万分之几的摄入，会在体内放大百倍；沿食物链从苜蓿到奶牛到黄油，浓度逐级攀升；更能穿透胎盘屏障，让未出生的婴儿从胚胎期就开始接触。微量残留的缓慢累积，使肝脏等器官慢性中毒的风险真实存在。</p>
+<div class="act"><b>做法：</b>评估一种物质，不只看“单次接触量”，更要看它在体内的累积系数与暴露时长。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>自然平衡观：天敌与多样性是天然制约</h3>
+<p>自然界孕育万千物种，本有内在的制约与平衡机制。单一化种植（大片纯种农田、整齐的榆树行道）破坏了这种机制，反而成为虫灾的温床；入侵物种失去原栖地的天敌，便大量繁殖。卡逊强调：适宜每个物种生存的面积本身，就是重要的制约因素。</p>
+<div class="act"><b>做法：</b>任何系统里，先问“它天然的制约机制是什么”，别轻易用单一手段取代多样性。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>“另一条路”：替代与控制哲学</h3>
+<p>卡逊并非主张完全不用杀虫剂，而主张以现实为依据的精准控制，并大力推崇真正的替代方案——生物防治、病虫害综合管理、以无毒或低毒物质取代广谱剧毒药剂。她借罗伯特·弗罗斯特“少有人走的路”，把选择交还给社会：是继续浮士德式交易，还是走另一条路。</p>
+<div class="act"><b>做法：</b>面对两难，先找“第三条路”——既不等于“什么都不做”，也不等于“用更猛的药”。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>系统思维：干预会沿链条回传自身</h3>
+<p>你施加于环境的，最终回到自己身上；你施加于一个子系统的“省力方案”，常在其他子系统加倍偿还。读任何政策、产品或组织动作，先画它的传导链条。</p>
+<div class="act"><b>拿走：</b>决策前做一张“代价回流图”——这件事的负面后果，会经过哪些环节、在什么时候回到我们这边。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>证据警觉：警惕“半真半假的镇定药片”</h3>
+<p>卡逊痛斥利益方用“含半真半假事实的镇定药片”麻痹公众。面对既得利益者的“安全声明”，要看它省略了什么、长期数据在哪里、谁来独立验证。</p>
+<div class="act"><b>拿走：</b>听到“绝对安全”“无需担心”，先问“谁说的、数据公开吗、反对证据是什么”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>长远思维：拒绝浮士德式交易</h3>
+<p>用长远福祉换取短期利益，是书中反复警告的交易。短期利益往往很短——害虫会产生抗药性，迫使人类不断升级毒性，陷入越毒越抗、越抗越毒的循环。</p>
+<div class="act"><b>拿走：</b>任何“先痛快、后算账”的方案，把“后账”显式写出来再决定；看不见的账单最贵。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>科普非医疗：个体健康遵医嘱</h3>
+<p>书中化学品与疾病的关联是群体层面的科学调查结论，不能换算成个体健康指导；个人防护与用药请依专业医务意见。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>科学立场有时效</h3>
+<p>本书写于一九六二年，部分数据、监管框架与毒理认知已演进；当代对农药实行登记、残留限量与风险评估，立场须结合今日科学进展。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>不走向极端环保</h3>
+<p>卡逊反对的是滥用与失控，而非一切虫害防控；病媒传播疾病在卫生条件恶劣处仍是真问题，风险—收益需务实权衡，不可因书废用。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>公务硬界限同位</h3>
+<p>书中对化工企业、监管机构与利益的批评是案例与学术立场，不得迁移为对具体企业、干部或组织的定性评价；评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 线性思维</h4><p>以为杀虫剂只杀“坏虫”，忽略它对蜜蜂、鱼类、鸟类和土壤微生物的连带杀伤；非靶向效应往往比目标更长久。</p></div>
+<div class="trap"><h4>陷阱二 · 忽视富集</h4><p>只看“一次喷多少”，忽略微量残留会在脂肪中累积、沿食物链放大百倍；今天的无害剂量，是明天的慢性负担。</p></div>
+<div class="trap"><h4>陷阱三 · 抗药性循环</h4><p>昆虫用进化证明适者生存，越喷越抗、越抗越毒，人类从未赢得这场化学战，却把整个生物圈卷进战火。</p></div>
+<div class="trap"><h4>陷阱四 · 单一化制造灾难</h4><p>大片纯种农田、整齐行道树破坏了天然制约，反而成为虫灾温床；多样性本身就是防线。</p></div>
+<div class="trap"><h4>陷阱五 · 被“镇定药片”麻痹</h4><p>利益方用半真半假的事实安抚公众，把丑恶裹上糖衣；不追问省略项，就被误导。</p></div>
+<div class="trap"><h4>陷阱六 · 短期利益遮蔽长期代价</h4><p>浮士德式交易——用长远福祉换眼前便利；代价不显形时最危险，等显形往往已难逆转。</p></div>
+<div class="trap"><h4>陷阱七 · 把经典当教条</h4><p>敬其开创之功，却不结合当代科学更新；要么神化“纯天然”、要么神化“化学万能”，两端皆偏。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>写于一九六二年，部分数据已更新</h4><p>书中许多调查数据、化学品清单与监管描述有其时代背景；今日毒理与环保科学已有大量新证据，引用须注明时点。</p></div>
+<div class="limitation"><h4>美国语境，监管框架不同</h4><p>针对美国农药工业与政治游说生态，其他国家的法规、农业结构与风险状况不同，移植结论须本地化验证。</p></div>
+<div class="limitation"><h4>环保立场鲜明，需辩证看待</h4><p>书的锋芒指向滥用与失控，价值在于唤醒；但虫害防控、粮食安全与生态保护的平衡，是动态权衡，不宜简化为“农药皆恶”。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>对具体企业、干部、组织的评价须依规依纪、以客观证据为准，不得凭书中案例或学术立场替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>你施于自然的，终会沿食物链回到自己体内——评估任何方案，先看代价如何回流。</li>
+<li>节制与替代胜过更毒的药——先找“第三条路”，而非在“什么都不做”和“用更猛的药”间二选一。</li>
+<li>拒绝浮士德式交易——把长期代价显式写出再决策，看不见的账单最贵；警惕半真半假的“镇定药片”。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“农药全是毒”的结论，而是一张“<b>如何用系统思维看见长期代价、在短期便利与生态存续之间作出清醒选择</b>”的认知地图。</div>
+<div class="tags"><span>系统思维</span><span>食物链富集</span><span>证据警觉</span><span>长远思维</span><span>生物防治</span><span>风险收益</span><span>不类比个人</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自〔美〕蕾切尔·卡逊《寂静的春天》（许亮 译，北京理工大学出版社）· 本书为科学调查与环保呼吁，非医疗建议；书中化学品—疾病关联是群体科学结论，个体健康请遵医嘱，评价具体企业、干部、组织须依规依纪、以客观证据为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

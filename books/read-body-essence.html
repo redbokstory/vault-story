@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《第一时间看透对方》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">J O E　N A V A R R O　&　M A R V I N　K A R L I N S</div>
+    <h1>第一时间看透对方</h1>
+    <p class="sub">身体语言是边缘系统的诚实泄漏——但“看透”是长期观察的结果，不是一眼定生死</p>
+    <div class="ribbon">基线化 · 部位化 · 舒适-不适化</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="baseline">基线化</button>
+    <button data-target="body">部位化</button>
+    <button data-target="comfort">舒适-不适化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是“读心术”说明书，是一套可训练的感知纪律：先观察，再判断</p>
+    <div class="one-liner">
+      身体语言是大脑<b>边缘系统</b>（生存脑）的诚实泄漏——它比任何话语都先一步暴露真实的感受与意图；但“第一时间看透对方”是<b>长期、细致观察</b>的结果，不是一眼定生死的读心术。本书可迁移的，是一套可训练的感知纪律：<b>先为每个人建立行为基线、从最远离意识控制的部位（腿脚、颈部安慰动作）读起、用“舒适 vs 不适”二分法译码。</b>它只负责告诉你“哪里值得留意”，<b>永远不是结论</b>——作者亲口说，发现欺骗“比前面提到的那些非语言行为要困难百倍”。
+    </div>
+    <div class="quote">
+      “身体语言比任何话语都诚实。”——亚利桑那州强奸案：嫌疑人供词听着合理，说到“左转、回家”时手却向右比了个指向犯罪现场的手势；言语与身体语言的<b>不一致</b>，就是破绽。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个器官，三条纪律</h3>
+      <p>全书 8 章 + 结语（源文件 732 行 / 186KB），作者乔·纳瓦罗是 FBI 任职 25 年的反情报特工，合著者马文·卡尔林斯是心理学家。核心就一件事：<b>大脑边缘系统最诚实（生存反应无法伪装），新皮质最会骗（“爱说谎的大脑”）</b>。由此推出三条可操作纪律——基线化、部位化、舒适-不适化。本页只提炼这套<b>感知方法论</b>，不复述案件、不评价人物。</p>
+      <div class="act"><b>可执行：</b>读这类“识人”书，先把书名里的过度承诺（“第一时间看透”）放一边，抓住作者反复强调的那句谦逊判断——“发现欺骗行为极其困难”。谦逊，是正确使用这本书的前提。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">边缘系统诚实</span>
+      <span class="tag r">基线行为</span>
+      <span class="tag r">舒适-不适二分</span>
+      <span class="tag">安慰行为</span>
+      <span class="tag">非同步信号</span>
+      <span class="tag">感知纪律</span>
+    </div>
+  </section>
+
+  <section id="baseline">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      论点一 · 基线化：先建基线，再判异常
+    </h2>
+    <p class="lead">没有基线的观察等于盲——你只有见过一个人“正常”，才认得出“异常”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>基线是判读一切的参照物</h3>
+      <p>作者把“寻找基线行为”列为十诫之五。基线是一个人的常态：坐姿、手脚摆放、头的倾斜度、面部表情，甚至钱包放哪儿。没有它，你就像“直到孩子生病才知道检查喉咙的父母”——描述不出异常，因为你从没观察过正常。</p>
+      <div class="quote">“只有多对正常的东西进行观察，我们才能认识和区别出不正常的东西。”——建立基线，是后续一切判断的先决条件。</div>
+      <p>关键在心法：<b>判异常看的是“背离基线”，不是“某个动作本身”</b>。摸脖子本身无意义，某人在被问到敏感问题时“突然”摸脖子才有意义。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>用“相对性”捕捉背离</h3>
+      <p>书中经典的 box2：八岁男孩向来大方拥抱哈里叔叔，某次却僵在原地、抗拒肢体推动。这不是性格，是<b>基线背离</b>——说明他上次见叔叔时经历了不愉快。观察者的功课，是注意到“和平时不一样”。</p>
+      <div class="act"><b>可执行（初次互动）：</b>哪怕只有一次短暂接触，也记下对方“最初的基线”——进门前步态、落座姿势、手势频率。日后重逢，先比“变没变”，再问“为什么变”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>建立基线的四步法</h3>
+      <p>把抽象的“你要会观察”变成具体动作。作者的“安慰行为基线”思路可直接套用：</p>
+      <ol class="steps">
+        <li><b>记常态。</b>互动初期记录对方放松时的坐姿、手位、表情、语速。</li>
+        <li><b>标变化。</b>谈话中一旦出现与基线不符的动作（突然抱臂、摸颈、搓腿），先标记“此处有刺激”。</li>
+        <li><b>锁刺激源。</b>回看“变化发生在哪个问题 / 哪句话之后”——刺激源比动作本身更值得追。</li>
+        <li><b>不急着定性。</b>变化只说明“此处值得留意”，可能是紧张、可能是隐瞒，须换更多信号佐证，绝不当场下结论。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="body">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+      论点二 · 部位化：从最诚实的部位读起
+    </h2>
+    <p class="lead">离大脑意识越远、越难伪装的部位，越诚实；脸，最会骗人</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>理论底座：边缘系统诚实，新皮质善骗</h3>
+      <p>人的颅顶里实际有三个“脑”：爬虫脑（脑干）、边缘系统（情感与生存）、新皮质（高级认知）。<b>边缘系统最诚实</b>——“边缘行为是诚实可信的行为，这已经成为了公理”，因为它是硬件级生存反应，难以伪装；<b>新皮质最会骗</b>——“它也是最不诚实的部分，因此也被称为'爱说谎的大脑'”，它能让你一边夸朋友新发型一边心里讨厌。</p>
+      <div class="quote">“千年轰炸者”案：恐怖分子阿默德神色紧张、汗流不止，海关勒令下车；车里搜出炸药与定时装置。汗与紧张是边缘系统的诚实泄漏，无法靠新皮质压下。</div>
+      <p>推论（作者原话）：身体上<b>最诚实的部位是腿脚</b>——它们离意识控制最远，最先把“想逃 / 想留”泄露出来。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>优先读三类“低伪装”信号</h3>
+      <p>按“诚实度”从高到低排优先级，把注意力放在前三类，而非盯着脸：</p>
+      <ol class="steps">
+        <li><b>腿脚。</b>脚尖转向出口 = 想离开；脚缩到椅子腿后 = 承受压力（审讯中常见）。最远离意识，最先泄密。</li>
+        <li><b>颈部安慰动作。</b>感到不安、恐惧、不适时，人会用手掩盖<b>颈窝（胸骨上切迹）</b>，或搓脖子后侧；男性常抓下巴以下刺激迷走神经以降心率。这是“压力来了”的硬信号。</li>
+        <li><b>躯干与手臂的阻断。</b>抱臂、身体后倾、转开肩膀、竖衣领低头（“海龟效应”）——都在说“我想保持距离 / 我不适”。</li>
+        <li><b>脸，最后看。</b>表情最易被新皮质接管（假笑、装镇定），只作辅助，不作主判据。</li>
+      </ol>
+      <div class="act"><b>可执行：</b>每次重要谈话，把视线分配成“腿脚 40% / 躯干手臂 30% / 颈手 20% / 脸 10%”。反直觉，但正因脸最会骗，少看脸才看得更准。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>认出安慰行为，但别把它当“定罪证据”</h3>
+      <p>安慰行为是边缘系统的“接应队员”：搓腿、摸脸、搓后颈、吹口哨、咬笔——都是压力下的自我调节，<b>意义只在“此处有压力”</b>。作者明确说它“能打开一扇窗”，但“不能作为欺骗的证据”。这一条是全书最容易误用的地方，下文陷阱专讲。</p>
+      <div class="quote">“与测谎仪相比，安慰行为的意义更大，也更值得信任。它们能帮助我们找出究竟是什么东西让一个人感到厌烦或苦恼。”——注意：是“找出刺激源”，不是“认定说谎”。</div>
+    </div>
+  </section>
+
+  <section id="comfort">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      论点三 · 舒适-不适化：用二分法译码 + 欺骗四模式
+    </h2>
+    <p class="lead">把任何动作先归为“舒适”或“不适”，再顺藤摸瓜找压力源</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>两大立足点：舒适与不适</h3>
+      <p>作者把毕生所学浓缩成两个译码支点。怀疑一个行为的含义时，只问一句：<b>它看起来是舒适（满足、松弛）还是不适（紧张、忧虑、有压力）？</b>大多行为都能归入这两类。舒适时人敞开身体、动作同步；不适时人阻隔距离、坐立不安、阻断视线（闭眼、揉眼）。</p>
+      <div class="act"><b>可执行：</b>谈话中每捕捉到一个信号，先用“舒适 / 不适”贴标签，再问“什么让他不适”。标签先于定性，能挡掉大半误判。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>欺骗检测四模式（作者 FBI 研究核心）</h3>
+      <p>作者在 FBI 末年提交的研究《发现骗局的四种模式》，本质是：<b>说真话→舒适；说谎或怕被发现→不舒适。</b>落地成可观察的四组信号：</p>
+      <ol class="steps">
+        <li><b>舒适标志。</b>身体敞开、与对方动作同步（你倾身插兜，他也倾身插兜 = “和你在一起我自在”）。非同步，是壁垒。</li>
+        <li><b>不舒适标志。</b>移开身体、摆动脚、锁喉结、清嗓子、假笑（持续时间过长的笑多是不适）、阻断行为（闭眼）。</li>
+        <li><b>“进进出出的压力”序列。</b>被问尖刻问题时，先出现保持距离（缩脚、侧身、收下巴），紧接着一组安慰动作（摸颈、抽鼻子）。这序列说明“此处有压力”，<b>但不等于欺骗</b>。</li>
+        <li><b>同步 / 强调行为。</b>说“我没做”同时点头 = 同步（可信）；说谎者强调行为会减少、显得不自然；手心朝下说“你们该信我”是在断言，手掌朝上祈求信任反而可疑。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>询问、停下、观察——留出“意味深长的停顿”</h3>
+      <p>第八章给审讯者的第一条铁律：<b>别连珠炮问</b>。问一个，停下来，观察反应，给对方思考时间。一连串高压询问会模糊非语言线索，甚至逼出假供——“很多无辜的人之所以认罪……就是因为他们想马上结束这种高压的审问”。</p>
+      <div class="quote">“喋喋不休并不是诚实的表现。”Box11：佐治亚州一女子三天自述写满几页，一年后逐一核实“全是谎言”。判断真假不看信息量，看<b>证据</b>。</div>
+      <div class="act"><b>可执行（重大谈话）：</b>采用“一问一停”节奏，每个关键问题后留 3–5 秒沉默；把“对方主动给的细节 / 可核实的证据”权重，调高于“对方说了多少话”。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书最易被误用的地方，恰恰在它最像“读心术”的那一刻</p>
+
+    <div class="trap"><b>把安慰行为当“定罪证据”。</b>最大误用。作者第八章明说：紧张的人也会摸脖子、摸鼻子，“触摸鼻子是一种安慰行为，不管不舒适的起因为何”——诚实者在被警察合法拦下超速时也会摸鼻子，只因紧张。安慰行为只指向“有压力”，<b>不指向“在说谎”</b>。</div>
+
+    <div class="trap"><b>用单一动作给人贴标签。</b>“喜欢眨眼的人心胸狭隘”“喜欢盯着人看的人警戒心强”——这类是内容简介里的营销式速记，作者正文从未如此断言。孤立动作无意义，<b>只有“背离基线”的动作才有信号价值</b>。</div>
+
+    <div class="trap"><b>把书名“第一时间看透”当真。</b>“看透”是长期训练的谦虚结果。作者本人写：“发现欺骗行为是件极其困难的事情，比我们前面提到的那些非语言行为要困难百倍。”把它当“一眼读心”工具，是买椟还珠。</div>
+
+    <div class="trap"><b>高压连问逼出假供。</b>反例（作者亲述）：很多无辜者在连珠炮高压审讯下认罪，“只为马上结束这种高压”。把这本书当成“逼问技巧”来用，既伤关系又得假信号。</div>
+
+    <div class="trap"><b>反例：Box11“全是谎言”。</b>一女子三天自述信息写满几页，调查一年核实“连对她丈夫的描述也是假的”。证明<b>话多≠诚实</b>，判真假看证据不看音量。</div>
+
+    <div class="trap"><b>反例：只看脸。</b>脸最易被新皮质接管（假笑、装镇定）。若把注意力全压在表情上，恰恰落进“最会骗的部位”，看得越久越偏。</div>
+
+    <div class="trap"><b>忽视文化 / 个体差异。</b>书中样本多为西方执法场景；抱臂在某些文化只是怕冷，摸颈在有人群焦虑者身上是常态。不建基线、不考语境，直接套“标准含义”会严重误读。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 源文件为插图版，82 张配图全部丢失（占全书体积的 97%）。</b>版本说明已声明：文本提取不保留图片，原书全部插图（含颈窝位置图解、海龟效应图示、各部位动作示意等）均已缺失，文中“图 N / 见图 N”对应图不复存在，"box1～box11"仅保留文字说明框。<b>涉及图示的章节（各身体部位的解剖级图解）本页未能覆盖</b>，相关结论以作者文字论述为准，不呈现原图。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：身体语言只能作辅助提醒，严禁作为评价或定性依据。</b>严禁将本书的身体语言观察，用作对干部、班子或案件“是否诚实 / 是否有问题”的<b>判定依据或定性结论</b>；对干部的评价必须<b>依规依纪、以事实为依据、以客观证据为准</b>；<b>不得仅凭非语言行为认定任何人诚实与否</b>——作者本人也反复强调“千万不要仅凭一个人的非语言行为，就武断地认定他（她）诚实与否”。
+    </div>
+
+    <div class="limitation"><b>场景偏执法 / 审讯，迁移日常需打折。</b>本书绝大多数案例来自 FBI 办案、反恐拦截、审讯与谈判，高压、对抗性强。把“嫌疑人式观察”平移到同事、家人或日常会谈，会制造不必要的敌意与误读。<b>日常以“增进理解”为目标，不以“查获欺骗”为目标。</b></div>
+
+    <div class="limitation"><b>“安慰行为比测谎仪更可信”是作者个人主张，有争议。</b>书中称安慰行为“比测谎仪更值得信任”，这是一位特工的实务偏好，并非学界共识；主流测谎与司法实践对身体语言证据的采信极为谨慎。<b>把它当“更可靠的证据”是越界。</b></div>
+
+    <div class="limitation"><b>样本偏西方、偏个案。</b>书中信号多基于西方受试者与执法情境，跨文化、跨个体差异显著（如抱臂、摸颈的文化含义不同）。<b>不建基线、不考语境，直接套“标准含义”会严重误读。</b></div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件全书 8 章 + 结语 / 732 行 / 186KB，本页精读：第一章（身体语言定义与“十诫”总论）→ 第二章（边缘系统理论、冻结-逃跑-战斗、舒适-不适、安慰行为，理论核心）→ 第八章（查找欺骗行为、舒适/不舒适标志、12 条战略、同步/强调行为，方法论落地）→ 结语（两种语言）。第三~七章按身体部位（腿脚/躯干/手臂/手/表情）列举线索，本页取其“最诚实部位”论断与原理，<b>未逐部位精读全部案例</b>，不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“感知”，不用其“判”。</b>本模型适用于提升<b>观察力与对他人状态的敏感度</b>——识别紧张、不适、回避、背离常态；<b>不适用于给人下定论、更不适用于执纪执法中的事实认定</b>。身体语言永远只是“提示此处值得留意”的引信，不是证据本身。</div>
+
+    <div class="limitation"><b>给巡察公务的适配（可用与不可用）。</b><br>
+      <b>可用三条：</b>① <b>提升敏感度</b>——谈话中留意对方是否突然背离基线、是否出现阻断 / 安慰动作，作为“此处需多问一句、多核一处”的提醒；② <b>改进谈话节奏</b>——用“一问一停”留出沉默，比连珠炮更易拿到真实、稳定的陈述；③ <b>关注同步性</b>——口头说法与非语言、与已掌握事实是否一致，作为存疑线索而非结论。<br>
+      <b>硬界限三条：</b>① <b>严禁</b>仅凭身体语言认定干部或当事人“说谎 / 有问题”；② 任何异常信号必须导入<b>客观证据、书面材料、可复核事实</b>去验证，<b>不得</b>作为定性或处置依据；③ 对干部评价必须依规依纪、以事实为依据，<b>不得</b>用“读心”替代调查取证。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本书，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>身体语言是边缘系统的诚实泄漏，但“看透”是长期观察的结果，不是一眼定生死。</b>作者的谦逊判断——“发现欺骗极其困难”——是正确使用这本书的前提，别被书名“第一时间看透”带偏。</li>
+        <li><b>先建基线、再看背离；最诚实的是腿脚与颈部安慰动作，最会骗的是脸。</b>把视线从脸移开，按“腿脚 40% / 躯干手臂 30% / 颈手 20% / 脸 10%”分配，反而看得更准。</li>
+        <li><b>它只告诉你“这里值得留意”，永远不是结论。</b>任何安慰行为、阻断动作都只指向“有压力”，不指向“在说谎”；压力须用客观证据、可核实事实去验证，绝不作为对人的定性。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">基线行为</span>
+      <span class="tag r">部位诚实度</span>
+      <span class="tag r">舒适-不适二分</span>
+      <span class="tag">安慰行为</span>
+      <span class="tag">一问一停</span>
+      <span class="tag">信号非结论</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：[美]乔·纳瓦罗、马文·卡尔林斯《第一时间看透对方：FBI教你破解身体语言》（What Every Body Is Saying；源文件多年成塔 EPUB 合集转制，全书 8 章 + 结语 / 732 行 / 186KB，正文完整，无遗漏）<br>
+    精读覆盖：版本说明（82 张配图全部丢失、占 97%，正文图编号引用无法呈现）→ 内容简介 → 第一章《身体语言的秘密》（定义、十诫、亚利桑那强奸案“言语-手势不一致”）→ 第二章《我们的边缘大脑》（三位一体脑、边缘系统最诚实 / 新皮质最会骗、冻结-逃跑-战斗、舒适-不适、颈部安慰行为 box4、老妇“你儿子在家吗”颈窝信号）→ 第八章《查找欺骗行为》（“发现欺骗极难”、舒适/不舒适标志、《发现骗局的四种模式》、12 条战略、Box11“全是谎言”、同步/强调行为、祷告姿势）→ 结语《人生的两种语言》<br>
+    说明：<b>本页为方法论精华，提炼“可训练的感知纪律”（基线化 / 部位化 / 舒适-不适化），非读心术、非组织诊断、非执纪定性工具。</b>源文件为插图版，全部配图已缺失，涉及图示的章节未能覆盖；身体语言观察<b>不得</b>作为对干部、班子或案件“是否诚实 / 是否有问题”的判定依据，对干部评价必须依规依纪、以事实为依据、以客观证据为准。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为全书 8 章，本页仅精读核心篇章；身体语言信号仅为提醒，非结论、非证据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

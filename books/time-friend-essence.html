@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《把时间当作朋友》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway h2{color:#fff}
+  .takeaway h2 .ico{color:#fff}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>把时间当作朋友</h1>
+  <div class="sub">李笑来 · 心智开启，才是时间管理的唯一入口</div>
+  <div class="ribbon">时间不可管理，能管理的只有你自己</div>
+</header>
+
+<nav class="sticky">
+  <button data-target="core">一句话内核</button>
+  <button data-target="direction">认清坐标</button>
+  <button data-target="method">方法体系</button>
+  <button data-target="friction">抵御摩擦</button>
+  <button data-target="traps">陷阱与反例</button>
+  <button data-target="limits">局限与边界</button>
+  <button data-target="take">带走三句</button>
+</nav>
+
+<section id="core">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    一句话内核
+  </h2>
+  <p class="lead">如果全书只能留一句，就是这句。</p>
+  <div class="one-liner">
+    时间不听从任何人的管理，它只会自顾自地流逝；你唯一能做的是开启心智、管理自己——用记录把时间变成账本，用提前准备和甘于重复的耐心，把时间从敌人变成朋友。
+  </div>
+  <div class="act">
+    <b>为什么会这样：</b>作者用唐吉诃德的比喻点破——我们以为在跟世界争斗，其实敌人是看不见的“风”，和那个本该属于自己、却反过来做了主人的“大脑”。“浪费时间”是比“成败”更准确的描述：成败说的是结果，而人最终只有一个结果；浪费时间说的是过程，而过程才是我们真正能改的东西。
+  </div>
+</section>
+
+<section id="direction">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    论点一 · 认清坐标：心智先于方法
+  </h2>
+  <p class="lead">同样的境遇，不同的解释，最后产生截然相反的选择——时间质量由此天地之差。</p>
+
+  <div class="card">
+    <h3><span class="num">1</span>时间恐慌症：既勤奋又懒惰</h3>
+    <p>“没有时间了”这五个字在脑子里反复闪现，会让人集结一切矛盾：既勤奋又懒惰，既聪明又愚蠢，既满怀希望又时刻绝望。压力催生超常的勤奋，也催生对捷径的疯狂寻找——而这两者注定都不现实，因为已经“没有时间了”。</p>
+    <div class="act"><b>可操作：</b>当你发现自己正在搜“XX速成”“7天搞定”时，先停一下，问一句：这是在做，还是在逃避“已经来不及了”的恐惧？把这句自查写在电脑边。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span>心智决定时间质量：五种典型分岔</h3>
+    <ul class="steps">
+      <li><b>上司真的很愚蠢吗？</b>不做事的人不暴露缺点；上司做的事全是显性的，所以缺点被所有人“共同”看见。强大的心智会走一条判断链：是否阻碍团队目标 → 能否补救 → 能否提供帮助 → 有无替代方案 → 没有，就闭嘴或安静离开。抱怨“上司愚蠢”的人，多半只是在用这句话给自己偷懒当借口。</li>
+      <li><b>被猎头找上门，值得高兴吗？</b>猎头与股票炒家一样低买高卖，最喜欢被低估的对象：一流人才没有流动愿望，三流没有开发价值，于是二流人才才是主战场。被定义成二流，不见得值得庆祝。</li>
+      <li><b>兴趣真的那么重要吗？</b>99%的情况不是没兴趣，而是没能力把正在做的事做好。<b>不是有兴趣才能做好，而是做好了才有兴趣</b>——擅长带来正反馈，正反馈才长出兴趣。</li>
+      <li><b>方法真的至关重要吗？</b>作者父亲（五七干校自学英语，不知艾宾浩斯为何物）、钟道隆（45岁听抄三年，写坏9部录音机）、李阳、俞敏洪——方法各不相同甚至相左，共同点只有一个：都非常用功。<b>学习上的成功只靠两件事：策略和坚持，而坚持本身就是最重要的策略。</b></li>
+      <li><b>盲打值得学吗？</b>作者用“逻辑严谨的错误理由”拒绝了15年，理由振振有词：五笔是打字员用的、拼音才是未来、两根指头也挺快。真正学会后才发现自己错过了多少笔记积累——“心智低下真可怕”。</li>
+    </ul>
+    <div class="act"><b>可操作：</b>把“我学这个有什么用”替换成“不知道有什么用，正因为它可能更有价值”。作者1984年花10元学的计算机，20多年后成了他写《托福核心词汇21天突破》的生产力；大学凭乐趣学的统计学，最后成了最有用的知识。</div>
+  </div>
+
+  <div class="tags">
+    <span class="tag r">心智 &gt; 方法</span>
+    <span class="tag">坚持即策略</span>
+    <span class="tag">做好才有兴趣</span>
+    <span class="tag">拒绝时间恐慌</span>
+  </div>
+</section>
+
+<section id="method">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 2 4-4"/><path d="M3 13l2 2 4-4"/><path d="M3 20l2 2 4-4"/><path d="M13 6h8"/><path d="M13 13h8"/><path d="M13 20h8"/></svg>
+    论点二 · 方法体系：感知 → 记录 → 预算 → 审计
+  </h2>
+  <p class="lead">管理时间和管理钱完全同构：先搞清楚钱花在哪，再做预算，再审计。</p>
+
+  <div class="card">
+    <h3><span class="num">1</span>精确感知时间：三组练习</h3>
+    <ul class="steps">
+      <li><b>第一组（一个下午）：</b>逐条回忆并记录昨天、前天、大前天做了什么，每条标注耗时。如实写，这本是写给自己的。</li>
+      <li><b>第二组（一个下午）：</b>回忆并记录上一周、上一个月、上一个季度、过去一年做了什么。</li>
+      <li><b>第三组（两周）：</b>第一周每天晚上回忆记录当天；第二周改成随时记录刚做完的事花了多少时间。</li>
+    </ul>
+    <div class="act"><b>可操作：</b>做完这三组，几乎所有人都会“心惊肉跳”。这就是校准感知的唯一方式——不记录，你根本不知道自己失去的是什么，也就没有任何自责的理由。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span>工具：纸笔，没有替代品</h3>
+    <p>懒惰是所有原罪的根源，而它的帮凶是遗忘——大脑会自动遗忘痛苦、遗忘决心。与懒惰抗争、停止遗忘、坚持改变的工具就是纸笔。作者的笨办法：买一堆3M随手贴，贴在电脑桌面和墙上的白板；再买两盒空白名片随身携带，口袋里好几张卡片写着同一句话：“别忘了每天晚上记录时间开销！”</p>
+    <p>他还自己做了一个“Reset 按钮”——一个本子，每页只写一句能重置大脑的话（“快乐是一种本事”“生气是浪费时间的”“不能因为别人的错误惩罚自己”），下面记着每次用它 Reset 的日期、原因与结果。</p>
+    <div class="act"><b>可操作：</b>别指望两个星期养成习惯。作者的经验是<b>五年</b>。先用外部工具（便贴、卡片、手机提醒）把“不忘记”这件事外包出去，再谈坚持。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span>记录开销 + 制作预算 + 审计</h3>
+    <ul class="steps">
+      <li><b>每晚记录时间开销：</b>像记账一样记“事件—时间日志”，每天约10分钟。好处是双向的——做得多会踏实有成就感；断更了会心慌愧疚，而那正是去做正经事最实在的动力。</li>
+      <li><b>每天早晨做时间预算：</b>花15—30分钟列当天任务并估算耗时。任务必然太多，于是必须选择：<b>生活就是选择</b>。给任务标权重，1—3分足够（不重要／一般／重要），初期只用“重要／不重要”两档即可。</li>
+      <li><b>分辨“真的”和“显得”：</b>必须重新审视被标为重要的任务（其中必有只是“显得重要”的），以及被认为不重要的（其中必有“显得不重要”的）。唯一判断标准——<b>这个任务的完成，是否确实有益于你的目标达成</b>。</li>
+      <li><b>有趣 ≠ 有用：</b>无用的事哪怕再有趣都不该做，有用的事哪怕无趣也该做。用它来对照“三月份定下六月考托福、五月底才发现两个月主要在打牌泡吧”。</li>
+      <li><b>每周审计一次：</b>花一小时对照预算与实际。区分固定支出与突发支出；此后做预算就别再天真地把每分钟填满——你已平静接受“总会有意外”。</li>
+      <li><b>并行三条件：</b>提高时间使用率最直接的方法是同时做两件事，但必须满足：其一机械少用脑；其二不需要100%注意力；其三两件都确实值得投资（如跑步时听课）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">4</span>列表八条（减少失误的关键纪律）</h3>
+    <ul class="steps">
+      <li>大多数情况下其实没必要做列表——不要给自己定过多规矩，既不过分苛求，也不过分放纵。</li>
+      <li>最好的列表工具是纸笔，随身带；别依赖电脑上的列表软件。</li>
+      <li>列表没必要工整——重抄、誊写、分门别类基本都是浪费时间（要小心这是强迫症的前兆）。</li>
+      <li>列表必须随手可及：家里贴白板，办公室贴便条，外出带小本子。精美与否不重要。</li>
+      <li><b>最重要的任务永远只有一个</b>——那个真正对目标实现有帮助的。与其分不清重要紧急四象限，不如只用一个标准：是否真的重要。</li>
+      <li>中途冒出新主意，不要改当前列表——另开一张“下一阶段任务列表”记下，然后立刻回到当前任务。</li>
+      <li>给每个任务配一个核对清单；项目少于7个可在脑中核对，复杂的必须写下来逐项勾。</li>
+      <li><b>列表一旦开始执行，就一定要执行到底。</b>一事无成的最根本原因是放弃，而最常见的放弃方式叫“换一个更好的方向”。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">5</span>计划：什么时候该计划，什么时候该直接干</h3>
+    <ul class="steps">
+      <li><b>目标必须现实可行。</b>两个检验：已经有人做到过；我与那人没有太大差距。还要追问：他用了多久、通过什么方式、我的相对优势在哪、哪些差距无法弥补。目标不现实时，半途而废不是失败，而是理智。</li>
+      <li><b>长期计划是习得能力。</b>作者试过一年计划，完成不了；缩短到一周，反而能出色完成；再逐步延到两周、一个月、一个季度，快三十岁才敢用一年。<b>别一上来就定过分长期的计划。</b></li>
+      <li><b>有些时候计划没必要。</b>两个原因：大多数计划其实简单到一句话说清（“每天早上慢跑一小时”）；以及初始状态下你往往根本没有能力制定合理计划——不熟悉的领域，计划十有八九是空谈。此时<b>马上行动最重要</b>。</li>
+      <li><b>例外：</b>大额消费与投资要反过来——故意拖延，拖得越久越好。</li>
+    </ul>
+    <div class="act"><b>可操作：</b>本周只做一件事：每天早晨花15分钟列当天任务、标“重要/不重要”，晚上花10分钟记实际开销。周末对照一次。别的先别加。</div>
+  </div>
+
+  <div class="tags">
+    <span class="tag r">事件—时间日志</span>
+    <span class="tag">生活就是选择</span>
+    <span class="tag">真的重要 vs 显得重要</span>
+    <span class="tag">最重要任务只有一个</span>
+    <span class="tag">先行动再计划</span>
+  </div>
+</section>
+
+<section id="friction">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    论点三 · 抵御摩擦：心智的四道防线
+  </h2>
+  <p class="lead">方法会被情绪和天性吃掉。抵御摩擦，靠的是控制大脑、推迟满足、提前准备、耐心。</p>
+
+  <div class="card">
+    <h3><span class="num">1</span>控制大脑：你的大脑不是你</h3>
+    <p>“我们竟然可以用我们的大脑控制我们的大脑”——这是人与猴子的分界线，靠的是大脑额叶赋予的反思能力。纳什用自己的精神战胜了自己的精神病；弗兰克在纳粹集中营里悟到“即使在极端恶劣的环境里，人们也拥有一种最后的自由，那就是选择自己态度的自由”。牢牢记住一个事实就够了：我们对事情的认知，<b>不仅可能、而且确实往往背离现实</b>。这本身就是一套自省机制。</p>
+    <div class="act"><b>可操作：</b>遇到强烈情绪时先在心里说一句“这是大脑的想法，不应该是我的想法”，再决定行动。作者用这句话支撑了自己几年不间断的健身。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span>控制情绪：破解“遗忘痛苦”的陷阱</h3>
+    <ul class="steps">
+      <li>大脑有自我保护功能——自动遗忘痛苦。它让我们活下去，但也让我们在同一个地方反复跌倒，还浑然不觉。</li>
+      <li><b>两个办法：</b>其一，遇到尴尬立刻用纸笔记下来（最好固定同一个本子），并定期回顾；其二，弱化痛苦——你所面临的尴尬总有一部分是自己造成的，而且“你并不孤独”。</li>
+      <li><b>反向利用：</b>必须牢记大量信息时（如背单词），一定要由衷地把它当成快乐的事。作者的朋友算出“每个单词约值20元人民币”，于是每晚验收时每画一个勾就当数了一张20元钞票，每天“赚4000块”——他把抽象目标赋予了实际意义，于是比别人重复得更轻松。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span>推迟满足感：承认天性，只控一处</h3>
+    <p>作者不认同棉花糖实验的流行解读——那只能证明两件事：希望欲望马上被满足是大多数人的天性；野心永远是少数人的天性。控制天性的正确做法是：拿出纸笔，罗列自己在哪些方面这种天性尤为强烈（列表会越来越长，别怕，99.9%的人都这样），然后<b>挑出一个最重要的</b>，写在随时能看到的地方反复提醒。</p>
+    <div class="act"><b>可操作：</b>只在工作和学习上坚决不放纵；为了守住这一处，其他方面偶尔放纵一下是必要的。工作学习的成果都不可能一蹴而就，当场见效的技巧要不是已经花了太多时间去找，要不就是有还不知道的后遗症。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">4</span>万事皆可提前准备 + 耐心</h3>
+    <ul class="steps">
+      <li><b>提前准备是打破死循环的钥匙。</b>准备不足 → 焦虑 → 分散注意力 → 产能低下 → 时间更紧 → 更焦虑。作者自认应变能力极差，台上“游刃有余”只因为准备的内容是实际讲课时间的两倍以上（严重的“课前恐惧症”从未改善，他只是习惯了它）。</li>
+      <li><b>灵感的实质不是天赐。</b>提前锁定方向后持续输入，大脑灰质密度提高、神经元连接增多，原本无关的信息被联系起来——即所谓“鸡尾酒会效应”。李敖看书“心狠手辣”地把书大卸八块、分成几千个类，灵感火花之丰富由此而来。<b>不要无谓地相信“突然闪现的灵感”。</b></li>
+      <li><b>耐心 = 甘于把时间投入到简单、枯燥但最终意义非凡的重复当中去。</b>所有负面的品质都是缺乏耐心的结果：懒惰是不愿投入时间精力，短视是不能运用心智展望未来，草率是不愿认真调研，肤浅是不能深入思考，成见与偏见是不愿花时间分辨个体而宁愿粗暴分类。</li>
+      <li><b>耐心来自了解。</b>马拉松冠军山田本一把四十几公里拆成“银行、大树、红房子”一串小目标——耐心不是凭空来的，需要了解支撑；而了解本身又需要耐心。</li>
+      <li><b>越早醒悟越好。</b>对五岁的孩子，未来一年是他已度过人生的20%；对五十岁的人只有2%——所以时间越走越快。混沌理论与蝴蝶效应告诉我们：初始条件的极小差异会造成结果的极大差异。过去无法更改，但<b>未来可以——通过改变今天的起始条件</b>。</li>
+    </ul>
+    <div class="act"><b>可操作：</b>做任何重要的事之前先问：我能提前多久开始准备？留学申请要两年、个人陈述要一个月——这些“时间表”就是成败本身，而不是“命运不公”。</div>
+  </div>
+
+  <div class="tags">
+    <span class="tag r">大脑不是你</span>
+    <span class="tag">记下尴尬</span>
+    <span class="tag">推迟满足感</span>
+    <span class="tag">提前准备</span>
+    <span class="tag">耐心即重复</span>
+  </div>
+</section>
+
+<section id="traps">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+  <p class="lead">这些坑，作者自己大多也踩过。</p>
+
+  <div class="trap">
+    <b>陷阱一 · 不停地找更好的方法。</b>健身教练津津乐道的握哑铃诀窍，与另一个臂围45厘米、从不这么握的教练——两人都成功了。真正起作用的是：每周一次、三个动作、每组8—12次、练到力竭、持续54周以上。
+    <div class="counter">反例：与其寻找更好的方法，不如马上开始行动，省得虚度更多的时间。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱二 · “这有什么用”的拒绝学习逻辑。</b>这个推理“完整”到让人理直气壮：不能确定结果就投入时间精力，那不就是傻瓜？——于是永远不开始。
+    <div class="counter">反例：作者的统计学是“仅凭乐趣”学的，20年后成了最有用的知识。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱三 · 脆弱的完美主义与中途改列表。</b>天真地希望在不完美的世界里完美生存，注定以失败告终；做着做着冒出新主意就改任务，最后整个任务永远完不成。
+    <div class="counter">反例：启用“下一阶段任务列表”，新鲜主意记下来，立刻回到当前任务。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱四 · 目标不现实。</b>半年完成留学飞跃、造永动机、炼长生不老丹——坚持到底不见得会成功，方向错了的坚持毫无意义。
+    <div class="counter">反例：行动前反复审视两个条件（目标现实可行／实施策略无误），比事后懊恼便宜得多。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱五 · 相信运气，相信“机不可失”。</b>所有骗子的第一步，就是让你相信“不容错过”。爱默生：“弱者相信运气，强者只信因果。”
+    <div class="counter">反例：塞涅卡——“所谓的幸运，就是当你准备好了的时候机会来了。”你没准备好时，对你而言根本不存在机会。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱六 · “我是独一无二的”与“我的情况比较特殊”。</b>这个信条除误导之外毫无正面作用，最容易让人想入非非并因此虚度时光；而一旦认为自己情况特殊，本质上就永远无法接受任何建议。
+    <div class="counter">反例：记住“你并不孤独”——遇到麻烦的不只你一个，弄不好早有人把解决方案写成文字放在那儿了。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱七 · 打造人脉，而不是打造自己。</b>友谊的本质大多是“公平交换”；资源不够时你会沦为索取方，交换一再落空，资源进一步缩水——恶性循环。
+    <div class="counter">反例：沈南鹏与梁建章不是因为要好才各自优秀，而是因为各自优秀才非常要好。专心做能提升自己的事，成为一个值得交往的人。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱八 · “要是……就好了！”</b>后悔是最浪费时间的情绪，因为无论如何都于事无补。更可怕的是它的衍生版：“要是……就好了！但，……”——没有钱就去借、骗、偷、抢；没有学历就去弄假证。
+    <div class="counter">反例：“要是我不浪费那么多时间就好了！”——可是你已经浪费了那么多时间。现在竟然还在浪费时间！</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱九 · 花时间证明自己给别人看。</b>出色不需要你证明，平庸也藏不住；而就算你真的比别人强一点，也没用——真正有用的是强出很多很多。
+    <div class="counter">反例：人们普遍不自知——绝大多数司机坚信自己驾驶水平在中等以上。别人如何评价，原本根本没办法影响你自己的状态；一旦为此心烦意乱，你就已经被左右了。</div>
+  </div>
+
+  <div class="trap">
+    <b>陷阱十 · 听信成功者的话。</b>成功者没必要也没义务讲全部细节，会有意无意夸大代价与难度（虚荣、自我保护、听众爱听），还会因认知偏差自动遗忘自己追悔莫及的错误，甚至把时代红利误当成自己的经验。
+    <div class="counter">反例：反其道而行之——从失败者身上汲取经验，他们的失败确定、原因易查，而且数量远多于成功者，观察机会多得多。</div>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 7h18"/><path d="M6 7l-3 6h6z"/><path d="M18 7l-3 6h6z"/></svg>
+    作者的局限与适用边界
+  </h2>
+  <p class="lead">任何方法论都有其射程。知道它在哪里失效，才算真正掌握。</p>
+
+  <div class="limitation">
+    <div class="label">文体与论证</div>
+    本书是博客结集，口述体、高度重复、断言远多于论证。它是经验之书而非学术著作，心理学引用多为二手转述且年代较早（棉花糖实验、戈尔曼的追踪结论等），书中若干数据（如“灰质中有序存储的信息不超过12%”）缺乏可靠出处，不宜作为专业依据。
+  </div>
+
+  <div class="limitation">
+    <div class="label">样本偏差</div>
+    作者的案例高度集中在英语培训、新东方与自由职业者语境，成功定义偏向“财务自由＋个人成就”。对组织内晋升、体制内路径、协作密集型工作的解释力有限。
+  </div>
+
+  <div class="limitation">
+    <div class="label">工具结论已过时，原理仍成立</div>
+    成书于2008年，书中对PDA、Windows Vista 便笺、纸质名片的比较早已被智能手机改写。但底层原理没变：<b>外部化记忆、随手可及、降低记录摩擦</b>。今天用手机备忘录、日历、时间追踪App同样成立，关键是别让工具本身变成新的拖延借口。
+  </div>
+
+  <div class="limitation">
+    <div class="label">“人脉即公平交换”过于冷峻</div>
+    用交换模型解释全部人际关系，会低估情感性、非工具性关系的价值，也容易把“暂时弱势者”一概标签化为索取者。作者自己也补了一句平衡的话：真正关心一个朋友，意思是说你情愿在他身上花费甚至“浪费”更多的时间。
+  </div>
+
+  <div class="limitation">
+    <div class="label">巡察与公务场景的适配提醒</div>
+    记录时间开销、做预算与审计、用核对清单防遗漏、提前准备——这套方法在巡察台账、整改督办、材料撰写中完全可用，且价值很高。但两处需要调整：其一，“效率优先”必须让位于<b>程序合规与留痕要求</b>，不能为省时间而简化程序；其二，书中对“上司愚蠢”的内部判断链可作为自省工具，但涉及对人的评价与结论，必须<b>以事实为依据、依规依纪表述</b>，避免主观推断进入正式材料。
+  </div>
+</section>
+
+<section id="take" class="takeaway">
+  <h2>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9 9"/><path d="M13 6l5 5"/></svg>
+    可以立刻带走的三句话
+  </h2>
+  <ol>
+    <li>时间不可管理，能管理的只有你自己——开启心智，就等于重生；而心智的开启，只需要一个挣扎的念头。</li>
+    <li>记录、预算、审计，把时间从“感觉”变成“账本”；生活就是选择，而最重要的任务永远只有一个。</li>
+    <li>所谓的成功只靠两件事：策略和坚持，而坚持本身就是最重要的策略——先花时间锁定现实的、可行的方向，然后用耐心把时间投入到枯燥的重复中去。那回报如果真的来了，它只有一个名字，叫“必然”。</li>
+  </ol>
+  <div class="source-note">
+    <span class="mark">越早醒悟越好。</span><br>
+    没有人能够阻挡你开启自己的心智。反正我们早晚要为自己的过去买单，逃不掉的。
+  </div>
+</section>
+
+<div class="source-note">
+  本页基于李笑来《把时间当作朋友》全文（第〇章至第七章，含“成功学”批判与“更多思考”两章）蒸馏<br>
+  仓颉蒸馏 · 单文件自包含 · 零外部依赖
+</div>
+<footer>方法论精华系列 · 第 26 本</footer>
+
+</div>
+
+<script>
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('nav.sticky button'));
+  var map = {};
+  buttons.forEach(function(b){
+    var el = document.getElementById(b.dataset.target);
+    if(el) map[b.dataset.target] = el;
+  });
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = map[b.dataset.target];
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      if(history.replaceState) history.replaceState(null, '', '#' + b.dataset.target);
+    });
+  });
+
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      buttons.forEach(function(b){
+        b.classList.toggle('active', b.dataset.target === e.target.id);
+      });
+      var act = buttons.filter(function(b){ return b.dataset.target === e.target.id; })[0];
+      if(act) act.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    });
+  }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  Object.keys(map).forEach(function(k){ io.observe(map[k]); });
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

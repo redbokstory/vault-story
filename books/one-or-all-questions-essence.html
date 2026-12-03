@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一个或所有问题 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>一个或所有问题</h1>
+<div class="by">赵汀阳 著 · 哲学专著（非虚构 · 智慧复兴与创作者眼光）</div>
+</header>
+
+<div class="warn"><b>边界一 · 专著≠实证结论</b> · 本书为赵汀阳哲学专著，是<b>学术思想实验</b>而非实证科学结论；其中「创造者／创造物互构」「无立场操作」等均为哲学主张，非管理准则、非事实判断，引用须回原著语境。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 哲学主张不得断章取义当作组织治理或巡察方法论；对干部、班子、组织的评价须依规依纪、以客观证据为准，不得凭哲学命题替代调查取证与组织程序。<b>巡察适配：评价干部须以案卷、物证、第三方记录为准，不得引用哲学命题作依据。</b></div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">提出「智慧的复兴」：哲学应从「知识眼光」改为「创作眼光」——不描述世界，而设计文化；存在就是做事，不要问人是什么，要问人将被做成什么样。这不是哲学史补习，而是一套关于「如何思想」的操作主张。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：无立场操作 → 创作眼光 → 创造者互构</h3>
+<p><b>无立场操作</b>：把观点收敛为道理，让判断「向事实看齐」而非「向我看齐」。<b>创作眼光</b>：以「问题」而非「原理」为思想基础，问题引道路，凡思想须能兑现为行动。<b>创造者互构</b>：人创造文化，文化反过来创造人；你塑造的，终将塑造你。三者合起来是一条可借的思想操作链。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一种「不被立场绑架、不被空话满足」的思维习惯——遇到争论先问「这观点里有什么道理可就事论事」，遇到难题先问「这事要被做成什么样」。哲学命题可商榷，这套操作可以借。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次陷在「A 派 vs B 派」的争论，先把双方观点各收敛成一句「向事实看齐」的道理，看争论是否还在同一个问题上。</div>
+<div class="tags"><span>智慧复兴</span><span>无立场</span><span>创作眼光</span><span>动词思维</span><span>思想造型</span><span>创造者互构</span><span>赵汀阳</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>无立场操作 · 把观点收敛为道理</h3>
+<p>① 「无立场」不是一种立场，而是一种思想操作方式。② 观点要求「向我看齐」，道理要求「向事实看齐」——分辨一句话是哪一种，就能区分观点与道理。③ 操作上把「根据主观设定的观点 x，事情 a 是好的」改写为「对于事情 a，a 的可能事态中哪种最好」。</p>
+<div class="quote">观点要求「向我看齐」，就是要求各种事物都按照如此这般的观点去理解……道理的要求是「向事实看齐」。</div>
+<div class="act"><b>做法：</b>拿到一个强硬主张，先问「它背后那条能行得通的做法是什么」；找不出做法，多半只是观点而非道理。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>创作眼光 · 用问题奠基而非原理</h3>
+<p>① 思想的基础不是某些基本原理，而是某些基本问题；「问题」才是思想活力的刺激性环境。② 由问题到道路：真问题逼出创造性做法。③ 「不要说，而要做」——凡是不可能兑现为行动的思想，价值就很可疑。</p>
+<div class="quote">哲学并不是说错了话……而是做错了事——虚事说得太多，实事想得太少，制造了许多无用的智慧。</div>
+<div class="act"><b>做法：</b>审视一个方案，先问「它解决了哪个真问题、能否落地为行动」；落不了地的漂亮话，降一档看待。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>创造者互构 · 你塑造的反过来塑造你</h3>
+<p>① 人创造了文化，文化反过来创造人；我们创造了什么，就是这种东西的奴隶。② 只有先当它的「奴隶」，才知道怎样改变它。③ 「文化建设就是制造真理」——真理是创造出来的道路，不是本来就在那里的道路。</p>
+<div class="quote">我们创造了什么东西，就是这种东西的奴隶。但是，只有成为这种东西的奴隶才能够知道怎样改变它。</div>
+<div class="act"><b>做法：</b>对一项你参与建立的制度／流程，先承认你被它塑造，再从「它自身的题目要求」去找改进点，而非从个人好恶下手。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>观点「向我看齐」→ 道理「向事实看齐」</h3>
+<p>任何观点都源于某种道理，但观点总把道理夸大为不顾条件的普遍原则。把观点收敛为道理，争论就从「谁对」变成「这事该怎么办」。</p>
+<div class="act"><b>拿走：</b>遇到对立意见，先提取各自「行得通的做法」，再比高下；别在立场层面空耗。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>凡思想须能兑现为行动</h3>
+<p>「凡是不可能兑现为行动的思想就不可能有很大的价值。」思想不是装饰，是要落地的操作；落不了地的，至多算精神生活。</p>
+<div class="act"><b>拿走：</b>一条结论若说不清「会变成什么具体动作」，先存疑，别急着当依据。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>给思想造型：不是发现而是发明</h3>
+<p>思想文化的基础不是恒定地基，而是随时可改的假设；哲学不是发现隐藏的真理，而是发明当下够用的思想造型。基础是「创」出来的，不是「找」到的。</p>
+<div class="act"><b>拿走：</b>别把现有框架当天经地义；需要改时，敢于重新布局，而非只在旧框架里修补。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>哲学专著非实证科学</h3>
+<p>本书是学术思想实验，其结论不可当事实判断或统计定论；引用须回原著语境与论证。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>是主张非管理准则</h3>
+<p>「无立场」「创造者互构」是哲学操作主张，不是可直接照抄的管理或组织模板。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>「无立场」是操作非虚无</h3>
+<p>无立场思维专用来「制作立场观点」，不是取消判断、不是相对主义；它尊重每种观点里的道理。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>哲学主张不得断章取义当组织治理或巡察方法论；评价干部须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把「无立场」误读为没有立场／相对主义</h4><p>无立场是操作方式，不是取消对错；它恰恰要求把观点收敛为可检验的道理，而非「怎么都行」。</p></div>
+<div class="trap"><h4>陷阱二 · 把「创造者互构」当宿命论</h4><p>人被创造物塑造，不等于只能被动接受；正是当了其「奴隶」才知如何改它，互构是改变的前提。</p></div>
+<div class="trap"><h4>陷阱三 · 把哲学主张当管理／巡察准则</h4><p>「无立场操作」不能当组织治理模板；公务评价须靠证据与程序，哲学命题替代不了。</p></div>
+<div class="trap"><h4>陷阱四 · 断章取义「存在就是做事」为蛮干</h4><p>「to be is to do」强调存在是行动性的，不等于不问方向地干；须与「向事实看齐」配套。</p></div>
+<div class="trap"><h4>陷阱五 · 把「不要说而要做」读成反智</h4><p>作者反对的是「虚事说太多、实事想太少」，不是否定思考；思想须兑现为行动，不是否定思想。</p></div>
+<div class="trap"><h4>陷阱六 · 把智慧复兴当怀旧复古</h4><p>作者明确「不是回到过去的智慧」，而是创造新智慧、翻新旧智慧；复古是对立面的误读。</p></div>
+<div class="trap"><h4>陷阱七 · 把「道理」与「规律」混为一谈</h4><p>规律是事物之理（超越意志），道理是事情之理（人的作品）；规律须发现，道理须创造，二者不可互换。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是哲学，不是教材</h4><p>可取的是「无立场／创作眼光／创造者互构」的操作意识，不是任何具体主张；读它是为了锻炼思想方式。</p></div>
+<div class="limitation"><h4>思想实验的普适与局限</h4><p>关于「如何思想」的洞察可迁移到自我觉察与组织反思，但落到公务须换用制度与证据语言，哲学词汇不够用。</p></div>
+<div class="limitation"><h4>不提供行动手册</h4><p>书以「智慧是能力不是传统」收尾，不给现成方案；它给的是一面镜子与一套操作提醒。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对干部的评价必须抛开哲学滤镜，以书证／物证／第三方记录为准，不得凭哲学命题替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>下次陷在立场之争，先把观点「<b>向事实看齐</b>」收敛成道理——无立场是操作方式，不是虚无。</li>
+<li>做任何事先问「<b>这事要被做成什么样</b>」，别只问「它本来是什么」——存在就是做事。</li>
+<li>你塑造的文化／制度会反过来塑造你；<b>只有先当它的「奴隶」才知道怎样改它</b>。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是「世界终极答案」，而是一面镜子——<b>你看赵汀阳的论证，看的其实是你自己思想时，究竟在描述，还是在创造。</b></div>
+<div class="tags"><span>向事实看齐</span><span>问题引道路</span><span>思想须落地</span><span>不是发现是发明</span><span>互构才改变</span><span>不读成虚无</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《一个或所有问题》（赵汀阳，哲学专著，非虚构，智慧复兴与创作者眼光）· 书中命题均属学术思想实验，引用须回原著语境，请勿当事实定论</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

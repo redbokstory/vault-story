@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回忆波德莱尔 · 泰奥菲尔·戈蒂耶 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>回忆波德莱尔</h1>
+<div class="by">〔法〕泰奥菲尔·戈蒂耶 著 · 陈圣生 译 · 上海译文出版社（译文随笔）</div>
+</header>
+
+<div class="warn"><b>边界一 · 文学传记非史实的绝对定论</b> · 本书以戈蒂耶的《波德莱尔的生平和对他亲切的回忆》为主体，属“传记式+印象式”批评，含亲历回忆、闲笔与典故，<b>含主观美化，勿当客观史料逐字引用</b>；书中收入的波德莱尔诗作（如《献给撒旦的连祷》）属文学创作意象，非宗教宣扬或作者立场表达。</div>
+
+<div class="warn"><b>边界二 · 时代语境勿作当代道德基准</b> · 十九世纪法国文学场域（波西米亚、唯美主义）有其时代逻辑，书中对“颓废”“浪漫”的诠释<b>不宜直接套用于今日价值评判</b>；对任何作家、人物的评价须以事实与书证为准，不凭文学叙事替代考据。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">波德莱尔之所以伟大，不在“颓废派”这顶帽子，而在他最早以精湛诗艺集中、完美地表现了人类与生俱来的“反常性”，并把浪漫主义、象征主义与现实主义熔于一炉。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在做什么</h3>
+<p>全书以戈蒂耶那篇情深意切的回忆长文为主干，辅以《恶之花》与《小散文诗》选萃、波德莱尔书信选辑、艺术人生箴言，以及英国学者盖伊·桑的比较研究。它是一部“波德莱尔纪念册”，意在以事实和作品本身祛魅长久以来的误读——既破除诋毁，也纠正盲目的称誉。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“如何读一位复杂作家”的方法：先放下标签，回到作品与同时代人的亲历语境，再从“反常性”这一人性母题理解其文学贡献。它不只适用于读诗，也适用于读人、读史、读任何被简化叙事掩盖的复杂对象。</p>
+</div>
+<div class="act"><b>当天能用：</b>下一次遇到一个被贴了标签的人物或事件，先别急着评判，问一句“贴标签的人，读到的是作品本身，还是别人的转述”。</div>
+<div class="tags"><span>波德莱尔</span><span>戈蒂耶</span><span>恶之花</span><span>传记式批评</span><span>印象式批评</span><span>反常性</span><span>颓废主义</span><span>唯美主义</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>“传记式+印象式”批评法（戈蒂耶）</h3>
+<p>戈蒂耶身处欧洲浪漫主义“传记式批评”余波与唯美主义“印象式批评”兴起之际，把二者美妙结合。他写波德莱尔的外貌、举止、谈吐、沙龙与服食大麻者俱乐部，看似闲笔，实则最节省笔墨地提供了诗人所处的社会与文化环境。中译者指出：<b>只有与诗人志趣相投的同时代人道出，这些陌生难辨的东西才不致湮没</b>。</p>
+<div class="quote">印象式叙述里，也解释和阐发了人们甚至迄今还不甚理会的一些问题的真谛。</div>
+<div class="act"><b>做法：</b>理解一个人，先找“同时代亲历者”的第一手观察，而非后人的概括；闲笔里常藏着语境。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>正名“颓废”：谦辞而非堕落</h3>
+<p>波德莱尔自称“颓废主义”，本义是指盛极一时的法国浪漫主义诗歌已发展到巅峰，从他开始要“走下坡路”——实为自谦，内含推陈出新之意。后世却把“颓废”一词引伸为主观态度上的含义，再坐实于《恶之花》的表面印象，使他成了“颓废主义开山祖师”。<b>名不副实，美名恶谥皆然</b>。</p>
+<div class="act"><b>做法：</b>听到一个贬称或尊称，先查这个词在原作者口中本义是什么，别直接接收二手定义。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>“反常性”主题：现实主义的胜利</h3>
+<p>波德莱尔比一般浪漫主义者更深刻之处，在于他从自身体验认识了人类与生俱来的“反常性”，并最早以精湛诗艺集中、完美地表现它。中译者认为，若从这一角度看待其“颓废”，不妨称之为诗中的“现实主义的胜利”——一如杜甫以曲尽其妙的诗句写复杂矛盾的现实世界。</p>
+<div class="act"><b>做法：</b>看一个创作者，别只问他“美不美”，也问他“有没有诚实面对人性的复杂与矛盾”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>三流合一：浪漫、象征、现实</h3>
+<p>本书拒绝把波德莱尔简单塞进“现代主义”或“浪漫主义”的混沌标签，而称之为“将浪漫主义、象征主义与现实主义结合于一身的伟大诗人”。他眷恋浪漫理想（如贝雅特里齐意象），奉爱伦·坡的奇诡为师，又熟睹“现代人”灵魂、创造与之适应的新形式，骨子里带着古典主义对理性、秩序与形式的关心。</p>
+<div class="act"><b>做法：</b>复杂人物往往跨多个传统；用单一流派框定，多半是框定者偷懒，不是对象简单。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>读复杂人物：先去标签，回到作品与语境</h3>
+<p>无论读一位作家、一位领导、一段历史，先剥离别人贴的“颓废”“反动”“天才”等现成标签，回到其作品原典与所处语境再作判断。标签是捷径，也是误读的最大来源。</p>
+<div class="act"><b>拿走：</b>评价前先列“我读过的原典”与“我听来的转述”，二者比例决定判断的可靠度。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>印象与事实可以并存</h3>
+<p>戈蒂耶证明：主观的审美印象，与求真的史料底本并不矛盾。好的理解，是带着温度去逼近事实，而不是用冰冷的概括抹掉温度。现代学院式批评丢弃的，恰恰是这份“旧批评”的精华。</p>
+<div class="act"><b>拿走：</b>写人或写事，允许有立场与感受，但立场之下必须有可核的事实支撑。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>传统融进新东西</h3>
+<p>文学艺术有顽强执拗的传统性，旧东西会融化进新东西，甚至改头换面复活。从“古文运动”到“文艺复兴”皆然。读创新，也要读它从何处来；无根的“全新”多半是错觉。</p>
+<div class="act"><b>拿走：</b>判断一个新事物，先问“它继承了什么传统”，传承感越强，越可能走得远。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>回忆录不是史料</h3>
+<p>戈蒂耶的文章是“怀念”而非“考据”，含美化与选择性记忆。凡要作为史实处引用，须回查波德莱尔原作、书信与第三方档案，不可径用回忆文字。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>文学意象非宗教或道德立场</h3>
+<p>《恶之花》中的撒旦、恶魔、死亡意象，是诗歌修辞与时代审美的产物，不等于作者的信仰宣示或道德主张；读诗取其艺术与心理真实，不以其意象判定人格。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>时代语境勿当代化</h3>
+<p>波西米亚式的不修边幅、唯美主义的“为艺术而艺术”，是十九世纪特定场域的逻辑。以今日社交规范或道德标准去审，只会得出错位结论。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>人物评价须以事实为据</h3>
+<p>对任何作家、历史人物的评价，都须以作品原典与可核书证为准，不凭文学叙事、浪漫想象或二手转述替代考据；这与公务场景“评价须依规依纪、以客观证据为准”的硬界限同理。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 标签定罪</h4><p>用“颓废派”“恶魔派”一棍打死，不再读作品本身；标签成了理解的唯一入口，门一关，人就扁平了。</p></div>
+<div class="trap"><h4>陷阱二 · 以文代人</h4><p>把诗中恶魔、死亡、撒旦意象直接当成作者的人格与信仰，忘了那是文学创作；以修辞判人，必失真。</p></div>
+<div class="trap"><h4>陷阱三 · 时代错置</h4><p>用今日标准审十九世纪波西米亚与唯美主义，得出“不端正”“不体面”的错位评判，忽略其时代逻辑。</p></div>
+<div class="trap"><h4>陷阱四 · 印象即事实</h4><p>把戈蒂耶的闲笔、典故、美化式回忆当作可引史料，以文学散文充当考据底本。</p></div>
+<div class="trap"><h4>陷阱五 · 名不副实的轻信</h4><p>美名（天才、先驱）与恶谥（颓废、堕落）都可能是误读；接住一端，便停止追问本义。</p></div>
+<div class="trap"><h4>陷阱六 · 崇古或贬古两极</h4><p>要么奉若神明、句不可移，要么因“离经叛道”全盘弃之；两种态度都放弃了独立判断。</p></div>
+<div class="trap"><h4>陷阱七 · 单一批评视角</h4><p>只信“传记式”或只信“科学化”一种流派，忽略二者可互补；现代学院批评丢弃印象式精华，同样片面。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是入门纪念册，非完整传记</h4><p>本书为资料较早的“波德莱尔纪念册”，可取的是理解框架与祛魅思路；深入须另读波德莱尔原作、书信全集与权威传论，勿止步于此。</p></div>
+<div class="limitation"><h4>带译介视角的局限</h4><p>中译本序集中表达了译者的审美立场（推崇“结合三流派”的读法），是一家的导读而非定论；读者宜兼听其他研究。</p></div>
+<div class="limitation"><h4>详于法国场域，略于全球接受</h4><p>戈蒂耶与盖伊·桑的视角偏重法国与英语学界，对波德莱尔在俄、德、中等地的接受史着墨有限。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>对任何人的评价须以事实与书证为准，不凭文学叙事或浪漫想象替代考据；评价干部、班子、组织更须依规依纪、以客观证据为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>读人先去标签——回到作品原典与同时代亲历语境，再下判断；标签是捷径，也是误读之源。</li>
+<li>印象与事实可并存——带着温度逼近事实，但温度之下必须有可核的证据支撑。</li>
+<li>旧东西融化进新东西——看创新也看传承，无根的“全新”多半是错觉；反常即真实，平面化才是失真。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“波德莱尔是谁”的标准答案，而是一张“<b>如何不被标签与转述蒙住、回到作品本身去理解一个复杂的人</b>”的阅读地图。</div>
+<div class="tags"><span>去标签</span><span>回到原典</span><span>印象式批评</span><span>反常性</span><span>三流合一</span><span>时代语境</span><span>不替代考据</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自〔法〕泰奥菲尔·戈蒂耶《回忆波德莱尔》（陈圣生 译，上海译文出版社）· 本书为文学传记与随笔合集，属“传记式+印象式”批评，含主观回忆与文学意象，勿当客观史料逐字引用，亦不替代对人物的事实考据</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双典批判 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>愈是经典，愈要批判</h1>
+<div class="by">《双典批判：对〈水浒传〉和〈三国演义〉的文化批判》· 刘再复 著 · 生活·读书·新知三联书店 2010</div>
+</header>
+
+<div class="warn"><b>边界一 · 一家之言，非学术定论</b> · 本书是立场鲜明的<b>文化批判</b>，不是版本考据或文学史定论；作者有意悬置审美、直取价值，举证带有选择性。<b>读时必须与原著对读、与不同意见对读</b>，不可把书中判断当作唯一结论，更不可当作“禁书”或“打倒经典”的依据。</div>
+
+<div class="warn"><b>边界二 · 不迁移为对现实人事的评判</b> · 书中大量引述暴力与杀戮情节（如砍杀、挖心、屠城），<b>属批判对象，绝非示范</b>；其“国民性”论述是对文化心理的历史考察，<b>不得本质化为对今日具体人群、机构或干部的评价</b>，现实评价须依规依纪、以客观证据为准。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">“双典”指《水浒传》与《三国演义》。刘再复的判断很硬：<b>这两部最流行、艺术最精的经典，一部崇拜暴力，一部崇拜权术</b>。它们不是靠宣传影响人，而是靠故事的魅力把价值悄悄灌进潜意识——<b>所以愈是经典，愈要批判</b>。批判不是否定文学，而是把“叙事伦理”从艺术光晕里剥出来，单独审一遍。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书是什么</h3>
+<p>全书分导言、上部（《水浒传》批判五章）、下部（《三国演义》批判五章），附《双典阅读笔记一百则》。作者用“文化批判”而非“文学批评”的方法，追问两部小说里“人如何被写成非人”：造反如何被写成有理，权术如何被写成智慧，女性如何被写成物。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三样工具：<b>把“好不好看”与“对不对”分开</b>、<b>看作者站在谁那一边（叙事伦理）</b>、<b>识别“以暴易暴”与“面具文化”这两种组织病</b>。它适用于任何需要“从叙事里读出价值观”的场合。</p>
+</div>
+<div class="act"><b>当天能用：</b>挑一部你喜欢的剧或小说，只问一句“作者替谁开了脱”。</div>
+<div class="tags"><span>文化批判</span><span>水浒</span><span>三国</span><span>叙事伦理</span><span>伪形文化</span><span>女性物化</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>骨架：六步推演</h2>
+
+<div class="card">
+<h3><span class="num">一</span>先划界：文化批判不是文学批评</h3>
+<p>文学批评是审美判断，看心灵、想象力与形式，“不设政治法庭与道德法庭”；文化批判是伦理判断，<b>悬搁审美形式，直取作品的精神取向</b>。作者先承认双典是“大才子书”——一百零八人能写出一百零八个样，这是真本事——再追问它的价值观。顺序不能颠倒：<b>先给艺术以公道，再给价值以审判</b>。</p>
+<div class="act"><b>读点：</b>否定一部作品的价值，不等于否定它的艺术；两笔账要分开算。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>再立坐标：地狱之门与天国之门</h3>
+<p>以《红楼梦》为坐标：那是“天国之门”，写人如何从欲到情、从情到灵；双典则是“地狱之门”，写人如何走进“你砍我杀、你死我活、布满心机权术的活地狱”。罗丹的《地狱之门》上，里尔克看见的是“一串串沉重的肉体环环相扣，往深渊坠落”；<b>而双典的作者与读者不是批判地看，是讴歌地看</b>——这才是最可怕的差别。</p>
+<div class="act"><b>读点：</b>写地狱不可怕，把地狱写成凯旋才可怕。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>找病根：原形文化与伪形文化</h3>
+<p>借矿物学的“伪形”（原有晶体被溶蚀，另一种矿质灌进空壳，外形与内质相反）：<b>《山海经》《红楼梦》《西游记》是原形文化</b>——女娲补天、精卫填海、夸父追日，都是“知其不可为而为之”的建设性英雄；<b>双典是伪形文化</b>——英雄不再补天，而是“自己想成为天”，或打着替天行道的旗号无法无天。中国文化走到双典，走到伪形的高峰。</p>
+<div class="act"><b>读点：</b>判断一种文化是否变质，看它的英雄是“修世界”还是“抢世界”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>上部：造反有理与欲望有罪</h3>
+<p>《水浒》的两大命题是“造反有理”与“欲望有罪”。小逻辑层面：抢劫被说成“劫富济贫”，实际多是小圈子私分；大逻辑层面：为逼人上山而杀婴、嫁祸、扫荡、屠城。作者逐条追问“理”在何处，并指出最深的病：<b>第二暴力本是为制止第一暴力，书中却把第二暴力本身当成天然合理</b>。至于女性，则被设为“欲望有罪”的被告，由英雄兼任法官与刽子手。</p>
+<div class="act"><b>读点：</b>以暴易暴一旦被歌颂，暴力就从手段变成了目的。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>下部：权术大全与四重变质</h3>
+<p>《三国》被称作“中国权术的大全”：刘备的儒术、曹操的法术、司马懿的阴阳术、出神入化的美人术，全书凸显一个“诡”字。由此四重变质——<b>义变质</b>（兄弟伦理压倒责任伦理，义的排他性）、<b>智慧变质</b>（智慧全用于消灭对手）、<b>历史变质</b>（政治斗争三原则：无诚实可言、结成死党、抹黑对手）、<b>美变质</b>（女性从尤物到祭物、动物、器物、货物、赌物、毒物、畜物）。</p>
+<div class="act"><b>读点：</b>当“聪明”只剩算计，一个时代的智商越高，人心越黑。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>收束：这是一部招魂曲</h3>
+<p>作者自陈：写作本书“其实是在写作招魂曲”。中国文化的魂是一个“诚”字，仁义礼智皆由诚派生；到了三国时代，“诚”丧失殆尽，只剩假人、假言、假面。<b>批判权术，是为了呼唤诚实</b>——不是要把书烧掉，而是要把被故事掩盖的那笔账，重新记上。</p>
+<div class="act"><b>读点：</b>最彻底的批判，落点不是恨，是“魂归来兮”。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把“好看”与“对”分开</h3>
+<p>艺术魅力越强，价值观越难被察觉——“毒药之中加了糖丸，喝的人只赏其甜味”。<b>越是让你上头的东西，越要问它悄悄教会了你什么</b>。</p>
+<div class="act"><b>拿走：</b>给你最近沉迷的一部作品，写一句“它让我觉得什么是正常的”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>看叙事伦理：作者替谁开脱</h3>
+<p>同样写弑君，莎士比亚让麦克白在敲门声中发抖，那是叙述者的审判；写武松杀人，叙述者却让他蘸血在墙上题字，那是叙述者的喝彩。<b>题材不决定品格，态度才决定</b>。</p>
+<div class="act"><b>拿走：</b>读任何叙述（新闻、报告、复盘），先找“谁被写得更像人，谁被写成了数字”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>识别“第二暴力”与“面具文化”</h3>
+<p>以暴易暴的逻辑，在组织里常表现为“为了纠正不公，我们可以不择手段”；面具文化则表现为“有面具才能生，有面具才能赢”。<b>两者都会把交易成本推到无穷高</b>，因为谁也不敢说真话。</p>
+<div class="act"><b>拿走：</b>在你所在的组织里找一句“大家都这么说、但没人真信”的话，那多半是面具。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>批判性论述，非定论</h3>
+<p>作者立场鲜明、举证有取舍，“伪形/原形”框架源自史宾格勒式的文化形态学，学界自有商榷。<b>读者应把它当一个强有力的提问者，而不是终审法官</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>不作现实类比与人身指认</h3>
+<p>书中对权术、面具、结党的分析，指向历史文本与文化心理。<b>不得据此影射、指认现实中的具体单位与个人</b>；现实问题须以事实与证据查证，不能借文学意象定罪。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>“国民性”论述不可本质化</h3>
+<p>说“到处是三国中人、水浒中人”是文化批评的修辞，<b>不是对某一群体、地域或阶层的科学判断</b>；把一个民族说成天生如此，恰恰违背了本书“人可以被文化塑造、也可以被文化改造”的前提。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>暴力引文属批判对象</h3>
+<p>书中为举证而引述砍杀、挖心、屠城等情节，<b>是解剖刀下的标本，不是可供模仿的桥段</b>；阅读时须保持这一层距离，不因文字的文学性而生快感。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 读成“打倒经典”</h4><p>作者反复肯定双典的艺术成就，甚至称其“当之无愧”为才子书；把批判读成禁书令，是最常见的误读。</p></div>
+<div class="trap"><h4>陷阱二 · 读成道德审查</h4><p>他要审的是“叙事伦理”，即作者的态度，不是人物的道德分数；抓几个坏人批斗，等于没读。</p></div>
+<div class="trap"><h4>陷阱三 · 把“国民性”当血统论</h4><p>文化心理可以被塑造，也就可以被改变；说成天生劣根，反而堵死了他指出的出路。</p></div>
+<div class="trap"><h4>陷阱四 · 忽略框架的争议</h4><p>“原形/伪形”是借来的文化形态学工具，用它一刀切地判五百年文学，本身需要被检验。</p></div>
+<div class="trap"><h4>陷阱五 · 只读批判不读原著</h4><p>书中的引文经过挑选与剪裁；不核原著，很容易把“作者的梁山”当成“施耐庵的梁山”。</p></div>
+<div class="trap"><h4>陷阱六 · 混淆小说与史书</h4><p>桃园结义、貂蝉连环计、借箭等多不见于正史；以演义当史料，是以文学替代考据。</p></div>
+<div class="trap"><h4>陷阱七 · 把文本批判当现实政治类比</h4><p>借“权术”“结党”去影射现实，既误读文本，也可能伤及无辜。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是文化批判，非文学史</h4><p>不处理版本、成书、作者等考据问题；要研究文本本身，须另读专门著作。</p></div>
+<div class="limitation"><h4>只论两部，且取批判视角</h4><p>全书聚焦“黑暗面”，对双典的复杂性（如对官逼民反的揭露、对忠义的正面书写）着墨有限。</p></div>
+<div class="limitation"><h4>框架有时代与学派印记</h4><p>文化形态学式的宏大对照，容易被后来的研究质疑其可比性；引用其结论宜加限定。</p></div>
+<div class="limitation"><h4>情绪与修辞强于数据</h4><p>文风激烈，“最”“大全”“地狱”一类判断多为修辞强调，不宜当作量化结论。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>艺术越好，价值观越难被察觉——所以经典要一遍遍重审。</li>
+<li>看一个故事，别只看它讲了什么，要看它替谁开脱。</li>
+<li>批判权术的终点，不是更聪明的算计，而是把“诚”字找回来。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“两部名著很坏”，而是一套<b>“从叙事里读价值观”</b>的读法：先把审美与伦理分开，再看作者站在谁那一边，最后问一句——它悄悄把我教成了什么样的人。</div>
+<div class="tags"><span>文化批判</span><span>叙事伦理</span><span>伪形文化</span><span>第二暴力</span><span>面具文化</span><span>诚</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="lead">以下十句取自本书导言、正文与阅读笔记（回原文核校），逐句配一句赏析，看刘再复如何把“读小说”读成“审价值”。</div>
+
+<div class="jv">
+<div class="lab">其一 · 全书的判断</div>
+<div class="q">五百年来，危害中国世道人心最大最广泛的文学作品，就是这两部经典。</div>
+<div class="a"><b>赏析：</b>一句话把研究对象从“名著”变成“病灶”——越流行，越需要问它教了什么。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 方法论</div>
+<div class="q">愈是经典，愈要批判。</div>
+<div class="a"><b>赏析：</b>六个字立住全书：经典有艺术护甲，毒素才藏得深，批判不是不敬，是尽责。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 两句话结论</div>
+<div class="q">一部是暴力崇拜；一部是权术崇拜。</div>
+<div class="a"><b>赏析：</b>把两大名著压缩成两个词，粗暴但有力——便于记住，也需读者自己再拆解。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 三国的本质</div>
+<div class="q">《三国演义》是中国权术的大全，机谋、权谋、阴谋的集大成者。</div>
+<div class="a"><b>赏析：</b>“大全”二字最狠：不是有几段阴谋，而是把阴谋编成了教材。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 英雄的转向</div>
+<div class="q">他们不是要去“补天”，而是自己想成为“天”。</div>
+<div class="a"><b>赏析：</b>一句判尽原形与伪形之别：补天者修世界，成天者抢世界。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 第二暴力</div>
+<div class="q">第二暴力本是不得已，它是为了制止第一暴力，而不是第一暴力的延伸与发展。</div>
+<div class="a"><b>赏析：</b>区分了“以暴止暴”与“以暴代暴”——前者有边界，后者只会换一批施暴者。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 最深的黑暗</div>
+<div class="q">人类世界最深的黑暗，是权术辐射出来的黑暗。最深的黑暗隐藏在最深的阴谋诡计之中。</div>
+<div class="a"><b>赏析：</b>刀斧之害看得见，算计之害看不见；看不见的那种，才毁人心。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 清官与义将</div>
+<div class="q">在英雄义薄云天的伟大气概里，蕴含的是中国人没有上帝也没有法律可以依靠的可怜境地。</div>
+<div class="a"><b>赏析：</b>把“崇拜”翻过来看：越是渴望清官与义将，越说明制度与法治的缺位。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 招魂</div>
+<div class="q">写作《双典批判》，其实是在写作招魂曲。中国文化的魂，是一个“诚”字。</div>
+<div class="a"><b>赏析：</b>批判的落点不是否定，是找回——他要招的魂，是最朴素的那个字。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 鲁迅的旧问</div>
+<div class="q">中国确也还盛行着《三国演义》和《水浒传》，但这是为了社会还有三国气与水浒气的缘故。</div>
+<div class="a"><b>赏析：</b>刘再复把鲁迅这句旧话接了下去：书塑造人，人又养书，这是一个互相加固的循环。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《双典批判：对〈水浒传〉和〈三国演义〉的文化批判》（刘再复 著，生活·读书·新知三联书店 2010，ISBN 978-7-108-03465-6）· 本书为立场鲜明的文化批判非学术定论；引述暴力情节属批判对象非示范；不得据以评价现实个人与机构</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

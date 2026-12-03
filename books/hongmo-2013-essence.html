@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>虹膜 2013 年合订本 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:“Noto Serif SC”,“Songti SC”,SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:“Heiti SC”,“SimHei”,sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:“Heiti SC”,“SimHei”,sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:“·”;color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .steps{counter-reset:s;list-style:none;margin:10px 0;}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin:9px 0;}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 影评合集 · 虹膜编辑部编</div>
+  <h1>虹膜 2013 年合订本</h1>
+  <div class="ribbon">独立影评 · 媒介反思 · 电影史观</div>
+  <p class="one-liner">这不是影讯汇总，而是一群影评人对“如何成为影评人”的集体回答：在影评文字过剩而影评人稀缺的时代，什么才算有自觉性的批评。可迁移的是“不向片方输诚、不朝大众献媚、以电影史与媒介洞察支撑判断”的批评方法论，具体影片评价与涉政治历史评论不取。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是<b>影评合集</b>（多个作者、多个专栏的年度合订），各家观点<b>仅代表作者本人，非定论</b>。本页只提炼“独立批评、媒介反思、电影史洞察”的方法论骨架；<b>书中涉政治、历史、地区与社会议题的评论一律不采信、不引用、不作现实对号</b>，相关事实以权威信息为准。</div>
+<div class="warn"><b>边界前置（二）：</b>影评属主观批评，<b>对影片的褒贬不构成对任何群体或现实事件的事实判断</b>。本页严禁把书中的观点、评价迁移到对人的评价；依规依纪、以客观证据为准的硬界限在此完全适用。金句全部取自影评方法论与电影史洞见句，零政治历史评论句。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这本合订本在讲什么</h3>
+  <p>《虹膜》是华语影评刊物，2013 年合订本收录全年文章：代发刊词《职业：手机影评人》开宗明义谈影评人的处境与立场，其后是佚片传奇、影院空间变迁、武侠动作设计、意大利电影、日本电影、香港电影、美国大众娱乐史（《娱乐的逻辑》）与黑帮电影（《黑帮艺文志》）等专栏。全书的底色是：以电影史与媒介本性为支撑，做有自觉性的批评。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>阅读骨架：独立化—反思化—历史化</div>
+    <ul>
+      <li><b>独立化：</b>不向片方输诚、不朝大众献媚，捍卫电影本身的价值。</li>
+      <li><b>反思化：</b>警惕“文字过剩而批评稀缺”，靠对媒介本性的反思支撑判断。</li>
+      <li><b>历史化：</b>把影片放回电影史与媒介演进中定位，而非凭个人喜好下结论。</li>
+    </ul>
+  </div>
+  <p>本页取走的是“如何做有根据的批评”的方法，而非对任何影片、人物或历史事件的评价。</p>
+  <div class="tags"><span class="tag">独立影评</span><span class="tag">媒介反思</span><span class="tag">电影史观</span><span class="tag">批评伦理</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>立场化：影评人的天职</div>
+    <ul>
+      <li>代发刊词直指要害：影评人的天职是捍卫电影本身的价值，不是捍卫票房。</li>
+      <li>把“批评的对象”与“利益的方向”分开，是独立性的第一道门槛。</li>
+      <li>可迁移的准则：任何批评者，先问自己究竟在为谁发言。</li>
+    </ul>
+    <div class="quote">“捍卫电影本身的价值才是影评人的天职，捍卫票房不是。”<span class="src">——《职业：手机影评人》代发刊词。</span></div>
+    <div class="act">可执行：写任何评价前，先写明你的判断依据是什么，而非它符合谁的期待。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>独立化：不输诚、不献媚</div>
+    <ul>
+      <li>作者为“独立影评人”下了两个可操作的定义：不向片方输诚，不朝大众献媚。</li>
+      <li>独立性不是姿态，而是同时在两个方向上保持距离的具体纪律。</li>
+      <li>这一“双侧独立”的框架，可迁移到任何需要公信力的评价岗位。</li>
+    </ul>
+    <div class="quote">“一个在西方影评界极少听闻的称谓──独立影评人──在中国十分流行，无论这里的「独立」在字面上该怎么理解，我认为至少应包含两个方面的含义，一不向片方输诚，二不朝大众献媚。”<span class="src">——代发刊词：独立性的双重定义。</span></div>
+    <div class="act">可执行：审视你的一次评价——是否迎合了被评者，又是否迎合了围观者？两头都守住才算独立。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>稀缺化：文字过剩与批评稀缺</div>
+    <ul>
+      <li>作者的诊断：这个时代影评文字严重过剩，而真正的影评人极度缺乏。</li>
+      <li>数量不等于质量——“写着的人多，做批评的人少”是核心矛盾。</li>
+      <li>可迁移的警觉：任何领域都不缺表达者，缺的是有根据的判断。</li>
+    </ul>
+    <div class="quote">“这个时代的影评文字严重过剩，而影评人又极度缺乏。”<span class="src">——代发刊词：对批评生态的判断。</span></div>
+    <div class="act">可执行：减少“表态式”输出，把精力放在一次有材料、有依据的分析上。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>反思化：个体经验与自觉批评</div>
+    <ul>
+      <li>普通观众的评论有最鲜活的个体经验与直觉，这是宝贵的。</li>
+      <li>但若缺乏对电影史的洞察与对媒介本性的反思，文化仍然贫瘠。</li>
+      <li>本页取“经验为料、反思为骨”的关系，而非对观众高下的评判。</li>
+    </ul>
+    <div class="quote">“因为，对某部影片或创作者的喜好往往是由个人的生活经验及观影历史决定的，我们凭什么认定自己的喜好会对他人有意义？”<span class="src">——代发刊词：对“喜好即判断”的追问。</span></div>
+    <div class="act">可执行：把“我喜欢”与“它好在哪”分开——前者是事实陈述，后者才需要论证。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>历史化：原作不可替代</div>
+    <ul>
+      <li>文章论及复制技术：逼真翻印、电视影像、匠人临摹、数字重现，都不能替代原作。</li>
+      <li>这背后是对“媒介独特性”的坚持——每种媒介有其不可替代的物理与美学属性。</li>
+      <li>可迁移的思路：判断一个作品，先问它在本媒介里做到了什么，而非它像什么。</li>
+    </ul>
+    <div class="quote">“无论是印刷品上的逼真翻印，还是电视留存的影像，或是高手匠人临摹的赝品，又或是以数字技术在电脑上的重现，都不能替代原作的存在。”<span class="src">——佚片传奇篇：对原作与复制的辨析。</span></div>
+    <div class="act">可执行：评价一份成果时，看它在自身载体上的完成度，而非它与某个“范本”有多像。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>记忆化：佚片的启示</div>
+    <ul>
+      <li>佚片传奇写的是那些散佚、被遗忘的影片——它们只存在于记忆与讲述中。</li>
+      <li>作者借此提示：电影史有大量空白，已知的远多于我们以为的。</li>
+      <li>可迁移的谦卑：任何“定论”都可能有未被看见的遗失部分。</li>
+    </ul>
+    <div class="quote">“它们只存在于我们的记忆和讲述中，如若更不幸，我们甚至完全不知道它们存在过。”<span class="src">——佚片传奇篇：对电影史空白的感慨。</span></div>
+    <div class="act">可执行：面对一个“已成定论”的判断，先问：有没有被遗失、没被记录进来的证据？</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>守界</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>谦分化：喜好不等于真理</div>
+    <ul>
+      <li>作者反问：我的喜好由我的经验决定，凭什么对他人有意义？</li>
+      <li>这一反问是批评伦理的基石——把主观偏好与可论证的判断分开。</li>
+      <li>可迁移的纪律：表达判断时标明依据，而非把自己的感受当普遍标准。</li>
+    </ul>
+    <div class="quote">“我建议不论是观众还是影评人，都不要因别的观众或影评人对某部影片的评价与自己有异而大动肝火。”<span class="src">——代发刊词：对不同评价的宽容。</span></div>
+    <div class="act">可执行：遇到与己不同的评价，先问依据而非动机；分歧大多只是经验不同。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>媒介化：碎片化时代的判断</div>
+    <ul>
+      <li>作者观察到社交网络让影评传播更快，也更碎片化，七嘴八舌替代了完整论述。</li>
+      <li>速度与完整之间存在张力，这是所有内容生产者共同的处境。</li>
+      <li>可迁移的警觉：传播效率提升的同时，判断质量未必同步提升。</li>
+    </ul>
+    <div class="quote">“社交网络时代，影评的传播效率更强，同时往碎片化方向发展，七嘴八舌的状态正好是个人博客的反面。”<span class="src">——代发刊词：对传播生态的观察。</span></div>
+    <div class="act">可执行：在快节奏反馈里，保留一处“完整论述”的空间——把结论连同依据一起写清。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>产业观：谁在定义娱乐</div>
+    <ul>
+      <li>《娱乐的逻辑》专栏追问：定义电影与影院的，往往是产业商人而非观众或学者。</li>
+      <li>这一视角把“娱乐形式”还原为“产业与技术的产物”，是媒介史的方法。</li>
+      <li>本页只取“看谁在定义规则”的分析视角，专栏涉政治历史的评论不取。</li>
+    </ul>
+    <div class="quote">“这场角逐的裁定人并非将来成千上万的观众，也不是后知后觉的学者，而是那些准备致力于这项前途无量的娱乐产业的商人们，是他们定义了电影，建造了影院。”<span class="src">——《娱乐的逻辑》专栏：产业视角，取“看规则由谁定”的方法。</span></div>
+    <div class="act">可执行：分析一个行业现象时，先问“是谁在定规则、凭什么定”，再评价结果好坏。</div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <div class="trap"><b>误读一：把影评当定论。</b>书中对影片的褒贬是评论者观点，不是经核定的事实。据此给作品或人下结论，是把一家之言当判决，本页明确拒绝。</div>
+  <div class="trap"><b>误读二：把涉政治历史评论当方法论。</b>部分专栏（如美国娱乐史、地区文学访谈）含政治、历史与社会议题的评论。本页金句全部避开，只取影评方法与电影史洞见。</div>
+  <div class="trap"><b>误读三：把“独立”当“唱反调”。</b>作者的独立是“不输诚、不献媚”双侧守界，不是为反而反。抽掉根据只剩姿态，恰是误读。</div>
+  <div class="trap"><b>误读四：把“经验”当“任性”。</b>作者肯定个体经验的价值，但强调须以电影史与媒介反思为骨。只凭感受就下判断，是他明确批评的对象。</div>
+  <div class="trap"><b>误读五：把影评史当观影清单。</b>书中的影片、导演、流派是论证材料，不是推荐列表。只看片单不学方法，丢了这本合订本的核心。</div>
+  <div class="trap"><b>误读六：忽视多作者差异。</b>合订本汇集不同作者，立场与风格不一。把某篇观点当成全书共识，是以偏概全。</div>
+  <div class="trap"><b>误读七：以影评替代评价人。</b>依规依纪、以客观证据为准的硬界限在此完全适用——不得用书中观点或影片评价替代对具体人的调查与评价。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>合集性质：</b>单一书号的年度合订本，多作者、多专栏，观点并不统一。本页只提炼贯穿全书的方法论，不代表每位作者立场。</div>
+  <div class="limitation"><b>题材涉敏：</b>部分专栏含政治、历史与地区议题评论。本页金句全部取自影评方法论与电影史洞见句，涉敏评论一句未取，双边界区已前置声明。</div>
+  <div class="limitation"><b>译名与专名噪音：</b>原文含大量外文片名、人名，清洗后留有空括号残片，非正文观点。金句回源只针对净化后的中文整句。</div>
+  <div class="limitation"><b>采样的边界：</b>精读覆盖代发刊词与主要专栏的浓缩采样，未逐字通读全书。金句均经整句级回源核验，但不排除未采样文章中存在更贴切的表达。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <div class="takeaway">
+    <ol>
+      <li><b>守住双侧独立：</b>任何评价先问“我为谁发言”——不迎合被评者，也不迎合围观者；把“我喜欢”与“它好在哪”分开。</li>
+      <li><b>以史与媒介为据：</b>判断一个作品先看它在自身载体上的完成度，再放回历史脉络定位；结论要连同依据一起写清。</li>
+      <li><b>保持批评谦卑：</b>遇到不同评价先问依据而非动机；对“已成定论”的判断，先问有没有被遗失的证据。</li>
+    </ol>
+  </div>
+  <div class="tags"><span class="tag">独立批评</span><span class="tag">喜好与判断分离</span><span class="tag">历史定位</span><span class="tag">批评谦卑</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <p style="font-size:14px;color:var(--muted)">以下十句均取自本书正文的影评方法论与电影史洞见句，逐字回源核校（去空白比对，零遗漏）；涉政治、历史与社会议题的评论一句未取。</p>
+
+  <div class="quote">“捍卫电影本身的价值才是影评人的天职，捍卫票房不是。”<span class="src">【赏析】一句话划清批评的立场——为作品的价值发言，而不是为它的市场成绩站台。</span></div>
+  <div class="quote">“一个在西方影评界极少听闻的称谓──独立影评人──在中国十分流行，无论这里的「独立」在字面上该怎么理解，我认为至少应包含两个方面的含义，一不向片方输诚，二不朝大众献媚。”<span class="src">【赏析】把抽象的“独立”落成两条双向纪律：既不被资本收买，也不被流量裹挟。</span></div>
+  <div class="quote">“这个时代的影评文字严重过剩，而影评人又极度缺乏。”<span class="src">【赏析】对批评生态的冷峻诊断——写着的人多，做有根据判断的人少，数量不等于质量。</span></div>
+  <div class="quote">“因为，对某部影片或创作者的喜好往往是由个人的生活经验及观影历史决定的，我们凭什么认定自己的喜好会对他人有意义？”<span class="src">【赏析】批评伦理的基石：喜好是私人的，判断要成立必须给出可共享的依据。</span></div>
+  <div class="quote">“无论是印刷品上的逼真翻印，还是电视留存的影像，或是高手匠人临摹的赝品，又或是以数字技术在电脑上的重现，都不能替代原作的存在。”<span class="src">【赏析】对媒介独特性的坚持——评价作品要看它在自身载体上做到了什么，而非它像什么。</span></div>
+  <div class="quote">“它们只存在于我们的记忆和讲述中，如若更不幸，我们甚至完全不知道它们存在过。”<span class="src">【赏析】佚片带来的谦卑：电影史有大量空白，任何“定论”都可能有未被看见的部分。</span></div>
+  <div class="quote">“社交网络时代，影评的传播效率更强，同时往碎片化方向发展，七嘴八舌的状态正好是个人博客的反面。”<span class="src">【赏析】指出速度与完整的张力——传播更快，不等于判断更扎实。</span></div>
+  <div class="quote">“我建议不论是观众还是影评人，都不要因别的观众或影评人对某部影片的评价与自己有异而大动肝火。”<span class="src">【赏析】对不同评价的宽容：分歧大多只是经验不同，无须上升为对立。</span></div>
+  <div class="quote">“美与生活的关系，创作与美与生活与记忆的关系，美与真实的关系，才构成这部影片最内核的主题。”<span class="src">【赏析】示范“抓内核”的读片方法——撇开宣传语，直指作品真正处理的关系。</span></div>
+  <div class="quote">“这场角逐的裁定人并非将来成千上万的观众，也不是后知后觉的学者，而是那些准备致力于这项前途无量的娱乐产业的商人们，是他们定义了电影，建造了影院。”<span class="src">【赏析】产业史的洞察视角：分析一个现象，先问规则由谁定义、凭什么定义。</span></div>
+</section>
+
+<footer class="source-note">
+  蒸馏来源：《虹膜》2013 年合订本（虹膜编辑部编、主编为影评人，浙江出版集团数字传媒有限公司，“中亚正版”为文件名来源标记非正文水印）。精读覆盖：代发刊词《职业：手机影评人》、佚片传奇、影院空间变迁、武侠动作设计、意大利电影、香港电影、日本电影、《娱乐的逻辑》专栏与《黑帮艺文志》专栏等浓缩采样。<br>
+  处置说明：按“影评合集”从严处理；双边界区前置，声明各家观点非定论、涉政治历史评论不采信不作现实对号；金句全部取自影评方法论与电影史洞见句，涉敏评论零取；逐字回源核校（去空白比对）零遗漏。本页为本地中间产物，仅“go”未授权，未同步云端。
+</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铁梨花 · 严歌苓/萧马 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>铁梨花</h1>
+<div class="by">严歌苓 改编自 萧马 · 女性传奇小说 · 民国晋陕交界，一个不肯认命的女人</div>
+</header>
+
+<div class="warn"><b>边界一 · 不浪漫化暴力与男权强娶</b> · 本书含军阀强娶、盗墓、战乱与多年追杀等情节，是<b>特定时代的女性传奇</b>。<b>不把暴力、强占与男权压迫当浪漫噱头或“爽文”底色</b>；书中压迫是真实苦难，读它当照见处境，而非消费奇观。</div>
+
+<div class="warn"><b>边界二 · 不把女性“传奇命运”浪漫化</b> · 铁梨花（凤儿）的漂泊与苦难，是<b>男权与乱世反复抛掷的结果</b>。<b>不替封建压迫、被物化与被追杀找轻松浪漫的出口</b>；她的抗争值得看见，但其处境本身不可美化为传奇快感。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">民国晋陕交界，盗墓贼家的女儿凤儿被雄踞一方的赵旅长强娶为五姨太，怀赵家独子后奇迹般逃离，从此在盗墓、军阀、战乱的夹缝里，活成了一个传说——二十年后，方圆几百里的盗墓人中传颂着一个名字：铁娘娘。严歌苓借与父亲萧马合作的这部女性传奇，写一个被时代与男权反复抛掷的女人，如何不肯认命、与整个命运周旋到底。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在“命该如此”的规训里偏不认命的女人。凤儿不是被书写的弱者，她是盗墓人嘴里“铁娘娘”——传奇的底色，是压迫，也是不肯低头。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看女性命运——一个被强娶、被追杀、被时代反复抛掷的人，如何守住自己的形状；二是看时代——军阀、盗墓、战乱的夹缝里，普通人的活法远比传奇更沉。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你被“你是女人/你命该如此”的规训堵回时，想想凤儿那句“叫'敲疙瘩'，不叫盗墓”——先护住自己的名字，再谈别的。</div>
+<div class="tags"><span>严歌苓</span><span>萧马</span><span>女性传奇</span><span>民国军阀</span><span>女性命运</span><span>不肯认命</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>凤儿（铁梨花）：不肯被定义的女人</h3>
+<p>一句“叫'敲疙瘩'，不叫盗墓”，是她替父亲、也替自己护住的尊严。被强娶、被追杀、被物议，她始终不肯认下“命该如此”——这是全书最硬的一根脊梁。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>赵元庚：男权与武力的化身</h3>
+<p>从赵旅长到赵司令，他强娶凤儿为五姨太，多年未放弃追杀。他的执念，一半是占有，一半是被逃婚刺伤的男权自尊——强权之下，弱者连“不”都难说出口。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>鸳鸯枕：一件器物串起的贪婪与因果</h3>
+<p>赵家的鸳鸯枕，牵出栓儿、牛旦的死，也牵出无数人为它伤天害理。铁梨花最后亲手把它砸碎——“再不用埋了挖、挖了埋”，是她对这一连串贪与孽的清算。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>柳天赐与黑子：乱世里仅存的清水</h3>
+<p>教书先生柳天赐对凤儿的喜欢“是一汪清水”；结尾那条老而忧伤的黑狗，是乱世里最后一点不动声色的温情。传奇轰烈，衬出的恰是这点静。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“凤儿从那时就明白：男人们对她的喜欢有时是很可怕的。”——这句话，送给所有早早学会在“喜欢”里辨认危险、在不对等的目光里护住自己的女孩。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过长辈口中“命该如此”却偏不认的女子</h3>
+<p>凤儿是这一类人的极端版本：被强娶、被追杀，却始终自己走路。书不替她的苦找意义，却替“不肯认命”留了最硬的注脚。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你懂得“喜欢有时很可怕”</h3>
+<p>凤儿很早就看穿：男人的喜欢可以是占有、是危险。这份清醒，是许多女性在不对等关系里被逼出的“早熟”——书把它写在了开头。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在强权与时代夹缝里仍想留形状</h3>
+<p>“留着青山在”是乱世最朴素的活法。铁梨花最后连青山也不要了，只在大雪里走成一个人影——夹缝里的人，最懂“留一点自己”的分量。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不浪漫化暴力与男权强娶</h4>
+<p>军阀强娶、多年追杀、盗墓争斗是<b>特定时代的真实苦难</b>。<b>不可当作传奇噱头或“爽文”底色来消费</b>；读它当照见男权与强权对个体的抛掷，而非为暴力找浪漫。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把女性传奇命运浪漫化</h4>
+<p>铁梨花的漂泊是<b>被逼迫的结果</b>，<b>不替封建压迫、被物化与被追杀找轻松浪漫的出口</b>。她的抗争值得看见，但处境本身不可美化为传奇快感或“大女主”幻觉。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“大女主爽文”</h4>
+<p>只看见凤儿后来“铁娘娘”的传奇光环，会漏掉男权与乱世对她的反复抛掷。把书读成逆袭爽文，恰恰辜负了它写“压迫与不肯认命”的沉重。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把强娶/追杀当传奇噱头</h4>
+<p>把赵元庚的强占、多年的追杀读成跌宕的戏剧调料，是混淆压迫与浪漫。那些“好看”的情节，压在女主身上是真实的生死。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把盗墓/军阀背景当猎奇奇观</h4>
+<p>只消费“盗墓”“晋陕匪帮”的奇观感，会忽略它压在普通人——尤其女性——身上的真实重量。奇观是壳，命运才是核。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思女性命运与男权规训；理解乱世夹缝里普通人的韧性；在自身被“命该如此”规训时，借凤儿的不肯认命找回主体性。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作军阀/盗墓/强娶的浪漫化想象或猎奇消费；当作“大女主爽文”的快感来源；替代对封建压迫、男权暴力与时代创伤的现实认知。小说是镜子，不是传奇滤镜，也不是赦免书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>凤儿一句“叫'敲疙瘩'，不叫盗墓”，护的是父亲的尊严，也是自己不肯被标签定义的开场。</li>
+<li>一个被强娶、被追杀的女人，二十年后成了“铁娘娘”——传奇的底色，从来是压迫与不肯认命。</li>
+<li>“留着青山在”是乱世里最朴素的活法；而铁梨花最后连青山也不要了，只在大雪里走成一个人影。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">叫“敲疙瘩”，不叫盗墓！</div><div class="a">凤儿替父亲、也替自己护住的名字。一句掰扯，是全书不肯被定义的开场——被叫作“盗墓贼的闺女”的人，先要把自己的词夺回来。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">凤儿从那时就明白：男人们对她的喜欢有时是很可怕的。</div><div class="a">全书最冷的一句清醒。女性在不对等目光里早早学会辨认危险——这份“早熟”，是被环境逼出来的，不是天性。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">留着青山在。</div><div class="a">张副官给凤儿的乱世箴言，也是无数夹缝里的人最朴素的活法：先活，再谈别的。轻四个字，重千钧。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">栓儿是为了它死的，我的孩子牛旦，也是为了它死的。这以后，不知道还有多少人得为它死。</div><div class="a">一件鸳鸯枕，牵出一串人命。铁梨花数算死者的冷静里，是看清了贪婪如何代代吃人——这句，是全书最沉的因果账。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">再不用把它埋了挖、挖了埋，让人为它伤天害理，德行丧尽了。</div><div class="a">她亲手砸碎鸳鸯枕时的结语。一个女人对一桩桩贪与孽的清算，干脆利落——传奇的爽利，落在这“德行丧尽”四字上。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">在雪和枪炮声里，唯一一个走在路上的人影是个女的。后来人们都说那是铁梨花。</div><div class="a">全书最动人的象征。乱世枪炮里，独行的人影是她——铁梨花从不靠谁，只靠自己走完大雪夜。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">世上也似乎也再没铁梨花这个人了。</div><div class="a">传奇的收束，是“消失”。她活成了一则传颂，自己却抽身而去——严歌苓给“铁娘娘”最后的体面，是不要被任何人再抓住。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">黑狗下巴耷拉在地上，眼神又老又忧伤。</div><div class="a">结尾那只老狗，是乱世里最后一点不动声色的温情。轰烈传奇落幕，留一双眼，替所有人望着她走远的方向。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我与地坛 · 史铁生 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>我与地坛</h1>
+<div class="by">史铁生 · 散文集 · 以地坛为精神原乡的生命哲思</div>
+</header>
+
+<div class="warn"><b>边界一 · 文学与生命体验</b> · 本书为史铁生的个人生命哲思与文学自述，所述残疾、病痛、生死皆属个体体验与文学表达，<b>非心理诊疗或健康指南</b>，亦不构成对具体身心状况的医学或行动建议。</div>
+
+<div class="warn"><b>边界二 · 不美化苦难</b> · 书中对命运、差别、苦难的接纳是文学性反思，<b>绝非“吃苦哲学”</b>；切勿把个人不幸浪漫化，亦勿以“接受命运”为由放弃必要的医治、求助与改变。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">生命坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">五个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个残废了双腿的青年，在荒芜却“不衰败”的地坛里，用十五年想透了三件事：要不要去死、为什么活、为什么写作。它把个人最深的创痛，写成了关于差别、苦难与欲望的普遍哲思。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给谁的</h3>
+<p>写给所有被命运猝然击中的人，也写给每一个在喧嚣城市里渴望一处“宁静去处”的普通人。史铁生不提供安慰的鸡汤，只交出自己反复想透的过程——这过程本身，就是礼物。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>把“死是节日、活是欲望、差别不可消除”这三重领悟，与他对母亲的忏悔、对园中众生的温柔观察分开收好：前者是能随身携带的生命观，后者是不该被遗忘的人间情。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你想“凭什么”的时候，先读一遍“就命运而言，休论公道”——不是认命，是停止内耗于无解的公平追问。</div>
+<div class="tags"><span>史铁生</span><span>生命哲思</span><span>残疾与生死</span><span>母爱</span><span>地坛</span><span>欲望</span><span>差别</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>生命坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>死：不必急于求成的事</h3>
+<p>他用了好几年想“死”与“生”，最后落定：出生不是可辩论的问题，而是既成事实；死是“必然会降临的节日”。想透之后，“眼前的一切不再那么可怕”。这是把终极问题从情绪里请出来、放到理性桌面的做法。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>活：一个伴你终生的疑问</h3>
+<p>“为什么活”不是某一瞬能想透的，怕是活多久想多久。他给出的落点朴素得惊人——人真正的名字叫作：欲望。想活，是因为还想得到点什么；写作，是为了活着，而非相反。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>差别：世界需要它</h3>
+<p>他推到极处：若消灭了残疾、丑陋、愚昧与卑下，人间剧目就收场了，世界将成死水沙漠。差别永远要有，苦难是存在本身的需要。“就命运而言，休论公道”——这不是冷漠，是卸下对公平的执念。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>母亲：迟到的懂得</h3>
+<p>全书最沉的部分，是母亲。她从不问、默默准备、在园中焦灼寻他，直到四十九岁猝然离世，他才懂“儿子的不幸在母亲那儿总是要加倍”。他告诫所有长大的男孩子：千万别跟母亲来那套倔强，可他懂时已来不及。</p>
+<div class="act"><b>读法：</b>这一章不是煽情，是忏悔——把“子欲养而亲不待”写成了一生的亏欠。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣的三处</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把终极问题“去情绪化”</h3>
+<p>面对无解的生死与公平，他的办法不是逃避，而是反复想、想到它不再可怕。这种“想透再放下”的耐心，可迁移到任何让人内耗的执念上。</p>
+<div class="act"><b>拿走：</b>遇到“凭什么”的时刻，给自己一段专门去想的期限，而非全天候反刍。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>在荒芜里看见“不衰败”</h3>
+<p>他写蜂儿、蚂蚁、瓢虫、蝉蜕、露水——“园子荒芜但并不衰败”。在最低处仍能看见生机，是一种可练习的目光，对抗虚无时很有用。</p>
+<div class="act"><b>拿走：</b>心情塌掉时，去一个“无人看管”的安静处，只看小事物的生生不息。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>对母亲的“来不及”保持警觉</h3>
+<p>他最痛的领悟是“来不及”。这份迟到的懂，提醒活人：对还健在的人，别把“倔强”误当成熟，别把沉默误当不需要。</p>
+<div class="act"><b>拿走：</b>把想对重要的人说的话，提前说，别等“来得及”的幻觉。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="card">
+<h3><span class="num">一</span>接纳≠认命</h3>
+<p>他接受苦难的“必然性”，是为了不再内耗于无解的公平追问；这绝不等于停止抗争、放弃医治与改变。把“休论公道”读成“躺平”，是全然相反的误读。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>地坛≠避世</h3>
+<p>园子是精神缓冲与思考之地，不是逃离现实与责任的遁世所。他最终仍要回到人间、写作、与人周旋——缓冲是为了更好地活着，而非永久退场。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>五个误区</h2>
+<div class="trap"><h4>误区一 · “身残志坚”鸡汤化</h4><p>把史铁生压缩成励志符号，抽走他的痛、怀疑与愤怒，只剩“坚强”。这既轻薄了作品，也轻薄了他这个人。</p></div>
+<div class="trap"><h4>误区二 · 只看见豁达，看不见痛</h4><p>他确乎通透，但通透是用多年“失魂落魄”换来的。只读结论、不读过程，会误以为豁达可以速成。</p></div>
+<div class="trap"><h4>误区三 · 把母亲线当煽情</h4><p>母亲一章是忏悔与亏欠，不是用来催泪的素材；把它当“感动中国”式叙事，就错过了“来不及”的普遍警示。</p></div>
+<div class="trap"><h4>误区四 · 用“命运”消解个人责任</h4><p>“差别永远要有”是存在层面的观察，不是“我无可奈何所以不必作为”的借口；命运解释不了的部分，仍属人的担当。</p></div>
+<div class="trap"><h4>误区五 · 把宗教慰藉当教义</h4><p>他写“上帝”“园神”，是文学化的倾诉对象与意象，不是神学断言；当作信仰教义来引用，会偏离其文学本意。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是个人体验，非普适公式</h4><p>史铁生的领悟基于他极特殊的遭遇（残废双腿、丧母）。其中“想透生死”的方法可借鉴，但具体结论不能当成人人都该依样画葫芦的人生模板。</p></div>
+<div class="limitation"><h4>文学自述，非心理诊疗</h4><p>书中对抑郁、绝望的书写具有疗愈意味，但不能替代专业心理帮助；深陷情绪困境者，请寻求可信的支持与就医。</p></div>
+<div class="limitation"><h4>时代与语境不同</h4><p>写于上世纪八九十年代，医疗、社会对残疾与精神健康的认知已大不同；阅读时宜取其生命观，不宜照搬其处境下的应对。</p></div>
+<div class="limitation"><h4>散文集，非单一长篇</h4><p>本提取稿为散文结集，除同名长篇随笔外，亦含《我的遥远的清平湾》等篇；本页重心在其标志性的《我与地坛》一文。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>死是节日、活是欲望、差别不可消除——想透这三重，便不必再把力气耗在“凭什么”的无解追问上。</li>
+<li>最该带走的是对母亲的“来得及”：把想说的话提前说，别把倔强误当成熟。</li>
+<li>接纳苦难的必然性，不等于认命与躺平；园子是缓冲，不是避世，最终仍要回到人间好好活着。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“身残志坚”的样板，而是一份把终极问题想透再放下的耐心，和一句迟到的、对母亲与人间情的亏欠之懂——<b>读它，要接住它的痛，而不只摘它的通透</b>。</div>
+<div class="tags"><span>史铁生</span><span>生命哲思</span><span>不美化苦难</span><span>母亲</span><span>欲望</span><span>差别</span><span>想透再放下</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下十二句均回本次提取稿核校，保留原文措辞（简体）。赏析只取其中可讨论的生命观与伦理含义，宗教意象不作教义解读，生死与病痛书写不替代专业心理或医疗帮助。</div>
+
+<div class="jv">
+<div class="lab">其一 · 对死的定调</div>
+<div class="q">死是一件不必急于求成的事，死是一个必然会降临的节日。</div>
+<div class="a"><b>赏析：</b>把死亡从恐惧里请出来，放进“节日”的比喻——不是轻生，是卸下对终点的焦灼，好腾出手过好过程。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 公平执念的放下</div>
+<div class="q">就命运而言，休论公道。</div>
+<div class="a"><b>赏析：</b>七字最沉。它不否认不公，只是停止在“凭什么”上内耗；接纳不等于认命，是停止无谓消耗。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 差别的必要</div>
+<div class="q">我常以为是丑女造就了美人。我常以为是愚氓举出了智者。我常以为是懦夫衬照了英雄。我常以为是众生度化了佛祖。</div>
+<div class="a"><b>赏析：</b>四句递进，道出“价值靠对照而生”。但别读成“所以我活该”——他写的是世界的逻辑，不是对个体的定罪。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 世界的需要</div>
+<div class="q">看来差别永远是要有的。</div>
+<div class="a"><b>赏析：</b>若消灭一切丑陋卑下，剧目便收场，世界成死水。这是存在层面的观察，提醒人：不必妄想一个无差别的乌托邦。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 人的本名</div>
+<div class="q">人真正的名字叫作：欲望。</div>
+<div class="a"><b>赏析：</b>他大胆把“欲望”从贬义里捞出来，当作人想活、想得的动力源；消灭欲望也消灭了人生，故不必以无欲为高尚。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 荒芜里的生机</div>
+<div class="q">园子荒芜但并不衰败。</div>
+<div class="a"><b>赏析：</b>七个字是一种可练习的目光：在最破败处仍看见生生不息。对抗虚无时，这种目光比口号管用。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 城市的宁静去处</div>
+<div class="q">在人口密聚的城市里，有这样一个宁静的去处，像是上帝的苦心安排。</div>
+<div class="a"><b>赏析：</b>地坛于他是“避世界的另一个世界”。每个人都该有一处这样的缓冲——不是逃离，是喘气与整理思绪。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 对母亲的懂得</div>
+<div class="q">母亲生前没给我留下过什么隽永的哲言，或要我恪守的教诲，只是在她去世之后，她艰难的命运，坚忍的意志和毫不张扬的爱，随光阴流转，在我的印象中愈加鲜明深刻。</div>
+<div class="a"><b>赏析：</b>最深的教化往往无声。母亲没说教，只以一生示现坚忍与爱；等他懂时人已不在——这是全书最钝的痛。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 车辙与脚印</div>
+<div class="q">多年来我头一次意识到，这园中不单是处处都有过我的车辙，有过我的车辙的地方也都有过母亲的脚印。</div>
+<div class="a"><b>赏析：</b>他以为独自承苦，其实母亲步步跟随。这句话把“被爱而不知”写到了极致，也照见所有子女的后知后觉。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 归去的召唤</div>
+<div class="q">必有一天，我会听见喊我回去。</div>
+<div class="a"><b>赏析：</b>他对死亡不再恐惧，反倒有“被召唤”的安然。这份安然，是十五年想透后才有的从容，不是故作豁达。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 夕阳亦旭日</div>
+<div class="q">但是太阳，他每时每刻都是夕阳也都是旭日。</div>
+<div class="a"><b>赏析：</b>落山与登山是同一轮。个人的熄灭，是另一处燃烧的开始——他用一句物理事实，安放了生死的连续。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 欲望炼成永恒</div>
+<div class="q">宇宙以其不息的欲望将一个歌舞炼为永恒。</div>
+<div class="a"><b>赏析：</b>收束全篇。欲望不是羞耻，而是驱动万物不止的火；人这“歌舞”虽短暂，却被不息的欲望炼进永恒。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自本次《我与地坛》源文件提取稿（史铁生著，散文结集）· 书中所述残疾、病痛、生死属个人生命体验与文学表达，非心理诊疗或健康指南，亦不构成医学或行动建议；宗教意象为文学倾诉对象，不作教义解读　·　金句均回正文核校、保留原措辞</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

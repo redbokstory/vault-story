@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凯利·麦格尼格尔《自控力》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+  flex-shrink: 0;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>凯利·麦格尼格尔《自控力》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：Kelly McGonigal《The Willpower Instinct》</span>
+    <span>斯坦福“意志力科学”课程改编</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    自控力不是天生的死天赋，<br>而是一台可训练的<strong>“三思而后行”引擎</strong>——<br>靠前额皮质抵御冲动、用“我想要 / 我不要 / 我要做”三种力量，<br>再识破<strong>奖励承诺、延迟折扣、道德许可、讽刺性反弹</strong>的连环陷阱，<br>把被即时满足牵走的自己夺回来。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“意志力本质 + 敌人”坐标系
+  </h2>
+  <p class="section-sub">麦格尼格尔反复强调的第一性原理——还没认清“两个自我、三种力量、压力是死敌”，所有自律努力都会按错公式，越用力越疲惫。</p>
+
+  <div class="card">
+    <h3>四个必须校准的坐标</h3>
+    <p class="lead">意志力不是一句“再坚持一下”，而是一套有生理基础、可被设计的能力系统。</p>
+    <ol class="steps">
+      <li><strong>认识“两个自我”：</strong> 大脑里同时住着“想要即时满足的自我”和“铭记长远目标的自我”。自控不是消灭欲望，而是让后者在关键时刻抢到方向盘。</li>
+      <li><strong>掌握三种力量：</strong> “我要做”（该做的事）、“我不要”（拒绝诱惑）、“我想要”（牢记长远目标）。三者缺一不可，最容易被遗忘的是“我想要”这个北极星。</li>
+      <li><strong>压力是自控的死敌：</strong> 压力激素会关掉前额皮质、激活本能冲动。焦虑、内疚、自责恰恰会逼你向诱惑投降——别用“自我惩罚”当武器。</li>
+      <li><strong>生理是底盘：</strong> 心率变异度（HRV）决定“三思而后行”的体力；睡眠、锻炼、冥想、放慢呼吸都能扩容这台引擎。累到极限时，先恢复体力，别硬扛。</li>
+    </ol>
+    <div class="tags"><span class="tag">两个自我</span><span class="tag">三种力量</span><span class="tag">压力死敌</span><span class="tag">生理底盘</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：练肌肉 × 跨折扣 × 借“我应该”
+  </h2>
+  <p class="section-sub">"staying upwind"在自控力这里 = 站在能看清未来、又能给自己留后路的位置，用可操作的机制把冲动关进笼子。</p>
+
+  <div class="card">
+    <h3>可操作：三套上手机制</h3>
+    <ol class="steps">
+      <li><strong>把意志力当肌肉训练：</strong> 从小事练起（挺直坐姿、用非惯用手开门、不说“我做不到”），能提升整体“意志力肌肉”耐力；记住“虚假疲惫”——身体喊停时往往还有余力，别急着投降。</li>
+      <li><strong>用“10 分钟法则”跨越延迟折扣：</strong> 想屈服时对自己说“好，但要等 10 分钟”。把诱惑移出视线（糖果收进抽屉少吃 1/3）、与人保持距离，距离一拉开，理性就回来了。基斯靠它把烟量砍到每两天一包。</li>
+      <li><strong>借用“我应该”的社会力量：</strong> 公开你的目标、想象达成后的自豪、找同伴互助（匹兹堡减肥实验 66% 坚持 vs 对照组 24%）。自豪感保住生理储备，羞愧反而耗光它。</li>
+      <li><strong>预先承诺，烧掉退路：</strong> 学科尔蒂斯烧船、作家弗兰森拆掉无线网卡——提前限制未来的选择；用“自由/反社交”软件锁网、把信用卡锁进定时保险箱，让受诱惑的自己别无选择。</li>
+    </ol>
+    <div class="tags"><span class="tag">意志力肌肉</span><span class="tag">10分钟法则</span><span class="tag">社会自豪</span><span class="tag">预先承诺</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：识破四大心理陷阱 + 自我同情
+  </h2>
+  <p class="section-sub">最大的摩擦不是诱惑本身，而是大脑为你“合理化投降”的连环话术，以及事后自责造成的恶性循环。</p>
+
+  <div class="card">
+    <h3>扛住内心诱惑的四项操作</h3>
+    <ol class="steps">
+      <li><strong>识破“道德许可”：</strong> 别让“今天已经够好了”给你放纵开绿灯（进步陷阱），也别被“低脂=可以多吃”的光环效应骗了。善行不该成为放纵的执照。</li>
+      <li><strong>切断“那又如何”循环：</strong> 一次失守→愧疚→更想安慰自己→再失守。破局点是用自我同情替代自责：像对待朋友那样原谅自己，反而更快回到正轨。</li>
+      <li><strong>看穿多巴胺的“奖励承诺”：</strong> 欲望≠快乐。大脑把“渴望”伪装成“幸福即将到来”，神经营销正是靠这个掏空你的钱包。问自己：“这是真需要，还是奖励系统在报警？”</li>
+      <li><strong>用“接受”驾驭冲动：</strong> 越说“我不要想”，反弹越凶（白熊效应）。改为观察冲动、但不行动——把渴望想象成海浪，它会自己退去。鲍文的吸烟者实验靠“驾驭冲动”一周少吸 37%。</li>
+    </ol>
+    <div class="tags"><span class="tag">道德许可</span><span class="tag">自我同情</span><span class="tag">奖励承诺</span><span class="tag">驾驭冲动</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：道德许可效应</h4>
+      <p>把“做了件好事”兑换成“可以放纵一下”。反例：环保购物后觉得自己有“绿色积分”，反而更放任耗能；“低脂”标签让人多吃一倍零食。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：延迟折扣，贱卖未来</h4>
+      <p>等待越久，奖励在你心里的价值越低。反例：黑猩猩 72% 愿等 2 分钟换 6 份食物，哈佛/马普学生仅 19%；把巧克力放桌上，80% 学生当场改选 2 颗。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：讽刺性反弹（白熊）</h4>
+      <p>越命令自己“别想/别做”，越控制不住。反例：韦格纳白熊实验、节食者压抑食物念头后吃下两倍巧克力；失眠者越想睡越清醒，戒烟者越压抑越想抽。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：意志力会“传染”</h4>
+      <p>镜像神经元让我们无意识模仿、传染情绪与目标。反例：弗雷明汉研究显示肥胖、吸烟像传染病般在朋友间蔓延；马克在咖啡店被同事带着抽烟；门上挂牌证明“别人都这么做”最能改行为。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：把“高瞻远瞩”当自律</h4>
+      <p>另一极端——只会延迟、永不享受，最后后悔没活过。反例：作者珍藏 5 年的奖学金香槟，等到打开时已变质倒掉；学会把放纵当投资，该庆祝时庆祝。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    麦格尼格尔的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 自助科普，非临床治疗</h4>
+    <p>本书改编自大学公开课，属实验心理学科普。对临床层面的成瘾、抑郁、强迫症、进食障碍，书中方法（如驾驭冲动）可作辅助，但不能替代专业诊疗。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. “自我损耗”资源模型存争议</h4>
+    <p>全书多处依赖“意志力像肌肉会耗竭”的有限资源模型；近年（2016 年后）多国重复实验对该效应提出质疑。可作为直觉启发，不宜当成铁律。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 个体与文化差异</h4>
+    <p>样本偏西方、中产、在校与职场人群。对资源极度匮乏、长期高压、体制受限者，可操作性有限；“公开目标”“社会自豪”在讲究含蓄的文化里需调整用法。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 公务 / 巡察硬边界</h4>
+    <p>自控力是用于“律己”的工具，绝不能变成放松纪律约束的借口。巡察、执纪、办案仍以事实与程序为准——不可用“延迟折扣”“道德许可”为拖延、放水、选择性执纪开脱。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">想屈服时，对自己说“好，但要等 10 分钟”——拉开距离，理性的大脑就会重新掌舵。</div>
+  <div class="takeaway">别用愧疚惩罚自己，谎言“那又如何”循环；原谅一次失守，比自责更能让你回到正轨。</div>
+  <div class="takeaway">自控的秘诀是集中注意力：看清欲望、看清被贱卖的未来，记住你真正想要的是什么。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自凯利·麦格尼格尔《自控力：斯坦福大学最受欢迎心理学课程》（The Willpower Instinct），基于全书逐章精读后提炼：第 1–2 章（意志力本质 / 三思而后行 / 压力死敌）、第 3–4 章（意志力肌肉 / 道德许可）、第 5 章（多巴胺奖励承诺）、第 6 章（“那又如何”效应）、第 7 章（延迟折扣 / 10 分钟法则 / 预先承诺 / 未来自我连续性）、第 8 章（意志力传染 / 社会认同 / 我应该的力量）、第 9 章（讽刺性反弹 / 接受与驾驭冲动）、第 10 章结语。核心案例（黑猩猩 vs 哈佛学生、棉花糖测试、科尔蒂斯烧船、好时巧克力实验、白熊实验、弗雷明汉肥胖传染）均出自原书。如需严格引用，请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

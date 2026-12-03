@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单恋 · 东野圭吾 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>单恋</h1>
+<div class="by">东野圭吾 著 · 赵峻 译 · 南海出版公司（2010 年初版、2016 年第 2 版，新经典文库）· 原作名《片想い》，日文原版由文艺春秋 2004 年出版</div>
+</header>
+
+<div class="warn"><b>边界一 · 不猎奇、不消费跨性别者</b> · 书中人物日浦美月的<b>性别认同障碍</b>是<b>文学化的严肃呈现</b>，<b>不是猎奇设定或可供消费的“反转”</b>。读它当理解这是真实存在的处境，<b>不替任何对跨性别者的偏见、调侃或简化叙事背书</b>。</div>
+
+<div class="warn"><b>边界二 · 不替代专业认知与求助</b> · 本书对性别认同、身体与自我错位的书写，<b>不替代现实中性别议题的专业认知、医学与心理支持</b>；若你或身边人正面对相关困扰，现实中的专业帮助与可及的支持网络，远比小说的隐喻可靠。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">帝都大学美式橄榄球队的伙伴们聚餐，重提当年那场总决赛的遗憾；可真正横在众人之间的，是队友日浦美月藏了十几年的秘密——“性别认同障碍”。哲朗这才明白，自己多年对美月的感情、美月对自己的感情、乃至每个人对自己身体与身份的执念，都绕在一个环上。东野圭吾用“单恋”和“麦比乌斯环”两个意象，写的是：我们都以为自己在爱别人，其实很多人一直单恋着一个“无法抵达的自己”。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾为“我是谁”“我该是什么样子”而挣扎的人，也写给所有以为自己了解身边人、却在某天撞见对方另一面的人。它把性别认同、自我与身体的错位，放进一个悬疑与温情交织的故事里，逼读者直视“理解”的边界。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看见——性别不是硬币的正反面那样非此即彼，而像麦比乌斯环，正面背面其实是相连的一条；二是谦卑——“你们不会理解的”，承认我们无法真正穷尽另一个人的内心，是关系里最难的清醒。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你觉得自己“应该”理解某人、却总隔着一层时，停一秒——有些处境你确实到不了，承认“不会理解”，反而比强行代言更尊重对方。</div>
+<div class="tags"><span>东野圭吾</span><span>性别认同</span><span>自我与身体</span><span>单恋的隐喻</span><span>悬疑温情</span><span>理解的边界</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>日浦美月：藏了十几年的秘密</h3>
+<p>“性别认同障碍”——她想让自己知道自己是女人，只能做女人，以为结婚就会死心。一个把最深的自我压在平静外表下的人，是全书的重力中心。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>哲朗：迟来的领悟者</h3>
+<p>他以为自己了解美月，直到秘密揭开。“他也想过这或许和同性恋一样，又觉得哪儿不对”——他的困惑，正是多数人面对性别议题时真实的茫然；故事不嘲笑这份茫然，只把它摊开。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>理沙子：懂得女人艰辛的那一个</h3>
+<p>哲朗的妻子，因“知道女人生活的艰辛”而想保护美月、希望她开启新的人生。她的理解与体谅，是书中最接近温柔的力量。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>麦比乌斯环：身份的连续体</h3>
+<p>相川用纸条拧成的环作喻——不是硬币的正反面无法相通，而是“从北极可以走到南极，因为是相连的”。性别与身份，被写成一条没有断点的环，而非两截对立。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“你们不会理解的。”——美月把最深的处境，留给自己。这句话，送给所有曾在某段关系里感到“对方有片我永远到不了的地方”的人；也提醒：尊重，有时就是停在边界外，不强行翻看。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾为“我是谁”挣扎</h3>
+<p>美月“想让自己知道自己是女人，只能做女人”，是身份与自我错位者的真实心声。书把这份挣扎写得郑重，而非猎奇——它让人看见：有些痛，源于身体与灵魂对不上号。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾以为“很了解”某人</h3>
+<p>哲朗的迟来领悟，是每个人的镜子。我们常以为懂了身边人，直到对方亮出从未示人的一面。承认“不会理解”，是关系里最难的谦卑，也是最基本的尊重。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你正学着理解性别议题</h3>
+<p>“谁也不知道究竟什么是男人，什么是女人”——书不替你下定义，只把定义的困难本身摆出来。面对性别认同，少一点先入为主，多一点“我可能到不了你的位置”的自觉。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不猎奇、不消费跨性别者</h4>
+<p>美月的性别认同障碍是<b>严肃的文学呈现</b>，<b>不可读作猎奇反转或可供消费的“设定”</b>；更不可借小说为任何对跨性别者的偏见、调侃或简化叙事背书。真实处境远比隐喻沉重。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代专业认知与求助</h4>
+<p>书中对性别认同、身体与自我错位的书写，<b>不替代现实中性别议题的专业认知、医学与心理支持</b>；面对相关困扰，现实中的专业帮助与可及支持网络，优先于文学共鸣。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把性别议题读成“猎奇反转”</h4>
+<p>只盯着“原来他是她/她是他的反转”当噱头，会彻底辜负书的严肃。美月的挣扎是真实处境，不是悬疑作者的障眼法。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把美月的痛苦当戏剧消遣</h4>
+<p>把“性别认同障碍”“结婚想死心”当作催泪桥段，是对真实困境的轻慢。读它，是把别人的承重墙，当成自己理解世界的梁。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把“单恋”读成狗血三角恋</h4>
+<p>只看见哲朗—美月—理沙子的关系线，会漏掉书名真意：每个人都单恋着一个“无法抵达的自己”。把书读成三角恋，是对它最浅的误读。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思“理解”的边界与对他人处境的谦卑；借文学的严肃呈现，靠近性别认同、自我与身体错位的话题；在关系里练习“停在边界外”的尊重。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作猎奇反转或消费跨性别者的谈资；当作性别议题的专业依据或医学/心理判断；替代对性别认同相关困扰的专业支持与求助。小说是镜子，不是教科书，也不是处方。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>性别不是硬币的正反面无法相通，而像麦比乌斯环——正面背面，其实是相连的一条。</li>
+<li>“你们不会理解的”不是冷漠，是诚实；承认到不了别人的位置，是关系里最难的尊重。</li>
+<li>很多人一直单恋着一个“无法抵达的自己”——书名说的单恋，先是对自己的那一场。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">十几载的单恋。确实如此。很多人没有意识到自己正处于麦比乌斯环上，继续着单恋。</div><div class="a">全书的题眼。把“单恋”与“麦比乌斯环”并置：我们以为在爱别人，其实常绕在一条没有尽头的环上，单恋着一个到不了的自己。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">性别认同障碍。</div><div class="a">四个字，是美月藏了十几年的全部秘密。东野圭吾不给铺陈，只让诊断式的一句落地——沉重，因而郑重。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">想让自己知道自己是女人，只能做女人。</div><div class="a">美月最直白的心声。自我与身体对不上号的痛，被浓缩成一句近乎执拗的宣告；这不是设定，是处境。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">他也想过这或许和同性恋一样，又觉得哪儿不对。</div><div class="a">哲朗真实的茫然，也是多数人的茫然。书不嘲笑这份不确定，而是把它摊开——理解，往往始于承认“我其实不懂”。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">可事实上谁也不知道究竟什么是男人，什么是女人。</div><div class="a">对性别本质最温和也最有力的诘问。它不替读者下定义，只把“定义本身很难”这件事，轻轻放到桌面上。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">男人拥有的那种恋爱的感觉究竟是怎样的东西，我不太明白。</div><div class="a">美月站在自我与性别的缝隙里，连“恋爱”都成了需要辨认的陌生事物。一句，写尽错位者的旁观者姿态。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">你们不会理解的。</div><div class="a">美月把最深的处境留给自己。这句话是关系里最诚实的边界——有些地方，旁人确实到不了。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">从北极却可以走到南极，因为是相连的，虽然离得很远。</div><div class="a">麦比乌斯环的注脚。性别与身份不是对立的两极，而是一条相连的环——这或许是全书最想递给读者的那把尺子。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《单恋》（〔日〕东野圭吾 著，赵峻 译，南海出版公司）· 书中人物、案件与机构均为文学虚构，不得当作真实案件、侦查程序或司法认定材料引用；对性别认同障碍的书写是文学化的严肃呈现，不猎奇、不消费，也不替代现实中的专业认知与医学、心理支持　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

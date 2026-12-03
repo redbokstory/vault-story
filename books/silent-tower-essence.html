@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寂静的疯塔 · 卡依斯·阿克巴尔·奥马尔 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>寂静的疯塔</h1>
+<div class="by">卡依斯·阿克巴尔·奥马尔 著 · 中信版正名《寂静的烽塔》· 阿富汗家族回忆录（原名：九塔堡）</div>
+</header>
+
+<div class="warn"><b>边界一 · 回忆录属个人记忆非绝对史实</b> · 本书是作者以童年视角写就的家族回忆，印象式、带主观剪裁与情感美化，<b>可作苦难记忆与家族韧性的样本来读，不可当阿富汗近现代史的权威定论</b>；史实须另查学术与档案。</div>
+
+<div class="warn"><b>边界二 · 跨文化宗教语境勿当代化</b> · 书中频繁出现伊斯兰、苏菲派、鲁米等宗教意象与节日礼俗，是特定文化与信仰语境下的表达，<b>非宗教立场宣示，也勿以今日世俗立场简单褒贬</b>；读时回到当时当地。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">战争摧毁的是“日常”，而真正撑住日常的，恰恰是日常本身——一个喀布尔家族在苏联入侵、内战、塔利班接连碾压下，以亲情、社区与手艺为锚，守护“正常生活”的微小而坚韧的努力。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在讲什么</h3>
+<p>作者生于喀布尔一个殷实的地毯商大家庭，童年被祖父围墙内的果园、风筝、拳击与诗书填满。随后是连绵的失序：父亲失踪的叔叔、逃离家园、在北部与边境辗转、塔利班统治下的恐惧、监狱、再度流离。全书以“九座塔的城堡”为隐喻，写普通人在巨变的缝隙里如何把碎裂的生活一块块拼回。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一份关于“韧性”的样本：当宏观秩序崩塌，人靠什么不散？答案是极朴素的东西——家人同桌吃饭、邻居互济、一门手艺、一首诗、对来客的礼数。它对照的，是任何剧烈变动中“守住日常”的普遍命题。</p>
+</div>
+<div class="act"><b>当天能用：</b>在动荡或高压里，先别追问“大事怎么定”，先把眼前那顿饭、那通电话、那件小事稳住——日常是锚，不是琐事。</div>
+<div class="tags"><span>家族记忆</span><span>战争与流离</span><span>日常韧性</span><span>手艺即身份</span><span>社区互助</span><span>阿富汗</span><span>回忆录</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>骨架：撑住日常的五种力量</h2>
+
+<div class="card">
+<h3><span class="num">一</span>家族与代际训言</h3>
+<p>祖父是全书的精神底座——围墙内的社区、分给邻里孩子的学校、宽厚的待人方式，以及“大丈夫永垂青史，死亡因之得名”的训言。家族不是负担，而是乱世里第一道缓冲与意义来源。</p>
+<div class="quote">“大丈夫永垂青史，死亡望而生畏；当一个人的名字为世人所敬仰，死亡也就籍籍无名了。”</div>
+<div class="act"><b>做法：</b>把“我们家的规矩与故事”当成资产，而非过时的束缚；它往往是最稳的认同锚。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>手艺即生存与尊严</h3>
+<p>地毯生意是家族的命根：仓库里成千上万块地毯、一扣一扣织出的图案、与外国人打交道的营生。手艺让人在任何处境下都有“可凭自身产出换得尊重”的底气，而非纯靠运气或施舍。</p>
+<div class="act"><b>做法：</b>无论环境多飘摇，保住一门能亲手产出的技能——它比任何头衔都抗风险。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>社区与邻里互济</h3>
+<p>婚礼、主麻日、花园野餐、互助建房——阿富汗社会以“熟人共同体”运转。谁家有事，整条街都来；离散之后，正是这种共同体记忆让人不至于彻底无依。它说明：安全感不只来自国家与军队，也来自身边可托付的人。</p>
+<div class="act"><b>做法：</b>主动经营三五可托付的关系，比囤积资源更能扛过突变。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>文化与诗书的缓冲</h3>
+<p>鲁米、古代诗篇、晨祷与节庆，是高压生活里的精神透气口。信仰与诗不解决炮弹，却让人保住“我还是我”的内在秩序——这是最轻、也最不易被夺走的东西。</p>
+<div class="act"><b>做法：</b>留一处不事功的精神角落，让它在崩塌时接住你。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>重聚与重建的耐心</h3>
+<p>书的后半是反复“逃离—团圆—再逃离—再重建”：从喀布尔到北部、边境、游牧营地，最终又回到地毯与大学。贯穿其间的是一种固执的希望——只要人还在，生活就能一块块拼回。</p>
+<div class="act"><b>做法：</b>把“重建”当成反复而非一次完成的事；每次团圆都值得当作阶段性胜利。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把“日常”当战略资产</h3>
+<p>越是不确定的环境，越要刻意维护微小而确定的例行——共餐、问候、固定节律。它们是心理与关系的减震器，也是动荡中判断“我还正常”的坐标。</p>
+<div class="act"><b>拿走：</b>列一份“即便天塌也要做”的三件小事，优先于宏大的应对计划。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>让手艺与专业成为身份锚</h3>
+<p>当头衔、职位、资产都可能被外部剥夺，能亲手产出的能力最难被夺。它给人的不是钱，而是“我仍有用、仍自主”的尊严感。</p>
+<div class="act"><b>拿走：</b>持续打磨一件不依附平台也能成立的本事，作为你的底牌。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>经营可托付的近圈</h3>
+<p>真正的韧性社区是“平时往来、难时相托”的熟人社网，而非泛泛的连接数。它靠日积月累的礼数与互助建立，关键时刻才靠得住。</p>
+<div class="act"><b>拿走：</b>少刷存在感，多几次“我需要、你来了”的实打实往来。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>记忆会美化与剪裁</h3>
+<p>回忆录是“记得的”而非“发生的”。作者善意地回望家族与童年，对创伤有留白；读时要把情感真实与事实完整分开，勿把文学记忆当史料直接引用。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>宗教意象是语境不是立场</h3>
+<p>书中祷词、鲁米、节庆是特定信仰社群的生活纹理，不构成本书的论点，也非宗教劝化；勿据此做跨文化的价值评判，更勿简化伊斯兰为“背景板”。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>苦难不可消费</h3>
+<p>读战争与流离，宜以理解与敬畏为底，而非猎奇或提炼“励志鸡汤”。把他人真实伤痛压缩成金句，既失敬也失真。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>不替代专业历史</h3>
+<p>它提供的是“一个家族的窗口”，不是阿富汗近现代史的全景。涉及苏联入侵、内战、塔利班的来龙去脉，须另读学术专著与档案，勿以本书为据。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把回忆当史实</h4><p>把书中细节当作可考证的编年，忽略记忆的剪裁与情感滤镜；下结论前须核对独立史料。</p></div>
+<div class="trap"><h4>陷阱二 · 异文化猎奇化</h4><p>只盯着“异域”的风俗奇观，看不见普遍的人性共通；结果是读了远方，却没读见自己。</p></div>
+<div class="trap"><h4>陷阱三 · 苦难鸡汤化</h4><p>把血泪熬成“逆境使人强大”的廉价励志，消解了苦难的真实重量与政治成因。</p></div>
+<div class="trap"><h4>陷阱四 · 以今日世俗评判信仰</h4><p>用现代个人主义标准去裁断书中家族的宗教与礼俗，既错位也不敬；语境先到位，评判才成立。</p></div>
+<div class="trap"><h4>陷阱五 · 把“家族”浪漫化</h4><p>只看见围炉温情，忽略大家族内部的权力、性别与顺从结构；真实家族既有庇护也有束缚。</p></div>
+<div class="trap"><h4>陷阱六 · 幸存者叙事偏差</h4><p>作者最终走出苦难、成了能书写的人，易让人误以为“努力就能渡劫”；无数无声者才是多数。</p></div>
+<div class="trap"><h4>陷阱七 · 个案推普遍</h4><p>把一个家庭的故事推成“阿富汗人都这样”的结论；样本单一，跨群体推论必失真。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是个体记忆，非通史</h4><p>价值在“有温度的窗口”与“韧性的样本”，不在全面与精确；了解阿富汗须补学术与新闻报道。</p></div>
+<div class="limitation"><h4>叙事偏善意回望</h4><p>对家族与童年有美化，对冲突的结构性成因着墨有限；当作情感样本，不当因果分析。</p></div>
+<div class="limitation"><h4>文化语境不可脱离</h4><p>理解需带入伊斯兰、普什图、哈扎拉等族群与部落背景；脱语境摘句极易误读。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>书中所涉社会与族群描述，不得迁移为对具体干部、班子、组织的评价；评价须依规依纪、以客观证据为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>战争炸毁的是日常，而守住日常的恰恰是日常本身——共餐、手艺、邻里的那点往来，才是最稳的锚。</li>
+<li>把“可亲手产出的本事”当底牌：头衔与资产会被剥夺，能力最难被夺。</li>
+<li>韧性来自反复的重聚而非一次胜利；把重建当成马拉松，每次团圆都算数。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是一个国家的编年，而是一个家庭在巨变的缝隙里，<b>如何用最朴素的东西，把生活一块块拼回</b>的样本。</div>
+<div class="tags"><span>日常韧性</span><span>家族</span><span>手艺</span><span>社区</span><span>流离</span><span>回忆录读法</span><span>不可鸡汤化</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自卡依斯·阿克巴尔·奥马尔《寂静的疯塔》（中信版正名《寂静的烽塔》，原名《九塔堡》）· 本书为家族回忆录，属个人记忆非绝对史实，宗教意象为特定文化语境表达，苦难不可鸡汤化，亦不替代专业历史</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

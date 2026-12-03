@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《1200年希腊罗马神话》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>《1200年希腊罗马神话》<br><em>读神话的认知框架</em></h1>
+  <p class="meta">
+    <span>源：西方古典神话普及读本（含北欧）</span>
+    <span>七篇 · 2030 行</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    神话不是<strong>童话</strong>，也不是<strong>迷信</strong>——<br>它是古人把宇宙、自然与人事，<br>用「<strong>拟人化</strong>」编织成的意义网络。<br>读神话，是在读人类如何理解自己、<br>组织社会、直面生死与命运；<br>看不懂原型，就看不懂西方一切文艺与隐喻。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“神人同形 + 谱系 + 创世逻辑”坐标系
+  </h2>
+  <p class="section-sub">读神话的第一性原理——还没弄清“希腊人以人的形象造神、理性宇宙、诸神善恶并存”，就容易把神话读成童话或正史。先摆正三套坐标。</p>
+
+  <div class="card">
+    <h3>三个必须校准的坐标</h3>
+    <p class="lead">希腊“奇迹”的核心，是把神造成人的模样，让宇宙变得理性、可亲近——没有恐怖、没有巫术、没有全知全能的未知之神。这是理解全部故事的入口。</p>
+    <ol class="steps">
+      <li><strong>神人同形同性（Anthropomorphism）：</strong> 希腊人以自身形象造神，神有美貌、有欲望、会嫉妒、会犯错，但非全知全能，宙斯也受“命运”约束。正因为“有人性的东西不可怕”，世界才从恐怖变为美。</li>
+      <li><strong>两套谱系：奥林匹斯十二主神 + 大地两位恩神。</strong> 宙斯/赫拉/波塞冬/哈得斯/雅典娜/阿波罗/阿耳忒弥斯/阿佛洛狄忒/赫尔墨斯/阿瑞斯/赫菲斯托斯/赫斯提亚，均有罗马对应名（朱庇特/朱诺…）；而真正照料人类的，是谷物女神得墨忒耳与酒神狄俄尼索斯。</li>
+      <li><strong>创世与反叛逻辑：</strong> 混沌→大地盖亚→提坦→宙斯推翻克洛诺斯→普罗米修斯盗火（反叛强权）→五代人/潘多拉/大洪水。理解“神权来自革命、英雄来自对暴政的叛逆”，就懂了全书的价值底色。</li>
+      <li><strong>北欧作为镜像：</strong> 阿斯加德诸神深知“诸神黄昏”注定败亡，仍奋力赴战。与希腊的明朗理性相反，北欧提供“明知必败仍不屈”的英雄主义样本。</li>
+    </ol>
+    <div class="tags"><span class="tag">神人同形</span><span class="tag">十二主神</span><span class="tag">普罗米修斯</span><span class="tag">诸神黄昏</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：识别反复出现的“原型母题”
+  </h2>
+  <p class="section-sub">"staying upwind"在神话里 = 站在原型的制高点，看清哪些故事换汤不换药。全书七篇，无非几类母题的变奏。</p>
+
+  <div class="card">
+    <h3>可操作：四类原型一网打尽</h3>
+    <ol class="steps">
+      <li><strong>英雄原型——力量与缺陷并存：</strong> 赫拉克勒斯（最强壮却冲动鲁莽，杀妻弑子后以十二苦役赎罪，终成“最伟大的英雄”）vs 忒修斯（智勇双全、富同情心，雅典人的理想）。英雄的伟大不在无过，而在“肯为过错悲痛并弥补”。</li>
+      <li><strong>受难与复活母题：</strong> 得墨忒耳/珀耳塞福涅（被掳→四季轮回）、狄俄尼索斯（酒神/狂欢与残酷并存/从死中复活→不朽灵魂信仰的核心）、阿多尼斯（血色银莲花）。死亡不是终点，是循环与希望的隐喻。</li>
+      <li><strong>花之神话——美少年之死变花：</strong> 那喀索斯（自恋投水）、雅辛托斯（误伤夭折）、阿多尼斯。书点破暗线：这些故事残留着“以少年之血滋养大地”的古老血祭记忆，残酷被时间美化成奇迹。</li>
+      <li><strong>变形、惩罚与北欧英雄精神：</strong> 伊俄/欧罗巴（宙斯之恋的受害者）、普罗米修斯（盗火受鹰啄之刑，叛逆者不朽）。北欧的西格妮、西古尔德则演示“勇敢赴死即胜利，死于不屈而非屈服”。</li>
+    </ol>
+    <div class="tags"><span class="tag">英雄赎罪</span><span class="tag">死而复活</span><span class="tag">花之变形</span><span class="tag">不屈赴死</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：把神话读到位的四条纪律
+  </h2>
+  <p class="section-sub">最大的摩擦不是记忆人名，而是用错读法——把隐喻当史实、把美化当真相、把神当道德楷模。</p>
+
+  <div class="card">
+    <h3>扛住误读的四项操作</h3>
+    <ol class="steps">
+      <li><strong>区分“神话”与“宗教”：</strong> 神话既是早期的科学（解释雷电、季节、星辰），更是早期的文学。它不是希腊人的“圣经”，不必当教义读，当作人类解释世界的尝试即可。</li>
+      <li><strong>看作家差异，别求统合：</strong> 本书刻意保留风格差异——荷马庄严、赫西俄德朴素虔诚、奥维德华丽且充满怀疑、卢奇安讽刺诸神。同一故事在不同作家笔下截然不同，这本身就是重点。</li>
+      <li><strong>抓“神的人性”这一主线：</strong> 诸神善恶并存、非道德完人（赫拉善妒、宙斯风流、阿瑞斯嗜杀）。读神，是读“被放大的人性”，不是读榜样。</li>
+      <li><strong>用“原型”而非“史实”读：</strong> 神话是文明的基因库。遇到典故（如“潘多拉的盒子”“阿喀琉斯的脚跟”“斯芬克斯之谜”），先想它承载哪种原型，而非考据真假。</li>
+    </ol>
+    <div class="tags"><span class="tag">早期科学</span><span class="tag">作家差异</span><span class="tag">神即人性</span><span class="tag">原型读法</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把神话当正史，或当迷信一棍打死</h4>
+      <p>两端都错。神话是前哲学、前科学的意义系统，承载着古人对自然与社会的解释。反例：硬考据“宙斯是否真有其人”或“神话=愚昧”，都读丢了它的文学与心理价值。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：用现代道德审判诸神</h4>
+      <p>神不是道德楷模。赫拉善妒报复、宙斯风流欺骗、阿瑞斯嗜血——这些是“被放大的人性”。若以今日伦理要求神“完美”，整部神话都读不通。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：混淆希腊神与罗马神</h4>
+      <p>同神异名（宙斯=朱庇特、阿佛洛狄忒=维纳斯），但罗马人务实、想象力弱，神多是模糊的“努米纳”（神力）而非个性鲜明的形象。不加分就套用，会误读罗马的“无诗意”底色。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：误读北欧为“悲观宿命论”</h4>
+      <p>北欧确言诸神必毁，但内核是英雄主义——“英雄的死亡不是失败，而是胜利”，男主被挖心仍放声大笑以示“你们奈何不了我”。误读成消极，就丢了它最硬的脊梁。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：把英雄当完人</h4>
+      <p>赫拉克勒斯鲁莽到杀妻弑子，靠苦役赎罪；忒修斯也会弃阿里阿德涅于荒岛。英雄的光辉恰在“有缺陷仍担责”，捧成圣人就悖离了原典。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    本书的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 普及读物，非学术神话学</h4>
+    <p>本书是面向大众的“1200 年神话通览”，重在讲故事与作家风格，不等于严谨的神话学研究（比较神话学、结构主义等另有专门路径）。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 作者明言材料杂糅、刻意不统合</h4>
+    <p>前言自陈：材料时间跨度达 1200 年、风格差异巨大（“像把《灰姑娘》和《李尔王》合为一册”），且主动放弃统合，只做清晰区分。因此人名、世系偶有矛盾属正常，不可当成体系化教科书。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 北欧部分文献有限</h4>
+    <p>北欧神话主要据冰岛《古埃达》《新埃达》留存，大陆日耳曼素材多被基督教传教士销毁（仅余《贝奥武夫》《尼伯龙人之歌》碎片）。样本偏北欧一隅，难代表整个条顿世界。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 希腊中心叙事，近东/埃及影响着墨少</h4>
+    <p>书虽提及埃及、美索不达米亚神像以衬托“希腊奇迹”，但重心全在希腊罗马，对近东神话的互动与同源关系未展开，读时需补上更宽的文明视野。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 公务/巡察硬边界（重点）</h4>
+    <p>神话典故可作文化修辞与比喻，但<strong>绝不可当事实依据，或用“命运”“宿命”“英雄”等隐喻替代实证核查与程序判断</strong>。办案、汇报、研判须以事实与规矩为准，神话只助攻表达，不替代理性。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">希腊人以自己的形象造神——神即“被放大的人性”，读神话本质是读人类如何理解自己与直面命运。</div>
+  <div class="takeaway">看穿反复出现的原型（英雄赎罪、死而复活、花之变形、不屈赴死），就握住了西方文艺与隐喻的钥匙。</div>
+  <div class="takeaway">区分神话与宗教、作家与美化、原型与史实；神话可作文化修辞，但绝不当事实依据或决策替代。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自《1200年希腊罗马神话》全文（2030 行，七篇结构：诸神创世 / 爱情历险 / 特洛伊前英雄 / 特洛伊英雄 / 重要家族 / 次要神话 / 北欧神话，含附录人物关系图与专有名词对照表）。核心依据前言与“古典神话概述”、第一篇（诸神云起、大地两位伟大神祇、世界与人类创生、最早的英雄）、第十一章（赫拉克勒斯）及第七篇北欧神话概述与西古尔德、巴德尔故事，逐节精读后提炼为“读神话的认知框架”。如需严格引用人名、世系，请以原书及附录对照表为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

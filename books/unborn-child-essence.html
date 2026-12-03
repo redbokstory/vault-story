@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《给一个未出生孩子的信》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">奥丽亚娜·法拉奇　·　书 信 体 文 学 独 白</div>
+    <h1>给一个未出生孩子的信</h1>
+    <p class="sub">一位母亲写给腹中孩子的独白——它不提供“怎么活”的答案，而是提供三副“诚实活着的眼镜”：存在立场、主体独立、幻象祛魅</p>
+    <div class="ribbon">存在主义 · 主体独立 · 祛魅清醒</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="existence">存在立场化</button>
+    <button data-target="independence">主体独立化</button>
+    <button data-target="disillusion">祛魅清醒化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是育儿手册，也不是体制批判模板，而是一份“如何在一个不完美的世界里诚实地迎接生命与自由”的认知练习</p>
+    <div class="one-liner">
+      《给一个未出生孩子的信》真正的认知贡献，是用一位怀孕母亲写给未出生孩子的独白，把“在未必美好的世界里，为何仍要诚实地活、自由地活”这个命题摊开来讲——它不给药方，而是给你<b>三副祛魅的眼镜</b>：① 在“虚无 vs 痛苦”之间，<b>存在主义地选择“诞生”</b>（把“不作为的代价”计入决策）；② 把人当“人”，<b>而非“我的延伸”或“某种性别的模板”</b>；③ 对自由、平等、明天这三类被许诺的<b>幻象保持清醒与战斗姿态</b>。它<b>不是</b>教人育儿或反抗的手册，而是一份“诚实活着”的思维练习。
+    </div>
+    <div class="quote">
+      “没有什么比虚无本身更糟的事情……生命的诞生比生命的遗弃更为美好。”——书中反复出现的 existence 立场：不是因为世界好才值得活，而是“沉默本身”更可怕。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个“诚实迎接生命”的三重认知</h3>
+      <p>全书（源文件 246 行 / 111KB，整段未换行格式、正文完整无残损）是法拉奇以怀孕母亲身份写给腹中孩子的 16 封书信体独白，主题是生命、自由、不公与幻灭。本页<b>只提炼其中可迁移的认知骨架</b>（存在立场 / 主体独立 / 三大幻象），<b>不渲染私人情感与身体细节、不纳入中文前言导读里的政治化叙述</b>（前言导读对历史人物的争议性表述，不进入本页）。</p>
+      <div class="act"><b>可执行：</b>把它当成一份“清醒清单”——当你面临“要不要开始 / 要不要承担 / 要不要相信某个许诺”的犹豫时，依次戴上这三副眼镜看一遍，再下判断。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">存在主义</span>
+      <span class="tag r">主体独立</span>
+      <span class="tag r">幻象祛魅</span>
+      <span class="tag">书信体文学</span>
+    </div>
+  </section>
+
+  <section id="existence">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      论点一 · 存在立场化：把“不作为的代价”计入决策
+    </h2>
+    <p class="lead">面对“虚无 vs 痛苦”的二难，她选了“诞生”——不是因为世界好，而是“沉默本身”更糟</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>先算“不行动的代价”，再谈值不值得</h3>
+      <p>独白开篇就逼问：“是谁赋予你权利让我降临？”——但也承认，在“虚无”和“痛苦”之间，“没有什么比虚无更糟”。这是一种<b>存在主义决策框架</b>：当你犹豫要不要开始一件事（生育、承诺、一项事业），别只算“做下去有多难”，也要算“<b>不做的代价</b>”——永久的沉默、错失的唯一可能、把选择推回给别人。</p>
+      <div class="act"><b>可执行（面临重大取舍）：</b>列两张单——“做了会付出什么”与“不做会失去 / 沉没什么”。若“不做的代价”是“永远关闭某扇门 / 让他人替你决定”，且你并非真的反对这件事本身，就倾向“做”，而非被恐惧吓退。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“傲慢”不是狂妄，是“敢于让自己存在”</h3>
+      <p>书中把“把生命带到世上”称作一种“傲慢”——一种千百年来每个人都被施加、也施加给他人的傲慢。这不是自大，而是<b>承担存在责任的勇气</b>：树种子破土需要勇气，人也一样。把“我选择让它发生”当作一种对虚无的回答。</p>
+      <div class="quote">“我做那树所做的，这树在我出生的数百万年前就已经这么做了，我认为这是无可非议的事情。”——把“诞生”从道德重负里解放出来，还原为生命本身的姿态。</div>
+      <div class="act"><b>可执行：</b>把“开始”从“我够不够格 / 会不会搞砸”的自我审视里，部分挪到“我是否愿意对结果负责”的担当里。前者常让人瘫痪，后者让人行动。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>接受“困惑”本身，不强行要一个光辉答案</h3>
+      <p>全书结尾她承认：“我已经失去坚定的信心去寻找生活真理的光辉。”存在主义不承诺结局圆满——它只承诺“你曾真实地选择过”。<b>在不确定里行动，并接受行动后的困惑，这本身就站得住脚。</b></p>
+      <div class="act"><b>可执行：</b>对“重要但不确定”的事，允许自己“带着困惑推进”，不要求先想通再动手；想通常是事后回顾的产物，不是事前门槛。</div>
+    </div>
+  </section>
+
+  <section id="independence">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      论点二 · 主体独立化：把人当“人”，而非“我的延伸”
+    </h2>
+    <p class="lead">反复强调“做一个人”比“做男人 / 女人”更重要——心和大脑没有性别之分，孩子不是私有物</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>人是人，不按性别模板预设行为方式</h3>
+      <p>书中最锋利的一笔：“做一个男人的意思是要成为一个人。对我来说，最重要的是你应该成为一个人。”心和大脑没有性别之分。反对用“男该怎样 / 女该怎样”的剧本框定一个人的选择——无论期待孩子成为男是女，都先给他“作为人的自由”。</p>
+      <div class="act"><b>可执行（带队伍 / 教人）：</b>评价与安排一个人，先看“他作为一个人能承担什么”，而不是“他是男是女该被期待什么”；把刻板期待从任务分配里摘出去。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>不把他人当“我的延伸”或私有物</h3>
+      <p>“做母亲并非一种交易，它甚至也不是一种义务，它仅仅是诸种权利之中的一种权利。”全书拒绝把未出生的孩子物化为“我的成就 / 我的慰藉 / 我的延续”。承认孩子是<b>独立主体</b>，有自己的意志与责任边界——“你依然有时间来考虑”。</p>
+      <div class="quote">“我想把你和我的责任区别开来，为你澄清你的责任。”——作者始终在区分“我的选择”与“你的选择”，不替对方背负人生。</div>
+      <div class="act"><b>可执行（管理 / 亲子 / 协作）：</b>把“下属 / 子女 / 伙伴”的成败，从“我的面子 / 我的延伸”里剥离出来；帮对方厘清“这是你的责任还是我的责任”，不替他扛、也不把他当工具。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>懦弱是潜伏的野兽，别回避该冒的险</h3>
+      <p>“懦弱是一头长期潜伏着的野兽……只有极少数的人才能免于这一厄运。”来到这个世界本身就是一场冒险；面对恐惧仍不回避冒险，是被反复强调的 virtue。这不是鼓动莽撞，而是<b>把“因怕而缩”列为要警惕的默认状态</b>。</p>
+      <div class="act"><b>可执行：</b>每次因“怕麻烦 / 怕冲突 / 怕担责”想退时，先自问：这是真的危险，还是懦弱这只野兽在偷袭？若是后者，把“回避的代价”也算进决策。</div>
+    </div>
+  </section>
+
+  <section id="disillusion">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 祛魅清醒化：拆掉自由、平等、明天三大幻象
+    </h2>
+    <p class="lead">全书三个寓言（木兰树 / 巧克力 / 明天）是导读点明的“重中之重”——它们拆解的，正是成年人最常误信的三类许诺</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>强权逻辑：最强者、最残忍者常获胜（木兰树寓言）</h3>
+      <p>小姑娘看见女人被从阳台扔到木兰树上、摘花即死——作者由此得出：“在这个世界上总是让那些最强者、最残忍者和最不宽容者获胜的法则。”结论不是屈服，而是<b>“学会保护你自己，学会敏捷而强壮，学会把别人从阳台上推下去”</b>。这世界有不成文却更有力的法则：不是你，就是我。</p>
+      <div class="act"><b>可执行：</b>进入任何关系 / 结构前，先看“谁定规则、谁裁判、谁受益”。若三者都指向同一方，就把“被牺牲”当成默认风险来设防，而不是天真期待公平自动降临。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>不公逻辑：贫富之墙不会因制度口号消失（巧克力寓言）</h3>
+      <p>擦地毯的怀孕母亲 vs 把巧克力像雨点般扔给别人的贵妇——“不公正就如同暴力，它就是你必须做好准备为之战斗的东西。”作者的清醒在于：<b>任何制度都未能根本消除“人的心灵之恶”</b>；“为别人擦地毯的人始终都会存在”，换汤不换药。</p>
+      <div class="quote">“所有那些试图去解决的人只不过是在替换擦地毯人方面取得了成功，问题并没有得到根本解决。”——对“我们与他们不同”的说法，书中直接回以“胡说八道”。</div>
+      <div class="act"><b>可执行：</b>识别任何“我们这套制度 / 这套方法就根治了不公”的宣称时，先找“谁仍在擦地毯”；改了名义没改结构的，一律降级为“换人”而非“解决”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>明天幻象：许诺的“更好”常落空，尊严比许诺贵（明天寓言）</h3>
+      <p>小姑娘信了一辈子“明天会更好”，却亲见“朋友”炮击自己城市、窃贼被枪决、母亲为果腹去洗别人的衬裤。“明天”二字从此与“朋友”“许诺”绑在一起变得可疑。<b>“自由并不存在，它仅存在于你对它的寻求之中”</b>；子宫里最自由，出生即进入从“一双白鞋”开始的奴役长链。结论：<b>对许诺保持怀疑，用尊严而非许诺锚定自己</b>。</p>
+      <div class="act"><b>可执行：</b>面对“以后会好 / 改革后就好了 / 熬过这阵子”的安抚，要求“此刻可验证的兑现”，不以未来承诺抵消当下该争的权益；把“奴役长链的第一个环节”（微小的不适从、习惯成自然）识别在最早处。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本最容易被两头误读：一端当成“育儿答案”，另一端当成“体制批判模板”</p>
+
+    <div class="trap"><b>把文学独白当“育儿 / 人生标准答案”。</b>这是作者个人的、高度情绪化的书信体书写，投射其真实经历（怀孕、流产）。它提供的是<b>思考的姿态</b>，不是可照搬的养育方案或生活守则；任何具体做法都须结合你自己的现实与专业判断。</div>
+
+    <div class="trap"><b>把“强权 / 不公 / 明天幻象”当“体制批判模板”，迁移到现实组织判断。</b>见论点三与边界红框②：书中的批判是<b>个体哲思与文学寓言</b>，不是对真实组织、班子、干部的诊断工具；<b>严禁</b>用其叙事框架类比、影射现实中的单位或人。</div>
+
+    <div class="trap"><b>把“明天幻象”读成虚无主义的借口。</b>作者拆穿“明天会更好”的许诺，是为了让人<b>清醒地去争当下</b>，不是让人躺平认命。误读成“反正都没用”恰恰违背了“准备好为之战斗”的本意。</div>
+
+    <div class="trap"><b>把“女人首当其冲”误读为性别本质论。</b>书中写女人更易承受强权代价，意图是<b>唤醒保护意识与反抗勇气</b>（“学会把别人从阳台上推下去”），<b>不是</b>宣称“女性天生弱势”；与论点二“人和大脑无性别之分”一致，应取其“要去争”而非“认了命”。</div>
+
+    <div class="trap"><b>反例：母亲“要是我是个男人多好”的受害者心态。</b>作者明确反对母亲的这种自我矮化——“我绝不会说那些话”。提醒：把结构之恶内化为“我命不好”的自我厌弃，是书中点名的反面样本；正确反应是向外争结构，而非向内认命。</div>
+
+    <div class="trap"><b>反例：把“自由只在寻求中存在”当成放弃自由的理由。</b>这句话是提醒“自由不会自动送达”，不是劝你别要自由；作者恰恰希望孩子“成为为自由忍受磨难的人当中的一个”。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 文学书写 ≠ 人生指南 / 伦理结论，请当作“认知练习”而非现实依据。</b>全书为<b>书信体文学独白</b>（法拉奇个人经历投射，涉及怀孕、流产等私人情感主题），属普遍性人生哲思，<b>非敏感题材</b>；但本书<b>不得</b>作为育儿、伦理、心理、组织或管理依据，<b>不渲染</b>私人身体与创伤细节。中文前言导读含对历史人物的争议性政治化叙述，<b>本页未纳入</b>，仅取原著书信（1）~（16）的认知内容。本书价值是提供“诚实活着的思维练习”，不是操作手册。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁把“强权逻辑 / 不公逻辑 / 自由幻象 / 奴役长链”等叙事框架迁移到对真实组织、班子、干部的判断。</b>严禁将本书的寓言、批判或“幻象叙事”结构，<b>类比、影射或解读现实中的组织、班子或干部</b>；对干部的评价、对问题的定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>，<b>不得</b>用文学寓言替代调查取证与组织程序，<b>不得</b>凭情绪化的“不公 / 强权”感受替代事实认定。
+    </div>
+
+    <div class="limitation"><b>情绪化与作者视角。</b>独白高度私人、情绪浓烈，多处是作者个人的愤怒与幻灭（对爱情、对“明天”、对不公），<b>不是</b>中立的社会学或政治学结论；当作“一个人的诚实思考”读，不当中立定论。</div>
+
+    <div class="limitation"><b>寓言是象征，不是实证。</b>木兰树 / 巧克力 / 明天三个故事是<b>文学象征</b>，用来承载关于强权、不公、许诺的哲思，<b>不能</b>当历史或社会事实引用；其价值在“提醒你去看”，不在“替你下结论”。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 246 行 / 111KB（整段未换行格式，正文完整、无残损、无图示丢失），含标题 + 中文前言导读 + 16 封书信（1）~（16）。本页精读：前言导读（仅取“作品定位”与“三个寓言是全书重点”的元信息）→ 书信（1）存在立场与生命抉择 →（2）~（4）主体独立、性别、懦弱 →（11）~（12）自由悖论与奴役长链 →（13）~（16）三个寓言（木兰树 / 巧克力 / 明天）及结尾幻灭。中段（5）~（10）关于胚胎发育、身体变化等私人书写，<b>未逐段精读</b>，仅取其认知论断；不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“清醒”，不用其“情绪”。</b>本模型适用于提升自身在<b>重大取舍（计入不作为代价）、尊重他者主体性、识别强权 / 不公 / 许诺三类幻象</b>上的警觉；<b>不适用于</b>任何对真实人物、组织做文学化或政治化解读，也不提供任何可照搬的育儿或反抗操作。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这份“诚实活着的练习”，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>重大取舍，先算“不作为的代价”。</b>在“做 / 不做”之间犹豫时，别只算做下去有多难，也要算“永久沉默、错失唯一可能、把选择推给别人”的代价；若不做只是被恐惧吓退而非真反对，就倾向行动——并准备好接受行动后的困惑。</li>
+        <li><b>把人当“人”，不把他者当“我的延伸”或性别模板。</b>评价与安排一个人，先看“他作为一个人能承担什么”，而非“男 / 女该被期待什么”；把下属、子女、伙伴的成败从“我的面子 / 我的延续”里剥离，帮对方厘清“这是你的责任还是我的责任”。</li>
+        <li><b>对自由、平等、明天的许诺保持清醒，用尊严而非许诺锚定自己。</b>进任何结构先看“谁定规则、谁裁判、谁受益”；识别“换人没换结构”的假解决；面对“以后会好”的安抚，要求当下可验证的兑现，并把“微小的不适从”识别在奴役长链最早的一环。但请记住：这是文学的认知练习，不是真实组织与干部的权威模版。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">计入不作为代价</span>
+      <span class="tag r">主体独立</span>
+      <span class="tag r">幻象祛魅</span>
+      <span class="tag">书信体文学</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：奥丽亚娜·法拉奇（Oriana Fallaci）《给一个未出生孩子的信》（Lettera a un bambino mai nato；源文件 EPUB 合集转制，246 行 / 111KB，整段未换行格式、正文完整、无残损、无图示丢失）<br>
+    精读覆盖：中文前言导读（仅取“作品定位”与“三个寓言为全书重点”的元信息，未纳入其对历史人物的争议性政治化叙述）→ 书信（1）存在立场与生命抉择 →（2）~（4）主体独立、性别、懦弱 →（11）~（12）自由悖论与奴役长链 →（13）~（16）三个寓言（木兰树 / 巧克力 / 明天）及结尾幻灭。中段（5）~（10）私人身体书写未逐段精读，仅取其认知论断。<br>
+    说明：<b>本页为“诚实活着的认知练习”式精华，非育儿手册、非体制批判模板、非执纪定性工具。</b>全书为书信体文学独白，不得作为育儿 / 伦理 / 心理 / 组织依据；对干部评价、问题定性必须依规依纪、以事实为依据、以客观证据为准，不得用文学寓言替代调查取证与组织程序。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为书信核心章，本页仅精读核心篇章；文学书写为认知练习，非真实依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

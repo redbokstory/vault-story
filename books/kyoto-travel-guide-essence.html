@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穷游锦囊·京都 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>京都旅行心法</h1>
+<div class="by">穷游锦囊 · 京都 · 穷游网 著 · 浙江出版集团数字传媒 2013 版</div>
+</header>
+
+<div class="warn"><b>边界一 · 时效信息须以最新官方为准</b> · 本锦囊版权页标注“最后修订 2013 年 8 月”，书中票价、汇率、营业时间、交通与地址均为<b>当年资料</b>；出行前务必查景点官网、使领馆与交通部门发布的最新信息，勿以本书数字直接照办。</div>
+
+<div class="warn"><b>边界二 · 健康与安全硬界限</b> · 书中医疗应急、保险、治安、地震应对均为通用提示，<b>不替代专业医疗与领事建议</b>；个人身体状况、签证与保险事宜须以官方与实际为准，不得凭攻略替代专业判断。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">攻略骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">京都旅行不是“到了再逛”，而是“提前做功课、尊重在地、现金为王”的清醒规划——把功课做在出发前，把敬畏带进神社寺院，把现金备足在身上，旅程就顺畅了一大半。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本锦囊是什么</h3>
+<p>穷游锦囊是由穷游网策划、网友贡献内容的迷你旅行指南，以“最精炼、最实用、最新鲜”为宗旨。京都卷覆盖<b>网友忠告、语言帮助、常见词语、景点、实用信息、旅行日历、城际与市内交通、活动、餐饮、住宿、购物、安全</b>十二个板块，是一份面向自助游者的实操手册，而非文学或学术读物。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一份“聪明自助游”的方法论：行前的历史与语言功课、现场对在地规则的尊重、现金与通讯的底线准备、风险与安全的基本盘。它不只适用于京都，也适用于任何需要“轻装、自助、尊重差异”的出行。</p>
+</div>
+<div class="act"><b>当天能用：</b>下一次出行前，先列三件事——查最新官方信息、学几句当地语、换够现金。</div>
+<div class="tags"><span>自助旅行</span><span>提前做功课</span><span>尊重在地</span><span>现金为王</span><span>京都</span><span>风险底线</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>攻略骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>行前功课：历史、语言、地图</h3>
+<p>书中开篇即劝：京都历史类观光点众多，了解背景故事参观才不枯燥；并附日语罗马字发音与常用句（问路、求救、致谢），以及“激安、无料、切符、両替”等常见词语对照。最实用的一条：<b>京都绝大部分地名用汉字表示，建议直接用日文版地图与车站路牌对照</b>，比英文版更方便中国游客。</p>
+<div class="act"><b>做法：</b>出发前读一遍目标寺院神社的背景，存好日文地名与地址，到了现场就是“按图索骥”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>现场礼仪：神社寺院的规矩</h3>
+<p>锦囊反复提醒：寺院神社内部通常禁止拍照，即使没看到禁牌也应遵守；这里是神圣场所，参观不要喧哗；看到艺伎不要随便拍照，须先征得允许；传统建筑物内大多禁止饮食，不要触摸隔扇拉门。这些不是“麻烦”，而是对在地文化的尊重。</p>
+<div class="act"><b>做法：</b>进任何宗教或传统空间前，先把相机收起、把声音压低，比事后被提醒体面得多。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>实用信息：现金、通讯、电压</h3>
+<p>京都古迹景点多只收现金，小店多不刷卡，须备够日元；7-11 与邮局的自动取款机可用境外卡取现，但周末夜间常缩短。电压 100V、双平脚插座与中国两孔一致。网络热点不多，游客中心有付费公用电脑。</p>
+<div class="act"><b>做法：</b>把“门票+购物+用餐”折算成现金预算，国内换汇比当地便宜；手机先确认制式与漫游。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>风险与安全：治安、禁烟、地震、医疗</h3>
+<p>京都治安很好，但看管行李仍是铁律；全城室外禁烟，步行吸烟会被罚；日本地震多发，震时看周围日本人的反应并照做；医疗水平高但费用贵，宜提前购保、按身体带常用药。中国驻大阪总领馆与京都市立医院（有中英文翻译）须提前存好。</p>
+<div class="act"><b>做法：</b>把紧急电话 110/119、使领馆、医院、避难指示牌拍进手机，比临时翻书快。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>提前做功课，比现场瞎逛更值</h3>
+<p>任何陌生环境（新城市、新岗位、新项目）都一样：先搞清背景、规则与用语，再入场，效率与体面都更高。</p>
+<div class="act"><b>拿走：</b>接到新任务，先花十分钟弄清“语境与规矩”，再动手。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>入乡随俗，尊重差异</h3>
+<p>不喧哗、不随便拍、不触摸——尊重在地规则，换来的是顺畅与被接纳。这套逻辑放在任何跨文化协作都成立。</p>
+<div class="act"><b>拿走：</b>进入新环境，先观察“这里的规矩是什么”，而不是“我以为的规矩”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>底线准备：现金、备份、紧急联络</h3>
+<p>再好的计划也要有兜底——现金、翻译、紧急电话、保险。把“不可控”压到最低，才敢轻装上路。</p>
+<div class="act"><b>拿走：</b>任何出行或项目，先问“最坏情况靠什么兜底”。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>数字有时效，须核最新官方</h3>
+<p>票价、汇率、营业时间、交通均可能变动；以本书 2013 年资料为参考，落地前必查官网与官方发布，忌直接照抄旧数。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>攻略不替代专业判断</h3>
+<p>医疗、保险、签证、领事保护等，以官方与专业人士为准；本锦囊的通用提示不能当成个人健康或法律建议。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>网友贡献，允许有误</h3>
+<p>内容由网友提供、编辑部汇总，可能存在错漏；书中也附了纠错邮箱。使用时应交叉验证，不把单一攻略当唯一真理。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>尊重在地，不踩雷不神话</h3>
+<p>禁烟、禁拍、禁饮食、脱鞋等规矩须遵守；既不把“和风”浪漫化，也不因语言不通而失礼。文明出行是底线。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 只逛不备课</h4><p>不了解背景，寺院神社看多了觉得乏味；临时查词、迷路、错过限定，体验打折。</p></div>
+<div class="trap"><h4>陷阱二 · 不懂规矩就喧哗拍照</h4><p>在神圣场所大声说话、随意拍摄艺伎或内部，既不尊重也易惹麻烦。</p></div>
+<div class="trap"><h4>陷阱三 · 现金不够</h4><p>景点只收现金、小店不刷卡，临时找不到可取现的自动取款机，会卡住行程。</p></div>
+<div class="trap"><h4>陷阱四 · 迷信英文地图</h4><p>京都地名多为汉字，硬用英文版反而对不上路牌车站；就地用日文版更顺。</p></div>
+<div class="trap"><h4>陷阱五 · 以为明码实价可砍价</h4><p>京都基本不议价，“一分钱一分货”，坚持砍价会被视为无礼或受冷遇。</p></div>
+<div class="trap"><h4>陷阱六 · 治安好就松懈</h4><p>再安全也别深夜独行僻巷、别乱放行李；低风险不等于零风险。</p></div>
+<div class="trap"><h4>陷阱七 · 把攻略当真理</h4><p>网友贡献、年份陈旧，若不做交叉验证、不查最新官方，可能被过时或错误信息带偏。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是 2013 年版的时效攻略</h4><p>物价、汇率、交通、店铺均会变化；本页提炼的方法论可迁移，具体数字须以出行时官方信息为准。</p></div>
+<div class="limitation"><h4>偏自助游视角，非深度文化研究</h4><p>覆盖实用信息，不展开历史与美学；想深读京都，须另读建筑、宗教与文学专著。</p></div>
+<div class="limitation"><h4>季节与体力差异大</h4><p>樱花季、红叶季住宿紧张且贵；步行量、脱鞋频率对老人儿童不同；行程须因人而异。</p></div>
+<div class="limitation"><h4>不替代官方与专业</h4><p>医疗、保险、领事、签证等以官方为准；本锦囊的通用提示不能当成个人决策依据。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>提前做功课——历史、语言、地图先搞清，现场才不慌、不闷、不迷路。</li>
+<li>尊重在地——神社寺院不喧哗、不乱拍、不触物，入乡随俗比事后补救体面。</li>
+<li>现金为王、底线兜底——备够日元、存好紧急联络，把不可控压到最低再轻装上路。</li>
+</ol>
+</div>
+<div class="onecore">这本锦囊真正给的，不是“去哪拍好看”，而是一套“<b>清醒自助、尊重差异、底线兜底</b>”的出行心法。</div>
+<div class="tags"><span>自助旅行</span><span>提前做功课</span><span>尊重在地</span><span>现金为王</span><span>风险兜底</span><span>时效核验</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 网友忠告里的实用箴言</h2>
+<div class="lead">本卷为实用攻略，无文学金句；以下摘取自书中“网友忠告”与“实用提示”原句（回正文核校），逐句配一句赏析，取其可迁移的旅行心法。</div>
+
+<div class="jv">
+<div class="lab">其一 · 行前功课</div>
+<div class="q">京都的历史类观光点众多，了解一些历史知识可以更好地参观。</div>
+<div class="a"><b>赏析：</b>背景是体验的放大器。先懂一点，再看一眼，远比“到了瞎逛”值——这条适用于任何陌生环境。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 在地敬畏</div>
+<div class="q">寺院和神社的建筑物内部一般都禁止拍照……京都的寺庙与神社是神圣的场所，因此参观时不要喧哗。</div>
+<div class="a"><b>赏析：</b>把“能不能拍、该不该安静”的标尺交给在地规则，而非个人便利，是文明出行的底线。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 不打扰他人</div>
+<div class="q">看到艺伎不要随便拍照，请得到允许后再拍照。</div>
+<div class="a"><b>赏析：</b>他人不是你的布景。一句“先问”省去的，是不必要的冒犯与尴尬。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 细节决定体面</div>
+<div class="q">去京都旅游一定要穿质量好的袜子，因为在寺院、神社的殿堂里以及日式旅馆等场所可能经常需要脱鞋，如果袜子破洞会很尴尬。</div>
+<div class="a"><b>赏析：</b>真正的体面藏在别人看不见的细节里。把“脱鞋”这类小事想在前面，旅程就少一处狼狈。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 就地取材</div>
+<div class="q">京都绝大部分地名都是用汉字表示，可直接与车站和路牌对照，对中国游客来说会比英文版方便很多。</div>
+<div class="a"><b>赏析：</b>用本地逻辑解本地问题。放着现成的汉字路牌不用，偏要英文版，是舍近求远。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 现金兜底</div>
+<div class="q">京都地区古迹和景点众多，大部分需要买票参观……而且很多小店不能刷卡，所以也要大致计算一下购物和用餐的花费，准备好够用的日元现金。</div>
+<div class="a"><b>赏析：</b>再好的计划也要有兜底。把“不可刷卡的现金缺口”提前算清，才敢轻装上路。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 明码实价</div>
+<div class="q">在京都购物时基本不需要讲价，所有商品都是明码实价，质量基本上符合“一分钱一分货”的原则，可以放心购买。</div>
+<div class="a"><b>赏析：</b>尊重规则也省力。砍价文化不万能，到了“不议价”的地方还硬砍，反而失礼。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 风险底线</div>
+<div class="q">京都的治安非常好……不过作为游客，随时随地看管好自己的行李物品仍然是基本原则。</div>
+<div class="a"><b>赏析：</b>低风险不等于零风险。把“看管行李”当成无条件的铁律，比赌概率稳。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 入乡随俗</div>
+<div class="q">日本是地震多发国……注意一下周围日本人的反应并照做。</div>
+<div class="a"><b>赏析：</b>不确定的时候，跟着本地人的动作走，是最朴素也最有效的“本地化”。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 协作精神</div>
+<div class="q">穷游锦囊的内容由网友提供，如果发现文中的信息有错误，请发送邮件……我们会在第一时间更新。</div>
+<div class="a"><b>赏析：</b>一份好攻略是众包出来的，也靠使用者共同纠错。承认“可能有错、欢迎指正”，反而更可信。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《穷游锦囊·京都》（穷游网 著，2013 版）· 书中票价、汇率、交通等数字有时效，出行前以官方最新信息为准；医疗、保险、领事等以专业与官方建议为准，本页不替代专业判断</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

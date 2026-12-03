@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《时间简史》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{
+  font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:3px;
+  padding:5px 11px;cursor:pointer;transition:.18s;
+}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+section{padding-top:38px}
+h2.sec{
+  font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;
+  margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4;
+}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+
+.warn{
+  border:1px solid var(--red);border-left:6px solid var(--red);
+  background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px;
+}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+
+.onecore{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:22px 22px 18px;margin:8px 0 6px;
+}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:20px 22px;margin:16px 0;
+}
+.card .num{
+  display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;
+  background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px;
+}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{
+  border-left:3px solid var(--red-soft);background:#faf6ec;
+  padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink);
+}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{
+  margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);
+  border-radius:4px;padding:11px 14px;font-size:15px;
+}
+.act b{color:var(--red)}
+
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+
+footer{border-top:2px solid var(--line);margin-top:56px;padding-top:18px;color:var(--ink-2);font-size:13px;line-height:1.9}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  h1.title{font-size:27px}
+  h2.sec{font-size:21px}
+  .wrap{padding:0 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 精 华 页</p>
+  <h1 class="title">《时间简史》</h1>
+  <p class="meta">
+    <b>作者</b>：史蒂芬·霍金　|　<b>译者</b>：许明贤、吴忠超　|　<b>体量</b>：约 10.5 万字 · 译者序 + 十二章（附爱因斯坦/牛顿小传、小辞典、致谢）<br>
+    <b>题材</b>：面向普通读者的现代宇宙学科普（插图本）<br>
+    <b>蒸馏依据</b>：全书 464 段逐段校验、内容零损失（除 2 条转制站水印）后提炼
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">一句话内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可借用的判断</button>
+    <button data-target="guard">防误用</button>
+    <button data-target="traps">常见陷阱</button>
+    <button data-target="limits">作者边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">边界一 · 这是 1988 年的书，理论结论已推进三十余年；凡涉及实验现状与统一理论，一律以今天为准</div>
+  <p>本书首版 1988 年，插图本扩充亦在<b>九十年代</b>。书中明确写着「引力波探测器 LIGO 应当能发现伽玛射线爆的起源」「霍金愿以 1 赔 1 赌万能理论二十年内出现」——<b>而霍金后来输掉了这个赌</b>，LIGO 也已在 2015 年直接探测到引力波。所以：<b>凡涉及「黑洞辐射是否被观测到」「超弦是否成功」「统一理论找到了没有」这类问题，本书只能作为历史记录读，不能作为现状引用。</b>物理概念与推理结构不受影响。</p>
+</div>
+
+<div class="warn">
+  <div class="wt">边界二 · 科普书不是教材；书中的「人择原理」结论是霍金本人的论证，不是既定事实</div>
+  <p>本书<b>面向中学文化程度的读者</b>，公式一律用文字描述代替；因此任何需要严格推导的场合（路径积分、弦论计算、Bekenstein-Hawking 熵的推导）<b>本书只给结论不给过程</b>。特别是第九章的三个时间箭头、第十一章的三种可能性，<b>是霍金的偏好而非共识</b>；「收缩相不适合智慧生命」这类推断依赖弱人择原理，<b>是有争议的前提假设，不是观测事实</b>。</p>
+</div>
+
+<section id="core">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 1</span>一句话内核</h2>
+  <p class="lead">这本书不是在讲宇宙有多大，而是在讲一件事：<b>当理论走到尽头，剩下的是不是「解释」的问题。</b></p>
+  <div class="onecore">
+    <p class="q">物理学两次撞上同一堵墙：一次是<b>确定性</b>，一次是<b>终极定律</b>。霍金的处理是——先把墙上的裂缝算清楚，再承认墙那边可能不是「答案」，而是<b>一整族各自只在局部有效的图纸</b>。</p>
+    <p class="by">——据全书十二章主线，特别是第三、四、七、十一章</p>
+  </div>
+  <p style="font-size:16px">全书的推进结构非常清楚：<b>古代循环宇宙 → 相对论与膨胀宇宙 → 不确定性 → 四种力与统一 → 黑洞 → 黑洞辐射 → 起点与时间箭头 → 时间旅行 → 统一理论 → 结论</b>。而霍金每一次「推翻」都保留上一段的成果：普朗克推出量子、量子给出原子、原子给出化学、引力给出结构——<b>理论被推翻的方式是「适用范围被划清」，而不是「被扔掉」。</b></p>
+</section>
+
+<section id="stand">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 2</span>三大论点</h2>
+  <p class="lead">从科普层面看，全书真正教会三件事。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>不确定性杀死的是「预言单个事件」，不是「科学」</h3>
+    <div class="quote">
+      我们仍然可以预言结果为 A 或 B 出现的次数的近似值，但不能对个别测量的特定结果作出预言。
+      <span>——第四章「不确定性原理」</span>
+    </div>
+    <ul class="steps">
+      <li><b>反宿命论的第一步不是量子，是发散</b>：瑞利与金斯算出热物体必须以无限大速率辐射，普朗克 1900 年用「能量一份份发射」堵住——<b>但这条堵法过了 26 年才被意识到它的哲学后果</b>。</li>
+      <li><b>不确定性的机制是可解释的</b>：要测位置就得用波长足够短的光，短波光子能量大（E=hν），一打上去就把速度搅乱。<b>不是「测不准」，是「测位置这件事本身改变了你要测的东西」</b>。</li>
+      <li><b>它只约束成对共轭量</b>：位置与速度、能量与时间；与 h 无关、与测量方法无关、与粒子种类无关——所以它是<b>世界的性质，不是设备的缺陷</b>。</li>
+      <li><b>最关键的落点</b>：量子力学<b>仍然从属于宿命论</b>——波按薛定谔方程确定性演化；只有当你试图把「波」翻译成「粒子的位置与速度」时，不可预见才出现。<b>霍金在第十二章把这层意思讲得更狠：「也许不存在位置与速度，只有波。」</b></li>
+      <li><b>「奥铿剃刀」的用法</b>：把理论中不能被观测到的特征割除（这一版译作「奥铿剃刀」，即奥卡姆剃刀）。<b>它是本书里最实用的一条方法论，且被贯彻到全书。</b></li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：任何预测体系里，先分清两件事：<b>「这类事件发生的频率」和「这一次会不会发生」</b>。前者可以很确定，后者在有根本不确定性时永远不能。<b>把频率承诺说成个体承诺，是最常见的一类越界。</b></div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>黑洞辐射：一个由矛盾推出来的发现</h3>
+    <div class="quote">
+      黑洞必须发出辐射。但正是按照其定义，黑洞被认为是不发出任何东西的物体。
+      <span>——第七章「黑洞不是这么黑的」</span>
+    </div>
+    <ul class="steps">
+      <li><b>第一半：面积不减</b>。事件视界上的光线永不靠近（有「刚比警察快一步」的经典比喻），所以<b>面积永不减小</b>；物质落入则面积增大。两个黑洞合并，总面积不小于原总和。</li>
+      <li><b>第二半：这东西像熵</b>。柏肯斯坦提出「视界面积即黑洞熵的量度」，但立刻有致命瑕疵——<b>有熵就该有温度，有温度就必须辐射，而黑洞按定义不辐射</b>。霍金、卡特、巴丁 1972 年把这道矛盾写进论文。</li>
+      <li><b>化解矛盾的机制在「空的」空间</b>：不确定性原理说明场不能既严格为零又有零变化率，于是<b>虚粒子对不断出现、分离、湮灭</b>。黑洞引力太强，使落入其中的那一个可以带<b>负能量</b>——它不必湮灭，伙伴可以逃逸，看上去就是<b>从黑洞里发射出粒子</b>。</li>
+      <li><b>结局是自我加速的</b>：黑洞越小温度越高、辐射越强、质量掉得越快；最合理的猜想是最终以一次相当于几百万颗氢弹的爆发消失。<b>这一步让「引力坍缩不是最终的不可逆过程」成为可能。</b></li>
+      <li><b>态度样本</b>：宣布结果时会议主席约翰·泰勒当场判「毫无意义」并写论文反驳；最终<b>包括泰勒在内的大部分人</b>接受了结论。霍金的处理是：先讲清楚推理链，再讲这段反对史。</li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：看到两个「都成立」的结论互相打架时，别急着选一个信——<b>去找那个让它们同时成立的条件</b>（这里找到的是负能量与虚粒子对）。<b>矛盾往往不是结论的错，而是你少算了一个自由度。</b></div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>终极理论的困难，不是「不够聪明」，是「可能不存在单一答案」</h3>
+    <div class="quote">
+      这犹如你不可能只用一张单独的地图去描述地球或者锚圈的表面：地球至少需要两张，锚圈需要四张。
+      <span>——第十一章「物理学的统一」</span>
+    </div>
+    <ul class="steps">
+      <li><b>方法上先降级</b>：不追求一次包含宇宙一切的理论，而做<b>部分理论</b>——忽略其他效应或用数字近似（化学算原子相互作用时不管原子核内部）。</li>
+      <li><b>统一的技术障碍是重正化</b>：它让理论算得极准，但<b>质量与力的强度必须人为选去拟合观测</b>；而要统一引力与量子，只有引力强度和宇宙常数两个可调量，<b>调不掉所有无穷大</b>。</li>
+      <li><b>超弦的历史讽刺</b>：它本来是为描述强作用力发明的，1974 年谢尔克与施瓦兹指出<b>它也能描述引力</b>，但当时没人理——因为大家正迷上夸克与胶子。1984 年它复活，理由是「超引力没走通 + 它能解释粒子的内禀左旋性」。</li>
+      <li><b>额外维度的尴尬</b>：弦论只在 10 维或 26 维自洽；答案被归给「尺度小到看不见的卷曲维度」，类比是<b>桔子表面近看坑洼、远看光滑</b>。但为什么只卷曲一部分？<b>霍金用人择原理回答</b>——维数多于三维则引力衰减更快，行星轨道不稳、太阳失衡、原子也不成立。</li>
+      <li><b>结论是三种可能性并列</b>：①存在且终将被找到；②不存在终局，只存在越来越精确的<b>无限理论序列</b>；③事件本质不可预言。他倾向 ②，理由是<b>引力为这个序列提供上限</b>——超过普朗克能量的粒子会自成一团黑洞。</li>
+      <li><b>即使找到了，也并不解决预言问题</b>：一是不确定性原理；二是更严厉的——<b>除极简单情形外，方程无解析解</b>。「统一的理论只是第一步。」</li>
+    </ul>
+    <div class="act"><b>可迁移的读法</b>：当一个体系反复出现「整体最优方案不存在」时，答案大概率不是「再努力一点就有了」，而是<b>该换表示方式</b>——像地图那样，准备一组各自只在局部有效的方案，并规定它们在重叠区必须一致。</div>
+  </div>
+</section>
+
+<section id="ally">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 3</span>可借用的判断</h2>
+  <p class="lead">四条不必懂物理也能用的判断，全书都有明确出处。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>奥铿剃刀：不能被观测的特征，删掉</h3>
+    <p style="font-size:16px;margin:8px 0 0">海森堡与狄拉克 1920 年代据此重建力学，才有了量子力学。本书把它写成一个通用方法：<b>你无法观测的东西，先不要写进模型</b>。做指标体系、写汇报材料、给任何模型加变量时，这一条都能直接用——<b>不能被检验的维度，往往只是修辞。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>承认错误的方式，本身就是方法</h3>
+    <p style="font-size:16px;margin:8px 0 0">第九章霍金写到自己关于「收缩相无序度减小」的错误：同事当·佩奇指出无边界条件不要求收缩相是膨胀相的时间反演，学生拉夫勒蒙在更复杂模型中发现坍缩与膨胀非常不同。紧接着一段自省：<b>「有些人从不承认他们是错误的……如果你在出版物中承认自己错了，那会好得多并少造成混乱。」</b>并把爱因斯坦引入宇宙常数称作其一生最大的错误作榜样。<b>这是全书最实用的一段元方法。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>熵增是「记忆方向」的原因，不是伴随现象</h3>
+    <p style="font-size:16px;margin:8px 0 0">霍金用算盘做类比：存储前念珠杂乱无章，存储后每个珠定在一侧，<b>这需要做功、做功以热的形式耗散，而这个增量总大于记忆器自身的有序度增量</b>。所以「我们记住过去而不是未来」<b>不是先验的、也不是习惯的，而是必须在熵增顺序上记账的必然结果</b>。写总结、写复盘、做台账时，这条同构：<b>记录本身要付成本，付得不够就记不住。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>「我无法解答」要写在纸上</h3>
+    <p style="font-size:16px;margin:8px 0 0">第十章末尾谈时间旅行悖论：霍金明确列出「协调历史」与「选择历史」两种处理，把「时序防卫猜测」标为<b>「尚未被证明，但有理由相信」</b>，并补一句「我不准备为此下注，我的对手或许有通晓未来的不公平优势」。<b>把未决问题标成未决、把赌注说明白——这比给一个含糊的乐观结论有用得多。</b></p>
+  </div>
+</section>
+
+<section id="guard">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 4</span>防误用</h2>
+  <p class="lead">这本书最容易被用坏的四条路径。</p>
+
+  <div class="trap">
+    <div class="t">别把「时间简史」当宇宙学最新结论</div>
+    <p>写于 1988 年。<b>引力波未探测、质子衰变未观测、宇宙加速膨胀未发现、暗物质与暗能量未确立、希格斯未找到</b>——书中这些统统是「待验证」。<b>引用本书谈宇宙学现状时，必须核对最新观测。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别把「时间旅行可行/不可行」当结论</div>
+    <p>书中态度是<b>未决</b>：虫洞需要负能量密度（卡西米尔效应确实测到负压力），但「时序防卫猜测」未被证明，微观尺度的量子时间旅行是<b>真的</b>（黑洞辐射的机制就是它），宏观尺度则开放。<b>任何「时间旅行已被证实」或「已被彻底否定」的说法都不出自这本书。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别把三个时间箭头当因果解释</div>
+    <p>「因为有热力学箭头所以有心理学箭头」是一条<b>依赖记账体系</b>的论证，不是物理定律。霍金本人给的最终解释链末端落在<b>弱人择原理</b>上（智慧生命只能在膨胀相存在）——<b>这是有前提的假设，不是观测事实。</b>引用时必须带上这层限定。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">别拿「统一理论」倒推「设计论」或反之</div>
+    <p>第十二章讨论「上帝在制造宇宙时有多少选择性」，结论是<b>存在性和选择性都极少</b>，而且霍金明确说：<b>迄今科学家忙于「为何物」的理论，哲学家跟不上，而他要谈的是「为何」</b>。把这段读成设计论或反设计论，都超出了他的论证——<b>他只是指出提问的边界发生了变化。</b></p>
+  </div>
+</section>
+
+<section id="traps">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 5</span>常见陷阱</h2>
+  <p class="lead">六条读这本书时最常踩的误解。</p>
+
+  <div class="trap">
+    <div class="t">以为「简史」意味着简化掉了推理</div>
+    <p>全书没有跳过关键机制：虚粒子对、路径积分、负能量、时空卷曲、CPT 都给了因果说明。<b>简化的是公式，不是论证。</b>本书是「不用公式版的完整论证」，不是「结论清单」。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为黑洞辐射是霍金一个人算出来的</div>
+    <p>他明说是捷尔多维奇与斯塔拉宾斯基先提出（他不喜欢他们的数学方法），他只是<b>改进了数学处理</b>；而且面积定理与他本人的定义还与彭罗斯的版本略异。<b>「孤胆发现」是科普报道的常见加工。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为「不确定性」否定了一切客观性</div>
+    <p>恰好相反：霍金强调量子力学<b>从属于宿命论</b>，波函数演化是确定性的；他还用奥铿剃刀把不可观测的成分<b>删掉</b>，使理论更客观。<b>量子理论是现代科学里最客观的分支之一，不是相对主义的胜利。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">以为四种力的划分是物理事实</div>
+    <p>原文明说：<b>「将力划分成四种是种人为的方法；它仅仅是为了便于建立部分理论。」</b>而且第四种强作用力在书中只占一节、细节最少（胶子、禁闭、渐近自由都是点到为止）。<b>科普书里篇幅比例不等于重要性比例。</b></p>
+  </div>
+
+  <div class="trap">
+    <div class="t">把「夸克/胶子」（此版译名）当成新造的名词</div>
+    <p>霍金专门解释了「味」与「色」都是<b>记号</b>，并调侃「他们不再将自己限制于只用希腊文」。<b>读到颜色词不必联想任何视觉性质。</b>同类的还有「奥铿剃刀」= 奥卡姆剃刀、「普郎克」= 普朗克、「玻恩」/「玻尔」的译名差异。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t">忽略这本译本是 1990 年代插图本，插图说明与正文交叠</div>
+    <p>正文中夹大量「图 1.1」「图 5.2」的说明行与图号，<b>EPUB 版本已剥离图片本体，这些说明行成了独立文本</b>。读的时候注意：<b>它们是插图解说，不是正文论证</b>（如「图 1.1 从最里面往最外面顺序为月亮球、水星球……」）。</p>
+  </div>
+</section>
+
+<section id="limits">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 6</span>作者边界</h2>
+  <p class="lead">这本书自己划出的四条线。</p>
+
+  <div class="card">
+    <span class="num">1</span>
+    <h3>读者门槛：明确降到初中物理</h3>
+    <p style="font-size:16px;margin:8px 0 0">霍金写得很清楚：为不使一般读者被数学挡在门外，全书<b>不出现公式</b>，只有文字描述。这决定了它的用法：<b>建立地图与直觉，不能用来做计算或验收</b>。凡是落地到工程、政策、量化的地方，必须回到专业文献。</p>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span>
+    <h3>时间边界：1988 年的理论地形</h3>
+    <p style="font-size:16px;margin:8px 0 0">书里「当代物理学的首要目标」是统一四力；超弦刚在 1984 年复活；<b>暗能量（1998）、希格斯（2012）、引力波（2015）、霍金辐射的直接观测都还没发生</b>。而霍金后来公开表示<b>认为黑洞蒸发未被观测到</b>，并输掉了「二十年内找到万能理论」的赌。<b>这本书的乐观基调属于它的年代。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span>
+    <h3>立场边界：作者个人偏好被写进了正文</h3>
+    <p style="font-size:16px;margin:8px 0 0">无边界条件与人择原理的组合、三个时间箭头的统一解释、「在谨慎乐观的基础上我们可能已接近终点」——<b>这些都是霍金本人的立场</b>，且他本人用的是「我以为」「我推测」这类措辞。学术上仍有争议（如时间箭头问题至今未解）。<b>本页引用时保留了这一层限定。</b></p>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span>
+    <h3>体裁边界：它不讲如何做实验，也不讲具体数值怎么算</h3>
+    <p style="font-size:16px;margin:8px 0 0">书中提到质子寿命的数量级（1 后面 31 个 0）、普朗克能量、弦张力（约 1 后面 39 个 0 吨），<b>都是「量级示意」而非可引用数据</b>；且 Hawking 温度公式完全没有出现。<b>要引用具体数值，必须查原始文献或专业教材。</b></p>
+  </div>
+</section>
+
+<section id="take">
+  <h2 class="sec"><span class="sec-id">S E C T I O N　0 7</span>带走三句</h2>
+  <div class="onecore">
+    <p class="q">一、不确定性限制的是<b>「这一次会不会」</b>，不是「这类会不会」——把频率承诺说成个体承诺，就是越界。<br>二、两个结论打架时，先去找那个让它们同时成立的条件；<b>矛盾通常意味着你少算了一个自由度</b>。<br>三、统一的终点可能不是「一个方程」，而是<b>一整族各自只在局部有效、且在重叠处必须彼此一致的图纸</b>——就像地球至少要两张地图才盖得全。</p>
+    <p class="by">——仓颉蒸馏 · 据史蒂芬·霍金《时间简史》（许明贤、吴忠超译）十二章</p>
+  </div>
+  <ul class="tags">
+    <li>奥铿剃刀</li>
+    <li>频率与个体的分界</li>
+    <li>共轭量</li>
+    <li>事件视界面积不减</li>
+    <li>真空量子起伏</li>
+    <li>负能量与卡西米尔效应</li>
+    <li>三个时间箭头</li>
+    <li>重正化的代价</li>
+    <li>部分理论与统一</li>
+    <li>公开承认错误</li>
+  </ul>
+</section>
+
+<footer>
+  <p>仓颉蒸馏 · 单文件阅读页（零外链 · 零 base64 · 零 &lt;img&gt; · 七 section 齐备 · 双 warn 置顶）</p>
+  <p>底本：《时间简史》EPUB 清洗稿 464 段，逐段校验零损失（仅删 2 条转制站水印行）；本页为主线蒸馏，物理细节以专业文献为准。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t=document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

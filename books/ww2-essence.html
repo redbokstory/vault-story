@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="q4jxV4LKhbTYNlyGHGh4Vi">
+<head data-page-node-id="1v4GIX8gqVauLZip09dty8">
+<meta charset="UTF-8" data-page-node-id="C444OkvOnXW4kEPEwrMTBl">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="8g6oHzTqrnU5bPBrtVz5He">
+<title>《第二次世界大战回忆录》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body data-page-node-id="lEMW0AKAfEL6FBQLIzBypI">
+<div class="wrap" data-page-node-id="9BgJxzyBrAbNJTtVRZEKr2">
+
+  <header class="hero" data-page-node-id="QGKTGllyXadgK5weMYVWM4">
+    <div class="kicker" data-page-node-id="5F95ILJxkxotYmN148DB6a">W I N S T O N　C H U R C H I L L</div>
+    <h1 data-page-node-id="99wVXPsR75EsKoCdh5vnH5">第二次世界大战回忆录</h1>
+    <p class="sub" data-page-node-id="dp3CTfybyebxiyBxdF0tDw">灾难不是一天发生的——是一连串“轻微时无人过问、严重时不敢正视”累积出来的</p>
+    <div class="ribbon" data-page-node-id="YmOrSdxUdHzPdlYbt4rL9v">追溯链条 · 以文件说话 · 以行动澄清疑问</div>
+  </header>
+
+  <nav class="sticky" id="nav" data-page-node-id="Ngx6FXxsX8ek9Nq2W7qElm">
+    <button data-target="core" data-page-node-id="MQe50GlzRze0FkMj9kHkoz">一句话内核</button>
+    <button data-target="chain" data-page-node-id="LD1eKhUYLBMIVgf6DhNgT5">追溯链条</button>
+    <button data-target="write" data-page-node-id="2mlgBuIH1l9uXn1dWjbquv">文件与决断</button>
+    <button data-target="hold" data-page-node-id="rUlAK1DLtjxrxHcndFhG2K">行动与坚持</button>
+    <button data-target="traps" data-page-node-id="uPaHSqr0F6RROirCMPuMQD">陷阱与反例</button>
+    <button data-target="limits" data-page-node-id="UVMijpQ6ALACVSBYmK8bvZ">局限与边界</button>
+    <button data-target="take" data-page-node-id="sNB4z9Ni98Hh6qBWTXqopO">带走三句</button>
+  </nav>
+
+  <section id="core" data-page-node-id="rB9EOCzEt259ZTMfub1vva">
+    <h2 data-page-node-id="JQyTk42wMMcKsTZsMbMmr1">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="Jc1TzghIKJ1UTaRKbBkovl"><circle cx="12" cy="12" r="10" data-page-node-id="OuSncZCHRz6VUXDjbPEPrU"/><circle cx="12" cy="12" r="6" data-page-node-id="KYk76SmelPBFeYYok9XLBh"/><circle cx="12" cy="12" r="2" data-page-node-id="ot8kp71ObGTXMCxEigZ7je"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead" data-page-node-id="FbJnqrECtbsUNak5nfDvAB">这不是一部战史，是一份关于“灾难如何被允许发生”的长篇证词</p>
+    <div class="one-liner" data-page-node-id="Dw3Br6xYDxbLzqXovuWhvd">
+      丘吉尔写这本书的目的，他自己写在第一卷末尾——<b data-page-node-id="Id5Igo8gROBED9wCiBwoFJ">“第二次世界大战的悲剧本来是如何容易避免的；善者的软弱如何助长了恶者的凶狠。”</b>真正可迁移的方法不在战场，而在三件事：<b data-page-node-id="EYDukDvMKQyQy8cH8xNGkJ">把灾难还原成一条可追溯的链条而不是一个爆点；把判断写成书面指示，让它可被检验、可被追责；在信息永远不全的时候，用行动去澄清疑问，而不是等争议自己消失。</b>
+    </div>
+    <div class="quote" data-page-node-id="zpUaKeFd2TtSM6PpybTrov">
+      “当违约的情形尚属轻微的时候，谁都不去管它；而当违约情况达到严重的程度时，又不加以正视。这样，持久和平的最后保证就付诸东流了。”
+    </div>
+    <div class="card" data-page-node-id="Xly0L7cFt1FAxPNb2BbtEy">
+      <h3 data-page-node-id="7JkYkS0YS93IwofjwNBAXz"><span class="num" data-page-node-id="3BcbIzynwH5zJW6BBIxBqW">读</span>这本书真正的骨架：六卷，一条因果链</h3>
+      <p data-page-node-id="yt3cw4SxZtH1g73UbZtJev">全书六卷（风云紧急 / 最光辉的时刻 / 伟大的同盟 / 命运的关键 / 紧缩包围圈 / 胜利与悲剧），约合中文三百六十万字，1948—1954 年间陆续出版。1953 年，丘吉尔因这部书获诺贝尔文学奖——瑞典文学院院士的评价是：“<b data-page-node-id="FCxXVODQl6PdVRzlKlPoz4">一项文学奖本来意在把荣誉给予作者，然而这一次却相反，是作者给了这项文学奖以荣誉。</b>”</p>
+      <p data-page-node-id="ts15irrvxcaZZMICuBkmJL">本页只提炼<b data-page-node-id="FTa14x0VHXOcALOwQGSmnR">决策与危机应对的方法骨架</b>，不复述战役进程，也不评价军事行动。</p>
+      <div class="act" data-page-node-id="ce7ro2wneMYbe4YAafX3Fs"><b data-page-node-id="cPfJZRhx4Wem2VvES3PZft">可执行：</b>读这类大部头回忆录，先找作者自己写下的“我的目的”那一句——全书的方法论通常就藏在那里。丘吉尔的这句在第一卷第一章末尾。</div>
+    </div>
+    <div class="tags" data-page-node-id="7aqgt3EwussMOsQTVxOdOD">
+      <span class="tag r" data-page-node-id="ys1MHQPg2Bd0O8QIFFFZwe">追溯链条</span>
+      <span class="tag r" data-page-node-id="lI1h6zoqfHhjXOPnu7esYH">轻微时无人过问</span>
+      <span class="tag r" data-page-node-id="bdn2Dx1KRtGAIBX9z2ZmWC">书面指示</span>
+      <span class="tag" data-page-node-id="9UEtP8PZ45HMzf24U2l6qN">以行动澄清疑问</span>
+      <span class="tag" data-page-node-id="U0bPbiZ7XQqQJOHbvn7jup">联合政府</span>
+      <span class="tag" data-page-node-id="L2V83ej2qXg40tq83lfTuL">胜利后的清醒</span>
+    </div>
+  </section>
+
+  <section id="chain" data-page-node-id="tSefASsu7liHMg1sfPinFj">
+    <h2 data-page-node-id="YHxrKR2EZEEtIEO45y1J8c">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="qODJDWinr2xhl9NRuZLJQv"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" data-page-node-id="RMJj5uM6orCzk7hXdGUbyM"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" data-page-node-id="KOTRnTPcD9C4144CAZAksm"/></svg>
+      论点一 · 追溯：灾难是一条链，不是一个爆点
+    </h2>
+    <p class="lead" data-page-node-id="NHUjTP221zovP0tIYvB9sj">第一卷第一章就叫《胜利者的蠢事》——全书总纲在此</p>
+
+    <div class="card" data-page-node-id="rehMyU01SaEZ4B9B0JasDp">
+      <h3 data-page-node-id="Np3UyRYcWDheaqkIlUJVEV"><span class="num" data-page-node-id="hS2kYmODfAlpdVgPKTIp5a">1</span>“这不是和平。这是二十年的休战。”</h3>
+      <p data-page-node-id="PgYrTuZr5TE7zlFEI6Ibzs">福煦元帅听到凡尔赛和约签订的消息时说了这句话。丘吉尔把它放在第一章的核心位置，并给出了自己的判断：和约中关于经济的条文“<b data-page-node-id="0S4xRS3lhfQoKuE4DQdQOE">其苛狠和愚蠢，竟达到显然不能实现的程度</b>”——因为事实上没有任何一个战败国能付得起相当于现代战争费用的赔款。<b data-page-node-id="6E70TvsHb1YSMZrtztOMxu">群众不了解，一心想取得选票的领袖们不敢说清楚，报纸则和领袖一样反映并强调流行的见解。</b></p>
+      <p data-page-node-id="W654Qtp34tKXRNgWlsMOTq">结果是荒谬的循环：德国共得贷款约十五亿镑，付出的赔款只有十亿镑，而且支付方式是让出国外资产、外汇，或利用美国的庞大贷款“变戏法”。<b data-page-node-id="arkMs8PGd0AfVcvTKe1Jnk">除了怨恨之外，什么也没有得到。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="GTl5D8iA9qjBexC114PwH3">
+      <h3 data-page-node-id="JVupIwSBTHsdgFxAekjyBv"><span class="num" data-page-node-id="mqrljQu5kWWNxgCHdNbQBP">2</span>被摧毁的中产阶级，与被让出的真空</h3>
+      <p data-page-node-id="CdBSCk67dUfi8wlNR4iLdu">彭加勒进兵鲁尔催缴赔款，德国以滥发纸币应对，通货膨胀的最后阶段是<b data-page-node-id="vyE4x8kosnofW7qeUwfFAf">四十三万亿马克兑一英镑</b>。丘吉尔特别点出后果：“<b data-page-node-id="Th8q50RRdkmpSI7BRkQqPB">中产阶级的储蓄被一扫而光，这就为国家社会主义的旗帜提供了天然的追随者。</b>”</p>
+      <p data-page-node-id="XVeb7lo5yFxYFSbAtxEPVD">另一条链是圣·日耳曼条约与特里亚农条约彻底拆散奥匈帝国——诸多小国无一有力量独自抵抗复兴的德国或俄国，结果是“普鲁士和德意志帝国的相对扩大”。而魏玛共和被视为敌人强加之物，不能取得德国人民的忠心。于是——</p>
+      <div class="quote" data-page-node-id="eauTH3SGpOrSSvnaOd665Y">
+        “种种强大的力量陷于徬徨无主的状态，真空暴露了出来，过了一阵之后，一个具有残暴天性的狂人……就大踏步地跨进了这个真空——这个人就是下士希特勒。”
+      </div>
+    </div>
+
+    <div class="card" data-page-node-id="CEF3kr07RV4G1VbZee9OmM">
+      <h3 data-page-node-id="bRRTI6iGz3U75N3jUqDydK"><span class="num" data-page-node-id="GJczd75ZFQ5wh6WB4ReASg">3</span>全书最锋利的一句：轻微时不管，严重时不敢正视</h3>
+      <p data-page-node-id="r19kN4UA8QzKgC0HEOWUVZ">丘吉尔指出：直到 1934 年，前协约国三个国家、甚至只需英法两国，随时都可以用国际联盟的名义、不流血地控制德国的军事力量。<b data-page-node-id="kEgsizNVDo5Vf7FOaxdhBG">“但可惜都没有这样做。”</b>于是——</p>
+      <div class="quote" data-page-node-id="p4x24OJaI03t7Cm4oi2WyM">
+        “当违约的情形尚属轻微的时候，谁都不去管它；而当违约情况达到严重的程度时，又不加以正视。这样，持久和平的最后保证就付诸东流了。”
+      </div>
+      <p data-page-node-id="WQTGH0tT6XTAEzGZ4GCHPu">紧接着是他克制到近乎冷酷的一句判词：<b data-page-node-id="5DwCEbFmqVnApdgB8YPZa6">“战败者的罪行在胜利者的愚蠢行为中找到了助长的条件和解释，虽然绝非找到了宽恕的理由。”</b>以及更短的八个字——“<b data-page-node-id="ulmlAxGWYIt3yGpAV59ybz">如果没有这些蠢事，则犯罪既没有受到诱惑也没有机会。</b>”</p>
+      <div class="act" data-page-node-id="gtCDI0oApRAmMO7GCPFYhH"><b data-page-node-id="QFgTPkdZANgklLoPDW3r1p">可执行（这是全书迁移价值最高的一条）：</b>复盘任何问题时，<b data-page-node-id="SeBWxdZrXjPJNaX5ICZlUA">把“这个小偏差第一次出现是在什么时候”单独列出来</b>。绝大多数重大问题的可处理窗口，都在它还不像个问题的那一段。</div>
+    </div>
+
+    <div class="card" data-page-node-id="Qi3NAi5JGFT4Xv7zDKRRQO">
+      <h3 data-page-node-id="uOjn77rayItyOrVDNXSL7P"><span class="num" data-page-node-id="tBa2p1NvgdTfBfYV1jiBmq">4</span>警惕冠冕堂皇的逻辑：华盛顿裁军的“奇妙逻辑”</h3>
+      <p data-page-node-id="FdNP0swDErYlL9AbEfORBp">1921 年华盛顿会议上，英美热心地凿沉自己的舰只、拆毁军事设备。理由是：<b data-page-node-id="VshqgXsNhouvhBGNomZOqI">“根据奇妙的逻辑，认为除非战胜国自己也解除武装，否则在道义上便无解除战败国武装的理由。”</b>结果却是：法国因仍维持一支大为削减的军队，反倒成了英美的指责对象。</p>
+      <p data-page-node-id="U39Iu8UVRczJGQ8Lg7NI3L">丘吉尔的总结是：“<b data-page-node-id="bUGYK1dyifO6S5ygGkXitC">无论在欧洲或在亚洲，胜利的协约国在争取和平的名义下迅速创立起来的条件，却为下一次新的战争扫清道路。</b>”</p>
+      <div class="act" data-page-node-id="LzsekcGd76aH4AlnkGy8kM"><b data-page-node-id="stjaauDATSHyUBPsl8m4CW">可执行：</b>遇到“为了 X 所以必须先做非 X”的论证，把它还原成一句话念出声。逻辑若是真的，念出来会成立；若是修辞，念出来就会露馅。</div>
+    </div>
+  </section>
+
+  <section id="write" data-page-node-id="zUIgozXC4iB9KFsOwZ5S4c">
+    <h2 data-page-node-id="gjOZdjVNhkfTH64BY28dDA">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="dO0IU1iAjAqgrsny1PBS0I"><path d="M12 20h9" data-page-node-id="mFb6Jx826kCAcxGUvTCrdz"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" data-page-node-id="jSIwTXEztUMJcf7Gt5csHQ"/></svg>
+      论点二 · 用文件说话，在信息不全时下判断
+    </h2>
+    <p class="lead" data-page-node-id="kla5tDEKvfMOaFPMCCTZrV">他的权威不来自职位，来自他那套“写下来”的习惯</p>
+
+    <div class="card" data-page-node-id="YFYyLGZvdPDrLHN8tdnYbH">
+      <h3 data-page-node-id="31RIERWhrjJaEnlVKUCHpZ"><span class="num" data-page-node-id="3orkH0DtUe3CCjMjZjg4WQ">1</span>这本书为何难以替代：大量一手文件</h3>
+      <p data-page-node-id="5BPGcOzCZXkRRPgdYVeRh3">中译本序的判断很明确：丘吉尔“得以站在最高点上俯瞰二十余年的全球局势……由于他的特殊地位，所掌握的材料广泛、全面而具有权威性。<b data-page-node-id="ZbPPg3Urn8gze6Elq8cbyw">书中大量引用了政府文件、会议记录、来往通电以及他个人保存的档案材料</b>，这些都是一般人难以接触到的。”</p>
+      <p data-page-node-id="5CmAwYwzLvCLuhrVc2VOqS">而“志谢”一页更能说明他的方法：<b data-page-node-id="iFfg4Cb5gtC28XqjkZzd7U">军事方面</b>请教亨利·波纳尔爵士中将，<b data-page-node-id="sxjp0AG9lAL5EPyT057fM6">海军问题</b>请教艾伦准将，<b data-page-node-id="BaukcVX6kjzHFH6URjGU9C">欧洲与一般问题</b>请教牛津大学迪金上校，<b data-page-node-id="dVVd7AyC2skPkl4D2mQ3y4">措辞用字</b>请爱德华·马什爵士把关，并获英王陛下政府准予复制官方文件本文。</p>
+      <div class="act" data-page-node-id="0vwEk6ayTz5wgomnKhXpbC"><b data-page-node-id="bsh1y0ZBwKCmInAWtfcflc">可执行：</b>写重要结论前，先分清三种材料——<b data-page-node-id="hQVTpiJTCiyiABICY6AQSz">一手的（文件、记录、原始凭证）／转述的／印象的</b>。结论只能由第一类支撑，第二类需注明来源，第三类不进结论。</div>
+    </div>
+
+    <div class="card" data-page-node-id="svErsjyDFYf297Sg12IFjU">
+      <h3 data-page-node-id="rZOZxGxcvT11qmNrXPvyQG"><span class="num" data-page-node-id="lSjBnkUOBUlnkUqzCz0n72">2</span>“我个人的方法——书面指示”</h3>
+      <p data-page-node-id="XnznhdnzArWGNFFLJl7k3y">第二卷第一章《全国联合》的条目里，有一项朴实无华：<b data-page-node-id="4UG2KgiQnmWBTGpR7a513A">“我个人的方法——书面指示”</b>。丘吉尔组建小型战时内阁、把作战指挥权集中在极少数人手中、由国防大臣办公厅（伊斯梅、霍利斯、雅各布）承担文书运转——<b data-page-node-id="jdyQ22L8KPBWzOEAjZ2l4H">五年没有变动</b>；参谋长委员会自 1941 至 1945 年，除一人死去外没有其他变动。</p>
+      <p data-page-node-id="iuliHarHZMbxMvswem0pyC">这套做法的实质是：<b data-page-node-id="ct6QlvlHiuwVXOxN1cmRos">把判断写在纸上，它才可以被检验、被追问、被追责。</b>口头意见可以事后改写，书面指示不能。</p>
+    </div>
+
+    <div class="card" data-page-node-id="6Tiqq9Z0LND6yZKOOwR9IX">
+      <h3 data-page-node-id="ufvXlqLM7kVA9QkCIGiJsa"><span class="num" data-page-node-id="5Pnrig3wTlRTIzyhBRcEUK">3</span>最痛苦的那类决断：奥兰</h3>
+      <p data-page-node-id="8jZvEI1TqLufhGGXCN31BX">法国停战后，其舰队随时可能落入德国之手。丘吉尔下令对停泊在米尔斯克比尔和奥兰的法国舰队“夺取、控制或击毁之”。<b data-page-node-id="dyqDruBikOSpgs2GnLO5MM">打击昨天的亲密战友是痛苦的</b>，但书中判断“这一行动是完全必要的”——因为它向全世界表明英国决心战斗到底、绝不会投降。</p>
+      <p data-page-node-id="k7AyupHlDioV2ftmr6DzCw">他给法国同袍的话也写得很清楚：“我们决心战斗到底，如果我们战胜了——我们认为我们是能够战胜的——<b data-page-node-id="YADAjTefQBpAQtRbep4lTR">我们决不忘记法国曾是我们的盟友，我们的利益就是法国的利益。</b>”</p>
+      <div class="act" data-page-node-id="aHfG2HAEADSsje0Avo3cYV"><b data-page-node-id="A8uJeilcYW30nhuyWHZs3E">可执行：</b>区分两件事——<b data-page-node-id="Hnq6cNoBp0dMccqmHSQa2A">这一决定对不对</b>，与<b data-page-node-id="0UsAMYg1VCBEjvQbugI0fa">做出它要付多大代价</b>。把代价单独记账，不因为代价大就推翻判断，也不因为判断对就假装代价不存在。</div>
+    </div>
+
+    <div class="card" data-page-node-id="7KGeDAkZ1diLWI5uVNEv0c">
+      <h3 data-page-node-id="1mABpVOCqc6xsHnFeN7lAj"><span class="num" data-page-node-id="94dtRWCSsZhpzX8aN4lSvM">4</span>把反对者请进来</h3>
+      <p data-page-node-id="cE8HzXMXCqk3JbuHN9RP14">就任首相后第一件事，是“组织一个包括所有政党的政府”——新同僚包括工党的克莱门特·艾德礼、阿瑟·格林伍德，以及欧内斯特·贝文、马克斯·比弗布鲁克等。他在下院要求信任投票时说：“<b data-page-node-id="I4AD6GCB4LwLrHxYhBQGX0">我没有别的，我只有热血、辛劳、眼泪和汗水贡献给大家。</b>”——中译本序称其为“在我们的全部悠久的历史中，没有一位首相能够向议会和人民提出这样一个简明而又得人心的纲领”。</p>
+      <div class="act" data-page-node-id="ws3huoNXmkiB9MQMI7LC2s"><b data-page-node-id="tPj43CW8wtDBCsk5EziJm9">可执行：</b>危机时先问“谁会反对这个方案”，然后设法把他纳入决策圈，而不是纳入说服对象。<b data-page-node-id="kpqZB3OMlnBHayIlrii8TI">纳入决策圈的人会为结果负责，被说服的人只会对结果评价。</b></div>
+    </div>
+  </section>
+
+  <section id="hold" data-page-node-id="3feJd4vVU5FWNK7rgMSF8t">
+    <h2 data-page-node-id="FnhRN8tt9Sx31fYhhqcwey">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="Hr2wRKNtgyqmSsO9lir1vb"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" data-page-node-id="WDAFF19h19DpS2qcF1ksf2"/></svg>
+      论点三 · 以行动澄清疑问，并在胜利后保持清醒
+    </h2>
+    <p class="lead" data-page-node-id="UPrnEalOoM1h3Oi7NIRPhv">有些争议，争到最后只能靠做一件事来回答</p>
+
+    <div class="card" data-page-node-id="qQs6YFEr73F2nILiQ8EM2y">
+      <h3 data-page-node-id="dNxJGiaToHEiA0T7tKGq01"><span class="num" data-page-node-id="fasB38M19dB8KoGNMQ5DWB">1</span>“这些疑问只能以行动来澄清”</h3>
+      <p data-page-node-id="QJEkL7vgJnBBf1cLmzdTAm">法国崩溃后，英国孤军作战。丘吉尔在《最光辉的时刻》演说中说出那句流传甚广的话——“让我们勇敢地承担我们的责任……以便人们也可以说：<b data-page-node-id="1lkfP5UE5wFpZminZHkGjh">'这是他们最光辉的时刻。'</b>” 但紧接着他写下了全书最清醒的一段：</p>
+      <div class="quote" data-page-node-id="CslHWSNeclVHu0UyF9TPt2">
+        “所有这些时常被人引用的话，在胜利的时刻都将一一实现，但是现在却只不过是口头讲讲罢了。有些外国人是不懂得这遍布全球的不列颠民族的气的……他们还可能认为那只是虚张声势，摆出来作为和平谈判的优美序曲。”
+      </div>
+      <p data-page-node-id="nvkPYUl858QHhHMGFf0edd">然后是那句关键的话：<b data-page-node-id="MKmOLhWE0XmDpEr1NTUEmn">“这些疑问只能以行动来澄清。行动就要开始了。”</b></p>
+      <div class="act" data-page-node-id="3mki1n45oNstUGlCwEcYMx"><b data-page-node-id="7DgHIvPycdJzipuObJjxNW">可执行：</b>当一件事已经争到“谁也说服不了谁”，不要再追加论证。<b data-page-node-id="bBtAPyhU0DcC4dBJCln9a3">设计一个能让事实说话的最小动作</b>——试点、核查、现场看一眼。论证的边际收益递减时，行动的边际收益才开始。</div>
+    </div>
+
+    <div class="card" data-page-node-id="eEgEtFE5XCUpNFy4nWeGx1">
+      <h3 data-page-node-id="mxECvxFmQRQMZAkboPCo5q"><span class="num" data-page-node-id="Cy0PpEVQM7UiZ63AtlIIgz">2</span>把最难听的疑问摆到桌面上</h3>
+      <p data-page-node-id="grbtS9B9ifj1t7lA1rlzHI">同一段里，丘吉尔罗列了当时完全可以说出口、也确实合情理的投降理由：美国站得远远的，谁也没对苏俄承担义务，英国为什么不可以像日本、美国、瑞典、西班牙的旁观者一样，“<b data-page-node-id="Ssm9GoAmArWPJ1T9dGFi84">抱着事不关己的态度，甚或以欣赏的心情坐山观虎斗</b>”？</p>
+      <p data-page-node-id="C6kZD6dk5beX8rewYYAOZn">而他补了一句更值得记住的话：<b data-page-node-id="SLArRywQYouHjd7R5c2Sgd">“后世的人们很难相信，我在这里概括的问题当时谁也不认为值得纳入内阁的议事日程，甚至在最秘密的私人会谈里也从来没有人提过。”</b></p>
+      <p data-page-node-id="MjUIySIRPuepurnOp638xU">也就是说——<b data-page-node-id="Y3x8DIje9h6mTpHsARDJDX">真正危险的意见，往往不是被驳倒的那些，而是从未被摆上桌面的那些。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="1sbOpzEAAfz6G7CfOywfqQ">
+      <h3 data-page-node-id="Cpj9OCwH7QSaOXH5Q8Q1X7"><span class="num" data-page-node-id="uSabRzKfSUFMtrDbSU1FKp">3</span>坚持要具体到可执行的地点</h3>
+      <p data-page-node-id="EgAfvLlgF6NJYbduEhOVhc">那段著名演说的力量，来自它把决心拆成了具体位置：“<b data-page-node-id="Gz0mnTjGREfqqOBsOal5Ka">我们将战斗到底。我们将在法国作战，我们将在海上和大洋中作战……我们将不惜任何代价防卫本土，我们将在海滩上作战，我们将在敌人登陆的地点作战，我们将在田野和街头作战，我们将在山区作战；我们决不投降。</b>”</p>
+      <p data-page-node-id="aaWLZCuNKPQzy1lWWo52Gv">没有一句是“我们必须坚强”这类表态。<b data-page-node-id="mOp2P2XSE3u2ZklJIl89DX">每一句都指向一个可以被检查是否做到了的地点。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="W9PBwVtBdiWHf0bTWOjxsK">
+      <h3 data-page-node-id="sq7FPVhCGEGr1UZo3sGUQB"><span class="num" data-page-node-id="UtpVZC6mY9EaX9fVSmYGN9">4</span>最难的一条：胜利之后仍然清醒</h3>
+      <p data-page-node-id="MhF4BTAEcYhqzoNlzUV8ZL">第一卷第一章的结尾，写在他尚未赢得任何东西的时候，却已经为结局定了调：</p>
+      <div class="quote" data-page-node-id="Q2HrZAMwhSAFIjrOwFa6Jd">
+        “可是在我们经受种种苦难并获得成功之后，还遇到各种问题和危险，其可怕的程度比起我们过去好不容易才克服的那些问题和危险来，不是小一些，而是大得多。”
+      </div>
+      <p data-page-node-id="QtFHXna07OQVR9vbrFzhzF">这与第一章开头“胜利者的蠢事”首尾呼应：<b data-page-node-id="U0xzFs4ACQ6nygUK1dkvQr">胜利者最容易犯的错，恰恰是在胜利之后。</b></p>
+      <div class="act" data-page-node-id="YCViWSJwjixSLc3vBjlFSl"><b data-page-node-id="wE19MY6qa6tKCR5RGiC5iz">可执行：</b>做成一件事之后，单独写一段“因为这次成功，我们新获得了哪些风险”。<b data-page-node-id="BqGBRYd5zdVtO7SqsNJiBI">成功会关闭一些质疑通道，而那些通道往往正是下一轮问题的预警器。</b></div>
+    </div>
+  </section>
+
+  <section id="traps" data-page-node-id="lms9CqP7dv23XzQzAlwbiA">
+    <h2 data-page-node-id="yRA9CEf1d5KZE0enT16Qxw">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="HKGfhaHypn4CIHTTJYvxvD"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" data-page-node-id="OXBe1lr9kOQZxoi0jl9kee"/><line x1="12" y1="9" x2="12" y2="13" data-page-node-id="lAIrmS6GnlzpanFuQAhPYq"/><line x1="12" y1="17" x2="12.01" y2="17" data-page-node-id="grC3RK0dHdcSlRfSNPhZZZ"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead" data-page-node-id="A5P1GG5hD34LOIoiRWsQ28">这本书里写满了“本可以避免”，也就是写满了陷阱</p>
+
+    <div class="trap" data-page-node-id="Sj8CZFpP6EDuOY4j3zcIgh"><b data-page-node-id="VYFlATOj6XQFUJsAN8BxVd">在偏差轻微时不管。</b>全书最核心的一句——“当违约的情形尚属轻微的时候，谁都不去管它；而当违约情况达到严重的程度时，又不加以正视。”<b data-page-node-id="LSCmSi8CTg9TJex9u6rvBa">处理窗口在早期，成本却往往在晚期才被承认。</b></div>
+
+    <div class="trap" data-page-node-id="0PrwfgdA1klFTXZuIjus5z"><b data-page-node-id="bGbz8ECnkqFJLLQZW1HNSD">把“慎重和克制”当美德。</b>丘吉尔的原话：“我们将看到，<b data-page-node-id="xFEHxdlil9T1WQmy2j9vxo">慎重和克制的意见如何有可能成为导致严重危险的主要因素；出于安全和想过平静生活的愿望而采取折衷妥协的办法，如何直接形成灾祸的中心。</b>”</div>
+
+    <div class="trap" data-page-node-id="AXvBtAc1vAHja80Q31sZwG"><b data-page-node-id="GAjgv9OTywKKBrRPioDNkf">以为实力自动等于安全。</b>直到 1934 年，战胜国随时可以不动用武力、不流血地控制德国军备，“但可惜都没有这样做”。<b data-page-node-id="zFg0vvrPbvhOj6FSGeoZjC">有能力干预 ≠ 会去干预；把前者当成后者，是最常见的安全错觉。</b></div>
+
+    <div class="trap" data-page-node-id="N5Dj6kzGGFCCggqN6iKh7I"><b data-page-node-id="hRkvH6kS5bMmyJJP8gKCGb">用惩罚代替机制。</b>赔款条款既苛刻又不可执行，最终靠美国贷款循环，除了怨恨什么也没得到。<b data-page-node-id="9QeOuscCQH5ruONqz9hbmY">惩罚若无法被执行，它伤害的不是对方，是你自己的规则信用。</b></div>
+
+    <div class="trap" data-page-node-id="h5GJWAmiZVJkNqKYr3UFMk"><b data-page-node-id="tMGgCGMCSKwQ2lSfUUALrN">用道德辞令代替安排。</b>“为消灭战争而战”已成有口皆碑，人们也成立了国际联盟——但美国参议院拒绝批准保证条约，法国的安全要求落空，<b data-page-node-id="89nUKfg6mUdV7Q5Yjc2m2D">机构在，机制不在。</b></div>
+
+    <div class="trap" data-page-node-id="TueAg9WHLdok3vNUWNgR9R"><b data-page-node-id="3VxfpGnjc5G97BjuzaNVIw">让不可执行的条款留在文本里。</b>“其苛狠和愚蠢，竟达到显然不能实现的程度”——明知做不到仍写进去，等于预先宣告规则可以不被当真。</div>
+
+    <div class="trap" data-page-node-id="lgG17xD2VGqk3UhZhu2K0A"><b data-page-node-id="CriMu1Bn1t5C4kMeHKExyd">把最难听的意见排除在议程之外。</b>丘吉尔说那些投降的理由“当时谁也不认为值得纳入内阁的议事日程，甚至在最秘密的私人会谈里也从来没有人提过”。<b data-page-node-id="4xYCYTGUT6turPgbE5QVwF">不被讨论，不等于不存在。</b></div>
+
+    <div class="trap" data-page-node-id="NPRTAN6bvVdoZO2FLglKwc"><b data-page-node-id="jfgxJPVbzQE8DiBVcqBqpr">把“没人反对”当成“已经同意”。</b>与上一陷阱互为表里：沉默常常只是因为开口的成本太高，而不是因为意见已经统一。</div>
+
+    <div class="trap" data-page-node-id="OFhojcHBAOTjxaxUtryu6y"><b data-page-node-id="FSiJobeI1zuDOa2nnkfn0p">胜利之后停止复盘。</b>全书首尾两处“胜利者的蠢事”与“成功之后危险更大”，说的就是同一件事——<b data-page-node-id="w6elT6QbF3a7BtNZbxTYuF">最该警觉的时刻，恰恰是刚刚成功的时刻。</b></div>
+
+    <div class="trap" data-page-node-id="bw8vPl1aQbudbO9qMC9EjL"><b data-page-node-id="LfPe1wInal2DsVCJXSiSqJ">读回忆录时忘了作者是当事人。</b>丘吉尔既是决策者，也是为自己辩护的人。<b data-page-node-id="iWPqa7NFrI7NrUXYoK43II">凡涉及他本人判断对错的段落，都应反向读一遍：他为什么需要写这一段？</b></div>
+  </section>
+
+  <section id="limits" data-page-node-id="UD03eVZqGTqXfQJpXg7yjh">
+    <h2 data-page-node-id="oU20FvjNMzFRikoruGRVy6">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="R9Inugg7z2OZFGVp6azErF"><circle cx="12" cy="12" r="10" data-page-node-id="VNiXrcNiYICwE6M1bhXSqO"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" data-page-node-id="PIQK0nqezFAB3hUZWpxQYP"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead" data-page-node-id="Klb814xnIwa2iQ5Pbakb1S">这本的边界部分比以往任何一本都重要，请务必先看</p>
+
+    <div class="warn" data-page-node-id="AHHoHyF67np25oTv7ktJMG">
+      <b data-page-node-id="FXAlX5RkB0lEB3SZYWxKG3">① 作者有鲜明的反共立场，书中相关表述属于政治偏见，不是历史结论。</b>中译本序明确指出：丘吉尔在书中约<b data-page-node-id="6qa4lTGhnzLASkEuQPuwTn">有二三十处意义明确的“反共言论”</b>，使用“匪徒、暴君、魔鬼、阴谋、刽子手”等充满敌意的字眼；他<b data-page-node-id="sYCrYbaNmqFONYYwt68GD3">把斯大林与希特勒相提并论，并攻击“两者的政府制度也颇类似”</b>——中译本序的判词是：这“不仅十分谬误，而且违反了起码的常识”。<b data-page-node-id="OT7Neso2TSEkUBeT48l5EU">共产主义与纳粹主义有本质区别：共产主义主张民族平等、提倡国际主义，纳粹主义则是以仇恨犹太民族为特征的极端民族沙文主义。本页不引用这类表述，读者亦不得据以作出任何判断。</b>
+    </div>
+
+    <div class="warn" data-page-node-id="vLgvDcrdykj65vrOvB9VGq">
+      <b data-page-node-id="S27ExO80ll3G4KwwJ8Gwjz">② 作者持殖民主义视角，严重低估中国抗战贡献。</b>中译本序指出：即使中国已成为反法西斯战争中的平等同盟者，“在丘吉尔的眼中仍是不能和英美苏平起平坐的'二等公民'”；书中<b data-page-node-id="ADiAFGlxZ5PL1t2Xk9RzR1">对中国在反法西斯战争中的贡献未作应有的评价</b>，对在缅甸与英军并肩作战的中国军队，只轻描淡写一句“5 月 10 日，四个中国师……从而困扰了日军的侧翼”。此外，他把实质偏袒日本侵略者的“李顿调查报告”称为“一个很值得重视的文件”；雅尔塔会议上损害中国主权的协定同样应受谴责。<br data-page-node-id="Rn1bQniBKMRW2Pe2nAbhsI">
+      <b data-page-node-id="NI7LZvdfoVHDRvWmOtxox4">必须明确：中国人民抗日战争是世界反法西斯战争的重要组成部分和东方主战场，开始时间远早于英国（自 1937 年全面抗战起八年有零，若自 1931 年“九一八”起则更久），付出了巨大民族牺牲。本页不采信作者对中国战场的偏颇评价。</b>
+    </div>
+
+    <div class="limitation" data-page-node-id="yXtesOqRFD8paK7qiOvtxT"><b data-page-node-id="VuAjmJqvCPllmfOw3OvoVt">这不是科学的历史，是个人色彩浓厚的回忆录。</b>中译本序的原话：它“并不是一部关于第二次世界大战的完整的、科学的历史，而是作者以其独特的身分、立场和观察角度写出的一部有很浓厚的个人感情色彩的回忆录”。<b data-page-node-id="GXp1YDbyMyAGlDYA66luvr">本页只提炼决策与危机应对的方法骨架，不以其中的史实判断、人物评价为依据。</b></div>
+
+    <div class="limitation" data-page-node-id="GdGggPt8WXS6ClCtqifHhL"><b data-page-node-id="2ECMvddUmJorcNWXtrc8HA">作者的主观意图与客观效果不一致。</b>中译本序承认他“在主观上力图做到客观、公正”（如对卡廷事件，在证据不足时并未断定是哪一方所为），“但事实上他还是未能做到”。<b data-page-node-id="ltAmha6PTqeej1LfOeHpFg">这说明一件事：即使刻意追求公允，当事人的立场仍会渗透。</b>读任何回忆录都应把这层折扣算进去。</div>
+
+    <div class="limitation" data-page-node-id="2ARnPpPSL6ocbSKF3hJ7Ji"><b data-page-node-id="IAKQDglpv9xHoE7IuVldPu">本页的精读范围有限。</b>源文件为全帙六卷、31729 行 / 9.45MB（约合中文三百六十万字），含大量原始文件附录。本页只读了中译本序、志谢、序言、第一卷第一章《胜利者的蠢事》全篇、第二卷开篇《全国联合》片段及部分著名演说段落。<b data-page-node-id="l3buHOeFwBpcP56eGU2YqB">战役进程、外交博弈、盟国关系等主体内容未作提炼，不得以本页概括全书。</b></div>
+
+    <div class="limitation" data-page-node-id="NMxae9d1XCcX9Qd22bOA7s"><b data-page-node-id="FyHuCkFIA5pF3UobEggTnd">战争经验不可直接迁移到和平时期的组织管理。</b>战时条件下的集中指挥、牺牲动员、信息管制，与常态治理有本质区别。<b data-page-node-id="QaQYTkVTQKR1qbzn4yQxMX">丘吉尔本人也警告过胜利之后危险更大</b>——把危机机制常态化，本身就是一种风险。</div>
+
+    <div class="limitation" data-page-node-id="uZEmZfMlwfAkWhbWZR4Kei"><b data-page-node-id="bdwpZovuqZXZdzqVu2lNTI">给巡察公务场景的适配（可用与不可用）。</b><br data-page-node-id="0aKHwF1sgP4io9biLmS22P">
+      <b data-page-node-id="WJxHBjziAwaKpOOJQRlKos">可用五条：</b>① <b data-page-node-id="kAUAoJnLmg6bfYRh7Trh7D">追溯链条而非爆点</b>——复盘问题时把“小偏差第一次出现的时间”单独列出；② <b data-page-node-id="GpN6FwdBnuBkiAcEww23AA">一于材料分级</b>——区分一手文件、转述与印象，结论只由一手材料支撑；③ <b data-page-node-id="yzKgoeRkEObNGHkGCdYBfW">书面指示</b>——重要判断写下来，便于检验、追问与追责；④ <b data-page-node-id="gGpxsAhiODNNXBy6iEgWTy">把最难听的意见摆上桌面</b>——专门检查“哪些话从来没人说”；⑤ <b data-page-node-id="FnjGbZVMalXYqSVh8Fp9Mf">以行动澄清疑问</b>——论证边际收益递减时，改为设计一次能让事实说话的核查。<br data-page-node-id="qO2pwRmXLPIkbysSiCHfE3">
+      <b data-page-node-id="MzmxLT877Dp27hoOzVdfGI">硬界限五条：</b>① <b data-page-node-id="FNGuQYy3jegEFaq0CURB9D">严禁</b>把“慕尼黑”“绥靖”“善者的软弱助长恶者的凶狠”等国际关系框架类比国内组织、班子或干部；② <b data-page-node-id="nxnU3le3rlm3gdQcCJpIMN">严禁</b>引用书中反共、反苏表述，或据其对社会主义制度、对党的历史作出任何评价；③ <b data-page-node-id="5dhvHKS2IwApwfPWJTnPjt">不得</b>沿用作者的殖民主义视角与西方中心史观，不得贬低中国人民抗日战争的历史地位与贡献；④ 战时集中指挥、个人专断的做法<b data-page-node-id="xPgwHKSnIp3ejvABOq4DQO">不得</b>引为工作方式依据，巡察工作必须坚持依规依纪、集体决策、程序正当；⑤ 对干部的评价必须依规依纪、以事实为依据，<b data-page-node-id="QtwhkEjeY85jStANKxyB7D">不得</b>以“危机领导力”“决断力”等概念作主观评判。
+    </div>
+  </section>
+
+  <section id="take" data-page-node-id="y0qU3gcaTm9sPgFrUjkqSq">
+    <h2 data-page-node-id="ilgaJqU426ZBLso38FcjAZ">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="qDYCSyl5bQyjcKh3PF5jj9"><path d="M9 11l3 3L22 4" data-page-node-id="tsExD4vzjZV2FKn6D7cpgk"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" data-page-node-id="dt5WYmK8yzSAjFR4Oh6YGB"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead" data-page-node-id="QMkOGABoFB0qqdVKbVzwh3">读完这三百六十万字，能改的只有这三件</p>
+    <div class="takeaway" data-page-node-id="nKz1Co7ACZMQGBeZGKuMGg">
+      <ol data-page-node-id="vEJBhCRsm9ZeYsSx0TovPA">
+        <li data-page-node-id="Q5ntPOXu6KHyGceMMc7YYb"><b data-page-node-id="d9adqawAe98oLtEWeP3cak">把问题还原成一条链，而不是一个爆点。</b>真正该追问的是“这个偏差第一次出现是什么时候、当时为什么没人管”——“轻微时无人过问，严重时不敢正视”，这句话值得抄下来。</li>
+        <li data-page-node-id="jIX5uc61iSeWXSeqjseoqV"><b data-page-node-id="c59B9YcuEQR4dHYZu6C2mB">把判断写成书面指示。</b>口头意见可以事后改写，写下来的不能。它会被检验、被追问、被追责，而正是这一点让它变可靠。</li>
+        <li data-page-node-id="JksAhKO2ownKVXPjKsyTnA"><b data-page-node-id="5pXDNrqXEqDjzuD7T3Klon">争不动的时候，改用行动澄清。</b>论证的边际收益递减时，设计一个能让事实说话的最小动作：试点、核查、现场看一眼。</li>
+      </ol>
+    </div>
+    <div class="tags" data-page-node-id="Y3tLXKuIQBNS8B0HY1GW8M">
+      <span class="tag r" data-page-node-id="jLk08cpku47aS11cIhUyL7">追溯链条</span>
+      <span class="tag r" data-page-node-id="E2vKQL7BZnIqNgwWRgZQ97">一手材料</span>
+      <span class="tag r" data-page-node-id="n4Thbuey3YdfSh47XK5dGA">书面指示</span>
+      <span class="tag" data-page-node-id="iAw0J699jYfee2g5mIaa0A">以行动澄清</span>
+      <span class="tag" data-page-node-id="GseutsBQzchZSkVgJ6BeeF">把异议摆上桌面</span>
+      <span class="tag" data-page-node-id="ZhsrmlOjDQfOKJqJ98BFP7">胜利后仍清醒</span>
+    </div>
+  </section>
+
+  <div class="source-note" data-page-node-id="wtzyIlBTrn6z6AZuItcwrO">
+    <span class="mark" data-page-node-id="nLDxzUSDTkPv1jHNmbH5EA">蒸馏来源</span>：[英]温斯顿·丘吉尔《第二次世界大战回忆录》（全帙六卷：风云紧急 / 最光辉的时刻 / 伟大的同盟 / 命运的关键 / 紧缩包围圈 / 胜利与悲剧；源文件 31729 行 / 9.45MB，约合中文三百六十万字）<br data-page-node-id="wIBR5JzUIeoi1avECykjJp">
+    精读覆盖：中译本序（薛鸿时，1995 年修订——含授奖背景、作者生平、全帙结构、以及作者立场局限的专节批评）→ 志谢（四类专家分工与官方文件授权）→ 序言 → 第一卷第一章《胜利者的蠢事》全篇（凡尔赛和约经济条款、福煦“二十年的休战”、马克崩溃与中产阶级、奥匈帝国解体与真空、华盛顿裁军的“奇妙逻辑”、“当违约的情形尚属轻微的时候”、作者自述写作目的）→ 第二卷开篇《全国联合》（组织联合政府、“热血、辛劳、眼泪和汗水”、小型战时内阁与书面指示）→ 《最光辉的时刻》演说段（“这些疑问只能以行动来澄清”）→ 敦刻尔克与奥兰事件相关段落<br data-page-node-id="DXHO5IiexEeqDvHqMVvnMD">
+    说明：<b data-page-node-id="gLBpJokXfsJNUpTFw11OcG">本页只提炼决策与危机应对的方法骨架，不复述战役进程、不评价军事行动。</b>书中作者的<b data-page-node-id="I5rvX1eS2kQgnMwvRQ2qTf">反共表述</b>与<b data-page-node-id="PfCzGhW1KSoTAP0wLOmHA5">对中国抗战的偏颇评价</b>属其政治立场与殖民主义视角，已单列警示，本页不采信、不引用；本书非科学史著，而是个人色彩浓厚的回忆录，史实判断请以权威史料为准<br data-page-node-id="BilVr497Y4gsS8TugeDOJN">
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer data-page-node-id="cKQfAXpEt29xIjLyEsbKnB">本页为方法论精华，非原著全文。源为全帙六卷，本页仅精读核心篇章；书中作者的立场性表述不得作为判断依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

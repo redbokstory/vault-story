@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《口才+心机》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span { color: var(--red); font-weight: 600; }
+
+/* sticky nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245,241,232,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  justify-content: center;
+}
+.nav button {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.nav button svg { width: 15px; height: 15px; }
+.nav button:hover { color: var(--text); background: var(--card); }
+.nav button.active {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+section { margin-bottom: 3rem; scroll-margin-top: 64px; }
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+.sec-head .ic {
+  width: 34px; height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  background: var(--red-light);
+  color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+}
+.sec-head .ic svg { width: 19px; height: 19px; }
+.sec-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  margin: 0;
+  color: var(--text);
+}
+
+.one-liner {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.85;
+  color: var(--text);
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 4px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow);
+  margin: 0;
+}
+.one-liner b { color: var(--red); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+  margin-top: 1.1rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--red);
+  margin: 0 0 0.8rem;
+}
+.card-title svg { width: 18px; height: 18px; }
+.card p { margin: 0 0 0.7rem; color: var(--text); }
+.card p:last-child { margin-bottom: 0; }
+.card ul { margin: 0.3rem 0 0.7rem; padding-left: 1.2rem; }
+.card li { margin-bottom: 0.4rem; }
+.card li b { color: var(--text); }
+.muted { color: var(--muted); }
+
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0.4rem 0 0; }
+.steps li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.4rem;
+  border-bottom: 1px dashed var(--border);
+}
+.steps li:last-child { border-bottom: none; }
+.steps li::before {
+  counter-increment: s;
+  content: counter(s);
+  position: absolute; left: 0; top: 0.55rem;
+  width: 1.7rem; height: 1.7rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+}
+.steps li b { color: var(--red); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+.tags span {
+  font-size: 0.82rem;
+  background: var(--red-light);
+  color: var(--red);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+}
+
+.trap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1rem;
+}
+.trap h3 {
+  font-family: var(--serif);
+  color: var(--red);
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  display: flex; align-items: center; gap: 0.45rem;
+}
+.trap h3 svg { width: 17px; height: 17px; }
+.trap ul { margin: 0; padding-left: 1.1rem; }
+.trap li { margin-bottom: 0.55rem; }
+.trap li b { color: var(--text); }
+
+.limitation {
+  background: #fbf6ec;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1rem;
+}
+.limitation h3 {
+  font-family: var(--serif);
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  display: flex; align-items: center; gap: 0.45rem;
+}
+.limitation h3 svg { width: 17px; height: 17px; }
+.limitation ul { margin: 0; padding-left: 1.1rem; }
+.limitation li { margin-bottom: 0.55rem; color: var(--muted); }
+
+.takeaway {
+  background: var(--text);
+  color: #f3ead9;
+  border-radius: 12px;
+  padding: 1.6rem 1.6rem;
+  margin-top: 1rem;
+}
+.takeaway h3 {
+  font-family: var(--serif);
+  color: #fff;
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.takeaway h3 svg { width: 18px; height: 18px; }
+.takeaway ol { margin: 0; padding-left: 1.3rem; }
+.takeaway li { margin-bottom: 0.85rem; line-height: 1.7; }
+.takeaway li b { color: #ffd9a8; }
+
+.source-note {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.source-note b { color: var(--text); }
+
+@media (max-width: 600px) {
+  .nav button { font-size: 0.82rem; padding: 0.3rem 0.7rem; }
+  .nav button svg { display: none; }
+  .hero { padding: 4.5rem 1rem 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>口才 + 心机<br><em>最实用的沟通技巧</em></h1>
+  <div class="meta">一句话可执行精华 · 蒸馏自《口才+心机》<span>（通俗沟通技巧读本，10 章 / 1725 行）</span></div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button data-target="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>内核</button>
+    <button data-target="direction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>选对方向</button>
+    <button data-target="upwind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 10h6l-3 10"/></svg>进入前沿</button>
+    <button data-target="friction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>抵御摩擦</button>
+    <button data-target="traps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>陷阱反例</button>
+    <button data-target="limits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>局限边界</button>
+    <button data-target="take"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>三句话带走</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+      <h2>一句话内核</h2>
+    </div>
+    <p class="one-liner">好口才<b>不是天生的伶牙俐齿</b>，而是可以练出来的一种能力——<b>看人下菜、先听后说、给人留面子</b>。决定沟通成败的，往往不是你说了多少，而是<b>对方愿不愿意听、听进去了没有</b>。一句话能把人说笑，也能把人说跳；三寸之舌，可强于百万雄兵。</p>
+  </section>
+
+  <section id="direction">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+      <h2>选对方向：先校准沟通的“坐标系”</h2>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>说话前，先定四个坐标</h3>
+      <ul>
+        <li><b>角色位置</b>：控制型（讲话/报告，要明事达理、把控分寸）、受制型（听话/谈心，要耐心细心、紧扣话题）、自由型（平等闲聊，要诚恳坦率、有真情实感）。先看清自己在哪一类。</li>
+        <li><b>场合匹配</b>：喜庆的场合说喜庆的话，悲哀的场合说悲哀的话，轻松的场合别太沉重。<b>鲁迅《立论》</b>里孩子满月偏说“这孩子将来是要死的”，虽有据却是自讨打。</li>
+        <li><b>对象画像</b>：冷静分析型（给依据、有条理）、急切结论型（直入主题）、幻想型（多停顿）、易激动型（放慢、有耐心）、阅历深型（减少言外之音）、心胸窄型（少争辩）。<b>“见人讲人话”是基本功。</b></li>
+        <li><b>心境与环境</b>：对方正忙、正恼、正悲时别去打扰；涉外交往严守“五不问”（年龄/收入/婚姻/经历/健康）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>先排毒：六种“病态心理”自查</h3>
+      <p class="muted">开口前先照镜子，自己有没有这六种阻碍沟通的心态：</p>
+      <ul>
+        <li><b>自卑</b>（随声附和、无主见）·<b>怯懦</b>（不敢开口、束缚思想）</li>
+        <li><b>猜疑</b>（捕风捉影、自寻烦恼）·<b>逆反</b>（为抬杠而抬杠，模糊是非）</li>
+        <li><b>排他</b>（抱残守缺、拒绝拓展）·<b>作戏</b>（逢场作戏、朝秦暮楚）</li>
+      </ul>
+      <p class="muted">另记“四大禁忌”：忌空话连篇、忌过于抽象、忌人云亦云、忌无病呻吟。</p>
+    </div>
+
+    <div class="tags">
+      <span>角色定位</span><span>场合匹配</span><span>对象画像</span><span>病态心理自查</span><span>涉外五不问</span>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 10h6l-3 10"/></svg></div>
+      <h2>进入前沿：把话说到对方心里</h2>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>第一心法：好口才不如善倾听</h3>
+      <ul>
+        <li>保持<strong>眼神接触</strong>、全神贯注的姿势；用“明白了”“然后呢”做简短语言暗示。</li>
+        <li>清除障碍（关手机、换安静环境）；对听到的话<strong>解释与核对</strong>：“如果我没理解错……”</li>
+        <li>表示同感、<strong>分享谈话核心角色</strong>（别总“统治”对话）；聆听<strong>意图而非话语</strong>——杜拉克说“沟通就是倾听对方没说出来的话”。</li>
+        <li>提出反对意见前，先听全、听懂；把每次倾听当学习机会。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>赞美有术：五条铁律</h3>
+      <ul>
+        <li><b>因人而异</b>（对长者赞当年、对青年赞开拓、对干部赞清正）</li>
+        <li><b>情真意切</b>（基于事实，虚夸反招反感）</li>
+        <li><b>详实具体</b>（从具体小事入手，越具体越可信）</li>
+        <li><b>合乎时宜</b>（开头激励、中间鼓励、结尾肯定）</li>
+        <li><b>雪中送炭</b>（最需要赞美的是身处逆境、被埋没的人，而非功成名就者）</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>拒绝得法：对带队最有用的本事</h3>
+      <ul>
+        <li><b>先肯定→再否定→后安抚</b>（对上级：先接住提议，再委婉推荐更好方案，保全面子）</li>
+        <li><b>开口不提“不”字</b>：把“做不到”换成“我能完成的是 A、B，C 需要您协调……”</li>
+        <li><b>把“问答题”变“选择题”</b>：李嘉诚法则——“你提困难时，请附上解决方案，告诉我哪个最好。”</li>
+        <li><b>移花接木 / 自言自语 / 略地攻心</b>：用间接法拒人于无形，给对方台阶。</li>
+        <li>婉拒借钱八则、婉拒收礼分寸——核心都是<b>温和而坚持</b>，不撕破脸。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>谈判心理战（巡察谈话亦可借用其“框架”）</h3>
+      <ul>
+        <li><b>率先定义</b>：不利时先重新定义关键词，先声夺人、占住主动（如辩论中先定义“确保≠100%保证”）。</li>
+        <li><b>声东击西</b>：在次要议题上让步，换真正关心的议题得手。</li>
+        <li><b>红白脸</b>：一硬一软、一唱一和，制造压力又给台阶。</li>
+        <li><b>最后期限攻心</b>：用时间通牒制造紧迫感（同时己方期限务必保密）。</li>
+        <li><b>耐心</b>：大脑思维速度是说话的 4–5 倍，耐心才能听全、听准、不被带节奏。</li>
+      </ul>
+    </div>
+
+    <div class="tags">
+      <span>倾听为王</span><span>赞美五律</span><span>拒绝得法</span><span>先肯定后否定</span><span>选择题而非问答题</span><span>谈判心理战</span>
+    </div>
+  </section>
+
+  <section id="friction">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h2>抵御摩擦：临危不乱的四件铠甲</h2>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>给自己台阶下</h3>
+      <ul>
+        <li><b>转换角度巧语解难</b>：把冲突重新解读（“打是亲骂是爱，我们在打情骂俏”）。</li>
+        <li><b>反唇相讥争主动</b>：被故意寻衅时，用事实反将一军，化被动为主动。</li>
+        <li><b>调侃自嘲低调退出</b>：自己失言时，自打嘴巴、自嘲收场最安全。</li>
+        <li><b>给别人台阶=给自己台阶</b>：张女士手表被拿，以“帮我找表”求助，对方体面归还。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>化解尴尬 + 巧妙回避敏感话题</h3>
+      <ul>
+        <li>五法：不动声色、如实说明、转移目标、佯装不知、以守为攻。</li>
+        <li><b>自嘲</b>是挽回面子的最佳武器——谁也不伤害，大人物减妒、小人物苦中作乐（里根访加遇反美示威，一句“他们是从美国特意来让我有宾至如归之感”化解）。</li>
+        <li><b>借题发挥 / 模糊语言</b>：不宜直言时绕弯子、留余地（“尽快答复”“再考虑一下”）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>补救失言 + 别一开口就呛人</h3>
+      <ul>
+        <li><b>失言五补</b>：将错就错、移植到他人头上、引申纠正、词义别解、半句道歉。</li>
+        <li><b>反例</b>：福特总统波兰事件硬撑到底输掉大选；里根访巴西口误“玻利维亚”一句“不久前访问过”轻松带过。</li>
+        <li><b>不呛人三原则</b>：明确交谈目的（平等善意）、推敲言辞（出口前想“这样说合适吗”）、保持心理平衡（宠辱不惊）。</li>
+        <li><b>六类呛人话</b>：旁敲侧击、讽刺挖苦、直截了当、不顾大局、用词不当、盲目攀比——都要避开。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>道歉得法</h3>
+      <ul>
+        <li><b>先道歉后解释</b>：有错先认，别急着找客观理由开脱。</li>
+        <li>火头上可用<b>第三者转致歉意</b>；说不出囗可用电话、行动代替。</li>
+        <li>语气坦诚不谦卑、简洁不啰嗦；<b>管理者有时要代下属/单位道歉</b>以挽回公信。</li>
+      </ul>
+    </div>
+
+    <div class="tags">
+      <span>自嘲解围</span><span>失言五补</span><span>不呛人</span><span>先道歉后解释</span><span>模糊语言留余地</span>
+    </div>
+  </section>
+
+  <section id="traps">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h2>常见陷阱与反例</h2>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>把“口才”等同于滔滔不绝</h3>
+      <ul>
+        <li><b>陷阱</b>：以为能说会道就是好口才，抢话、争辩、炫耀知识。</li>
+        <li><b>反例</b>：书中反复强调——<b>好口才不如善倾听</b>；TACTFUL 法则第一条就是“沟通不要比赛”。倾听者比表达者更被人乐于结交。</li>
+      </ul>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>不分场合、不看对象开口</h3>
+      <ul>
+        <li><b>陷阱</b>：“到什么山唱什么歌”没做到，实话实说变成莽撞。</li>
+        <li><b>反例</b>：肖利办公室当众请假钓鱼留“不靠谱”印象；小李午休轻松氛围请假滑雪反被赞“有生活情趣”。同样的事，场合不同结果迥异。</li>
+      </ul>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>一开口就呛人</h3>
+      <ul>
+        <li><b>陷阱</b>：旁敲侧击、盲目攀比、“谁干谁是王八蛋”式发泄。</li>
+        <li><b>反例</b>：老赵竞标失败当众骂“谁干谁是王八蛋”，引发众人质问、自取其辱。充满火药味的谈话最终“众叛亲离”。</li>
+      </ul>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>把“拒绝”当成冷漠或得罪</h3>
+      <ul>
+        <li><b>陷阱</b>：不好意思说“不”，要么有求必应累垮自己，要么语意暧昧导致对方误以为答应。</li>
+        <li><b>反例</b>：车间主任甲因不好意思拒绝，半年后被“顺手”摊派全部送模具工作。李嘉诚法则：让下属拿“选择题”而非“问答题”来。</li>
+      </ul>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>失言后硬撑到底</h3>
+      <ul>
+        <li><b>陷阱</b>：怕丢面子，将错就错、一错再错。</li>
+        <li><b>反例</b>：福特总统波兰问题口误后拒不认错，付出大选代价；里根访巴西口误一句带过全身而退。镇定补救远胜死撑。</li>
+      </ul>
+    </div>
+
+    <div class="trap">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>职场“忌语”踩雷</h3>
+      <ul>
+        <li>“不是我的错”“这事没法做”“我效率很高从不加班”“这次该轮到我晋升了”——都是把话送到枪口上。</li>
+        <li>办公室禁区：私人生活、薪水、家庭财产、创业升职野心——少谈为妙，是竞争压力下的自我保护。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+      <h2>作者的局限与适用边界</h2>
+    </div>
+
+    <div class="limitation">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>读这本书要保持的清醒</h3>
+      <ul>
+        <li><b>通俗自助读物，非学术研究</b>：案例多为故事化、二手转述，旨在“好用”而非严谨论证，不宜当语言学/心理学定论引用。</li>
+        <li><b>“厚黑学”章节（拍马、投其所好、明知故昧）偏权谋</b>：属一般社交/商务技巧，使用时须把握<b>伦理与场合边界</b>——在巡察、执纪、公务场景中，决不能以“攻心话术”替代事实与程序，一切以制度和证据为准。</li>
+        <li><b>经验数字仅供参考</b>：“首因效应 7–20 秒”“说话 120–180 字/分、思维是其 4–5 倍”等为近似经验值，非严格统计。</li>
+        <li><b>部分话术有特定适用域</b>：谈判中的“声东击西”“红白脸”“最后期限”是商业博弈技巧，直接套用于组织内部谈心、执纪谈话并不合适，甚至可能损害公信力。</li>
+        <li><b>时代背景</b>：本书为 2014 年前后市场常见版本，案例（如 BP 机、胶卷、传统酒桌文化）带有当时印记，核心方法论仍通用，具体话术需按当下语境调整。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="take">
+    <div class="sec-head">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+      <h2>可以立刻带走的三句话</h2>
+    </div>
+    <div class="takeaway">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>三句话带走</h3>
+      <ol>
+        <li><b>先听后说、看人下菜</b>——开口前先定角色、场合、对象，好口才的第一步永远是“把嘴闭上、把耳朵打开”。</li>
+        <li><b>给人留面子，自己才有路</b>——赞美要具体、拒绝要“先肯定后否定”、失言要镇定补救，所有技巧的底层都是“不让对方下不来台”。</li>
+        <li><b>“问答题”变“选择题”</b>——无论是向上沟通还是带队伍，别只抛问题，附上方案再来谈，这才是让人接得住、事能落地的真本事。</li>
+      </ol>
+    </div>
+  </section>
+
+</div>
+
+<div class="source-note">
+  <b>来源说明</b>：本页蒸馏自《口才+心机——最实用的沟通技巧》（通俗沟通技巧读本，源文件 1725 行 / 10 章，市场常见版本，书内未署名具体作者）。内容已逐章精读并提炼为“选对方向 / 进入前沿 / 抵御摩擦”三论点框架，保留原书可执行做法；其中“厚黑学”“谈判攻心”等话术的公务伦理边界已在“局限边界”中专门点明。<b>本页为方法论精华，非原书完整内容；用于巡察/执纪等公务场景时，须以事实、程序与制度为准，不可套用攻心话术。</b>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.nav button');
+  const sections = [...buttons].map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + btn.dataset.target);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+
+  sections.forEach(s => s && observer.observe(s));
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

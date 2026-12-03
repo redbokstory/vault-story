@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>那片星空，那片海 · 桐华 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 文学精读</div>
+<h1>那片星空，那片海</h1>
+<div class="by">桐华 · 都市奇幻言情（人鱼题材）· 中南博集天卷出品</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构非纪实</b> · 本书为桐华创作的都市奇幻言情小说，人物、情节均为文学虚构；<b>书中故事、情感模式与人物抉择均属艺术想象，不得当作真实事件、真实人物或社会关系样本的反映</b>。</div>
+
+<div class="warn"><b>边界二 · 奇幻设定非现实</b> · 本书含人鱼、女巫、灵珠、起死回生等奇幻设定，属作者构筑的想象世界；<b>这些设定不构成对海洋生物、医学、历史或任何现实事物的科学或事实陈述，切勿类比现实、当作依据</b>。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">故事骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">两条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">爱上一个人，就爱上了与他有关的一切；真正的爱是心甘情愿的给予与彼此成全，而非占有——当一个人愿意为你放下“取回”的执念，那便是星光与海最深处的承诺。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在讲什么</h3>
+<p>海岛姑娘沈螺在爷爷离世后，于院中救起一名昏迷的陌生男子吴居蓝。相处中两人渐生情愫，而吴居蓝的真实身份是一尾在人世游历的人鱼，沈螺体内更藏着上一代恩义留下的“灵珠”——他本是寻珠而来，却在相处中真正爱上了她。一段人鱼与人的奇遇，写的是“爱如何消解目的、如何彼此成全”。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>作为一部言情小说，它最可取的不是奇幻设定，而是关于“爱与给予”的情感母题：在亲密关系里，是掌控与占有，还是接纳与成全？这是任何读者都能在现实关系里映照自身的命题。</p>
+</div>
+<div class="act"><b>闲读之用：</b>把人鱼线当作外壳，去读两个人如何从“目的性相遇”走到“心甘情愿相守”的情感变化。</div>
+<div class="tags"><span>桐华</span><span>都市言情</span><span>人鱼奇幻</span><span>爱与成全</span><span>信任</span><span>自我接纳</span><span>亲密关系</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>故事骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>楔子与相遇：一场带着目的的施救</h3>
+<p>楔子以“死神与少年”的寓言点题：想不死，须得一个少女甘愿舍命献心。故事开篇，沈螺在爷爷丧后独撑老宅，于院中救起赤足昏倒的吴居蓝。此时的“救”是本能的善意，而吴居蓝的“被救”背后，却藏着寻回灵珠的隐秘目的。</p>
+<div class="act"><b>看点：</b>关系起点并非纯粹——目的与情愫的错位，正是全书的张力来源。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>日常相处：从戒备到交付</h3>
+<p>沈螺通透、倔强、重情，吴居蓝沉静、骄傲、异于常人。两人在海岛老宅的烟火日常里由戒备到信任，吴居蓝以行动（做饭、护她平安）而非言语证明心意。沈螺同父异母的弟弟、继母、好友江易盛等群像，衬出她“外人”处境里的独立与韧劲。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>真相揭开：灵珠与千年的回声</h3>
+<p>书中借女巫一族之口，讲出“小美人鱼”的另一面：人鱼以灵珠救人，须由被救者心甘情愿归还，否则取珠即取命。沈螺终于明白——自己七岁溺亡被救，体内早有吴居蓝的灵珠；所谓偶遇，实是他循珠而来。惊惶过后，她认下的不是欺骗，而是自己早已确凿的爱意。</p>
+<div class="quote">我可以不清楚他的心意，但我不可以不清楚自己的心意。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>冲突与抉择：占有还是成全</h3>
+<p>女巫一族为取回灵珠设局，吴居蓝为护友人与沈螺，不惜显露人鱼真身、承受锁链束缚。他当众立誓“沈螺是我选定的生命伴侣，分享所有荣耀，也分担所有苦难”。沈螺在得知一切后仍转身走向他——爱从“被寻找的物件”，反转为主动的选择。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>内核落点：爱是放下执念</h3>
+<p>书名“那片星空，那片海”喻指吴居蓝栖居的蓝色深海。沈螺因爱一人而爱其全部，“所有代表他的一切，都会让我觉得温暖幸福”。全书最终落在一个温柔的结论：最好的爱，是放下“必须取回”的控制，允许对方自由，也允许自己心甘情愿。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>爱是接纳对方的“全部”，而非片段</h3>
+<p>沈螺爱上的不只是温柔的吴居蓝，也是他疏离、骄傲、背负秘密的那一面。现实关系里，接纳对方完整的人，比挑拣喜欢的片段更难也更重要。</p>
+<div class="act"><b>拿走：</b>在亲密关系里，问自己“我爱的是想象中的他，还是真实的、有缺点的他”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>心甘情愿，胜过被迫付出</h3>
+<p>小美人鱼与沈螺的对照，都在说同一件事：真正动人的给予，是“我愿意”，不是“我该”。被迫的牺牲会结怨，自愿的成全才生暖意。</p>
+<div class="act"><b>拿走：</b>为关系付出前，先确认这是自己的选择，而非被道德或习惯推着走。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>信任与坦诚，是异类也能相守的底</h3>
+<p>吴居蓝最难得的，是最终把真相与风险摊开在沈螺面前。再奇特的差异，也抵不过彼此不欺。关系里的“秘密目的”，终须化为坦诚。</p>
+<div class="act"><b>拿走：</b>任何长久关系，都绕不开“把目的说清楚”这一关。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>故事是虚构，情感母题可鉴</h3>
+<p>人鱼、灵珠、女巫皆为文学想象；可取的是“爱与成全”的命题，不可把情节当现实模板，更不可据此理解海洋生物、医学或历史。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>奇幻设定不构成任何事实陈述</h3>
+<p>“起死回生”“灵珠治百病”等属神话修辞，绝不可类比或暗示现实医疗、保健功效；涉及健康信息，一律以现代医学与正规诊疗为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把奇幻当真实</h4><p>将人鱼、灵珠、起死回生等设定误读为现实可能，或以之理解海洋、医学、历史，偏离文学阅读本意。</p></div>
+<div class="trap"><h4>陷阱二 · 偶像化爱情</h4><p>把小说里“完美守护者”式男主当作现实伴侣模板，忽略其奇幻光环，对真实关系产生不切实际的期待。</p></div>
+<div class="trap"><h4>陷阱三 · 自我感动式付出</h4><p>只学“牺牲”的壳，忽略“心甘情愿”的前提，把单向苦熬当成深情，反伤己伤人。</p></div>
+<div class="trap"><h4>陷阱四 · 占有式爱的误读</h4><p>把“寻珠而来”读成“算计”，或反过来把控制当深情；书真正否定的是占有，肯定的是成全。</p></div>
+<div class="trap"><h4>陷阱五 · 把剧情迁移现实</h4><p>用书中家族、财产、人际冲突去类比或评判现实人事，混淆虚构叙事与现实样本。</p></div>
+<div class="trap"><h4>陷阱六 · 美化非现实关系</h4><p>因奇幻滤镜美化书中某些不对等关系，忽略现实中健康关系应有的平等、坦诚与尊重。</p></div>
+<div class="trap"><h4>陷阱七 · 以剧情论道德</h4><p>用虚构角色的道德处境去裁判现实人物；书中抉择属艺术设定，不构成立法、纪律或道德评价的依据。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是言情小说，非情感教科书</h4><p>可取的是情感母题的文学映照，真正处理现实亲密关系，须结合沟通、平等与相互尊重，勿把小说当指南。</p></div>
+<div class="limitation"><h4>奇幻外壳不承担科普功能</h4><p>人鱼、灵珠、女巫等设定不传递任何科学或历史知识；欲了解相关海洋生物、历史掌故，须另读权威资料。</p></div>
+<div class="limitation"><h4>健康相关信息须以现代医学为准</h4><p>书中“灵珠疗愈”等属神话修辞，任何健康判断与诊疗，一律以正规医疗与循证依据为准，不得类比。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>本书内容不得迁移为对干部、班子、组织或其私生活的评价；评价须依规依纪、以客观证据为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>爱上一个人，会连带爱上与他有关的一切——但前提是爱的是真实的、完整的人，而非想象中的片段。</li>
+<li>真正动人的给予，是“我愿意”而非“我该”；心甘情愿的成全生暖意，被迫的牺牲结怨。</li>
+<li>任何长久关系都绕不开把目的说清楚——秘密的动机终须化为坦诚，异类也能相守，靠的是不欺。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是人鱼童话，而是一道关于“<b>爱是放下控制、允许对方自由</b>”的情感习题——浪漫是它的糖衣，成全才是它的内核。</div>
+<div class="tags"><span>爱与成全</span><span>心甘情愿</span><span>自我接纳</span><span>信任坦诚</span><span>亲密关系</span><span>奇幻非现实</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自桐华《那片星空，那片海》· 本书为都市奇幻言情小说，人物情节均属虚构，人鱼／灵珠／女巫等奇幻设定不构成任何现实事实或科学陈述，健康信息以现代医学为准，内容不得迁移为对现实人事的评价</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

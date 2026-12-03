@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万物有灵且美 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>万物有灵且美</h1>
+<div class="by">吉米·哈利 著 · 约克郡德禄镇乡间兽医手记 · 22 组动物与人故事</div>
+</header>
+
+<div class="warn"><b>边界一</b> · 这部书的场景锁死在一处：约克郡乡间的德禄镇与周边村子，时间是电热毯还没有普及的年代。书里的度量、货币、器物都属那一地那一时——先令、克朗、品脱，马厩与小茅屋，牛痘疫苗与吗啡镇静剂。本页只拎出可迁移的<b>动作与态度</b>，不把其中的地域梗、旧制单位、乡村器物当成今天的常识引用。</div>
+
+<div class="warn"><b>边界二</b> · 书中大量病例（缺钙症、肠管嵌入症、乳腺炎、三毛亚等）是特定畜种、特定条件下的临床判断。<b>动物的病不能译成人体的病</b>，更不能拿书里的判断去解释任何现实中的疾病。作者写「20世纪30年代的时候还没有电热毯……乡下全天候的兽医」是纪实口吻，而「兽医比这些玩意儿都重要」是<b>他本人的自嘲</b>，不是任何意义上的医疗建议。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移的四件事</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">把活儿干到「半睡半醒也能完成」，把话说到你不用认错也能改——剩下的荒唐，靠复述成故事来消化。</div>
+<div class="card">
+<h3><span class="num">▍</span>它到底在讲什么</h3>
+<p>全书是同一件事的反复：一个乡下兽医，凌晨一点被电话叫起来，摸黑下楼，开车上高原，在山腰小茅屋接生一只早产的小羊；第二天去看班先生乱成一团的羊栏，一眼看出「是缺钙症！」；回头又碰上把一个农学讲习班当学历、把「乳腺炎」叫成「瘭疽」的皮克吉先生，和借用合伙人蹄刀却被当场逮住的自己。叙事的口吻始终很轻——轻到你会以为这只是散文，但每一段底下都压着一个<b>动作</b>：量体温、看呼吸心跳、摸子宫内壁、把手涂满肥皂、把工具放在地上时默念一句别忘。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>不是「温暖治愈」，是三件事：<b>先量完再开口</b>、<b>要改人先给他一个能自己点头的位置</b>、<b>把翻车变成能复述的东西</b>。书里真正反复出现的不是感情，是这几个动作被反复用到失效、又被重新捡起来。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次要在会上否掉一个做法之前，先问自己——我量了哪三样？我把它换成「你也欠自己一份」说得通吗？这两个问题答不上来，就先别开口。</div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+
+<div class="card">
+<h3><span class="num">一</span>判断必须落在可测的东西上，不在印象上</h3>
+<p>吉米诊断 50 只倒地的羊，走过去一只一只翻，翻完说了一句：「羊身上没有半滴血，它们的脖子也没有被咬破，但每一只都倒在地上。」他不是先有「有狼狗」这个判断再去找证据，而是先拿掉两个常识解释，才想起来把耳朵凑近母羊鼻孔，听到呼吸里夹着嘎嘎声——「是缺钙症！」班先生不服：「那种鬼病不是只有生产完的母羊才会得吗？」他答：「通常是的，但突如其来的惊恐也可能导致。」</p>
+<div class="quote">班先生弯下腰打量着地上的一只羊，然后缓缓地抬起头：「应该是我问你怎么回事才对！」</div>
+<p>同一页里还有另一半：接生那只早产母羊时，他先量体温（正常，没有产后症的迹象）、看呼吸（规律）、摸心跳（平稳），心里才敢下「一定有问题」的结论，于是喊「快把热水提来」。这三下量完，他才脱衣服把手伸进去。</p>
+<div class="act"><b>做法：</b>把「好像不对」拆成三条可测项——可查的（台账/记录）、可核的（具体数）、可复现的（换个谁都能跑一遍）。三条都过了再开口；只要有一条没量，就还叫「我看着像」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>要改一个人的做法，先找到他也心疼的那件</h3>
+<p>皮克吉先生挤牛奶的方式是错的，错的来源是他本人——「莉芙的动作很轻柔，而她的老爹却恨不得要捏扁乳头似的拼命压榨」，所以出问题的牛永远是皮先生挤过的。可吉米没法直接说「你的手法错了」，因为「要他换一种挤奶方式的建议是不太可能被接受的」，对方「对自己的身份地位与尊严毫不怀疑」。于是他绕到另一件事上：先问背痛，再报出结论——「这和药无关，你只要停止挤奶就会痊愈。」皮先生自己拍板：「好！年轻人，我相信你说的！就这么决定好了！」</p>
+<div class="quote">「梅教授的法子医好了我的牛，而一位兽医却医好了我的背。」</div>
+<p>同一条原理在凌晨的厨房里又用了一次：吉米在风口里快冻死，应海罗先生一次一次回去穿靴子、插门闩、唱歌，他<b>没有训过他一句</b>，只敲窗户催，然后自己上山顶找羊、托他去打水。三段里没有任何一段是「我是对的，你听着」。</p>
+<div class="act"><b>做法：</b>把你要否的事（A）和你对方也吃亏的那件事（B）绑成一句：「改 A 顺带就把 B 也解决了。」如果 B 找不出来，说明你还只有对错，没有台阶。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>荒诞不是意外，是常态；把它收进故事里而不是肚子里</h3>
+<p>书里最完整的一次翻车是那 24 册书：结婚礼物是一只金表，「它使得我的银行存款簿只剩下25先令」；利兹市政府拍卖，他三先令拿下 1858 年出版的《世界地理全集》24 册；下楼梯绳子断了，12 本顺着楼梯滚下去；过马路绳子又断，书散在电车轨道上；在车流里爬出来，看见一个肥壮的警察慢慢向他走过来——「这是我一生中头一次感受到法律给人的恐慌和压迫」；上了电车被男售票员赶下来，第二辆车上被女售票员赶下来。最后他一捆捆搬上诊所顶楼，海伦问「买到好东西了吗」，他说「我只花了三先令呢！」，闻到的却是地下室霉味，书只能送进地窖酒柜——屈生顺手抱来几枝粗柴，扎成一张椅子。</p>
+<div class="quote">「无论何时只要你想看书，你都可以下来坐在这儿看。」</div>
+<p>吉米对这件事的收口只有一句自嘲：「我从不晓得自己这么不会买东西。」幽默在这里<b>不是乐观，是结算方式</b>：损失已经发生，复述一遍，它就不白发生。</p>
+<div class="act"><b>做法：</b>给每次翻车写三行——花了几、坏在哪、后来变成了什么（一张柴椅子也算）。三行写完，这事就从「事故」退回「素材」。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的四件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>「掉东西」是可以根治的动作问题，不是性格问题</h3>
+<p>合伙人西格抓住吉米偷用他的蹄刀，甩出一句账：「你们遗失的器材几乎可以让我破产。固然有些失而复得，但大部分都是从此有去无回。你们有没有想过，出一趟诊的利润还不够买把剪刀，只要你们随便掉一样东西，这一趟就白跑了？」他的解法小得可笑：「当我把任何一样工具放在地上时，我就不断地提醒自己，呆会儿别忘了拾起来。就这么简单！」——靠的是<b>放下的同一个动作上挂一句提醒</b>，不是靠记性。</p>
+<div class="act"><b>拿走：</b>给每个高频出错的动作配一句固定提醒，贴在动作发生的那个位置，不要贴在脑子里。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>否定之前，先给对方一个「我也在受益」的理由</h3>
+<p>皮克吉先生的膏药贴了一个月没用，吉米不点破，只把它收走说「待会儿我帮你贴在乳牛的乳房上」；背痛的情况同理。结果的落点是<b>让对方自己宣布结论</b>——「我已经累了50年了」是莉芙说的，「就这么决定好了！」是皮先生自己拍的桌子。</p>
+<div class="act"><b>拿走：</b>把「你这样不对」改写成「这样你也不划算」，并且让结论由对方说出声。说不出声的，等于没改。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>慢要慢到能解释，快要快到不耽误</h3>
+<p>吉米处理「谨慎」那头猪，光是把猪从猪圈骗到 20 米外的小牛舍，用了苏打饼干一块一块喂：他估「每一块饼干可以骗10英尺」，20 米「最少要20分钟」。他急得前额冒冷汗，邓家姐妹却「完全陶醉在『谨慎』那高雅的吃相之中」——「除了我之外的人都把它当成游戏来消遣」。他不是被猪耽误，是被<b>一场没有共同时间感的游戏</b>耽误的。</p>
+<div class="act"><b>拿走：</b>凡是要靠别人「陪着玩一步」推进的事，先算总时长并说出来：这一局要多少分钟，我们有多少分钟。说不出来就别开局。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">4</span>把损失降级成线索，而不是降级成不好意思</h3>
+<p>那 24 册书最后被封在地窖拱顶下，他却在「地窖中坐在屈生的椅子上，借着微弱的光线阅读我那24册的《世界地理全集》」。同一本书里，被他借用的蹄刀、忘在唐家庄的刀、忘在杜费德家的裤子，最后都成了西格讲了一年的段子。</p>
+<div class="act"><b>拿走：</b>损失不问「怎么掩盖」，只问「它接下来还能指哪一件事」。指得上，就算回本一半。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>笑点底下是真金白银</h3>
+<p>西格那句「出一趟诊的利润还不够买把剪刀」不是俏皮话，是成本口径。书里的幽默密度，正比于它当时的窘迫程度。读到好笑处，顺手把背后的那笔账补上。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>这套动作长在熟人社会里</h3>
+<p>诊所覆盖方圆十几里的村子，出诊的人彼此都认识，皮先生、班先生、应海罗先生、邓家姐妹都是「回头还会见到的那个人」。留面子、绕路子、把话说软，在这里是效率；在一次性、跨地、匿名的场景里，同样的绕法会变成纯成本。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>叙述者就是当事人</h3>
+<p>全书第一人称就是吉米本人，所有「我看到」「我判断」都没有第三方复核。「病是医好了，可我到今天也不知道那是怎么好的」这类坦白书里也有，但它底下是作者的自评，不是可外推的结论。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>动物与人是两门手艺</h3>
+<p>书里最精彩的动作——摸子宫、辨胎位、解死结、听呼吸——全部落在牲畜身上。把它们当成处理人际或管理问题的隐喻没错，当成方法照搬就错了：判断人和判断羊，可测项根本不是那几个。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 先把自己的出处摆出来</h4><p>皮克吉先生「清了清喉咙，俨然一副准备开口演讲的学者相」，搬出「梅教授的讲义」和利兹大学两个礼拜——结果把乳腺炎叫成瘭疽。「只要他认定一样东西是对的，谁也别想改变他。」先用身份开路，路就堵死了。</p></div>
+<div class="trap"><h4>陷阱二 · 用学名代替解释</h4><p>「我相信全世界没有一个农夫听得懂『瘭疽』是什么。」专业词是省事的，代价是对方听不懂还要点头。</p></div>
+<div class="trap"><h4>陷阱三 · 顺着传言跑</h4><p>班先生先报「羊栏里进了条狼狗」「那景象真的只能用惨不忍睹来形容」，吉米心里已经铺好满地羊尸的场面；翻完才发现「羊身上没有半滴血」。先入的判断会让你把现场翻得更快，方向更错。</p></div>
+<div class="trap"><h4>陷阱四 · 把工具当人</h4><p>吉米被抓包时先编的是「我的蹄刀找不到了，所以来借用你的」，西格当场拆穿：「要不是今天被我碰个正着的话，我可能永远也看不见这把刀了，对不对？」顺手的东西最容易被顺走。</p></div>
+<div class="trap"><h4>陷阱五 · 贪那个差价</h4><p>半克朗无人应价，他喊三先令拿下 24 册——「只花了三先令呢！」后面是两次断绳、一次散在电车轨道、两次被赶下电车、全天下的霉味，和地窖里的一张柴椅子。<b>便宜要按全路径算，不按成交价算。</b></p></div>
+<div class="trap"><h4>陷阱六 · 当场就要对方认错</h4><p>应海罗先生在风口里磨了十分钟，吉米没有一句训话，只敲窗户催；皮克吉先生也一直没被当面说过「你挤错了」，改法是他自己拍的桌子。要认错的人，通常要不到。</p></div>
+<div class="trap"><h4>陷阱七 · 用你的钟表量别人的游戏</h4><p>「谨慎」那一场里，所有人都在玩，只有他在看表：一个下午打了 7 次都没套中，8 头阉牛 4 点还一针没打，6 点整才缝完那头猪。「除了我之外的人都把它当成游戏来消遣。」——不是人不配合，是你们根本没对表。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它给的是动作，不是知识系统</h4><p>想学兽医当然去看专业书。这本书的可迁移部分只有三层：先量、换受益主体、把损失写成故事。三层之外，全是它那一方水土的土产。</p></div>
+<div class="limitation"><h4>幽默有个前提：翻车不会真的翻车</h4><p>吉米三先令买 24 册书，代价是全天体力活和几个月的霉味，没有真代价；书里的笑点大多建立在「没人伤亡、只是狼狈」之上。风险真的会掉下来时，这套收口方式是复述不出去的。</p></div>
+<div class="limitation"><h4>叙事口气是那一代、那一地的</h4><p>书里对农夫、同行、农户的描写，带着二十世纪英伦乡间的口气与评价方式。读的时候要把「事」和「他当时的看法」分开——事可以借，看法不能搬。</p></div>
+<div class="limitation"><h4>它不回答干什么行业</h4><p>22 组故事全部落在同一份职业上：畜牧兽医。换到写作、做账、带团队、跑销售，可迁移的是那三个动作，不是书里的任何一句结论。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>下判断之前，先把三样<b>可测</b>的东西量完——可查的、可核的、可复现的。只要有一条没量，你说的还叫「我看着像」，不叫判断。</li>
+<li>要改一个人的做法，先找到<b>他也心疼的那件事</b>，把两件事绑一根绳上；让结论由他本人说出声，说不出声的等于没改。</li>
+<li>翻了车不要藏，按「花了几、坏在哪、后来变成了什么」写三行。三行写完它才是素材——24 册三先令的书最后落在地窖酒柜上，可那正是他后来反复坐着看书的位置。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正教的东西只有一件：<b>把手上那件活干到「半睡半醒也出不了错」，再把话说得让人不用认错也能改。</b></div>
+<div class="tags"><span>先量再开口</span><span>换受益主体</span><span>无错收口</span><span>动作上挂提醒</span><span>全路径算成本</span><span>翻车即素材</span><span>熟人社会</span><span>自嘲是结算</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《万物有灵且美》（英伦约克郡乡间兽医手记，22 组故事）· 引文与事实请以原书为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

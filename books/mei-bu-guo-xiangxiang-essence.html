@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再美也美不过想象 · 耀一 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>再美也美不过想象</h1>
+<div class="by">耀一 · 短篇故事集 · 在平凡与微小处拾起的暖与痛</div>
+</header>
+
+<div class="warn"><b>边界一 · 故事非自传</b> · 本书是作者“捡来”的市井短篇合集，人物与情节多为他人经历或艺术化改写，<b>不可当作作者本人经历或新闻事实</b>；其中个别细节带有网络随笔的随性笔触。</div>
+
+<div class="warn"><b>边界二 · 暖意不替代现实</b> · 书中多写善意、陪伴与放下，是情绪的抚慰而非问题的解法，<b>现实中的困境、疾病与人际裂痕仍需切实的面对与求助</b>，勿以“留快乐给自己”回避该处理的事。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">母题坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">五个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个自称“捡故事”的人，从湖边、医院、山顶、宠物店捡来一串串平凡人的小故事：初恋的热、人心的冷、等待的长、想象的暖、生死的远、平凡的暖。它不教大道理，只把“悲伤留给故事里的人，快乐留给现实中的自己”轻轻交给你。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给谁的</h3>
+<p>写给在通勤路上、深夜里需要一点暖意的人，也写给那些“明明很累却还护着一只猫”的柔软灵魂。它像一杯温水，不是药，但恰好解渴。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>把“善意不必宏大”与“放下不等于逃避”两条线分开收好：前者是日常可做的微光，后者是保护自己不被故事里的人拖垮的分寸。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你被一条新闻或一段关系搅得心烦，先把情绪界线划清——别人的悲剧你共情，但你自己的快乐你负责。</div>
+<div class="tags"><span>耀一</span><span>短篇故事</span><span>温暖</span><span>平凡</span><span>善意</span><span>放下</span><span>人间</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>母题坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>热不过初恋：爱的朴素模样</h3>
+<p>“爱像烟火，怎么热烈缤纷怎么来好了”。作者把爱还原成最不加修饰的样子——不必完美，绚烂过后的残屑，两个人手牵手一起收拾就好。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>冷不过人心：凉薄也要看见</h3>
+<p>故事里也有利用、敷衍与“浑蛋”时刻。作者不避寒意，正因为写了冷，暖才显得真；一味甜会假，有冷有暖才是人。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>长不过等待：时间里的执与放</h3>
+<p>等待是多数故事的暗线——等一个人、等一个结局、等自己好起来。作者给出的姿态是：等，但不枯等；回头看时，已走过了很远。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>暖不过平凡：微小处的光</h3>
+<p>机场边假扮大海的丈夫、叼着火腿肠救主的老狗、山顶看满月的老人——最动人的都不是大事，而是“普通人在普通处，对另一个生命的好”。</p>
+<div class="act"><b>读法：</b>别等惊天动地的善；能把“平凡”过出暖意，已是不易的修行。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣的三处</h2>
+
+<div class="card">
+<h3><span class="num">1</span>善意不必惊天动地</h3>
+<p>老奶奶说“是我命好遇上讨喜”，一条少腿的狗用火腿肠把她从鬼门关拽回。善意常常小到不值一提，却能在某个时刻撑住一条命。</p>
+<div class="act"><b>拿走：</b>今天对一个人（或一只动物）做一件小到不会记功的好事——善意的复利，往往超出想象。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>爱它，它就守护你</h3>
+<p>“它们不懂什么大道理，但知道你爱它，它就要守护你。”人与动物、人与人之间，最牢的联结常常不是道理，而是彼此确认过的“我在乎你”。</p>
+<div class="act"><b>拿走：</b>关系里少讲点“应该”，多给点“我在”；被在乎的感觉，比正确的道理更养人。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>“我们都是”的坦诚</h3>
+<p>她明知自己只是他安抚寂寞的工具，却仍说“我们都是”。这句自嘲式的坦诚，照见多少人在不对等关系里的清醒与不忍离场。</p>
+<div class="act"><b>拿走：</b>承认“我也在将就”不可耻；可耻的是用自欺把将就过成一生。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="card">
+<h3><span class="num">一</span>共情≠揽责</h3>
+<p>作者提醒“把悲伤留给故事里的人”，是保护读者不被他人的苦难长期拖垮。共情是能力，但把别人的痛背成自己的病，是越界。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>暖意≠解决</h3>
+<p>书中的暖能抚慰情绪，却替不了现实问题的处理：疾病要就医、裂痕要沟通、困境要行动。把“留快乐给自己”当成回避的借口，就背离了本意。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>五个误区</h2>
+<div class="trap"><h4>误区一 · 当心灵鸡汤灌</h4><p>只摘“快乐留给自己”当座右铭，会忽略书里同样写的冷与痛；没有寒意的暖，是麻醉不是治愈。</p></div>
+<div class="trap"><h4>误区二 · 把故事当新闻</h4><p>这些“捡来”的片段带有随笔式随性，细节未必可考；当作真实事件传播，会失真，也消费了当事人。</p></div>
+<div class="trap"><h4>误区三 · 美化不对等关系</h4><p>“我们都是”那句坦诚，易被读成“爱就该委曲”；清醒的痛不等于该继续被消耗，别把将就浪漫化。</p></div>
+<div class="trap"><h4>误区四 · 用“放下”逃避</h4><p>“留给现实中的自己”是界线，不是甩锅；该面对的责任与问题，不能一句“放下”就绕开。</p></div>
+<div class="trap"><h4>误区五 · 只取暖、不取冷</h4><p>书有六章，从“热”到“冷”到“远”到“暖”，是一整条光谱；只挑暖句做壁纸，会误读作者“先见冷、才知暖”的用心。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是随笔式故事集</h4><p>文体介于小说、随笔与微博段子之间，叙事口吻随意，不宜当作严谨文学或纪实报道研究。</p></div>
+<div class="limitation"><h4>网络语境的产物</h4><p>多篇源自作者网络发布，“捡故事”的轻快腔调带有时代与平台痕迹；当下重读，宜取其人情味，不究其考据。</p></div>
+<div class="limitation"><h4>情绪抚慰，非现实方案</h4><p>对疾病、失恋、困顿等，书中给的是情绪安置而非解决办法；深陷现实困境者，仍需具体行动与专业求助。</p></div>
+<div class="limitation"><h4>个别笔触随性</h4><p>部分段落口语化、跳跃，本页取其贯穿的“暖与放下”主线，未逐篇复述，亦未收录带网络俚语的闲笔。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>善意不必惊天动地——把“平凡”过出暖意，已是难得的修行；今天就对一个人（或一只动物）做件小到不记功的好事。</li>
+<li>共情是能力，揽责是越界：悲伤留给故事里的人，快乐、希望留给自己，这条界线要守住。</li>
+<li>暖意是抚慰不是解药：该面对的疾病、裂痕与困境，不能一句“放下”就绕开；先见冷，才知暖。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“世界很甜”的滤镜，而是把平凡人微小处的光捡起来递给你，并提醒你划清共情与揽责的界线——<b>读它，要接住那份暖，也别让它替你回避该做的事</b>。</div>
+<div class="tags"><span>耀一</span><span>短篇故事</span><span>暖意与放下</span><span>善意微小</span><span>共情界线</span><span>平凡</span><span>人间</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下七句均回本次提取稿核校，保留原文措辞（简体）。赏析只取其中可讨论的人情与分寸，故事片段不作事实断言，暖意书写不替代现实求助。</div>
+
+<div class="jv">
+<div class="lab">其一 · 情绪的界线</div>
+<div class="q">请把那些悲伤、失落、沮丧和眼泪留给故事里的人，剩下的快乐、幸福、希望和微笑留给现实中的自己。</div>
+<div class="a"><b>赏析：</b>全书题眼。它教人划清“共情”与“揽责”——可以为人流泪，但不必把别人的悲剧活成自己的病。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 爱的朴素</div>
+<div class="q">爱像烟火，怎么热烈缤纷怎么来好了，至于绚烂过后的满地残屑，两个人手牵手一起收拾好了，多美好。</div>
+<div class="a"><b>赏析：</b>把爱从“必须圆满”的焦虑里解放出来。重点不在不落屑，而在“一起收拾”——关系的韧性，藏在事后并肩。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 动物的知恩</div>
+<div class="q">它们不懂什么大道理，但知道你爱它，它就要守护你。</div>
+<div class="a"><b>赏析：</b>一句最朴素的“反智”之言。人与其他生命的联结，常常不靠道理，而靠彼此确认过的“我在乎你”。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 老奶奶的知足</div>
+<div class="q">老奶奶说：“你说反咯，是我命好遇上讨喜。”</div>
+<div class="a"><b>赏析：</b>一条少腿的狗救了她的命，她却说“是我命好遇上它”。把被救读作“有幸相遇”，是苦难里长出的温柔谦卑。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 不招惹的分寸</div>
+<div class="q">明知道不可能留住它，你就不该对它太好。你说，既然不能给它未来，你招惹它干吗？</div>
+<div class="a"><b>赏析：</b>借猫与人的隐喻，说一个硬道理：给不了未来的好，有时是残忍。善意也要讲“能不能负责”的底线。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 清醒的痛</div>
+<div class="q">她不介意，因为她爱他。所以她允许自己作践自己。</div>
+<div class="a"><b>赏析：</b>一句残酷的因果。爱成了自我贬损的许可证，是全书中最该被警惕的句子——深情不等于可以不要自己。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 我们都一样</div>
+<div class="q">他问：“谁？”她说：“我们都是。”</div>
+<div class="a"><b>赏析：</b>两个都在不对等关系里将就的人，用一句自嘲彼此照见。坦诚里带着凉薄，也带着不忍离场的温柔。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自本次《再美也美不过想象》源文件提取稿（耀一著，短篇故事集）· 书中故事多为他人经历或艺术化改写，非作者自传亦非新闻事实；暖意书写为情绪抚慰，不替代疾病就医与现实问题的具体处理　·　金句均回正文核校、保留原措辞</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

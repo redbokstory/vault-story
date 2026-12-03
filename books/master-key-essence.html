@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《硅谷禁书》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">查 尔 斯 · 哈 奈 尔　·　新 思 想 运 动 / 成 功 学（24 周 课 程）</div>
+    <h1>硅谷禁书</h1>
+    <p class="sub">一本把“目标设定、专注力、自我暗示”裹进“思想创造现实、引力法则、精神治病”灵性包装的早期成功学——本页只取可迁移的自我管理骨架，并剥离其伪科学外壳</p>
+    <div class="ribbon">剥壳取核 · 反科学主张严禁照做 · 现代自我管理雏形</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="visualize">目标具象化</button>
+    <button data-target="focus">意念专注化</button>
+    <button data-target="habit">信念习惯化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这本书能用的，是现代心理学的“早期雏形”；不能用的，是它自封的“宇宙法则”</p>
+    <div class="one-liner">
+      《硅谷禁书》真正可迁移的部分，是三件<b>今天已被目标设定理论、注意力训练、自我效能研究证实</b>的自我管理技术——<b>把目标具象化（理想化 → 视觉化 → 具体化）、把意念专注化（注意力是可练的肌肉）、把信念习惯化（自我暗示成习惯、开始就做完）</b>。但书中把这三件裹进“思想直接改变外部现实、引力法则、精神治疗疾病”的<b>伪科学灵性包装</b>，作者哈奈尔是商人而非科学家，其“科学 / 量子 / 宇宙精神”话术经不起检验。<b>本页的立场：留下可迁移的自我管理骨架，丢掉“心想事成”的魔法——绝不把它当科学、当医疗、当组织诊断依据。</b>
+    </div>
+    <div class="quote">
+      “任何想法皆为因，任何境遇皆为果；由是之故，控制自己的思想以产生令人满意的外部环境，绝对是本质之所在。”——第一周核心句，也是全书“思想创造现实”主张的总纲；这句话的“自我管理”内核可取，其“思想直接决定外部环境”的强版是伪科学。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书的骨架：24 周课程 = 一套“自我训练手册”被神化</h3>
+      <p>全书（源文件 1650 行 / 337KB，译文完整、正常换行、无图示残损）以“24 周课程”展开，每周讲一段“精神法则”加练习。其可迁移内核是<b>一套早期自我训练流程</b>（目标可视化、专注练习、自我暗示、排除负面思想、坚持到底），与今天的目标设定、正念专注、习惯养成研究一脉相通。但它的外壳是 1910 年代“新思想运动”的灵性宇宙论——把上述技术升级成“你思考什么，宇宙就给你什么”的<b>引力法则 / 万能钥匙</b>，并进一步宣称<b>“疾病、匮乏、局限都是错误思考的结果”</b>。后者是反科学的，本页坚决剥离。</p>
+      <div class="act"><b>可执行：</b>把本书当“自我管理训练的早期版本”读——取其练习方法，弃其“宇宙法则”结论；凡涉及健康、医疗、对他人评价处，一律先看下方两条红框。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">目标具象化</span>
+      <span class="tag r">意念专注化</span>
+      <span class="tag r">信念习惯化</span>
+      <span class="tag">伪科学外壳</span>
+      <span class="tag">成功学</span>
+    </div>
+  </section>
+
+  <section id="visualize">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      论点一 · 目标具象化：把抽象抱负翻成可感知的画面与计划
+    </h2>
+    <p class="lead">书中“理想化 → 视觉化 → 具体化”三步，是今天“目标设定 / 心理预演”的雏形——但止步于“可见”，不升级成“可招来”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>创造力三步：理想化 → 视觉化 → 具体化</h3>
+      <p>第十六周给出一条清晰的方法链——先“理想化”（确立比积财更高的理想），再“视觉化”（在心里把目标画成可感知的画面），最后“具体化”（落到计划与行动）。书中举石油大亨弗莱格勒之口：“你有没有闭上眼，就看见轨道、看见火车在轨道上飞驰、听见汽笛轰鸣？”——这正是现代<b>心理意象 / mental rehearsal（目标预演）</b>的早期写法：把目标从抽象词变成具体画面，大脑更容易朝它组织行动。</p>
+      <div class="quote">“财富是劳动的产物。资产是果，不是因；是仆人，不是主人；是手段，不是目的。”——第十六周，正确的财富观：先有高于积财的理想，再谈方法；错把方法当目的、错把途径当终点，是书里反复提醒的反例。</div>
+      <div class="act"><b>可执行：</b>把要做的事写成“画面 + 第一步”。例：不是“我要提升管理能力”，而是“下次跨部门会上，我先用 3 分钟说清目标、再听对方一句顾虑”——画面越具体，行动越容易启动。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>视觉化必须受“意愿”引导，否则只是空想</h3>
+      <p>第十六周也警告：想像力是“好的仆人、糟糕的主人”，若不加以分析检验，心灵会接受各种似是而非的主意，导致精神混乱。这点是清醒的——<b>视觉化是计划工具，不是许愿池</b>。书中要求“构筑科学性、正确的精神图景，把不科学准确的东西一概摒弃”，可译为：把画面绑定到可验证的步骤上，而非停在“我值得拥有”的幻觉。</p>
+      <div class="act"><b>可执行：</b>每次视觉化后追问“下一步具体做什么、靠什么资源、怎么验证”；答不出，就是空想，立刻收回到行动清单。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>止步点：用“具象”驱动行动，不滑向“引力法则”</h3>
+      <p>目标可视化的实证价值在于<b>激活行动与坚持</b>（Locke 目标设定理论、心理意象研究均支持）。但本书把这一步偷换成“思想直接改变外部现实、富足想法吸引财富”的引力法则——这一步<b>无实证</b>，本页不采信。拿它当“招财魔法”，反而让人放弃该做的调研、积累与执行。</p>
+      <div class="act"><b>可执行：</b>用视觉化解决“想不清、动不起来”，不要用它替代“该做的实事”；结果来自行动与积累，不来自“相信它会来”。</div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="14" opacity=".3"/></svg>
+      论点二 · 意念专注化：注意力是能练的肌肉
+    </h2>
+    <p class="lead">第十八周“意念集中是一切天才的物质，建立在练习实践上”——注意力训练真实有效，但“集中能吸引财富 / 控制他人”是伪科学延伸</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>专注力靠练习，不靠天赋</h3>
+      <p>第十八周点明：“意念集中的程度决定着我们获取知识的能力”“这一能力的培养建立在练习、实践的基础上”，并给出兴趣—注意的正反馈循环（注意力越集中，兴趣越大；兴趣越大，注意力越集中）。这与现代<b>注意力训练 / 正念（mindfulness）</b>研究一致：专注是可塑的能力，靠刻意练习增长。</p>
+      <div class="act"><b>可执行：</b>一次只守一个焦点；用“寂静”（独处、关掉干扰 15–20 分钟）恢复注意力；把“兴趣—注意”循环当成刻意练习：先逼自己专注一小段，兴趣会跟上来。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“寂静”= 给大脑重启的留白</h3>
+      <p>书中反复强调“力量通过休息得以恢复，在寂静中我们才能思考”（第四、二十周）。把“寂静”翻译成现代语，就是<b>主动留白、给注意力回血</b>——对抗持续多任务的耗尽。这点完全可取，且被注意力恢复研究支持。</p>
+      <div class="act"><b>可执行：</b>每天划一段“无输入时间”（不看消息、不刷信息）；重要决策前先静 10 分钟，再动笔。把“寂静”当恢复机制，别当“通灵仪式”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>止步点：专注改变的是“你”，不是“别人”</h3>
+      <p>专注训练的真实收益是<b>提升你的判断、执行与抗干扰</b>。但本书把“意念集中”延伸成“让你对身边人具有吸引力、他人心甘情愿听命于你”“就是所谓的幸运儿、一切皆能心想事成”（前言）——这是伪科学的膨胀。<b>专注让你更强，不等于让外部世界自动臣服。</b></p>
+      <div class="act"><b>可执行：</b>把专注力投资于“把该做的事做透”；不期待它带来人脉、运气或对他人的掌控，那部分要靠真实的价值交换与协作。</div>
+    </div>
+  </section>
+
+  <section id="habit">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      论点三 · 信念习惯化：自我暗示成习惯，开始就做完
+    </h2>
+    <p class="lead">第四周“我要成为怎样的人就能成”、第二十周“不愿劳心就得劳力”——自我效能与执行意图的雏形，但“重复 = 心想事成”是夸张</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>自我暗示：把目标“练”成默认程序</h3>
+      <p>第四周给出一句口号“我要成为怎样的人，就能成为怎样的人”，要求“经常不断地使用它……直到它成为你生命的一部分、成为一种习惯”，并引用“现代心理学告诉我们，当我们开始做某事却不完成，就形成失败的习惯”。这触及<b>自我效能（Bandura）与习惯养成</b>的真实机制：重复正向自我陈述，能重塑默认反应、降低行动启动阻力。</p>
+      <div class="act"><b>可执行：</b>把关键目标写成一句短肯定的自我陈述（如“遇到卡点我先问一个为什么”），固定场景重复，直到它变成不假思索的默认反应；用“完成一件小事”喂饱正向反馈。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>承诺一致性：开始了，天塌下来也做完</h3>
+      <p>第四周最硬的一句话：“如果你不打算做一件事，那就别开始；如果你开始了，即便天塌下来也要把它做成。”这对应行为心理学里的<b>承诺一致性（commitment & consistency）</b>——半途而废会固化“失败习惯”，一次做完会固化“能做成”的自我意象。把它当作<b>执行纪律</b>用，非常实在。</p>
+      <div class="act"><b>可执行：</b>凡承诺，先从小到不可能失败的事做起；一旦动手，设“不做完不算完”的底线。把“半途而废”列为最贵的习惯，主动规避。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>排除负面思想 = 认知重评，不是“想错就招灾”</h3>
+      <p>第四、二十周都讲“驱除、消灭心中一切消极负面的想法”。可取的部分是<b>认知重评（把灾难化解读换成建设性解读）</b>，现代 CBT（认知行为疗法）也用类似技术。但本书把它扭曲成“负面思想招来负面现实、疾病源于错误思考”——这一步是伪科学，且对处境困难的人极不友好（见陷阱与边界）。</p>
+      <div class="act"><b>可执行：</b>用“排除负面”做情绪调节（把“我肯定搞砸”换成“我先试最小一步”）；<b>绝不</b>把它当成“我的困境是我自己想出来的”——困境有真实的结构性原因，不在你脑子里。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本最危险的地方，是它把“自我管理技术”悄悄换成“宇宙魔法”与“精神医疗”</p>
+
+    <div class="trap"><b>把“思想创造现实 / 引力法则”当科学。</b>书中核心主张“外在世界是内在世界的映射”“同类思想吸引同类境遇”是<b>伪科学</b>。积极思维研究（Seligman 等）证实“乐观解释风格有助于行动与健康”，但“想什么就来什么”的强版<b>无实证</b>。拿它当人生法则，会让人放弃该做的调研、积累、执行与外部协作。</div>
+
+    <div class="trap"><b>把“疾病、匮乏源于错误思考”当真理——这是反科学医疗主张，严禁照做。</b>第二十、二十四周宣称“一切疾病、痛苦、匮乏、局限都是错误思考的结果”“用精神方法治疗疾病”。这套说法<b>极度危险</b>：① 不得用冥想 / 精神 / 吸引力方法<b>替代医疗</b>；② 不得把自身或他人的困境、疾病、失业归因于“想错了 / 不够积极”；③ 对重病、抑郁、陷入困境的人，<b>绝不做</b>“你这是自己招来的”这类暗示。健康问题交给执业医师，结构困境交给真实的分析与行动。</div>
+
+    <div class="trap"><b>误信作者资质。</b>查尔斯·哈奈尔是<b>美国商人</b>（曾经营联合煤业等企业），并非科学家、医学家或心理学家。书中大量“科学 / 量子 / 宇宙精神 / 七律”话术，是把 1910 年代物理学新词（分子、原子、量子）挪用来的<b>伪科学包装</b>，用以给成功学镀上“科学”金身，经不起检验。</div>
+
+    <div class="trap"><b>成功归因个人化，忽略结构与运气。</b>全书把成就全归于“内在力量 / 思维方式”，对时代、阶层、资源、制度、运气只字不提（第四周甚至说“挣脱外在条件的奴役”）。现实中，个人努力之外，结构因素常常更关键；用本书框架看人，容易滑向“成功者必有德、失败者必想错”的谬误。</div>
+
+    <div class="trap"><b>反例：把“感官证据靠不住”滥用成“否定客观现实”。</b>第二十四周用“感官会骗人（太阳绕地球、星星非巨恒星）”论证“要超越感官、只信内在精神”，本意若是“批判性思维别盲信感官”尚可；但书中用它推出“想什么就是什么、外部现实随念而转”，是把合理的方法论提醒扭成了<b>主观唯心</b>的出口。正确的用法：感官可错 → 用可独立核验的证据校正，而非 → 用内心想法替代外部事实。</div>
+
+    <div class="trap"><b>反例：精英主义与“傲视苍生”表述。</b>前言与多周充斥“卓冠群伦、傲视苍生”“你是所谓的幸运儿”等措辞，把自我提升异化为“碾压他人”的心态。可取的是“提升自己”，不可取的是“把他人当背景板”——协作与价值交换，才是真实世界的底层逻辑。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 反科学医疗主张——严禁照做，不构成任何专业建议。</b>书中“精神方法治疗疾病”“疾病、匮乏、局限都是错误思考的结果”“思想直接改变外部现实 / 引力法则”等，是<b>缺乏科学依据的伪科学主张</b>；作者哈奈尔为商人而非科学家，全书“科学 / 量子 / 宇宙精神”为话术包装。<b>严禁</b>用冥想、精神或“吸引力”方法替代医疗；<b>严禁</b>把自身或他人的健康、困境、失业归因于“想错了 / 不积极”；<b>严禁</b>对重病、抑郁或陷入困境者做此类暗示。健康管理、疾病诊疗须遵医嘱；对处境困难者，给真实的分析、资源与行动支持，而非“你念力不够”的指责。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁把“思想创造现实 / 吸引力法则 / 内在力量”框架迁移到对真实组织、班子、干部的判断。</b>严禁将本书的灵性宇宙论或“成败全在内心”叙事，<b>类比、影射或解读现实中的组织、班子或干部</b>；<b>不得</b>据本书给人贴“不积极 / 想错了 / 吸引力不够 / 内在力量不足”等标签；对干部的评价、对问题的定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>，<b>不得</b>用本书的“内心决定论”替代调查取证与组织程序。
+    </div>
+
+    <div class="limitation"><b>核心超自然主张缺实证。</b>“思想直接改变外部现实”“引力法则让富足想法吸引财富”“精神图景自动在外在世界成形”等强版主张，均无科学实证；可取的是其底层“目标设定、专注、自我效能”技术（现代心理学已分别证实），但须与书中灵性结论分离使用。</div>
+
+    <div class="limitation"><b>时代与身份局限。</b>本书 1912 年成书，属“新思想运动”产物，带浓厚的 19—20 世纪转折期灵性宇宙论与精英主义色彩；作者为商人，其“科学”论述是借用当时物理学新词的包装，非严谨学术。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 1650 行 / 337KB（前言 + 24 周课程，译文完整、正常换行、无图示残损、无遗漏），正文完整。本页精读：前言（核心主张与“科学”话术）→ 第一周（内在力量 / 思想创造现实总纲）→ 第四周（自我暗示、承诺一致性、排除负面思想）→ 第十六周（理想化—视觉化—具体化、财富观）→ 第十八周（意念集中、引力法则）→ 第二十周（劳心劳力、灵感、精神治疗主张）→ 第二十四周（精神治疗疾病、感官不可靠、自我暗示总结）；其余各周（如各“七律”、专项练习周）仅取方法论论断，<b>未逐周精读</b>，不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“自我管理技术”，不用其“宇宙法则”。</b>本模型适用于提升自身的<b>目标设定（具象化）、注意力（专注练习）、自我效能（暗示与执行纪律）</b>；<b>不适用于</b>任何对真实人物、组织做“内心决定论”解读，也不提供任何可替代医疗、可招财、可控人的“魔法”。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本，能改的只有这三件——魔法那部分，请留在书里</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>留下可迁移的自我管理骨架，丢掉“心想事成”的魔法。</b>目标具象化（理想化→视觉化→具体化）、意念专注化（注意力可练）、信念习惯化（自我暗示 + 开始就做完）是现代心理学的雏形，值得用；但“思想直接改变外部现实、引力法则招财”是伪科学包装，不采信、不照做。</li>
+        <li><b>自我暗示与“开始就做完”是真实的习惯养成技巧，但重复 ≠ 心想事成。</b>把目标练成默认反应、把半途而废列为最贵的习惯，能有效提升执行；可别把个人困境或他人的失败，归因于“想错了 / 不够积极”——困境有真实的结构性原因，不在谁脑子里。</li>
+        <li><b>书中“精神治疗疾病”是危险的反科学主张，严禁照做。</b>健康与重病交给执业医师，抑郁与困境交给真实的支持与行动，不交给“吸引力”和“内在力量”；这本是 1912 年商人的成功学，不是科学、不是医疗、不是对人与组织的诊断工具。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">目标具象化</span>
+      <span class="tag r">意念专注化</span>
+      <span class="tag r">信念习惯化</span>
+      <span class="tag">伪科学外壳</span>
+      <span class="tag">反科学医疗严禁照做</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：查尔斯·哈奈尔（Charles F. Haanel）《硅谷禁书》（The Master Key System /《万能钥匙》；多年成塔 EPUB 合集转制，1650 行 / 337KB，译文完整、正常换行、无图示残损、无遗漏）<br>
+    精读覆盖：前言（核心主张与“科学”话术包装）→ 第一周（内在力量 / 思想创造现实总纲）→ 第四周（自我暗示“我要成为怎样的人”、承诺一致性、排除负面思想）→ 第十六周（理想化—视觉化—具体化、财富是手段非目的）→ 第十八周（意念集中、引力法则）→ 第二十周（劳心劳力、灵感、精神治疗主张）→ 第二十四周（精神治疗疾病、感官不可靠、自我暗示总结）。其余各周仅取方法论论断，未逐周精读。<br>
+    说明：<b>本页为“可迁移自我管理骨架”的精华，已剥离其伪科学灵性外壳。</b>书中“思想直接改变外部现实、引力法则、精神治疗疾病、疾病源于错误思考”等主张缺乏科学依据，作者为商人而非科学家；其“科学 / 量子 / 宇宙精神”为话术包装。<b>严禁</b>用精神 / 冥想方法替代医疗，<b>严禁</b>把健康或困境归因于“想错了”，<b>严禁</b>据本书对干部 / 组织做“内心决定论”定性——评价须依规依纪、以事实为依据、以客观证据为准。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为 24 周课程核心章，本页仅精读核心篇章；灵性包装已剥离，反科学医疗主张严禁照做。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

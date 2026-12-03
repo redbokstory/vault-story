@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>疾病的隐喻 · 苏珊·桑塔格 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>疾病的隐喻</h1>
+<div class="by">〔美〕苏珊·桑塔格 著 · 程巍 译 · 上海译文出版社</div>
+</header>
+
+<div class="warn"><b>边界一 · 非医学专著</b> · 本书是文化批评文集，考察“疾病如何被隐喻化”，<b>不是医学或诊疗指南</b>；任何关于疾病的判断、治疗与预防，请遵医嘱，不从此书取医学结论。</div>
+
+<div class="warn"><b>边界二 · 健康信息硬界限</b> · 书中对癌症、结核病的描述属学术分析，<b>绝不可迁移为对任何具体个人（尤其干部）健康状况的评价或暗示</b>；对个人健康的评价须依规依纪、以客观医疗书证为准，不得凭隐喻、文学或修辞框架替代诊断与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">疾病并非隐喻；看待疾病最健康的方式是尽可能消除或抵制隐喻性思考——使词重新返回物，使现象重新返回本质。</div>
+<div class="card">
+<h3><span class="num">▍</span>这本书在做什么</h3>
+<p>全书为两篇长文合集：《作为隐喻的疾病》与《艾滋病及其隐喻》。主角是一个“反角”——附着在疾病之上的隐喻。桑塔格写下它们，是因为自己在癌症治疗中不仅要忍受病痛，更要承受加诸疾病之上的道德重压；她要把鬼魅般萦绕在疾病之上的隐喻影子彻底曝光，还疾病以本来面目。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“祛魅语言”的方法：当某一现象被加上道德、政治或人格色彩时，先识别那是隐喻还是事实。它不只用于读病，也适用于读任何被修辞包裹的公共议题、组织叙事与个人处境。</p>
+</div>
+<div class="act"><b>当天能用：</b>下一次听人说“某病是性格的报应”“某人是某种病的隐喻”，先停一下，问“这是事实命名，还是道德赋义”。</div>
+<div class="tags"><span>苏珊·桑塔格</span><span>文化批评</span><span>疾病隐喻</span><span>结核病</span><span>癌症</span><span>艾滋病</span><span>知识考古</span><span>祛魅</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>两种疾病的神话对比</h3>
+<p>桑塔格揭示，结核病与癌症在被神秘化的过程中，隐喻几乎对立：<b>结核病</b>被想象为热情病、灵魂病、浪漫与贵族色彩的病——苍白、消瘦、性欲旺盛、提供一种优雅的死；<b>癌症</b>则被想象为压抑、身体病、羞耻——冷淡、潜伏、不可见、提供卑贱痛苦的死。同一种“把身体之病转成道德/美学评判”的机制，在不同病上长出相反的果实。</p>
+<div class="quote">只要某种特别的疾病被当作邪恶的、不可克服的坏事，而不是仅仅被当作疾病来对待，患者一旦获悉，便会感到在道德上低人一头。</div>
+<div class="act"><b>做法：</b>凡见一种病被赋予“性格”“阶层”“美学等级”，警惕——那多半是隐喻，不是病理。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>隐喻的政治学：从身体到权力</h3>
+<p>疾病隐喻从不只停留在美学与道德，它常进入政治与种族范畴，成为对付异己最顺手的修辞工具。书中指出，“两种文化”的分裂背后是两个阶级的分裂；把疾病赋予阶级性与美学等级，是权力秩序借身体发言。隐喻性思维与神话性思维本是同一种思维。</p>
+<div class="act"><b>做法：</b>当“病”被用来指称人群、阵营或对手时，追问“谁在借喻，谁在借此获得正当性”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>从“上天惩罚”到“自我审判”</h3>
+<p>古代把疾病当上天降罪的工具（个人或群体）；现代幻象则把疾病视为“自我背叛的一种形式”——人格的显现、意志的失败。于是疾病的责任被悄悄归因于患者本人：结核病因“热情太多”，癌症因“压抑太多”。这种把患病归咎于患者的逻辑，既削弱了患者对有效医疗的理解，又暗中含着轻蔑。</p>
+<div class="act"><b>做法：</b>听见“是你自己造成的病”，先区分：这是医学因果，还是道德审判的伪装。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>桑塔格的批判策略</h3>
+<p>她的目标“是一切真正的批评的目标：使词重新返回物，使现象重新返回本质”。具体做法不是回避隐喻，而是把它们“揭示、批评、细究和穷尽”。唯有彻底拆解，附着其上的羞辱与幻象才失去力量。这正是对福柯式知识考古的“具体而微的实践”。</p>
+<div class="act"><b>做法：</b>面对一个被重重隐喻包裹的议题，别绕开，而是逐层拆——揭示它、命名它、穷尽它。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>祛魅语言：区分“命名”与“赋义”</h3>
+<p>“癌症”是一个医学名词，“癌症是性格的报应”是一层道德赋义。读任何公共叙事，先剥离它附加的意义外衣，看剩下的是不是事实。</p>
+<div class="act"><b>拿走：</b>建立一句口头禅——“这是命名，还是赋义？”遇到强烈情绪的词，先问这一句。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>警惕道德化框架</h3>
+<p>当某一现象（病、失败、群体）被加上道德或政治色彩，往往有人借此获得正当性。识别“道德化”本身，就是保住清醒。</p>
+<div class="act"><b>拿走：</b>凡见“某现象=某种人格缺陷/某种立场错误”，先怀疑这是不是借喻攻击。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>对苦难去罪咎</h3>
+<p>疾病不是对人格的审判，苦难不等于当事人的错。把“自我审判”的逻辑从患者身上卸下，是对人最基本的诚实与体面。</p>
+<div class="act"><b>拿走：</b>面对他人的不幸，先给理解，不急着给道德解释；解释权留给医学与本人。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>本书结论不替代诊疗</h3>
+<p>桑塔格是文艺批评家而非医生，书中关于疾病的因果与心理论述是文化分析，不是医学定论；个体健康请依从专业医疗意见。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>健康信息硬界限</h3>
+<p>书中对癌症、结核病的描述与“性格致病”讨论，绝不可迁移为对具体个人健康状况的评价或暗示；评价个人须以客观医疗书证为准，不凭隐喻替代诊断。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>隐喻批判是特定视角</h3>
+<p>本书依托福柯式“权力/话语”与六十年代文化批判脉络，是拆解隐喻的有力工具，却非解释疾病的唯一真理；医学、流行病学自有其独立证据链。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>时代与语境</h3>
+<p>两篇写于里根、撒切尔“新保守主义”与艾滋病恐慌叠合期，针对当时的道德化氛围与保守政治；其锋芒有其特定历史指向，不宜脱离语境当作普适律。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把文学隐喻当医学事实</h4><p>“结核病是浪漫病”“癌症是压抑的报应”本是文化幻象，若当作病理真理，既误导患者，也扭曲对疾病的认知。</p></div>
+<div class="trap"><h4>陷阱二 · 用“性格致癌”苛责患者</h4><p>把患病归因于患者“情绪压抑”“不会发泄”，等于二次伤害；书中所批的“归咎患者”逻辑，读者切勿反向照搬成新教条。</p></div>
+<div class="trap"><h4>陷阱三 · 道德化疾病</h4><p>把疾病等同于惩罚、耻辱或人格失败，使患者蒙受本不该有的羞辱；桑塔格写作恰恰是为拆掉这层隐喻。</p></div>
+<div class="trap"><h4>陷阱四 · 时代错置</h4><p>今日癌症认知、治疗手段与社会态度已大变，把书中对二十世纪隐喻的描述当作今日实况，会误读当下。</p></div>
+<div class="trap"><h4>陷阱五 · 把批判绝对化</h4><p>否认任何心理—社会因素与疾病的关联，走向另一极端；批判隐喻，不等于否认心身互动的科学事实。</p></div>
+<div class="trap"><h4>陷阱六 · 借病喻人喻事攻击异己</h4><p>把“某病”用作修辞武器指称对手、阵营，是书中痛批的权力修辞；读者须警惕自己与他人的此类借喻。</p></div>
+<div class="trap"><h4>陷阱七 · 照搬西方自由派批判框架</h4><p>本书立场深植西方六十年代文化批判，若不加辨析当作普遍定论移植到不同社会语境，会失之简单。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是文化批评，非医学</h4><p>可取的是“祛魅语言”的方法论；涉及具体疾病成因、治疗与预防，请以医学与流行病学证据为准，深化须另读专业文献。</p></div>
+<div class="limitation"><h4>西方语境与冷战后期背景</h4><p>写作针对欧美新保守主义与艾滋病恐慌，部分修辞有其历史针对性；跨语境引用须说明前提。</p></div>
+<div class="limitation"><h4>隐喻批判的视角局限</h4><p>聚焦“隐喻如何伤人”，未必覆盖疾病的生物、社会、制度全貌；它与医学是互补而非替代关系。</p></div>
+<div class="limitation"><h4>与公务硬界限同前</h4><p>对个人（尤其中部干部）健康状况的评价必须依规依纪、以客观医疗书证为准，不得凭隐喻、文学或修辞框架替代诊断与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>疾病不是隐喻——它是身体的事实；把病转成道德评判，伤害的是患者。</li>
+<li>遇强烈情绪的词，先问“这是命名，还是赋义”；揭示、批评、穷尽隐喻，使其失去力量。</li>
+<li>对苦难去罪咎——解释权留给医学与本人，不凭修辞框架审判他人。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“病是什么”的医学答案，而是一张“<b>如何把附着在事物之上的隐喻影子揭下来，让词返回物、现象返回本质</b>”的祛魅地图。</div>
+<div class="tags"><span>祛魅语言</span><span>命名与赋义</span><span>道德化警惕</span><span>去罪咎</span><span>知识考古</span><span>不替代诊断</span><span>不类比个人</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自〔美〕苏珊·桑塔格《疾病的隐喻》（程巍 译，上海译文出版社）· 本书为文化批评文集，非医学专著；书中对疾病的描述与“性格致病”讨论不得迁移为对任何个人健康状况的评价，个体健康请遵医嘱，以客观医疗书证为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

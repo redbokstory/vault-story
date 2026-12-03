@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李宗吾《厚黑学》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.subcard {
+  border-top: 1px dashed var(--border);
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+}
+.subcard h4 {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  margin: 0 0 0.6rem;
+  color: var(--text);
+}
+.twin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.twin .subcard { margin-top: 0; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+  .twin { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>李宗吾《厚黑学》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：李宗吾（原著）/ 民间整理本</span>
+    <span>底本：厚结人缘的处世经 + 黑学处世经</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    把<strong>“厚”与“黑”</strong>当作成事的双引擎：<br>
+    待人要<strong>厚</strong>——容人、结缘、人情投资、谦而不露，先把人心收进来；<br>
+    成事要<strong>黑</strong>——识势用谋、该忍则忍、该反则反，但让大黑不露黑相。<br>
+    厚太多则懦，黑太多则亡，<strong>失衡的厚黑终成反面教材</strong>。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+    选对方向：先校准“厚黑”坐标系
+  </h2>
+  <p class="section-sub">书里明言：厚＝忍辱负重、厚结人缘；黑＝睿智、谋略、高瞻远瞩，绝非“不择手段”。先用这套坐标重看处境，再决定用厚还是用黑。</p>
+
+  <div class="card">
+    <h3>可操作：四步校准坐标</h3>
+    <ol class="steps">
+      <li><strong>用两套滤镜重看人：</strong> 遇到关键的人，先问“我是要收他的心（厚）还是要成这件事（黑）”。别用道德洁癖或天真误判局势——该结缘时冷漠、该用谋时心软，都会输。</li>
+      <li><strong>区分两种失败：</strong> 被排挤、被孤立，多半是“厚”不够（不结缘、不容人）；事不成、被人算计，多半是“黑”不足（无谋、不忍、不反）。先诊断，再下药。</li>
+      <li><strong>确认场景属性：</strong> 带队伍、谈判、创业、危机自保——这些需要谋、需要忍；亲密关系、纯技术精进、制度与信任场合——厚字当头，慎用黑。</li>
+      <li><strong>给自己画红线：</strong> 书里自警“黑≠放弃道德、不择手段”。把红线写下来：黑只在自保与成事内运转，不伤无辜、不逾法律与底线。</li>
+    </ol>
+    <div class="tags"><span class="tag">坐标切换</span><span class="tag">厚=容人结缘</span><span class="tag">黑=识势用谋</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><path d="M9 4h6M4 9h6M14 14h6M4 19h6"/></svg>
+    进入前沿：掌握核心技法（厚 + 黑）
+  </h2>
+  <p class="section-sub">“staying upwind”在厚黑学里＝站在人情与权谋的上风口：厚的一面收人心，黑的一面成大事。两册技法，逐一拆成做法。</p>
+
+  <div class="card">
+    <h3>厚的一面：先把人心收进来</h3>
+    <div class="twin">
+      <div class="subcard">
+        <h4>人情投资</h4>
+        <p class="lead">记住名字、在小事上表达关爱，一本万利。吴起为卒吮脓、松下亲自沏茶、蒋介石默记部属生辰、唐玄宗降辇步迎李白——都是低成本的“感情存款”。</p>
+        <ol class="steps">
+          <li>每周给一位关键关系做一次“无求之举”：一句问候、一杯茶、记一件他提过的小事。</li>
+          <li>把“对别人感兴趣”变成习惯，而不是“让别人对我感兴趣”。</li>
+        </ol>
+      </div>
+      <div class="subcard">
+        <h4>诚实守诺</h4>
+        <p class="lead">“巧诈不如拙诚”（韩非子）。荀巨伯探病不避刀兵、朱晖践亡友之托——诚信是长期合作的硬通货，骗得了一时，露馅毁一生。</p>
+        <ol class="steps">
+          <li>承诺前想清代价，承诺后不计成本兑现；迟到了提前通知，比事后解释值钱。</li>
+          <li>宁可“拙”一点，也不要用小聪明透支信任。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="subcard">
+      <h4>谦逊不露锋芒</h4>
+      <p class="lead">杨修因“鸡肋”被斩，正因才高露锋；李义琰拒建豪宅、曾国藩以简朴避祸，是用“藏锋”自保。“枪打出头鸟”是世俗法则，也是自保智慧。</p>
+      <ol class="steps">
+        <li>功劳归上、长处不挂嘴边；越有本事越要谦，狂妄自大必在人际栽跟头。</li>
+        <li>得理也让人三分（刘宽、韩琦），给对方面子，就是给自己退路。</li>
+      </ol>
+    </div>
+    <div class="tags"><span class="tag">感情存款</span><span class="tag">拙诚</span><span class="tag">藏锋自保</span></div>
+  </div>
+
+  <div class="card">
+    <h3>黑的一面：成事与自保的硬技法</h3>
+    <div class="twin">
+      <div class="subcard">
+        <h4>识势用谋</h4>
+        <p class="lead">曹操识破孙权“嫁祸关羽”，反以王侯之礼厚葬，将计就计；郭嘉“隔岸观火”坐平河北；献刀遇险全身而退——见机行事是核心。</p>
+        <ol class="steps">
+          <li>任何“好事”先问一句：对方想让我做什么、谁会得利？再反其道校准。</li>
+          <li>紧急关头灵活机智、留好后路，做“全身成事的英雄”，不做“舍身取义的莽汉”。</li>
+        </ol>
+      </div>
+      <div class="subcard">
+        <h4>忍字当先</h4>
+        <p class="lead">韩信胯下、勾践尝粪、娄师德“唾面自干”——忍而后发，卷土重来。小不忍则乱大谋，逆境当顺受、韬光养晦。</p>
+        <ol class="steps">
+          <li>怒而兴师、愠而致战（孙子）是大忌；先冷静，再决策。</li>
+          <li>对老板/长辈的指责不急于辩解，先消化，用结果说话。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="subcard">
+      <h4>以黑反黑</h4>
+      <p class="lead">以硬碰硬、以谎治谎、以毒攻毒、以暴制暴、以牙还牙：西门豹投巫治河伯、包拯斩舅执法、海瑞用“软钉子”治鄢懋卿——对不义与小人，以其人之道还治其人之身。</p>
+      <ol class="steps">
+        <li>遇圈套：先“巩固城池”不露底细，再“阻却来敌”冷静判断异常动作，必要时将计就计。</li>
+        <li>对不义之友：忍到头来伤身（曾国藩郁气几至命丧），该断义绝交时果断，且绝交不出恶声。</li>
+      </ol>
+    </div>
+    <div class="tags"><span class="tag">将计就计</span><span class="tag">见机行事</span><span class="tag">以黑反黑</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：在现实中守住这套功夫
+  </h2>
+  <p class="section-sub">最大的摩擦不是敌人，而是情绪、露锋、轻信与失衡。五道操作把“厚黑”从纸面功夫落到日常。</p>
+
+  <div class="card">
+    <h3>守住功夫的五项操作</h3>
+    <ol class="steps">
+      <li><strong>忍一时之忿：</strong> 把“忍”当冷静的代名词。遇事退一步想想，盲目前进易钻牛角尖；非原则的事都能忍，原则的事冷处理后再谋。</li>
+      <li><strong>不锋芒太露：</strong> 骄傲必败，“魏武一矜，天下三分”。功劳大部分算老板/团队的，自己藏起长板，反而走得更远。</li>
+      <li><strong>防人之心不可无：</strong> 世上“好坏夹杂”，善人也会在利害关头显恶。不随便露个性弱点、欲望与企图，高深莫测，别人就难利用你。</li>
+      <li><strong>大黑不黑：</strong> 最高明的黑是看起来不黑——以正掩谋、以义包装。把“黑”用在成事与自保，不显山露水，才是“大智若愚”。</li>
+      <li><strong>及时止损与断舍：</strong> 事败要“趋轻避重、权衡利弊”（孝庄下嫁多尔衮、巴尼断腿求生）；人对不义要断，但断义不出恶声，少树一个敌人。</li>
+    </ol>
+    <div class="tags"><span class="tag">以退为进</span><span class="tag">防人于微</span><span class="tag">大黑不黑</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：锋芒太露</h4>
+      <p>杨修屡次点破曹操心思，终以“扰乱军心”被斩。反例：李义琰拒建豪宅、曾国藩以简朴避朝中政敌——藏锋才是长久之计。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：结怨太多</h4>
+      <p>齐国大夫夷射辱骂守门人，被设计诬陷遭诛杀。反例：林肯早年爱得罪人险些决斗，醒悟后改以博爱宽厚赢得民心。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：对不义只知忍</h4>
+      <p>曾国藩对李鸿章、沈葆桢一味忍让，郁气中结、伤及肝脾几至命丧。正确做法：忍要有度，该断义绝交、该出手时出手，不拿别人的错惩罚自己。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：决策浪漫化 / 模糊化</h4>
+      <p>飞龙姜伟“总裁 20 大失误”：决策浪漫化、模糊性、急躁化，又在危机时休克式“整风”自毁。商人以利润为目的，凭“大概、估计”决策必败。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：厚黑彻底失衡</h4>
+      <p>南德牟其中“厚太多、黑也太过”——在政商灰色地带寻租、角色错位（自认半个政治家），终以信用证诈骗判无期。厚黑配不平，就是反面教材。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：天真不设防</h4>
+      <p>曹操小斛散粮激怒士卒，再嫁祸仓官王以平众怨——人性之恶在利害关头会显形。需“巩固城池”、不露底细，防人之心不可无。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    作者的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 这是现代改写本，非李宗吾原典</h4>
+    <p>底本是“厚结人缘的处世经”+“黑学处世经”的民间流行改写，把原典的讽刺/批判底色柔化为“成功学”；章节结构已丢失（来源 ibook.178.com，无原始页码）。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 案例多为轶事证据</h4>
+    <p>大量帝王将相、历史典故（曹操、宋江、曾国藩……）以主从关系为底本，缺乏现代组织行为学实证；对平等协作的现代职场需做转化，不可照搬。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 价值观有内在张力</h4>
+    <p>把“人情投资”“权谋”工具化，容易滑向厚黑无底线。书内也自警“黑≠不择手段、放弃道德”——读时务必保留这条红线，否则易沦为权术投机。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 适用边界清晰</h4>
+    <p>适合“拿结果 + 带队伍”的场景：带团队、谈判、创业、危机自保。不适合亲密关系、纯专业/技术精进、以及依赖制度与信任的场合（如合规、审计）。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 来源可溯源弱</h4>
+    <p>本页蒸馏自本地 Markdown 全文（约 52 万字民间整理本）。若需严谨学术引用，请回到李宗吾原典《厚黑学》《厚黑丛话》等。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">待人要厚——容人、结缘、守诺、谦而不露，先把人心收进来。</div>
+  <div class="takeaway">成事要黑——识势用谋、该忍则忍、该反则反，但让大黑不露黑相。</div>
+  <div class="takeaway">厚黑要配平——厚太多则懦，黑太多则亡；失衡的厚黑（如牟其中）终成反面教材。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自本地文件 <code>厚黑学_全文.md</code>（约 5244 行、52 万字的民间整理本，底本为“厚结人缘的处世经”与“黑学处世经”两大块，外加“新商经”现代企业案例）。核心依据前言定调、上卷“厚”（人情/谦逊/诚实）、下卷“黑”（将计就计/见机行事/忍/以黑反黑）及飞龙姜伟、南德牟其中反例。本整理本非李宗吾原典，引用请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

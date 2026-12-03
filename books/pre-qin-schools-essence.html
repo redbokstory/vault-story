@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先秦诸子百家争鸣 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>先秦诸子百家争鸣</h1>
+<div class="by">易中天 著 · 儒家·墨家·道家三编对照（残本选段）</div>
+</header>
+
+<div class="warn"><b>边界一 · 残本</b> · 本 EPUB 仅含儒家、墨家、道家三编，法家及以后诸家（韩非、李斯、荀子性恶论、阴阳家、名家等）未入此版本，末尾仅以「法家继承了什么」一句过渡收束。本页方法论只覆盖已入书的三家，<b>不可误读为「百家」全貌</b>；想看完整脉络须另找全本。</div>
+
+<div class="warn"><b>边界二 · 巡察适配硬界限</b> · 先秦诸子为思想资源，<b>不得</b>把「儒道之争」「民贵君轻」「尚同」等直接类比或迁移到对干部、班子、组织的评价；对干部的评价必须依规依纪、以客观证据（书证/物证/第三方记录）为准，不得凭叙事框架替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三学派对照</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">把先秦儒、墨、道三家放在「人该如何安顿自己」的同题下对照，拎出各自的方法论骨架——儒家的「仁」、墨家的「兼爱」、道家的「无为」——而不是又一部按时间排列的哲学史。</div>
+<div class="card">
+<h3><span class="num">▍</span>它到底在讲什么</h3>
+<p>易中天把「百家争鸣」讲成「诸子答题」：同一个礼崩乐坏的乱世问题，各家给不同方子。儒家从「仁」入手，墨家从「兼爱」入手，道家从「无为」入手；三家彼此拆台，核心分歧落在三处——秩序从内还是从外立、爱有差等还是无差等、有为还是无为。本 EPUB 只收了这三编。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三个对照坐标——<b>正名尽责（儒）</b>、<b>对等互利（墨）</b>、<b>少折腾（道）</b>。遇到一件「该怎么对人、对事」的难题，先把三把尺子摆出来，再动手，比凭直觉站队稳得多。</p>
+</div>
+<div class="act"><b>当天能用：</b>遇到「该怎么对人」的难题，先问自己——我想要的是「正名尽责」（儒）、「对等互利」（墨）还是「少折腾」（道）？三把尺子先摆出来，坐标系定了再行动。</div>
+<div class="tags"><span>仁</span><span>兼爱</span><span>无为</span><span>差等之爱</span><span>克己复礼</span><span>举直错诸枉</span><span>民贵君轻</span><span>尚同</span><span>杨朱</span><span>儒道之争</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三学派对照</h2>
+
+<div class="card">
+<h3><span class="num">一</span>儒家 · 把秩序内化为「仁」</h3>
+<p>① <b>差等之爱</b>：爱有亲疏远近，先从身边人尽分，再推及外人——不是无差别，是「老吾老以及人之老」的推扩。② <b>克己复礼</b>：用礼把本能收束成秩序，不是压制而是养成。③ <b>举直错诸枉</b>：用人先正名、先辨贤不肖，把对的人放在对的位置上——这是孔子的用人革新，不是复古。</p>
+<div class="quote">「举直错诸枉，则民服；举枉错诸直，则民不服。」</div>
+<div class="act"><b>做法：</b>在一段关系或一项协作里，先尽自己这头的分内，再谈改变对方；先把人放对位置，再谈流程——顺序错了，流程再好也转不动。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>墨家 · 以「兼爱」换「尚同」的两难</h3>
+<p>① <b>兼爱</b>：无差别地爱人，「视人之国若视其国」，从根上消解攻伐。② <b>非攻、尚贤</b>：反对不义之战，主张唯才是举。③ 但<b>「尚同」把标准收到君主一头</b>——下同上意，埋下君权专制的种子，是墨家的败笔。</p>
+<div class="quote">「官无常贵，而民无终贱，有能则举之，无能则下之。」</div>
+<p>与孟子「民贵君轻」对勘：一个把天平倾向民，一个把天平收到君——这是民权与君权的分水岭。</p>
+<div class="act"><b>做法：</b>学墨家的「对等互利」——你要求别人怎么对你，先同样对人；但警惕任何「统一思想」的诱惑，标准一旦只收在一处，平等就塌了。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>道家 · 以「无为」破「有为」</h3>
+<p>① <b>寡欲</b>：减损欲望到「知足」，不为外物驱驰。② <b>反智/愚民色彩</b>：老子主张「虚其心、实其腹」，被后世当成治国术，是危险简化。③ <b>「道」即原始氏族共产之「无」</b>——回到小国寡民、不相往来的本初状态。④ 儒道之争焦点在「有为还是无为」：儒家要建秩序，道家要拆包袱。</p>
+<div class="quote">「为学日益，为道日损。损之又损，以至于无为，无为而无不为。」</div>
+<div class="act"><b>做法：</b>当一件事越管越乱，先问是不是「为得太多」；能不管的别抢着管，让该运转的自己转。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>先选坐标系，再下结论</h3>
+<p>儒墨道三家对同一乱世给不同方子，说明大多数人事难题没有「唯一正确解」，只有「你站在哪把尺子下」。先立坐标系（仁/兼爱/无为），结论自取，比急着站队稳。</p>
+<div class="act"><b>拿走：</b>开评审或做判断前，先把「我用哪套标准在量」写下来；标准不写清，争论只会变成各说各话。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>把人放对位置，比设计流程更管用</h3>
+<p>孔子「举直错诸枉」说的是：组织出问题，先查人是否放对了位置，而不是先加流程。错位的能人，流程越多越拧巴。</p>
+<div class="act"><b>拿走：</b>一处反复出错的环节，先问「是不是人岗错配」，再问「是不是制度不够」；顺序反了，补丁越打越厚。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>标准若只收在一处，平等就塌</h3>
+<p>墨家「尚同」的教训：当下级只能向上对齐、统一口径，平等与活力同步流失。向下兼容、允许差异，是组织不僵化的前提。</p>
+<div class="act"><b>拿走：</b>任何「大家一个声音」的冲动，先追问「统一的是目标还是思想」；目标可统一，思想不必、也不该统一。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>这是「讲坛体」通识，不是原典注疏</h3>
+<p>易中天的转述带个人取舍与当代语言，引用具体论断要回《论语》《墨子》《老子》原典核对，别把转述当原文。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>三家是「互相拆台」，不是递进</h3>
+<p>儒墨道彼此批评，没有谁更高级。别把它们排成「低级到高级」的进化链，那会抹掉分歧里真正有价值的东西。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>概念须放回春秋战国的乱世语境</h3>
+<p>脱离「礼崩乐坏」谈仁/兼爱/无为都会走样——它们是对一个失序时代的应答，不是放之四海的通用配方。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>方法可迁移，结论不可迁移</h3>
+<p>儒墨道的「态度」能借（正名、互利、少折腾），但具体主张（如愚民、尚同）不能当今天的政策或管理口诀直接用。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把「百家争鸣」当统一思想史</h4><p>其实是一家家各自答题，核心分歧（有为/无为、差等/无差等）才是重点。当成「一条线的进步」会漏掉真正的交锋。</p></div>
+<div class="trap"><h4>陷阱二 · 把杨朱「一毛不拔」妖魔化成自私自利</h4><p>原文是「不拔一毛而利天下不为」，强调不对他人无条件让渡自己，是对等利己，被孟子骂成异端后长期被曲解。</p></div>
+<div class="trap"><h4>陷阱三 · 把老子「愚民」当治国良方照搬</h4><p>那是特定乱世的退守设想，移到现代治理是开倒车；读「虚其心、实其腹」要看到它的时代性与危险简化。</p></div>
+<div class="trap"><h4>陷阱四 · 把孔子「克己复礼」读成复古保守</h4><p>忽略其「举直错诸枉」的用人革新面向——孔子要的不是回到周礼，而是把秩序建立在「对的人」上。</p></div>
+<div class="trap"><h4>陷阱五 · 以为「兼爱」是无原则和稀泥</h4><p>它恰恰有「非攻/尚贤」的硬边界，不是无立场；兼爱不等于无原则地讨好所有人。</p></div>
+<div class="trap"><h4>陷阱六 · 忽略「残本」边界</h4><p>以为法家（韩非、李斯）也在这本书覆盖内——本 EPUB 只到三家，法家只留一句过渡，读成「百家全貌」会误判。</p></div>
+<div class="trap"><h4>陷阱七 · 用现代民主框架硬套先秦</h4><p>诸子的「民本」不等于「民主」，时代语境不同；过度投影会把古代概念读成现代制度，反而误读。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>残本覆盖</h4><p>仅儒墨道，法家、名家、阴阳家、荀子性恶论等均未入，想看「百家」全貌须另找完整本；本页坐标只覆盖已入书的三家。</p></div>
+<div class="limitation"><h4>当代通识的简化</h4><p>诸子思想极复杂，本书是入门对照，深读须读原典与学术专著，不宜把转述当定论。</p></div>
+<div class="limitation"><h4>不提供「选哪家」的标准答案</h4><p>三家各有适用场景（建秩序/求对等/减负担），本页只给坐标，不替你站队；同一难题常需三把尺子各量一遍。</p></div>
+<div class="limitation"><h4>与巡察公务适配</h4><p>先秦诸子为思想资源，不得把「儒道之争」「民贵君轻」「尚同」等直接类比或迁移到对干部、班子、组织的评价；评价须依规依纪、以客观证据（书证/物证/第三方记录）为准。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>遇到「怎么对人」的难题，先摆三把尺：<b>正名尽责（儒）、对等互利（墨）、少折腾（道）</b>——先选坐标系再动手，比凭直觉站队稳。</li>
+<li>用人先「<b>举直错诸枉</b>」：把对的人放对位置，比设计再多流程都管用；标准若只收在一处（尚同），平等就塌。</li>
+<li>当事越管越乱，多半是「<b>为得太多</b>」——学道家先问能不能不管，让该转的自己转；该放手的别抢着抓。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正有用的，不是记住「儒墨道谁对谁错」，而是学会用三把尺子（仁/兼爱/无为）去量同一件人事难题——<b>坐标系先立，结论你自取。</b></div>
+<div class="tags"><span>先立坐标系</span><span>举直错诸枉</span><span>尚同之戒</span><span>差等与无差等</span><span>有为与无为</span><span>残本须明</span><span>语境还原</span><span>结论不自取不引</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《先秦诸子百家争鸣》（易中天，儒家·墨家·道家三编对照，残本选段）· 引文与事实请以原书为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

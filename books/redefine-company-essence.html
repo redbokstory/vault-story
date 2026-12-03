@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《重新定义公司》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>埃里克·施密特《重新定义公司》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：施密特 / 罗森伯格《How Google Works》</span>
+    <span>中信出版社 2015</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    互联网时代的护城河不是资本、专利或<strong>封闭体系</strong>，<br>而是<strong>创意精英</strong>——<br>聚集一群聪明的创意精英，<br>营造能让他们自由创造的环境（<strong>赋能而非管理</strong>），<br>用用户导向、技术洞见与快速迭代，持续造出好产品。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“创意精英 + 赋能 + 不作恶”坐标系
+  </h2>
+  <p class="section-sub">曾鸣在推荐序里点明：未来组织的核心功能不是管理或激励，而是赋能。施密特则把它落成一个可操作的“创意精英”框架——没想清楚谁是创意精英、怎么为他们造环境，所有管理动作都会南辕北辙。</p>
+
+  <div class="card">
+    <h3>四个必须校准的坐标</h3>
+    <p class="lead">互联网让信息、连接、计算成本骤降，传统“指挥—控制”式科层制失灵。新的组织逻辑，是把决定权交给能创造的人。</p>
+    <ol class="steps">
+      <li><strong>谁是创意精英：</strong> 有分析头脑、商业头脑、用户头脑，且充满好奇心、爱冒险、自动自发、心态开放、善于沟通的人。他们用“指数级思考”应对变化，而非抱守“转转杯”式安稳。他们无处不在，不只在高科技公司。</li>
+      <li><strong>赋能 &gt; 管理：</strong> 创意精英的主要驱动力是创造带来的成就感，自激励是特征，命令对他们不适用。组织的职能从“分派任务、监工”变为“匹配专长兴趣与客户问题 + 营造文化”。曾鸣强调：是员工使用组织的公共服务，不是公司雇用了员工。</li>
+      <li><strong>拥挤 + 扁平 + 7的法则：</strong> 用拥挤的办公环境引爆思想碰撞（拉里只在公告板贴“这些广告糟透了”，周末就有 5 名工程师自发造出 AdWords 广告相关度引擎）；管理者直接下属不少于 7 人，逼出扁平与放权；组织以最有影响力的人（而非头衔）为中心。</li>
+      <li><strong>不作恶是北极星：</strong> “不作恶”不是口号，而是给每个员工“拉绳中止流水线”的授权——任何决策若违背价值观，人人可叫停。企业文化本身是正确轨道，防止偏离。</li>
+    </ol>
+    <div class="tags"><span class="tag">创意精英</span><span class="tag">赋能逻辑</span><span class="tag">扁平拥挤</span><span class="tag">不作恶</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：战略 × 人才 × 创新 三条主线齐发
+  </h2>
+  <p class="section-sub">"staying upwind"在谷歌管理里 = 站在用户、技术与人才的交汇点，用对的方法持续靠近价值源头。以下每一条都配了原书案例，可直接照做。</p>
+
+  <div class="card">
+    <h3>战略：你的计划是错误的</h3>
+    <p class="lead">计划可变，基础岿然不动。MBA 式商业计划几乎一定有误，成功的团队懂得发现瑕疵并及时调整。</p>
+    <ol class="steps">
+      <li><strong>信赖技术洞见，而非市场调查：</strong> 用创新方式应用科技/设计，带来成本骤降或功能跃升——这才是产品根基。谷歌几乎所有成功产品背后都有技术洞见；缺了它（iGoogle、Reader、Wave 等）大多短命。满足消费者“尚未意识到的需求”，比问他们要什么更重要（福特：“若问用户，他们只想要更快的马”）。</li>
+      <li><strong>为成长而优化：</strong> 互联网时代要“快速长大”，建立平台（多边市场）而非只做单品。谷歌对 AdWords 合作伙伴慷慨分利，先扩平台再谈赢利。</li>
+      <li><strong>专注 + 开放：</strong> 早期只把搜索做到极致（速度/准确/好用/全面/新鲜五标尺）；开放平台（TCP/IP、IBM PC、安卓开源）换来了规模与创新。封闭只在你有压倒性技术洞见且处新兴市场时可行（如苹果 iOS）。</li>
+      <li><strong>莫被竞争对手牵着走：</strong> 紧盯对手只会让人落入平庸。拉里·佩奇：“我的任务是让大家不要为竞争者分心。”为对手骄傲，但别追随他们。</li>
+    </ol>
+    <div class="tags"><span class="tag">技术洞见</span><span class="tag">平台思维</span><span class="tag">专注开放</span><span class="tag">不被对手带偏</span></div>
+  </div>
+
+  <div class="card">
+    <h3>人才：招聘是你最重要的工作</h3>
+    <p class="lead">物色人才像刮胡子：不每天下功夫，别人就看出来。招聘是领导者第一要务，不是 HR 的事。</p>
+    <ol class="steps">
+      <li><strong>羊群效应：</strong> A 级人才招 A 级人才，B 级人才招来 C、D 级。标准一旦妥协，团队迅速劣化。产品岗尤其要严格把关。</li>
+      <li><strong>雇用学习型动物：</strong> 不看“相关经验”多少，看成长型思维与指数级思考。让应聘者剖析自己犯过的错，比“我最大的弱点是完美主义”诚实得多。</li>
+      <li><strong>加大光圈甄才：</strong> 别只盯着有头衔的人。西摩·克雷专招“不知道何为不可能”的新人；凯文·希斯特罗姆因光圈太小被拒，后来创办 Instagram 卖 10 亿美元——反面教训。</li>
+      <li><strong>宁缺毋滥 + 宁愿漏聘不误聘：</strong> 质量与速度冲突时质量优先；招聘委员会以数据为据决策，避免“河马”或人情干扰。给顶尖人才超出常规的回报。</li>
+    </ol>
+    <div class="tags"><span class="tag">羊群效应</span><span class="tag">学习型动物</span><span class="tag">加大光圈</span><span class="tag">宁缺毋滥</span></div>
+  </div>
+
+  <div class="card">
+    <h3>创新：缔造原始的混沌</h3>
+    <p class="lead">创新不可安排、无法强制。单设“首席创新官”是自相矛盾——这个位子只能由 CEO 兼任。</p>
+    <ol class="steps">
+      <li><strong>CEO 兼任首席创新官：</strong> 创新是构想的“物竞天择”，在原始混沌中自然进化。雅虎设创新委员会逼人创新，乌迪·曼博待三周就走了——官僚机构产不出创新。</li>
+      <li><strong>20% 时间 + 演示日：</strong> 谷歌搜索建议、谷歌邮箱、街景三轮车都出自 20% 自由时间（重点在自由不在时长）。演示日让团队一周造原型、周五科学展式分享，失败也无妨。</li>
+      <li><strong>70/20/10 资源配置：</strong> 70% 核心业务、20% 新兴产品、10% 疯狂构想。创意喜欢限制——拉里用三脚架+数码相机验证图书数字化可行，过度投资反而扼杀创意。</li>
+      <li><strong>交付—迭代，败得漂亮：</strong> Chrome 低调上市、靠性能积累动力；Wave 虽败但无人受罚、技术移植给 Google+。快速试错、锄弱扶强、从失败中淘金，建立“反脆弱”体制。</li>
+    </ol>
+    <div class="tags"><span class="tag">CEO=创新官</span><span class="tag">20%时间</span><span class="tag">70/20/10</span><span class="tag">交付迭代</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：文化 + 决策 + 沟通 三道防波堤
+  </h2>
+  <p class="section-sub">最大的摩擦不是对手，而是内部：恶棍拖累、假共识、信息囤积、坏消息被掩盖。以下操作让组织不被自身重量压垮。</p>
+
+  <div class="card">
+    <h3>文化：驱逐恶棍，保护明星</h3>
+    <ol class="steps">
+      <li><strong>别听“河马”的话：</strong> 河马=高薪人士的意见（Highest-Paid Person's Opinion）。屏蔽河马，让“提议不问出处”成为习惯；强调“质疑”文化，鼓励每个人对存疑的构想开口。</li>
+      <li><strong>驱逐恶棍，保护明星：</strong> 恶棍把私利凌驾集体（嫉妒、抢功、弄脏微波炉不收拾）；明星的怪癖是出类拔萃的副产品，应多加容忍与保护。恶棍比例到临界点，团队会争相效仿恶行。</li>
+      <li><strong>营造说“好”的文化：</strong> 别用流程与审批冷暴力说“不”。萨拉尔在 YouTube 周会上说“没理由反对就上线”，高清版提前数周惠及用户。控制混乱靠“少设门槛”，不是多设。</li>
+    </ol>
+    <div class="tags"><span class="tag">别听河马</span><span class="tag">恶棍vs明星</span><span class="tag">说好的文化</span></div>
+  </div>
+
+  <div class="card">
+    <h3>决策：用数据，而非点头</h3>
+    <ol class="steps">
+      <li><strong>用数据做决策：</strong> 会议室两台投影仪，一台视频、一台数据。以“请看数据”服人，而非“我觉得”。最懂数据的往往是一线员工，不是管理层。</li>
+      <li><strong>谨防“摇头娃娃”的附和：</strong> 全员点头≠共识。共识不是一致同意，而是共同达成对公司最有利的决策。“如果人人想得一样，就是有人没思考”（巴顿）。</li>
+      <li><strong>该响铃时就响铃：</strong> 设最后期限、打破僵局。“贵在行动”——比尔·坎贝尔：“不管对错，赶紧做点实事。”但也懂 PIA：耐心、信息、备选方案。</li>
+      <li><strong>少做决策 + 每天开会：</strong>  CEO 应把决定权下放，只在产品发布/并购/公共政策上出马。重要决策每天开会，逼出聚焦与节奏。</li>
+    </ol>
+    <div class="tags"><span class="tag">数据决策</span><span class="tag">真共识</span><span class="tag">设截止线</span><span class="tag">少决策</span></div>
+  </div>
+
+  <div class="card">
+    <h3>沟通：当最牛的路由器</h3>
+    <ol class="steps">
+      <li><strong>分享一切，做最牛的路由器：</strong> 预设模式是共享。董事会报告全员可读、OKR 全员公开、TGIF 大会不掩饰失误。信息囤积是旧式权力的把戏，互联网时代信息才是生命之源。</li>
+      <li><strong>为讲真话营造安全环境：</strong> 坏消息留到明天更坏。用“事后讨论会”“多莉”匿名提问机制、TGIF 红绿牌，让最尖锐的问题直达 CEO。坏消息是在告诉你：措施奏效了。</li>
+      <li><strong>靠关系而非层级：</strong> 混乱是互联网企业的常态，成事只能靠关系。前“三周原则”只倾听、记人名家庭细节；该赞美时不吝啬。埃里克：“祷文不会因重复而失色”——核心理念要重复 15~20 遍。</li>
+    </ol>
+    <div class="tags"><span class="tag">共享一切</span><span class="tag">讲真话安全</span><span class="tag">靠关系</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把计划当圣经</h4>
+      <p>拉里讨厌乔纳森的“过关制”产品计划：“你见过哪个团队超越既定目标？”计划只是在拖后腿。反例：多数企业靠封闭计划管理，已被时代甩开。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：用市场调查替代技术洞见</h4>
+      <p>Excite@Home 让市场调查决定调制解调器适配老电脑，无视摩尔定律；结果“高速”卖点错失“保持在线”的真正需求。满足用户没想到的问题，比问卷更重要。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：“河马”压制好点子</h4>
+      <p>高薪人士的意见主导决策，勇敢者被踩死。反例：谢尔盖构想不充分，但作为最高薪者本可强迫斯里达尔服从——他没有，而是妥协放弃，让更好的技术胜出。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：摇头娃娃式假共识</h4>
+      <p>会上人人点头，出门牢骚满腹、拒不执行。真正的共识需要公开异议。“共识”不是一致同意，是共同奔向对公司最有利的决策。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：把招聘当 HR 的活儿</h4>
+      <p>高管位越高越不管招聘，本末倒置。反例：谢尔盖面试乔纳森极其认真；谷歌用招聘委员会而非用人经理独断，宁慢勿错、宁漏聘不误聘。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：把创新外包给“首席创新官”</h4>
+      <p>用 MBA 思路设专人管创新，等于建“创新官僚机构”。反例：乌迪在雅虎被要求建创新委员会，三周离职。创新只能由 CEO 兼任，靠原始混沌孕育。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 谷歌语境：硅谷 / 平台型 / 高科技</h4>
+    <p>全书建立在谷歌——一家有顶尖工程师红利、双边平台、近乎无限算力的超级企业之上。创意精英密度、20% 时间、开放文化，对传统制造业、强监管行业、弱资源小团队要打折套用。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 时代前提（2014 成书）</h4>
+    <p>“平台必胜”“移动优先”“社交崛起”等判断基于 2014 年前后的格局。书中自承在社交（Orkut/Wave/Buzz 相继失败）上曾严重滞后，Google+ 是补救而非领先。案例需用当下现实校准。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 偏产品 / 工程视角</h4>
+    <p>作者都是工程师出身的 CEO，对销售、财务、法务、政府关系着墨较少，且多处流露“工程师优越”倾向（如半数员工应是工程师）。非产品型组织不能照单全收。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. “退出中国”事件需客观看待</h4>
+    <p>第四章以 2010 年谷歌停止对 Google.cn 信息屏蔽、实质退出中国大陆为“艰难决策”范例。这是企业基于其价值观的选择，但页内仅从谷歌视角叙述。涉及中国市场、合规与监管议题时，须补充多方事实，不可奉此书叙述为定论。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 公务 / 巡察场景的硬边界</h4>
+    <p>“赋能、开放、说好、靠关系”是带队伍、听真话的好工具，但绝不是变通原则的理由：巡察办案必须以事实与程序为准，不能因“营造说好的文化”回避矛盾，更不能以“靠关系”替代组织程序与监督纪律。价值观可以借鉴，底线不能让渡。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">聚集并赋能创意精英，比堆资本、设流程更重要——组织的任务是造环境，不是监工。</div>
+  <div class="takeaway">计划会错、基础要稳：用技术洞见而非市场调查做产品根基，用数据而非“河马”或点头做决策。</div>
+  <div class="takeaway">文化即轨道：不作恶是北极星，驱逐恶棍保护明星，为讲真话留安全空间，快速迭代、败得漂亮。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自埃里克·施密特、乔纳森·罗森伯格《重新定义公司：谷歌是如何运营的》（中信出版社，2015；原书 How Google Works, 2014），含曾鸣推荐序《赋能：创意时代的组织原则》。核心依据：第一章（文化：相信自己的口号）、第二章（战略：你的计划是错误的）、第三章（人才：招聘是你最重要的工作）、第四章（决策：共识的真正含义）、第五章（沟通：当最牛的路由器）、第六章（创新：缔造原始的混沌）及结语，逐节精读后提炼。书中关于“退出中国”等事件的叙述仅代表企业视角，涉及相关议题请以多方事实为准；公务 / 巡察场景须以事实与程序为底线。如需严格引用，请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

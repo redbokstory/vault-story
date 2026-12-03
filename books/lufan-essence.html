@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陆犯焉识 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>陆犯焉识</h1>
+<div class="by">严歌苓 著 · 作家出版社 2014 年版（ISBN 978-7-5063-7375-3，电影《归来》原著小说）· 历史长篇小说 · 一个知识分子的劫难，与一场用一生完成的等待</div>
+</header>
+
+<div class="warn"><b>边界一 · 文学不等于史书</b> · 本书是<b>以家族记忆为底本的历史小说</b>，人物与细节经过文学虚构，<b>不替代、不简化真实历史</b>。对那段岁月的理解，须回到史料与亲历者的多元记述，而非单一叙事。</div>
+
+<div class="warn"><b>边界二 · 不把时代创伤当谈资、不消费苦难</b> · 书中的政治运动、牢狱与改造，是<b>真实人群承受过的劫难</b>，<b>不可被读作猎奇情节或“精彩故事”</b>。尊重受害者的尊严，是阅读此类作品的底线。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">陆焉识，上海大户人家的公子、留美博士、风流教授，因不谙世事的张扬，在历次运动中沦为“反革命”，在西北大荒草漠上改造了二十年。等他终于归来，发妻冯婉喻已认不出他，而他才在枯寂的反刍里确认了此生最深的爱。严歌苓把一代知识分子的命运，写成自由被剥夺、尊严被碾碎、又在一个人漫长的等待中被悄悄赎回的故事。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾在时代洪流里被改写人生的人，也写给所有“失去后才懂得”的人。它逼问：当自由、才华与尊严被系统性地拿走，人还能剩下什么、又靠什么活下来？</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是“自由”的珍贵与易碎——书中那片大草漠上的马群曾自由，人却把自由挥霍殆尽；二是“等待”的重量——冯婉喻用一生等回的，已不是当年的那个人。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你抱怨被束缚时，想想“大草漠上那些把自由当理所当然、漫不经意挥霍的活物”——珍惜此刻尚在手中的选择权。</div>
+<div class="tags"><span>严歌苓</span><span>历史小说</span><span>知识分子命运</span><span>政治运动</span><span>等待与归来</span><span>时代与个人</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>陆焉识：从“公子博士”到“老几”</h3>
+<p>聪慧倜傥、会多国语言，却因书生气一次次延长刑期，最终“揣着极高的学识在西北大荒草漠上改造了二十年”。名号从陆焉识变成278、再变成“老几”——一个人被时代层层剥去姓名。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>冯婉喻：用一生等一个归来</h3>
+<p>没有爱情的包办妻子，却在枯寂岁月里长成陆焉识“完美的归宿”。她等他、认不出他、最后把记忆还给了他——等待，是她沉默而浩大的反抗。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>恩娘与继母：旧家族的网</h3>
+<p>继母冯仪芳为巩固地位软硬兼施地替他择偶，恩娘是旧式家长的代表。她们织成一张传统之网，陆焉识的“自由”从一开始就带着枷锁。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>大荒草漠：自由的坟场与课堂</h3>
+<p>“据说那片大草地上的马群曾经是自由的。”人与兽一同被赶进草漠，自由被“黑潮一般的人群”终结。这里既是刑罚之地，也是陆焉识重新认识自己的地方。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“婉喻曾是他寡味的开端，却在回忆里成为他完美的归宿。”——多少人是在失去之后，才把当初的“不过如此”重新读成“此生唯一”。送给所有后知后觉地懂得一个人、一件事的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在关系里“懂得太迟”</h3>
+<p>陆焉识对婉喻的愛，是在牢里、在归来后“反刍”出来的。我们常把最该珍惜的人，留到失去时才认真端详。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾被环境夺走姓名与选择</h3>
+<p>“老几”的遭遇，是无数被时代洪流卷走之人的缩影。共鸣不在猎奇，而在对“人如何被系统消解”的警觉。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 区分家族史诗与真实历史</h4>
+<p>严歌苓以祖母为原型的书写，是文学而非史料。理解那段岁月，须辅以多元亲历记述与档案，避免把单一叙事当成全部真相。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不以“精彩故事”消费苦难</h4>
+<p>把政治劫难当悬疑或传奇来读，是对受害者的轻慢。阅读的姿态，应当是肃然与反思，而非猎奇与感叹“好惨”。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把受害者简化为“熬过来就好”</h4>
+<p>二十年的剥夺留下的，不止是归来的身影，更是被碾碎又勉强拼回的人格。一句“都过去了”，抹不掉真实的创伤。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把时代悲剧归因到个人“不聪明”</h4>
+<p>陆焉识的遭遇根植于制度与环境，而非单纯“书生气”。把结构性灾难归咎个人，是回避真问题的轻巧话术。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把冯婉喻的等待浪漫化</h4>
+<p>她的等待动人，却也是被时代困住的被动。歌颂“痴等”时，别忽略背后女性无处可逃的处境。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>它擅长什么</h4>
+<p>以家族记忆的体温，写出知识分子在政治风暴中的沉浮，以及“爱与等待”如何穿越时间——情感与历史的双重重量，都拿捏得沉稳。</p>
+</div>
+<div class="limitation">
+<h4>它不负责什么</h4>
+<p>不提供历史全貌，不为任何时代背书，也不系统讨论制度成因。它是一扇私人记忆的窗，窗外更广的风景需另寻。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li><b>自由是被挥霍的，也是被夺走的</b>——书中“把一切当作天条、漫不经意地开销自由”的活物，提醒我们：拥有时从不觉珍贵，失去后才知是命。</li>
+<li><b>真正的爱，常在失去后才被读懂</b>——陆焉识在枯寂里确认对婉喻的深爱；别把“懂得”拖到只剩回忆。</li>
+<li><b>记住具体的人的尊严，而非抽象的苦难</b>——读历史小说，守住对个体命运的敬意，是对那段岁月最基本的诚实。</li>
+</ol>
+</div>
+<div class="act"><b>留一句话：</b>你今天习以为常的“选择自由”，是否也曾在某个年代，被谁漫不经意地挥霍殆尽？</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">壹</div><div class="q">据说那片大草地上的马群曾经是自由的。</div><div class="a">全书开篇第一句，把所有悲剧的源头轻轻放下：自由的丧失，是从“曾经”二字开始的。举重若轻，却字字千钧。</div></div>
+<div class="jv"><div class="lab">贰</div><div class="q">狼们妄想了千万年，都没有剥夺它们的自由。</div><div class="a">连狼都做不到的事，人却做到了——用体制与人群自己剥夺自己的自由。反讽里藏着最冷的历史判断。</div></div>
+<div class="jv"><div class="lab">叁</div><div class="q">这位智商超群的留美博士由此揣着极高的学识在西北大荒草漠上改造了二十年。</div><div class="a">一句把荒诞写尽：最顶尖的头脑，被安置在最荒凉的改造里。才华与处境的反差，是全书最痛的注脚。</div></div>
+<div class="jv"><div class="lab">肆</div><div class="q">没有爱情的陆焉识很快出国留学，在美国华盛顿毫无愧意地过了几年花花公子的自由生活。</div><div class="a">前半生的“自由”是轻浮的、无需代价的；正因如此，后半生被剥夺的自由才更显沉重。自由的价值，由失去定义。</div></div>
+<div class="jv"><div class="lab">伍</div><div class="q">枯寂中对繁华半生的反刍，使他确认了内心对婉喻的深爱。</div><div class="a">愛不是在拥有时确认的，而是在失去与等待里“反刍”出来的。这句，是陆焉识一生最迟也最真的醒悟。</div></div>
+<div class="jv"><div class="lab">陆</div><div class="q">婉喻曾是他寡味的开端，却在回忆里成为他完美的归宿。</div><div class="a">严歌苓最温柔也最残忍的一句：开头的“不过如此”，在回忆里被改写成“此生唯一”。多少人懂得太迟。</div></div>
+<div class="jv"><div class="lab">柒</div><div class="q">最典型的一次，是十八年之后，政府的特赦名单下达的时候，他是被高呼着“老陆”走出犯人的群落，走向场部的马车，再走出大荒草漠的。</div><div class="a">十八年，一个名字的归来。“老陆”二字背后，是被偷走又被勉强还给的人生——平静叙述里的惊涛。</div></div>
+<div class="jv"><div class="lab">捌</div><div class="q">直到那一天，大草漠上的所有活物都把一切当作天条，也就是理所当然，因此它们漫不经意地开销、挥霍它们与生俱来的自由。</div><div class="a">把“理所当然”四个字钉在自由之上：人最易在安稳里挥霍自由，直到某天它不再理所当然。这是全书最清醒的预言。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 单文件零依赖 · 严歌苓《陆犯焉识》精华页 · 本页仅作阅读索引，不替代原著　·　本书是以家族记忆为底本的历史小说，人物与细节经文学虚构，不替代、不简化真实历史；对反右、劳改与历次运动等历史问题，评价须以党的历史决议的定性、权威史料与亲历者的多元记述为准，不得以单一文学叙事作历史结论　·　书中的政治运动、牢狱与改造是真实人群承受过的劫难，不可读作猎奇情节或“精彩故事”，尊重受害者的尊严是阅读底线　·　人物与单位均属虚构，不得对应、影射现实中的个人、组织与案件；现实中的结论与认定须依规依纪、以客观证据（书证、物证、第三方记录）为准</footer>
+</div>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>b.classList.toggle('on',b.dataset.target===id));}});},{rootMargin:'-45% 0px'});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});}));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

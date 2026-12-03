@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《家园 / 隋乱》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">酒　徒　·　隋 末 唐 初 历 史 演 义（八 卷 全 本）</div>
+    <h1>家园 / 隋乱</h1>
+    <p class="sub">一部以隋末乱世为幕、平民少年李旭从塞外商贩到一方雄主的成长史诗——它的方法论价值不在“怎么争天下”，而在演示“不确定环境里，一个人如何立身、结盟、守土、取舍”</p>
+    <div class="ribbon">立身务实 · 守土舍择 · 反面镜鉴</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="stand">立身务实化</button>
+    <button data-target="ally">结盟守土化</button>
+    <button data-target="guard">取舍舍得化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是“争霸秘笈”或“厚黑模版”，而是一部用超长篇幅演示“在系统性崩坏的环境里，一个人靠什么立住、靠什么守住”的小说；对身处复杂组织的读者，它最适合当“立身与守正的镜鉴”</p>
+    <div class="one-liner">
+      《家园 / 隋乱》真正的认知贡献，是<b>用李旭从塞外商贩到守长城、再到主动出塞的一生，把“在不确定环境里如何立身、结盟、守土、取舍”演给你看</b>：他始终拒绝当马贼、不靠权贵成事、以实力与守诺说话；在长城之上超越官/匪/族裔界限结“兄弟”；最终把抽象的“忠君”落到具体的“守护百姓与人心”，并选择“舍”逐鹿、“得”自由。它<b>不是</b>教人“在乱世变强”的手册（书中的战争、权谋、暴力设定，绝不可效仿），而是提醒一切身处复杂系统的人——<b>真正的立足点，从来不是位置、依附或虚名，而是可被验证的实力、可托付的信用、与清楚自己护的是什么。</b>
+    </div>
+    <div class="quote">
+      “守长城，本来就不是为了陛下！”——李旭得知杨广已死、大隋已亡后的独白。他把一生武将的职责，从“效忠符号”收回为“守护具体的人与家园”。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个“立身—结盟—守土—取舍”的成长模型</h3>
+      <p>全书（源文件 24689 行 / 6.3MB，八卷完整、正常换行、无图示残损）主线是平民少年李旭（字仲坚）在隋末乱世中的上升与抉择：<b>第一卷《塞下曲》</b>出身上谷李家末枝、塞外贩马；<b>第二卷《功名误》</b>从军、入唐公（李渊）门下；<b>第三卷《大风歌》</b>黎阳守城、与李密对决；<b>第四卷《扬州慢》</b>功成名就、见识朝堂；<b>第五、六卷</b>争雄与“背弃”（扬州朝廷欺君）；<b>第七卷《逍遥游》</b>功成守长城、不逐鹿；<b>第八卷尾声</b>三个开放式结局。本页只提炼其中<b>与“个人在不确定环境里立身守正”相关的认知骨架</b>，<b>不复述战争细节、不评价人物私德、不展开权谋情节</b>。</p>
+      <div class="act"><b>可执行：</b>把这本“镜鉴”放在手边——每当你身处一个目标模糊、规则失灵、派系林立的环境，先问一遍：我靠什么立？我和谁结盟、以什么为纽带？我到底在护什么、愿意舍什么？再决定是否行动。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">立身靠实力</span>
+      <span class="tag r">结盟守正</span>
+      <span class="tag r">舍得以成</span>
+      <span class="tag">历史演义</span>
+      <span class="tag">镜鉴</span>
+    </div>
+  </section>
+
+  <section id="stand">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      论点一 · 立身务实化：在不确定环境里，靠“实力 + 守诺 + 护人”立住，不靠依附与钻营
+    </h2>
+    <p class="lead">李旭从塞外少年到冠军大将军，起点是“家族末枝、经商受歧视”，全程拒绝捷径，凭可验证的本事往上走</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>实力要“可被验证”，不是“头衔 / 关系”</h3>
+      <p>李旭的上升靠的是实打实的武艺（铜匠师父半年练出的刀法）、领兵（三年多作战经验）、与部属同甘共苦，而非血缘或钻营。即便被举荐入唐公门下，也是先以“人品与本事”被刘弘基、李建成认可。书里反复用对比说明：<b>被抬上头的虚名人物（如李密）最终露馅，而脚下有根的活得最稳。</b></p>
+      <div class="act"><b>可执行（组织 / 工作）：</b>评估自己与他人的“立身之本”，先问“剥离头衔、关系、平台光环后，我还剩什么可被验证的能力？”把投入放在能长出硬本领的地方，而非经营虚假声望。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>守诺，是低成本高复利的可托付信用</h3>
+      <p>李旭对朋友（刘季真、吴黑闼、谢映登）、对部属、对百姓的“说得出做得到”，构成全书最稳定的资产——人人愿与之共生死。反观依附权贵、见风使舵者，关键时刻无人相托。书中“长城之上皆兄弟”的前提，正是彼此信得过。</p>
+      <div class="act"><b>可执行：</b>把“小事守诺、难事提前说”当长期资产经营；对一次性博弈的甜头保持警惕，它往往以透支信誉为代价。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>护人，是立身最稳的“根据地”</h3>
+      <p>李旭始终护着父老、部属与治下百姓（博陵六郡“民间殷实程度远非各地能比”）。他拒绝当马贼、不滥杀、善待降卒，使他在乱世里始终有“人”愿跟随。立身的根，最终落在“被你护住的人”身上，而非职位。</p>
+      <div class="act"><b>可执行：</b>在复杂环境里，先想清楚“我实际在护谁、护什么”；把具体的人与事当根据地，比盯着一个抽象符号（君王、平台、口号）更扛摔。</div>
+    </div>
+  </section>
+
+  <section id="ally">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      论点二 · 结盟守土化：以“共同守护”为纽带结盟，但要识别“被抬上头便露本性”的风险
+    </h2>
+    <p class="lead">长城之上，官军、绿林、突厥裔马贼、鲜卑豪杰皆可为兄弟——但纽带必须是“共同护什么”，不是“共同争什么”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>超越身份标签，按“共同守护对象”结盟</h3>
+      <p>突厥狼骑压境时，李旭把河间郡守王琮、绿林时德睿、盐山寨主韩建纮、马贼刘季真、瓦岗谢映登尽数拉到长城上：“过去恩怨一笔勾销，到了长城上，大伙都是兄弟！”结义的纽带不是“同族 / 同阵营”，而是“都站在长城上、都不愿家园被外敌踏破”。这种以“守护具体事物”为名的结盟，比以“争天下”为名的结盟更稳。</p>
+      <div class="act"><b>可执行（协作 / 联盟）：</b>找盟友先问“我们要共同护住什么”，而非“我们要一起打倒谁”。以防御性、建设性目标结成的同盟，内耗远小于以攻击性目标结成的同盟。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>识别“被抬上头便露本性”的人</h3>
+      <p>李密是被众人“抬过头顶”的蒲山公，一旦大权在握便杀翟让、收兵权、修宫殿、节节败退——谢映登叹“是我们自己给脖子后安刀子”。瓦岗的崩塌，根子在“虚名 + 心胸狭窄 + 不被信任”。书中用最长篇幅演示：<b>一个人被捧得多高，不等于他扛得住；看人要看他掌权后如何对待昔日兄弟。</b></p>
+      <div class="act"><b>可执行（看人 / 用人）：</b>对“声名远播、众望所归”者保持冷静，重点观察其得势后是否守旧诺、是否容人、是否把平台当私产；把“被抬上去后的行为”作为关键判据。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>对“多方下注”的势力，只合作不托付</h3>
+      <p>书中世家大族（封家、郑家、王家、长孙家）“多方下注以求富贵绵延”，李建成临终悟“都是养不熟的白眼狼”。他们把家族利益永远摆第一，谁赢跟谁。这类伙伴可临时合作，但不可把核心命运交其手。</p>
+      <div class="act"><b>可执行：</b>识别“输赢通吃型”合作方，与之做交易可以、做押注不行；关键资源与底线，永远握在自己能独立掌控的人手里。</div>
+    </div>
+  </section>
+
+  <section id="guard">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 取舍舍得化：把抽象忠诚收回为具体守护，并用“舍”换“得”
+    </h2>
+    <p class="lead">杨广已死、大隋已亡，李旭仍守长城——因为他护的从来不是“陛下”这个符号，而是长城内的人；乱世里他最终选择“不出”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>把“忠诚”从符号落到具体对象</h3>
+      <p>谢映登劝李旭借杨广金刀“挟天子令诸侯”，李旭反问：群雄当年日日骂杨广是暴君，如今杨广死了反而替他报仇，“这讨逆大旗下所包裹着的目的，还不是昭然若揭？”他守长城“本来就不是为了陛下”。<b>抽象的旗帜最容易被人拿来当借口，具体的守护对象（百姓、家园、人心）才经得起追问。</b></p>
+      <div class="act"><b>可执行（原则 / 立场）：</b>任何“为了 XX（宏大符号）”的号召，都追问一句“它具体护的是谁、护的是什么”；符号不能替代可核验的对象，借口不能替代事实。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“舍得，要舍，才能得到”</h3>
+      <p>李旭拒绝逐鹿中原：他有实力、有声望（谢映登、李世民皆视其为“可共天下”的英主），却主动出塞，把博陵六郡百姓北迁、建渤海国，或扬帆出海。妻子婉儿懂他：“他舍弃了半壁江山，得到了什么？”——得到了不必在玄武门下手足相残的自由。书中反复用“舍得”点题：<b>不想要所有，才能守住真正要的。</b></p>
+      <div class="act"><b>可执行（取舍 / 战略）：</b>面对“全都要”的诱惑，先列“我绝对不能丢的是什么”，再果断舍掉其余；占得越多、防线越长，反而越易被各个击破。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>“只一个人不昏没用”——守正需要系统，不只靠个人</h3>
+      <p>李旭治理一地后悟：“光主事儿者一个人不昏是没用的，得想办法让所有人都不敢肆无忌惮地胡闹！”扬州朝廷的崩坏（虞世基、裴矩报喜不报忧，杨广糊涂）正说明：<b>个人的清醒撑不起系统的失察，必须靠制度让所有人不敢乱来。</b>这条对“监督 / 制衡”极具镜鉴价值。</p>
+      <div class="act"><b>可执行（治理 / 监督）：</b>不要寄望于“出一个清官 / 明主”解决系统性问题；把精力放在“让失察能被发现、让胡闹有代价”的机制上——独立核查、分权、披露，才是制动装置。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本最危险的地方，是它太容易被误读成“争霸秘笈”或“权谋教材”</p>
+
+    <div class="trap"><b>把小说当“争霸 / 权谋手册”。</b>书中的战争、决战、朝堂博弈、三个结局，是<b>历史演义的小说化演绎</b>，<b>绝不可效仿</b>，更不得迁移为真实的职场斗争、管理权术或人际手段。本书的价值是“立身守正的镜鉴”，不是“操作指南”。</div>
+
+    <div class="trap"><b>误把“虚名”当“实力”（李密反例）。</b>李密家世、才名、品行“加在一起简直就是完美”，上中下三策听起来滴水不漏，实战却被李旭一眼看穿“纸上谈兵”；掌权后杀翟让、收兵权、修宫殿、连败于王世充。提醒：<b>声名与被捧的高度，不等于可验证的能力与品格</b>。</div>
+
+    <div class="trap"><b>误把“报喜不报忧”当“稳得住”（虞世基 / 裴矩反例）。</b>扬州朝廷把“屡战屡败写成屡败屡战”、把“小半个国家”写成“少数域”、拿了李旭好处便压其弹劾奏折——系统性失察直到不可收拾。提醒：<b>只听好消息的环境，离崩塌最近</b>；掩盖问题不等于解决问题。</div>
+
+    <div class="trap"><b>误把“依附强权”当“立身之本”（李建成反例）。</b>李建成倚重世家大族为“大唐根基”，临难才发现他们“多方下注、养不熟”，关键时刻无人死节。提醒：<b>把根基押在别人的家族利益上，不如押在自己能护住的人上</b>。</div>
+
+    <div class="trap"><b>反例：把“守卫符号”当“守卫根本”。</b>杨广至死以“朕”自居、陶醉祥瑞，群臣“君臣互信到如此步，国事焉能不和谐”，实则大隋已亡。提醒：<b>守一个空壳符号，不如守具体的人与家园</b>；符号崩了，护住的东西还在，才叫真守住。</div>
+
+    <div class="trap"><b>反例：把“开放式结局”当“历史结论”。</b>三个尾声（盛唐 / 突厥王诅咒 / 在水一方）作者明言是“为满足读者补作”，非史实。提醒：<b>小说的多种可能，不等于现实发生的定论</b>，不得据此推断真实历史走向。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 设定 ≠ 史实，请当作历史演义与“立身镜鉴”，而非任何现实依据。</b>全书为<b>虚构历史小说</b>（作者酒徒以隋末唐初为幕，人物、情节多为演绎）。书中多处“最像考据”的内容实为虚构或架空重构，<b>逐项点名如下、不得作历史 / 民族 / 地理 / 军事 / 管理依据</b>：<br>
+      · <b>李旭（字仲坚）、上谷李家末枝</b>为虚构主角，史无此人；其“飞将军李广之后”血脉为小说家攀附。<br>
+      · <b>李建成的表字“子固”</b>，作者自注“历史上没有记录他的表字，子固为笔者杜撰”（书中注4）。<br>
+      · <b>瓦岗内讧、李密杀翟让、收兵权、与王世充三战两败</b>等虽有史实影子，但书中大量对话、心理、细节为虚构；突厥“圣狼附离”、草原部落细节为文学想象。<br>
+      · <b>三个开放式尾声（盛唐版凌烟阁忆李旭 / 突厥王诅咒版玄武门 / 在水一方版出海）</b>作者明言“为满足读者不喜欢悬念而补作”，非史实；其中武则天出场、渤海国等走向均为小说推演。<br>
+      · 书中隋炀帝、李渊、李世民、李建成、罗艺、李密等真实人物，其性格、对话、结局多为作者诠释与再创作，<b>非正史定论</b>。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁把“乱世博弈 / 权力斗争 / 阵营站队”等叙事框架迁移到对真实组织、班子、干部的判断。</b>严禁将本书的情节、人物关系或“争雄 / 背弃 / 虚实名”结构，<b>类比、影射或解读现实中的组织、班子或干部</b>；对干部的评价、对问题的定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>，<b>不得</b>凭小说叙事框架替代调查取证与组织程序；书中“只一个人不昏没用”等洞察，仅可用于反思<b>监督机制设计</b>，不得用作对具体个人的预设定性。
+    </div>
+
+    <div class="limitation"><b>演义化 / 成功学叙事倾向。</b>全书以“平民逆袭成雄主”为爽点主线，主角光环明显（屡得豪杰相助、关键时刻总逢凶化吉），这是网络历史小说的类型特征，<b>不是</b>真实历史的必然路径；不得据此推断“个人努力必能逆天改命”或“寒微必出英主”。</div>
+
+    <div class="limitation"><b>人物与情节均为建构，不可当“人性 / 组织定论”。</b>书里“世家必养不熟”“虚名必露馅”“守卫符号不如守卫人”等，是作者借小说演示的命题，<b>不是</b>“真实人性 / 所有组织必然如此”的普适结论；其价值在“提供一种可参照的思考角度”，不在“提供定论”。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 24689 行 / 6.3MB（八卷完整、正常换行、无图示残损、无遗漏），属超长篇，按“虚构 / 叙事类”规范<b>不读通</b>。本页精读：第一卷第一章（设定：李旭家境、隋末乱世、哥哥战死高丽）→ 第二卷第二章出仕（从军起点、入唐公门下、拒绝当马贼）→ 第三卷第四章取舍（黎阳守城、与李密对决、“纸上谈兵”批判）→ 第六卷第二章背弃（扬州朝廷欺君、虞世基 / 裴矩报喜不报忧、杨广糊涂、“只一个人不昏没用”）→ 第七卷第七章盛世（功成守长城、杨广已死、不逐鹿）+ 第八卷三个尾声（盛唐 / 突厥王诅咒 / 在水一方）。其余各卷大量战争 / 权谋 / 情感章仅取方法论论断，<b>未逐章精读</b>，不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“立身守正的思考角度”，不用其“情境与技巧”。</b>本模型适用于提升自身对<b>立身之本（可验证实力）、结盟纽带（共同守护）、取舍纪律（舍得以成）、监督机制（系统性防胡闹）</b>的警觉；<b>不适用于</b>任何对真实人物、组织做政治化或文学化解读，也不提供任何可效仿的“争霸 / 权谋”技巧。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本“立身镜鉴”，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>立身靠可验证的实力与可托付的信用，不靠头衔、关系与虚名。</b>剥离平台光环后你还剩什么硬本领？你守的诺能否被信任？你实际护住了谁？这三问比“你站哪个阵营”更扛摔。</li>
+        <li><b>结盟看“共同护什么”，不看“共同打谁”；对被捧上头的人，看他得势后如何对待旧人。</b>以防御性、建设性目标结成的同盟更稳；虚名越高越要冷静，关键资源别押在“多方下注、输赢通吃”的势力上。</li>
+        <li><b>把抽象忠诚收回为具体守护，并用“舍”换“得”——且记住：只一个人清醒撑不起系统，守正要靠机制。</b>守卫具体的人与家园，胜过守卫一个空壳符号；面对“全都要”的诱惑，先护住不能丢的、再果断舍其余；监督不能寄望清官明主，而要靠让失察被发现、让胡闹有代价的制度。但请记住：这是历史演义的镜鉴，不是真实历史依据，更不得用作对干部、组织的定性框架。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">立身靠实力</span>
+      <span class="tag r">结盟守正</span>
+      <span class="tag r">舍得以成</span>
+      <span class="tag">历史演义</span>
+      <span class="tag">镜鉴</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：酒徒《家园 / 隋乱》（隋末唐初历史演义，八卷全本；源文件 EPUB 合集转制，24689 行 / 6.3MB，正文完整、正常换行、无图示残损、无遗漏）<br>
+    精读覆盖：第一卷《塞下曲》第一章（李旭家境、隋末乱世、哥哥战死高丽）→ 第二卷《功名误》第二章出仕（从军起点、入唐公门下、拒当马贼）→ 第三卷《大风歌》第四章取舍（黎阳守城、与李密对决、“纸上谈兵”批判）→ 第六卷《广陵散》第二章背弃（扬州朝廷欺君、虞世基 / 裴矩报喜不报忧、杨广糊涂、“只一个人不昏没用”）→ 第七卷《逍遥游》第七章盛世（功成守长城、杨广已死、不逐鹿）+ 第八卷三个尾声（盛唐 / 突厥王诅咒 / 在水一方）。其余各卷大量战争 / 权谋 / 情感章仅取方法论论断，未逐章精读。<br>
+    说明：<b>本页为“乱世中个人如何立身、结盟、守土、取舍”的镜鉴式精华，非争霸手册、非权谋教材、非执纪定性工具。</b>全书为虚构历史小说，设定≠史实（李旭为虚构主角、李建成表字“子固”为作者杜撰、瓦岗与突厥叙事为架空重构、三个尾声为补作非史实），其人物情节<b>绝不可效仿</b>，不得作为历史 / 民族 / 地理 / 军事 / 管理依据；对干部评价、问题定性必须依规依纪、以事实为依据、以客观证据为准，不得凭小说叙事框架替代调查取证与组织程序。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为八卷核心章，本页仅精读核心篇章；小说设定为镜鉴，非真实依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

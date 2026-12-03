@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>莫言文集 · 莫言 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>莫言文集</h1>
+<div class="by">莫言 · 小说·散文·访谈合集 · 高密东北乡文学世界</div>
+</header>
+
+<div class="warn"><b>边界一 · 小说为虚构</b> · 集中《红高粱家族》《酒国》《丰乳肥臀》《檀香刑》《生死疲劳》等均为小说，“高密东北乡”是<b>作者虚构的文学故乡，非真实地理与真实事件</b>；勿把情节、人物当史料或纪实。</div>
+
+<div class="warn"><b>边界二 · 暴力描写为文学表达</b> · 书中酷刑、血色与残酷场景属艺术呈现与对人性的拷问，<b>不得类比现实、不得迁移为对具体个人／群体的评价</b>；以客观事实评价人，不得凭文学意象替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个作家用“虚构的故乡”把饥饿、孤独与土地写成沸腾的感官世界——他说“我不说假话”，于是宁愿让屎尿横流、酷刑血色直陈，也要替被历史碾过的人留下一声不肯驯服的响动。</div>
+<div class="card">
+<h3><span class="num">▍</span>本书的真正命题</h3>
+<p>这不止是一摞小说，更是一套<b>关于“如何写、为何写”的创作观</b>。莫言以高密东北乡为母题，把感官、魔幻、民间传说揉成一炉，主张文学要“直面现实、不说假话”；在访谈里他更直陈：故乡是爱恨交加的，作家该站在受刑者、观刑者、施刑者三位一体的人性深处去认识人。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一组关于“创作与表达”的方法论：如何用有限的亲身经验生发无限的虚构世界、如何向民间文化借养分、如何在众声翻译腔里找回自己的腔调、以及“不说假话”作为一种写作与做人的底线。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次要讲清一件复杂的事，先别急着抽象总结，而是找回一个具体的、带感官的细节。</div>
+<div class="tags"><span>高密东北乡</span><span>感官写作</span><span>魔幻现实</span><span>民间滋养</span><span>不说假话</span><span>三位一体</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>虚构的故乡：把记忆变成创造</h3>
+<p>莫言说，现实中的山东高密与他小说里的高密“基本不是同一个地方”。<b>写作中的故乡，是关于故乡的记忆，而不断回忆记忆的过程，就是创造故乡的过程</b>。亲身经历像移栽树带的土，很快耗干，必须把故事扎进新的土壤——别人的故事、电影、新闻，皆可化为己用。</p>
+<div class="quote">我小说的高密东北乡已经是文学的概念……它实际是虚构的东西。</div>
+<div class="act"><b>做法：</b>别被“我没有素材”困住；把亲历当种子，向外移植、化合，才长成自己的林。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>感官与魔幻：让世界从感觉里长出来</h3>
+<p>从《透明的红萝卜》里黑孩的感官、《红高粱》的汪洋恣肆，到《酒国》的戏仿狂欢，莫言的看家本领是<b>用饱满的感觉描写承载历史与生命力</b>，并以魔幻现实主义把荒诞与真实并置。他承认自己属于“激情型”作家——欲望来了收不住，写完就发。</p>
+<div class="act"><b>做法：</b>写作或表达时，先问“这一幕读者能看见、听见、闻到什么”，再谈意义。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>受刑者·观刑者·施刑者三位一体</h3>
+<p>面对“你写得太残酷”的质疑，莫言给出一个锋利的人性框架：在酷刑现场，受刑者、观刑的看客、施刑的刽子手，本是一合谋关系；背后还站着一个“共同的主人”。<b>他这样写，是希望人能认识自己</b>——善良的百姓也曾是残酷的帮凶。</p>
+<div class="act"><b>做法：</b>审视任何群体性事件，别急着分“好人坏人”，先看三方如何彼此成全又彼此吞噬。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>大踏步撤退：找回自己的腔调</h3>
+<p>八十年代译介的西方文学激活了莫言，但到世纪之交他提出“大踏步撤退”——<b>写土的掉渣的小说，用土掉渣的语言</b>，拒绝亦步亦趋模仿翻译腔与白领小资调，转向民间口语、猫腔、泥塑、剪纸式的自信想象。真正的养分在民间。</p>
+<div class="act"><b>做法：</b>借鉴他人之后，要有勇气退回自己的来处，把母语与土地的声音找回来。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把“有限的我”嫁接到“无限的故事”</h3>
+<p>任何创作者、汇报者、讲故事的人，都不必等“素材攒够”。把亲历当内核，向外借力——别人的事、读到的书、看到的新闻，都能化合为自己的表达。</p>
+<div class="act"><b>拿走：</b>缺素材时，先列“我能从哪些外部来源移植养分”，而非枯坐等灵感。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>用感官细节替代空泛总结</h3>
+<p>莫言的说服力来自可触可感的细节。工作汇报、文章、演讲同理：一个具体场景，胜过十个抽象形容词。</p>
+<div class="act"><b>拿走：</b>把“我们做了大量工作”改成“某日某处，谁具体做了什么、出现了什么变化”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>不说假话的勇气</h3>
+<p>“我不想说假话，我想把我所想到的、看到的全部反映出来。”对写作者与做事的人，这都是底线——宁可粗糙真实，不修饰圆滑。</p>
+<div class="act"><b>拿走：</b>在需要取悦他人的场合，先守住一处“哪怕不好看也要真实”的底线。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>虚构不可当纪实</h3>
+<p>高密东北乡、红高粱、各类人物均为文学虚构；引用时须明确其为小说世界，不得当作地理、历史或传记事实。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>残酷非倡导</h3>
+<p>酷刑、血色描写是人性拷问的艺术手段，不是对暴力的肯定；勿将其浪漫化或类比现实冲突。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>作者观点非读者准则</h3>
+<p>访谈里的创作观是作家自述，不是普适人生教条；其“不说假话”等主张可借鉴，但不必奉为律令。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>文学不入人事评价</h3>
+<p>对干部、班子、个人的评价，必须抛开文学滤镜，以书证／物证／第三方记录为准，不得凭小说意象或作者言说替代调查取证与组织程序。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把小说当自传</h4><p>把高密东北乡的苦难直接当成作者生平或某村史实，混淆虚构与生活。</p></div>
+<div class="trap"><h4>陷阱二 · 把虚构故乡当地图</h4><p>真有人按小说去买票寻高粱地，大失所望；把文学空间误读为真实坐标。</p></div>
+<div class="trap"><h4>陷阱三 · 神化“残酷”</h4><p>因血色场景记住作家，却忽略其温柔与理想；把手段当风格本身。</p></div>
+<div class="trap"><h4>陷阱四 · 翻译腔依赖</h4><p>一味模仿西方或白领小资腔调，丢失自己的声音；莫言自己都主张撤退。</p></div>
+<div class="trap"><h4>陷阱五 · 把作家言说当真理</h4><p>访谈中的主观表述被当成定论；忘了那只是创作者的即时自陈。</p></div>
+<div class="trap"><h4>陷阱六 · 地域即全部</h4><p>用“乡土作家”标签把人锁死，忽视其城市书写、实验形式与后期转向。</p></div>
+<div class="trap"><h4>陷阱七 · 过度解读意象</h4><p>对“肉”“红”“轮回”等意象强行赋义，作者自己都说“解释是为自己画地为牢”。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是文集，非单一作品</h4><p>收多部长篇、中短篇与散文访谈，风格跨度大；取创作观为主轴，单部深读须另开。</p></div>
+<div class="limitation"><h4>访谈有特定年代语境</h4><p>书中访谈多集中于二〇〇三年前后，所言创作处境、文坛生态有其时代性，不宜无条件平移。</p></div>
+<div class="limitation"><h4>文学鉴赏有门槛</h4><p>感官密度与魔幻结构并非人人易入；先读《透明的红萝卜》《红高粱》等短章，再进长篇。</p></div>
+<div class="limitation"><h4>外部荣誉属文本外事实</h4><p>作者的国际声誉（含诺贝尔奖）不在本书文本之内；本页据文本蒸馏，不对其作延伸断言。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>故乡是创造出来的——把有限的亲历当种子，向外移植化合，才长成只属于自己的林。</li>
+<li>说服力藏在感官细节里——一个可触可感的场景，胜过十个抽象形容词。</li>
+<li>不说假话是一种底线勇气——宁可粗糙真实，不修饰圆滑；但小说是虚构，别把它当史实。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“高密东北乡在哪”，而是一种<b>把记忆、感官与民间拧成虚构世界、并坚持不撒谎</b>的创作姿态。</div>
+<div class="tags"><span>虚构故乡</span><span>感官写作</span><span>民间滋养</span><span>不说假话</span><span>三位一体</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《莫言文集》（小说·散文·访谈合集）· 书中小说为虚构、高密东北乡为文学虚构空间，酷刑血色属艺术表达；对干部、个人的评价须以客观事实为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

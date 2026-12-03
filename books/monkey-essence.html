@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安肯《别让猴子跳回背上》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>安肯《别让猴子跳回背上》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：威廉·安肯三世 / Managing Management Time</span>
+    <span>译：epub 掌上书苑本</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    管理者的核心可控资产是<strong>可支配时间</strong>，<br>它唯一的敌人是“部属占用的时间”；<br>“猴子”（两人对话结束后的<strong>下一个步骤</strong>）一旦跳到你背上，<br>你就在替部属打工——让猴子留在主人背上，<strong>就是授权的本质</strong>。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“时间归谁”的坐标系
+  </h2>
+  <p class="section-sub">大多数管理者的崩溃，不是因为事情太多，而是把“部属的下一步”接成了“自己的责任”。先分清楚四类时间，再动手。</p>
+
+  <div class="card">
+    <h3>管理者的时间四要素</h3>
+    <p class="lead">安肯把管理者的时间拆成四块，只有“自己占用”里没被部属啃掉的那部分，才叫可支配时间——而你所有的判断、创意与战略，都只能从这里出。</p>
+    <ol class="steps">
+      <li><strong>老板占用的时间：</strong> 完成上级要求，背后有惩罚撑腰，不能等闲视之。</li>
+      <li><strong>组织占用的时间：</strong> 处理同事/平行单位的要求，忽略会付出微妙而严厉的非行政处罚。</li>
+      <li><strong>自己占用的时间：</strong> 做你原本要做或同意做的事。其中相当大比例会被部属占用 → 那就是“部属占用时间”，剩下的才叫可支配时间。</li>
+      <li><strong>外界占用的时间：</strong> 面对客户、投资者、供应商、政府、社群；忽略他们，整场球赛就此结束。</li>
+    </ol>
+    <div class="tags"><span class="tag">时间四象限</span><span class="tag">可支配时间</span><span class="tag">部属占用</span></div>
+  </div>
+
+  <div class="card">
+    <h3>接猴前的两个过滤动作</h3>
+    <ol class="steps">
+      <li><strong>划清代名词：</strong> 部属开口若说“我们有问题”，立刻纠正——只有老板能代表团队说“我们”。正确发言是“我有问题”。</li>
+      <li><strong>把举证责任交给对方：</strong> 问题若真属于你，由他们举证；证明不了，问题就归他们。你不必凡事指派，更不必替人扛。</li>
+      <li><strong>识别“我们”这个词：</strong> “我们”= 脚踩两人背的猴子，对话一结束对方抬脚闪开，猴子独留你背。听到“我们”就拉警报。</li>
+      <li><strong>守住对话结束的瞬间：</strong> 猴子=“双方谈话结束后的下一个步骤”。结束前必须问一句：下一步谁来走？</li>
+    </ol>
+    <div class="tags"><span class="tag">我有问题</span><span class="tag">我们≠问题</span><span class="tag">下一个步骤</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：把每只猴子按“自由层级”送走
+  </h2>
+  <p class="section-sub">“staying upwind”在安肯这里 = 站在“授权”的上风口：让任务从你背上转移，且让部属真正掌控进度与内容。</p>
+
+  <div class="card">
+    <h3>高杠杆一：让猴子物归原主</h3>
+    <p class="lead">对话结束时，下一个步骤永远应是部属的。所谓专业管理者，是会谈后把猴子放回原主人背上的那人。</p>
+    <ol class="steps">
+      <li><strong>破“我们”：</strong> “戴维，我们从来没有问题；现在先弄清——问题属于你还是我。是你的，我协助你；是我的，你协助我。但无论结果，下一步是你做。”</li>
+      <li><strong>预约喂食时间：</strong> 当场约定“周四下午两点，你到办公室用五分钟告诉我进展”。没约定就没有迟到，没有迟到就没有压力——猴子因此不会饿死。</li>
+      <li><strong>训练部属的底线话术：</strong> “当你的问题变成我的问题，你就再没问题可让我解决；但会谈结束，问题怎么来怎么去——在你的背上。”</li>
+    </ol>
+    <div class="tags"><span class="tag">物归原主</span><span class="tag">预约喂食</span><span class="tag">问题怎么来怎么去</span></div>
+  </div>
+
+  <div class="card">
+    <h3>高杠杆二：安肯自由量表（五级）</h3>
+    <p class="lead">管理者的目标：禁止第1、2级，让每只猴子在第3/4/5级离开办公室，且双方对自由程度与下次会面时间达成共识。</p>
+    <ol class="steps">
+      <li><strong>第5级 独立行动，例行性报告</strong>（最高）—— 你只定期听结果。</li>
+      <li><strong>第4级 行动，但须立即请示</strong>—— 报告频率高于例行。</li>
+      <li><strong>第3级 建议，等待裁示再行动</strong>—— 这是培养推销能力、争取更高特权的起点。</li>
+      <li><strong>第2级 请示要做什么</strong>—— 禁止：无事可做即“不服从”。</li>
+      <li><strong>第1级 等待指示</strong>—— 禁止：完全掌控不了进度与内容。</li>
+    </ol>
+    <div class="tags"><span class="tag">自由量表</span><span class="tag">禁止1/2级</span><span class="tag">3级以上</span></div>
+  </div>
+
+  <div class="card">
+    <h3>高杠杆三：协助 ≠ 代做（手远离扳机）</h3>
+    <p class="lead">部属来找你，要的往往不是“方案”，而是“一个印着你指纹的杀人武器”。协助是把人教会，不是把事做完。</p>
+    <ol class="steps">
+      <li><strong>用提问代替代答：</strong> 父亲教三角函数——只问不答，九次来回让儿子自己解对。教练的目的是培养自力更生。</li>
+      <li><strong>把决策权留在他手上：</strong> “我会跟你去见副总裁，但让你主导，猴子仍在你背上。”带他做，不替他做。</li>
+      <li><strong>除去替代方案：</strong> 想让员工自动自发？“除去他们其他的替代方案”即可——别让他们能舒服地把球抛回来。</li>
+    </ol>
+    <div class="tags"><span class="tag">只问不答</span><span class="tag">手远离扳机</span><span class="tag">自力更生</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：用六大规则守住可支配时间
+  </h2>
+  <p class="section-sub">猴子最大的摩擦不是多，而是“活活饿死”或“反向监督你”。喂养六大规则，是让猴群健康、又让你不被缠死的操作系统。</p>
+
+  <div class="card">
+    <h3>喂养猴子的六大规则（逐项可操作）</h3>
+    <ol class="steps">
+      <li><strong>规则1 喂养或射杀，别让饿死：</strong> 每周只有 40–50 小时，能喂的猴子有限。无关股东/客户/员工/家属利益的，是“宠物”，果断杀掉。</li>
+      <li><strong>规则2 部属找时间喂，但别过量：</strong> “部属会尊重你所检查的，而非你所期待的。”先约好“事情进行得怎样”的时间，迫切度自动对齐。</li>
+      <li><strong>规则3 按进度表喂，是部属的责任：</strong> 主管不必沿途追逐垂死的猴子胡乱灌食——那不是后续追踪，是骚扰，且迟早把自己逼到精神崩溃。</li>
+      <li><strong>规则4 冲突可改期，无进展不可：</strong> 改期须双方同意；但“我太忙没进度”不能作借口——逼出“无进度报告”，他会宁愿去做点事。</li>
+      <li><strong>规则5 面对面优先，绝不用信件：</strong> 备忘录/邮件/报告只能用于喂食过程，不能替代对话。收到厚报告，叫他来念、用“何人何事何故”追问弦外之音。</li>
+      <li><strong>规则6 长报告须附一页摘要：</strong> 超过几页的文件，先要一页摘要再对话；没摘要的长篇大论，阅读即瓶颈。</li>
+    </ol>
+    <div class="tags"><span class="tag">六大规则</span><span class="tag">喂养不追踪</span><span class="tag">面对面</span></div>
+  </div>
+
+  <div class="card">
+    <h3>守住内核的三道防火墙</h3>
+    <ol class="steps">
+      <li><strong>绝不脱口“让我再想一下”：</strong> 这句话把猴子从部属背瞬移到你背，并让你承诺进度报告——你成了他的部属。</li>
+      <li><strong>识破“我愈赶进度愈落后”：</strong> 管理工作的反直觉真相——你替部属做得越多，输入越快过解决速度，只会养出一群“只会提问题的人”。</li>
+      <li><strong>用“不服从”换“延迟”：</strong> 把部属的猴子交还部属，若他不处理就是他的“不服从”，而不是你的“延迟”。角色一换，主动权回你。</li>
+    </ol>
+    <div class="tags"><span class="tag">不说再想一下</span><span class="tag">反直觉</span><span class="tag">不服从vs延迟</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：“让我再想一下”（情境一）</h4>
+      <p>走廊上听乔治讲完危机，你说“我重新想一遍再告诉你”——猴子从他背跳到你背，你承诺进度报告，变成他的部属。反例：专业做法是“下午四点半，带可行想法来我办公室”。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：“给我一份会议记录”（情境二）</h4>
+      <p>猴子看似在部属背，但你不行动 → 部属反过来监督你（“你看了吗？”“何时决定？”）。你拖延愈久，他愈挫折，猴子越堆越高。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：“让我知道可以帮什么忙”（情境三）</h4>
+      <p>猴子僵在部属背，却卡在你未批准。提案可在你公事包躺几周，双方原地打转、遭遇瓶颈。反例：当场定下一步，而非“等你有空”。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：用“我们”开头接猴</h4>
+      <p>“老板，我们有问题。”——脚踩两人背的猴子，对方说完抬脚闪开，你独留背上。反例：一句“我们从来没有问题”，把代名词钉回他身上。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：业余管理者到处喂垂死的猴子</h4>
+      <p>看到箱子没运走就冲去“监督、盯进度、后续追踪”——实质是骚扰部属、亲手灌食，自己每月 24 号精神崩溃。反例：专业做法是打电话给该层督导，约定明天八点半喂猴。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：以为“周末加班赶上进度”能救管理</h4>
+      <p>60 只猴子 × 30 分钟 = 30 小时，全是部属占用时间。管理工作里“你愈赶进度愈落后”——输入永远快过解决速度。反例：那两个整天应变成你的可支配时间，陪家人。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 7：用备忘录/邮件替代对话</h4>
+      <p>“寄给我一份会议记录”→ 下属署名发来，下一个步骤变成你的，他反过来当上司。反例：叫他把记录拿来念给你听，用“何人何事何故”追问，让下一步回到他手上。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 8：替部属“扣扳机”</h4>
+      <p>母亲替安肯解十道数学题，拿 100 分的是母亲。部属来求助，你要的是“印着你指纹的武器”，不是方案。反例：只问不答，把解题权留在他手上。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    安肯的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 1960–70 年代美国层级企业语境</h4>
+    <p>书里大量出现“按时计酬员工”“总裁背起所有猴子”“组织图”等典型大型科层场景。对扁平化、远程、项目制团队，部分机制需重新映射。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 预设你“有可分配任务的部属”</h4>
+    <p>整套方法论建立在“向上委派”上。 solo 创业者、无下属的 IC（个人贡献者）岗位，猴子几乎都该自己背，本工具直接失效。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 偏“向上委派”技巧，轻组织系统设计</h4>
+    <p>聚焦管理者个人如何不被缠死，较少谈流程、工具、组织文化层面的系统性减负。别把它当成管理转型的全部答案。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. “下一个步骤”偏行动主义</h4>
+    <p>把一切收敛为可执行的下一步，对探索型、思考型、创造性工作可能过于简化——有些价值恰恰藏在“没有明确下一步”的沉淀里。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 来源为流行管理译本，非学术同行评审</h4>
+    <p>安肯理论源自其企业培训实践与《哈佛商业评论》文章，生动有余、严谨不足。若用于正式研究或学术引用，需回到原著与后续组织行为学文献交叉验证。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">猴子是“对话结束后的下一个步骤”；会谈收尾前不问清“下一步谁来走”，你就默认接下了它。</div>
+  <div class="takeaway">把每只猴子按自由量表第 3 级以上送走，并当场约好“喂食时间”——不约时间，就没有迟到，也没有压力，猴子也不会饿死。</div>
+  <div class="takeaway">在管理上你越替部属“赶上进度”越落后；协助是只问不答、手远离扳机，而不是把事替他做完。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自《别让猴子跳回背上》（William Oncken III, <em>Managing Management Time</em>，epub 掌上书苑译本）。核心依据第 1–9 章及后记关键段落：猴子定义、时间四要素、三情境接猴、自由量表五级、业余→专业转变、喂养猴子六大规则。本书为通俗管理培训著作，未做学术注释；如需正式引用请以原版或权威译本为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

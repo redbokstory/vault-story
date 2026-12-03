@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金陵十三钗 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>金陵十三钗</h1>
+<div class="by">严歌苓 · 小说 · 南京大屠杀中的尊严、牺牲与救赎</div>
+</header>
+
+<div class="warn"><b>边界一 · 战争暴行与历史语境</b> · 本书以南京大屠杀为背景，涉及日军暴行、性暴力与“慰安”题材，是<b>历史苦难的文学再现</b>。读它当怀对真实历史与受害者的哀悼与认知，<b>不消费苦难、不把暴行浪漫化或猎奇化</b>；史实请以史料与纪念馆公论为准。</div>
+
+<div class="warn"><b>边界二 · 不美化性产业 / 风尘身份</b> · 书中十三钗为秦淮河上的风尘女子，其舍身是<b>特定绝境下的人性光辉</b>，<b>不等于对性产业的正当化或浪漫化</b>。取“尊严与救赎”的眼光，而非对身份本身的轻佻想象。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">1937 年南京城破，一座由国际友人主持的教堂成了临时庇护所：一群金陵女学生、十三名秦淮河上的风尘女子、六名从死人堆爬出的国军伤兵，被困在同一方屋檐下。当日本兵向教堂索要“女学生”去赴一场生死未卜的“庆功”，是那十三个最被轻贱的女子，换上最庄重的校服、扮成女孩们的模样走了出去——用自己替下了别人家的女儿。严歌苓借此写尽：在至暗的暴行里，尊严如何不被身份定义，牺牲如何由“最下贱”的人完成。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在标签与偏见里被低估的人。十三钗没有英雄的入场式，她们是被女学生鄙夷的“具体的、活生生的反派”；恰恰是这样的人，在最后把生路让给了别人家的女儿。书要我们问的，是“谁有资格被叫作英雄”。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看尊严——尊严不在身份，而在“请拿最庄重的学生服来”那一刻的体面；二是看救赎——乱世里人与人的互相打捞，弱者与弱者互为岸。读它，是把“下贱”的标签反手贴回命运脸上。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你下意识用身份、职业、出身去给人贴标签时，停一秒——想想书娟后来才懂的事：你眼里的“反派”，可能正是替你扛下厄运的人。</div>
+<div class="tags"><span>严歌苓</span><span>南京大屠杀</span><span>战争小说</span><span>尊严与救赎</span><span>女性叙事</span><span>身份与偏见</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>赵玉墨：风尘里的“腕级”与清醒</h3>
+<p>秦淮河花魁，没有自轻自贱、破罐破摔的做派。在女学生的领土上，她主动把“风尘味脱得一干二净”；当替难的时刻到来，她向法比下的不是哀求，而是一道最体面的命令：“请把学生服拿来，不要日常穿的，要最庄重的，要快！”</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>十三钗替难：以命换命的扮装</h3>
+<p>“我自己能替一个是一个”“除了扮我们自己扮不像，我们扮谁都像”——她们换上校服，替女学生去赴日本人之约，把生的可能留给那些本该有明天的女孩。这场扮装，是全书最沉默也最震动的英雄主义。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>书娟的误判：反派的颠倒</h3>
+<p>十三岁的书娟曾把窑姐当作“具体的、活生生的反派”，而墙外烧杀的日军反是抽象敌人。直到最后她才懂：真正护住她们、走进绝境的，正是那群被她鄙夷的女人。偏见，往往在最危险的时刻现出原形。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>救赎的双向：法比与玉墨</h3>
+<p>“其实是他救活了我。我通过救他救了我自己。”乱世里没有纯粹的拯救者与被救者——人与人在彼此身上完成打捞。法比与玉墨交换底细的那一夜，是两个被时代抛下的人互为岸。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“她但凡有一点活路，能甘心下贱吗？谁说婊子无情？”——把“下贱”的标签，反手贴回命运的脸上；这句话，送给所有曾被身份定义、却不肯认下那口气的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾被标签定义</h3>
+<p>书娟对窑姐的鄙夷、旁人对“下贱”二字的滥用，会让许多在偏见里长大、被出身或职业框定的人，照见自己熟悉的不公。书不替苦难找借口，却替被贴标签的人留了一声反问。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过“反派”与“受害者”的颠倒</h3>
+<p>书娟的误判是普遍的：我们常把近处的弱者当反派，把远处的强权当抽象。看清这层颠倒，是这本小说给所有读者的清醒剂。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是那个“替别人扛下”的人</h3>
+<p>十三钗里没有一个英雄式登场，她们笨拙、世故、也会淘气，却把最重的担子默默扛了。这种“不声不响替别人去”的普通人，是严歌苓写得最动人的一类人。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不消费战争苦难</h4>
+<p>书中日军暴行、性暴力是真实历史的文学再现。读它<b>不能把南京大屠杀当作传奇的布景或情绪的消费品</b>；对真实历史、受害者与史实定论，须保持哀悼与尊重，以史料与公论为准。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不美化性产业身份</h4>
+<p>十三钗的牺牲是绝境中的人性之光，<b>不等于对性产业的正当化或浪漫化</b>。她们“下贱”的处境是时代与生存的被迫，取“尊严与救赎”的眼光，而非对身份本身的轻佻想象或猎奇。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“风尘救女学生”的猎奇传奇</h4>
+<p>只看见香艳与反转，会漏掉全书真正的重力——在至暗暴行里，尊严如何不被身份定义。把书读成跌宕的传奇，恰恰辜负了它对“谁配叫英雄”的诘问。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把十三钗的牺牲当成“理所当然”</h4>
+<p>她们的赴难不是天经地义，而是绝境中主动的选择与慷慨。把牺牲读成“她们本就该如此”，会再次把最重的东西压在最弱的人身上。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把南京大屠杀读成背景板</h4>
+<p>城墙外的烧杀是这本书的呼吸，不是衬托情节的布景。把它轻描淡写，等于对真实受难者的第二次漠视。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思身份偏见与标签化；理解绝境中普通人的牺牲与救赎；在自身被低估时，借书娟的醒悟找回对人的复杂判断。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作对南京大屠杀史实的完整来源或定论；当作性产业的浪漫化想象或正当化依据；替代对战争暴行、性暴力受害者的现实认知与哀悼。小说是镜子，不是史书，也不是判决书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>尊严不在身份——赵玉墨那句“请拿最庄重的学生服来”，比许多英雄宣言都体面。</li>
+<li>真正的反派往往是抽象的，而替你扛下厄运的，常是被你鄙夷的近处的人。</li>
+<li>最沉默的牺牲，由“最下贱”的人完成；记住她们，比为传奇落泪更重要。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">想想豆蔻好苦，十五岁的年华已被猫狗卖了几回。她但凡有一点活路，能甘心下贱吗？谁说婊子无情？</div><div class="a">一句替所有被标价的人翻案。豆蔻十五岁已被卖几回，“下贱”是命运给的，不是她选的——严歌苓用最朴素的反问，把标签反手贴回命运脸上。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她好识时务啊，在女学生的领土上把自己的风尘味脱得一干二净。</div><div class="a">不是谄媚，是求生也是求平等。玉墨主动脱去风尘味，是弱者在他人屋檐下的自保，也是她始终不肯认下“下贱”的暗线。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">其实是他救活了我。我通过救他救了我自己。</div><div class="a">救赎从来双向。法比与玉墨交换底细的那一夜，两个被时代抛下的人互为岸——这句意指全书最温柔的互救。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我没有逼你们，我自己能替一个是一个。</div><div class="a">玉墨的担当，轻描淡写却重若千钧。她不道德绑架姐妹，只把最重的那一份先扛在自己肩上——这就是十三钗的体面。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">放心吧，神父，除了扮我们自己扮不像，我们扮谁都像！</div><div class="a">红菱的俏皮里是赴死的从容。她们用最市井的口气说最壮烈的话——风尘女子的洒脱，在此刻成了英雄的底色。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">法比，请把学生服拿来，不要日常穿的，要最庄重的，要快！</div><div class="a">全书最体面的一道命令。玉墨要的不是逃生的便装，而是替女孩们赴难时该有的庄重——尊严，就藏在这“最庄重”三字里。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">教堂墙外烧杀掳掠的日本兵是敌人，但对于十三岁的女孩来说，到目前为止他们仍是抽象的敌人，而地下仓库里的这些花花绿绿的窑姐，对于书娟，是具体的、活生生的反派。</div><div class="a">书娟的误判，是每个人都会犯的偏见。近处的弱者成了“反派”，远处的强权只是“抽象”——这颠倒，值得所有人照镜子。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">结果竟然是那13个最“下贱”的女子成了保护众人的英雄。</div><div class="a">小说最凝练的一句收束。引号里的“下贱”是世人的判词，而“英雄”是严歌苓的翻案——标签与真相，在此彻底倒转。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

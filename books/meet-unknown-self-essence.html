@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遇见未知的自己 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>遇见未知的自己</h1>
+<div class="by">张德芬 著 · 身心灵小说（非虚构 · 内在成长与自我觉察）</div>
+</header>
+
+<div class="warn"><b>边界一 · 小说≠心理学定论</b> · 本书以小说（若菱与老人的对话）外壳讲内在成长，书中对心理学、脑科学的引用（如胜肽、下丘脑）均为<b>通俗类比</b>，非学术定论，请勿当事实定论。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 书中对情绪、关系、潜意识的个人化解读属作者视角，<b>不得迁移为对干部、班子、组织的评价</b>；对干部的评价须依规依纪、以客观证据为准，不得凭心灵叙事替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">我们终其一生向外追逐成就、认同与爱，却离真我越来越远；而真我的本质就是爱、喜悦、和平，找回它，才是破解“为什么不快乐”的钥匙。这不是成功学，而是一则借小说外壳写下的内在成长地图。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：我是谁 → 爱喜悦和平 → 潜意识胜肽 → 臣服转念</h3>
+<p><b>我是谁</b>：用否定法认清身体、情绪、思想都不是真我（以上皆非）。<b>我们到底要什么</b>：爱、喜悦、和平，而非外在成就。<b>为什么不快乐</b>：向外认同、失落真我、彼此争夺能量。<b>潜意识自动化与胜肽</b>：情绪会成瘾，驱使我们重复旧模式。<b>吸引力法则</b>：同频相吸，心想事成。<b>臣服与转念</b>：对“本然”臣服，觉察并疗愈内在小孩。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“向内看”的参照——先分清楚“我是谁／不是谁”，再把追逐外物的能量收回到情绪觉察与当下臣服。小说的戏剧可借，其科学比喻须放回通俗语境。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次被情绪卷走，先问——“这是我的情绪，还是'我'本身？”看见它、不认同它，能量的出口就多了一个。</div>
+<div class="tags"><span>我是谁</span><span>爱喜悦和平</span><span>胜肽成瘾</span><span>吸引力法则</span><span>臣服</span><span>内在小孩</span><span>转念</span><span>张德芬</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>我是谁 · 用否定法认清“以上皆非”</h3>
+<p>① 老人以“我是谁”逼问若菱，答案无法从正面给出。② 结论是：身体、情绪、思想、角色都不是真我，只能用否定法——“以上皆非”。③ 我们因与生命源头失去连结，转而认同身体、情绪、思想，把“小我”当成了自己。</p>
+<div class="quote">「我是谁？」正面很难回答，目前用的都是否定法——以上皆非。</div>
+<div class="act"><b>做法：</b>列一张“我不是”清单（不是我的职位、不是我的情绪、不是别人眼中的我），先把边界划清，真我才显出来。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>我们到底要什么 · 爱、喜悦、和平</h3>
+<p>① 老人写下三个词：爱、喜悦、和平，说这是真我的本质。② 我们向外追逐成就、认同、物质，却离它越来越远。③ “我们每一个人都在寻求爱、喜悦、和平”——因为它们是我们本就拥有的，所以才热切追寻。</p>
+<div class="quote">我们的本质就是爱、喜悦、和平。</div>
+<div class="act"><b>做法：</b>做选择时多问一句——这能带来真正的喜悦，还是只是别人的掌声？把标尺从“外在成就”挪回“内在和平”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>为什么不快乐 · 向外认同与能量争夺</h3>
+<p>① 与生命源头失去连结后，人不停地向外求取能量。② 更糟的是，还会和同胞“争夺能量”（言语打压、情绪索取）。③ 角色扮演、证明自己，遮挡了我们原来的面目。</p>
+<div class="act"><b>做法：</b>察觉一段关系在“吸”你的能量时，先退一步——这不是你该背的功课；把注意力收回到自己身上。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>潜意识自动化与胜肽 · 情绪会成瘾</h3>
+<p>① 情绪产生时，下丘脑会组装“胜肽”随血液跑到全身细胞，细胞久了会对它“有胃口”。② 久不生气，细胞会让你生理上想发脾气；“受害者”“被背叛”都能养出对应胜肽。③ 于是我们自动筛选支持旧信念的信息，深陷重复的人生模式。</p>
+<div class="quote">如果你很久不生气，你的细胞会让你有生理的需求想要去发脾气。</div>
+<div class="act"><b>做法：</b>写下你反复经历的模式（如“被背叛”），承认“我在喂养这种胜肽”，先看见，才有放下的可能。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>吸引力法则与心想事成 · 同频相吸</h3>
+<p>① 房间里音叉实验：振动一个，频率相同的另一个也会被引动。② 你的思想、情感带着能量振动，会吸引同频的人事物。③ “心想事成”的高级班，本质是先把内在频率调对，外在自会呼应。</p>
+<div class="quote">你的思想、情感都带着一定的能量振动，所以会吸引和它们振动频率相近的人、事、物。</div>
+<div class="act"><b>做法：</b>别把“心想事成”当许愿；先观照自己常挂念的是担忧还是感恩，频率决定引来什么。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>臣服、转念与疗愈内在小孩</h3>
+<p>① 臣服不是对人臣服，是对“已经发生的事情（本然）”臣服。② 对不可改变的先接纳，对可改变的再尽力。③ “我有情绪，但我并非自己的情绪”——觉察它，却不认同它；进而疗愈童年受伤的“内在小孩”。</p>
+<div class="quote">我有情绪，但我并非自己的情绪。我能觉察出我的情绪，然而凡是可以被觉察的，并不是真正的觉者。</div>
+<div class="act"><b>做法：</b>遇到既成事实先说“我接纳这件事已经发生”，再做下一步决定；把反应权从自动化程序里夺回来。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>分清楚“我”与“我的情绪、身份”</h3>
+<p>把职位、情绪、他人评价从“我是谁”里剥离，决策就不容易被一时情绪劫持。</p>
+<div class="act"><b>拿走：</b>被批评时先想——这是对“事”的指正，不是对“我整个人”的否定；护住内核，外面的风就小了。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>把“向外追逐”换成“向内觉察”</h3>
+<p>不快乐常来自用外在填补内在空缺；觉察到这一点，就少绕许多弯路。</p>
+<div class="act"><b>拿走：</b>买东西、争输赢之前，先问这能带来真喜悦还是短暂快感；多数时候答案会让你放下。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>对“本然”臣服，把能量留给可改变的事</h3>
+<p>分清楚“我的事、他人的事、老天的事”，只在不属自己的事上少耗神。</p>
+<div class="act"><b>拿走：</b>担忧他人怎么想、老天怎么安排，是“他人的事／老天的事”；把这份力气收回到“我的事”。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>心灵成长小说≠心理学定论</h3>
+<p>本书以小说讲道理，对脑科学、心理学的引用是通俗类比，引用须回原书语境，勿当学术结论。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>书中的“科学”比喻是通俗类比</h3>
+<p>“胜肽”“下丘脑”“音叉”皆为帮助理解的隐喻，非严谨机制说明，跨领域引用须重做验证。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>吸引力法则有被功利化的风险</h3>
+<p>它讲的是内在频率，不是“许愿得偿”的魔法；当成功学用会失真，也易让人自责。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>书中对情绪、关系、潜意识的个人化解读不得迁移为对干部、班子、组织的评价；评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把“向外认同”当成努力奋斗</h4><p>把职位、成就、他人评价当真我，越努力越迷失；区分“做好事”与“用做事证明自己”。</p></div>
+<div class="trap"><h4>陷阱二 · 把胜肽成瘾浪漫化为“命运”</h4><p>反复遇渣、反复内耗，常被说成“命不好”；其实是旧模式在自喂胜肽，可觉察、可改写。</p></div>
+<div class="trap"><h4>陷阱三 · 把臣服读成逆来顺受</h4><p>臣服是对“已发生”接纳，不等于放弃行动；可改变的事仍要尽力，别用“放下”当躺平。</p></div>
+<div class="trap"><h4>陷阱四 · 把心想事成当“许愿就能得”</h4><p>它讲的是内在频率调适，不是魔法；把不如意归咎“你不够诚心”更会伤人。</p></div>
+<div class="trap"><h4>陷阱五 · 回避内在小孩与阴影</h4><p>只做“正能量”表面功夫，不碰童年伤口，疗愈就不会真正发生；看见才放得下。</p></div>
+<div class="trap"><h4>陷阱六 · 把灵性当逃避现实的遁词</h4><p>用“臣服”“随缘”回避该负的责任与现实问题，是把成长工具用成了逃跑通道。</p></div>
+<div class="trap"><h4>陷阱七 · 把小说叙事当心理学证据</h4><p>书中的对话与比喻是文学载体，不能直接当临床或科研依据；真有情绪困扰须找专业帮助。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是小说化的成长指南，不是教材</h4><p>可取的是“我是谁／爱喜悦和平／胜肽／臣服”的觉察框架，不是任何具体主张；读它是为了照见自己。</p></div>
+<div class="limitation"><h4>对抑郁、创伤等需专业帮助</h4><p>书提供的是日常自我觉察，不替代心理咨询与医疗；严重情绪问题请寻求专业支持。</p></div>
+<div class="limitation"><h4>不提供行动手册与组织方案</h4><p>它给的是一面镜子与一把尺（觉察），落到工作、关系、公务须换用相应的方法与制度语言。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对干部的评价必须抛开心灵滤镜，以书证／物证／第三方记录为准，不得凭小说叙事替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>真我不是身体、情绪、思想——<b>“我是谁”用否定法：以上皆非</b>；先划清边界，内核才显出来。</li>
+<li>你真正要的是<b>爱、喜悦、和平</b>；向外追逐成就与认同，只会离它更远。</li>
+<li>对“本然”臣服、对情绪觉察：<b>“我有情绪，但我并非自己的情绪”</b>；看见它，才不被它牵着走。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“如何成功”，而是一面镜子——<b>你看若菱一路追问“我是谁”，看的其实是你想不想先把向外追的手收回来。</b></div>
+<div class="tags"><span>否定法认自己</span><span>爱喜悦和平</span><span>胜肽可改写</span><span>同频相吸</span><span>臣服本然</span><span>觉察不认同</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《遇见未知的自己》（张德芬，身心灵小说）· 书中对心理学、科学的引用均为通俗类比，非学术定论，请勿当事实定论</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

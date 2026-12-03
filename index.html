@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>避难所故事墙 · Vault Story Wall — 辐射避难所玩家故事分享</title>
+<meta name="description" content="分享你与《辐射避难所》(Fallout Shelter) 相遇的故事。每一座避难所都有自己的故事，你的那一段，写在这里。Share your Fallout Shelter story — every Vault has one, yours belongs here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vault-deep:#0a2440;
+    --vault-blue:#123a63;
+    --vault-bright:#2f7fd4;
+    --vault-yellow:#ffc20e;
+    --vault-yellow-dark:#d99a00;
+    --cream:#f2e8d5;
+    --paper:#f7eeda;
+    --ink:#1c1c1c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Share Tech Mono','Courier New',monospace;
+    background:
+      radial-gradient(1200px 600px at 50% -100px, #174a7d 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 110%, #0f3358 0%, transparent 55%),
+      var(--vault-deep);
+    color:var(--cream);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  .scanlines{
+    position:fixed;inset:0;pointer-events:none;z-index:9999;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;opacity:.5;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 0;border-bottom:2px solid var(--vault-yellow);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand svg{width:54px;height:54px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(255,194,14,.35));}
+  .brand h1{
+    font-size:1.35rem;letter-spacing:.12em;color:var(--vault-yellow);
+    text-shadow:0 0 12px rgba(255,194,14,.4);
+    font-weight:400;
+  }
+  .brand .sub{font-size:.72rem;letter-spacing:.3em;color:#9fc3e8;margin-top:2px;}
+  .lang-toggle{display:flex;border:1px solid #3d6b9c;border-radius:4px;overflow:hidden;flex:0 0 auto;}
+  .lang-toggle button{
+    font-family:inherit;font-size:.8rem;padding:6px 12px;cursor:pointer;
+    background:transparent;color:#cfe2f5;border:none;
+  }
+  .lang-toggle button.active{background:var(--vault-yellow);color:#1c1c1c;font-weight:bold;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;margin:22px 0;border:3px solid var(--vault-yellow);
+    border-radius:10px;overflow:hidden;min-height:340px;
+    display:flex;align-items:flex-end;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05);}
+  .hero .shade{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(10,36,64,.15) 0%, rgba(10,36,64,.75) 100%);
+  }
+  .hero .txt{position:relative;padding:26px 24px;z-index:1;}
+  .hero .txt .tag{
+    display:inline-block;background:var(--vault-yellow);color:#1c1c1c;
+    font-size:.72rem;letter-spacing:.25em;padding:4px 10px;border-radius:3px;margin-bottom:12px;
+  }
+  .hero h2{font-size:1.9rem;color:#fff;letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.8);font-weight:400;}
+  .hero p{font-size:.95rem;color:#e8f0f8;margin-top:8px;max-width:640px;text-shadow:0 1px 6px rgba(0,0,0,.9);}
+
+  /* ---------- sections ---------- */
+  section{margin:34px 0;}
+  .sec-title{
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+    font-size:1.15rem;letter-spacing:.14em;color:var(--vault-yellow);
+  }
+  .sec-title::before{
+    content:"";width:14px;height:14px;flex:0 0 auto;background:var(--vault-yellow);
+    clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(45deg);
+  }
+  .sec-title small{color:#9fc3e8;letter-spacing:.2em;font-size:.7rem;}
+
+  .card{
+    background:var(--paper);color:var(--ink);
+    border:3px solid #3a3a3a;border-radius:8px;
+    box-shadow:0 8px 22px rgba(0,0,0,.5);
+    padding:26px 26px 30px;
+    position:relative;
+  }
+  .card::before{
+    content:"";position:absolute;top:-14px;left:26px;width:90px;height:26px;
+    background:rgba(242,232,213,.85);border:1px solid rgba(0,0,0,.25);
+    transform:rotate(-2deg);
+  }
+  .story-body p{margin-bottom:14px;font-size:.98rem;text-align:justify;}
+  .story-body p:last-child{margin-bottom:0;}
+
+  /* ---------- community cards ---------- */
+  .com-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .com-card{
+    background:var(--paper);color:var(--ink);
+    border:3px solid #3a3a3a;border-left:8px solid var(--vault-yellow);
+    border-radius:8px;padding:22px 20px;text-decoration:none;display:block;
+    box-shadow:0 6px 18px rgba(0,0,0,.45);
+    transition:transform .12s ease, box-shadow .12s ease;
+    position:relative;overflow:hidden;
+  }
+  .com-card::after{
+    content:"▸";position:absolute;right:14px;bottom:8px;
+    font-size:1.6rem;color:var(--vault-yellow-dark);opacity:.55;
+  }
+  .com-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.55);}
+  .com-card h3{font-size:1.02rem;letter-spacing:.06em;margin-bottom:6px;color:var(--vault-blue);}
+  .com-card p{font-size:.85rem;color:#5c5340;min-height:2.6em;}
+  .com-card .go{
+    display:inline-block;margin-top:10px;font-size:.78rem;letter-spacing:.15em;
+    color:var(--vault-blue);border:1px solid var(--vault-blue);padding:3px 10px;border-radius:3px;
+  }
+  .notice{
+    margin-top:16px;background:rgba(18,58,99,.55);border:1px dashed #3d6b9c;border-radius:8px;
+    padding:14px 18px;color:#9fc3e8;font-size:.85rem;
+  }
+
+  /* ---------- message wall ---------- */
+  .wall-board{
+    background:
+      linear-gradient(rgba(10,36,64,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,36,64,.05) 1px, transparent 1px),
+      #e9dcc0;
+    background-size:26px 26px, 26px 26px, auto;
+    border:3px solid #3a3a3a;border-radius:10px;
+    box-shadow:inset 0 0 46px rgba(0,0,0,.18), 0 8px 22px rgba(0,0,0,.5);
+    padding:28px 20px 30px;
+  }
+  .wall-cols{column-count:3;column-gap:18px;}
+  .note{
+    display:inline-block;width:100%;
+    margin:0 0 18px;break-inside:avoid;
+    padding:28px 16px 14px;
+    border-radius:2px 2px 10px 2px;
+    box-shadow:0 6px 14px rgba(0,0,0,.28);
+    color:#2b2b2b;position:relative;
+    font-size:.88rem;line-height:1.55;
+  }
+  .note .pin{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #ff9d9d, #c62828 70%);
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+  }
+  .note.curator .pin{background:radial-gradient(circle at 35% 35%, #ffe082, #f57f17 70%);}
+  .note h4{font-size:.95rem;margin:0 0 6px;letter-spacing:.04em;}
+  .note .txt{white-space:pre-wrap;word-break:break-word;}
+  .note .pic{
+    margin:10px auto 4px;max-width:150px;background:#fdfaf2;
+    border:1px solid rgba(0,0,0,.2);padding:6px 6px 18px;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(-2deg);
+  }
+  .note .pic img{display:block;width:100%;height:auto;}
+  .note .meta{
+    display:flex;justify-content:space-between;gap:8px;margin-top:8px;
+    font-size:.72rem;color:#6b5d3f;flex-wrap:wrap;
+  }
+  .note .stamp{
+    display:inline-block;margin-top:8px;font-size:.68rem;letter-spacing:.08em;
+    border:1px dashed rgba(0,0,0,.35);color:#6b5d3f;
+    padding:2px 8px;border-radius:3px;transform:rotate(-1.5deg);
+  }
+  /* ---------- wall form ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  label{font-size:.78rem;letter-spacing:.12em;color:#6d6046;font-weight:bold;}
+  input{
+    font-family:inherit;font-size:.95rem;padding:10px 12px;border-radius:5px;
+    background:#0d1f38;color:#a8ffd0;border:2px solid #274a73;
+    outline:none;transition:border-color .2s;
+  }
+  input:focus{border-color:var(--vault-yellow);}
+  input::placeholder{color:#5b8f74;}
+  .btn{
+    margin-top:18px;font-family:inherit;font-size:.95rem;font-weight:bold;
+    letter-spacing:.1em;padding:13px 26px;cursor:pointer;
+    background:var(--vault-yellow);color:#1c1c1c;border:2px solid #1c1c1c;
+    border-radius:5px;box-shadow:0 4px 0 #1c1c1c;
+    transition:transform .08s, box-shadow .08s;
+  }
+  .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #1c1c1c;}
+  .btn:active{transform:translateY(3px);box-shadow:0 0 0 #1c1c1c;}
+  .btn:disabled{opacity:.6;cursor:wait;}
+  .wall-form{margin-bottom:20px;}
+  .wall-form .form-grid{grid-template-columns:220px 1fr;}
+  #wallStatus{margin-top:10px;font-size:.85rem;min-height:1.3em;}
+  #wallStatus.ok{color:#1e6b34;}
+  #wallStatus.err{color:#a02020;font-weight:bold;}
+
+  /* ---------- library (藏书馆, 中文界面) ---------- */
+  .lib-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .lib-search{position:relative;flex:1 1 280px;min-width:210px;}
+  .lib-search input{
+    width:100%;box-sizing:border-box;
+    background:rgba(18,58,99,.5);color:#e8dfc6;
+    border:2px solid #3d6b9c;border-radius:6px;
+    padding:11px 40px 11px 14px;
+    font-family:inherit;font-size:.92rem;letter-spacing:.04em;
+  }
+  .lib-search input::placeholder{color:#7fa8d4;}
+  .lib-search input:focus{outline:none;border-color:var(--vault-yellow);box-shadow:0 0 0 2px rgba(255,194,14,.25);}
+  .lib-clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    display:none;background:transparent;border:0;cursor:pointer;
+    color:#9fc3e8;font-size:1.05rem;line-height:1;padding:6px 9px;
+  }
+  .lib-clear.on{display:block;}
+  .lib-clear:hover{color:var(--vault-yellow);}
+  .lib-count{font-size:.82rem;letter-spacing:.08em;color:#9fc3e8;flex:0 0 auto;}
+  .lib-count b{color:var(--vault-yellow);}
+  .lib-tags{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px;}
+  .lib-tags .lt-label{font-size:.78rem;letter-spacing:.06em;color:#8fb4dc;align-self:center;margin-right:2px;}
+  .lib-tag{
+    font-family:inherit;font-size:.78rem;letter-spacing:.04em;line-height:1.6;
+    padding:3px 11px;border-radius:14px;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1px solid rgba(155,196,236,.32);color:#cfe3f7;
+    transition:.18s;
+  }
+  .lib-tag:hover{background:rgba(255,194,14,.16);border-color:var(--vault-yellow);color:#ffe4ab;}
+  .lib-tag.on{background:var(--vault-yellow);border-color:var(--vault-yellow);color:#0d2138;font-weight:700;}
+  .lib-tag i{font-style:normal;opacity:.62;margin-left:4px;font-size:.72rem;}
+  @media (max-width:560px){.lib-tags{gap:6px;}.lib-tag{font-size:.74rem;padding:3px 9px;}}
+  /* 毛姆题记：阅读与避难所的同题 */
+  .lib-quote{
+    display:flex;align-items:center;gap:22px;
+    margin:18px 0 22px;padding:18px 22px;
+    background:rgba(10,36,64,.55);
+    border:1px solid rgba(255,194,14,.28);border-left:5px solid var(--vault-yellow);
+    border-radius:8px;
+  }
+  .lib-quote-photo{margin:0;flex:0 0 auto;}
+  .lib-quote-photo img{
+    display:block;width:132px;height:auto;
+    border:2px solid rgba(255,194,14,.45);border-radius:6px;
+    filter:grayscale(1) contrast(1.04);
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  .lib-quote-body{margin:0;min-width:0;}
+  .lib-quote-body p{
+    margin:0;font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:1.14rem;line-height:1.85;letter-spacing:.06em;color:#f3ead2;
+  }
+  .lib-quote-body p::before{content:"“";color:var(--vault-yellow);font-size:1.35em;line-height:0;margin-right:1px;}
+  .lib-quote-body p::after{content:"”";color:var(--vault-yellow);font-size:1.35em;line-height:0;margin-left:1px;}
+  .lib-quote-en{margin-top:8px !important;font-family:Georgia,serif;font-size:.78rem !important;letter-spacing:.01em !important;line-height:1.6 !important;color:#8fb4dc !important;font-style:italic;}
+  .lib-quote-body cite{display:block;margin-top:8px;font-style:normal;font-size:.8rem;letter-spacing:.06em;color:#9fc3e8;}
+  .lib-quote-body cite b{color:#ffe4ab;font-weight:700;}
+  @media (max-width:560px){.lib-quote{gap:14px;padding:14px;}.lib-quote-photo img{width:92px;}.lib-quote-body p{font-size:1rem;}}
+  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;}
+  .book-card{
+    /* 卡片等尺寸：整卡固定高度，标题最多两行、简介最多六行，超出截断，长简介不再把卡片拉长 */
+    height:302px;
+    background:var(--paper);color:var(--ink);
+    border:3px solid #3a3a3a;border-radius:4px 10px 10px 4px;
+    padding:0;position:relative;overflow:hidden;
+    box-shadow:0 7px 18px rgba(0,0,0,.45);
+    transition:transform .12s ease, box-shadow .12s ease;
+    display:flex;flex-direction:column;
+    text-decoration:none;
+  }
+  .book-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.55);}
+  .book-card .spine{
+    height:10px;width:100%;flex:0 0 auto;
+    background:linear-gradient(90deg, #8b1e1e 0, #8b1e1e 12%, #b3541e 12%, #b3541e 30%, #1e5c8b 30%, #1e5c8b 55%, #3a7d44 55%, #3a7d44 78%, #6b4f8b 78%);
+  }
+  .book-card .cover{
+    padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;
+  }
+  .book-card h3{
+    font-size:1rem;line-height:1.35;letter-spacing:.03em;
+    color:#1c1c1c;border-bottom:2px solid rgba(0,0,0,.15);padding-bottom:8px;
+    flex:0 0 auto;max-height:2.75em;overflow:hidden;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+  }
+  .book-card .desc{
+    font-size:.82rem;color:#5c5340;line-height:1.5;
+    flex:1 1 auto;min-height:0;max-height:7.6em;overflow:hidden;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;
+    -webkit-mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%);
+  }
+  .book-card .bmeta{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:.72rem;color:#8a7a55;flex-wrap:wrap;flex:0 0 auto;
+  }
+  .book-card .read{
+    font-size:.76rem;letter-spacing:.12em;color:#1c1c1c;white-space:nowrap;
+    background:var(--vault-yellow);border:1px solid #1c1c1c;
+    padding:4px 12px;border-radius:3px;box-shadow:0 2px 0 #1c1c1c;
+  }
+  .book-card:hover .read{background:#ffd44d;}
+  /* 卡片底部空白：随机安置一只避难所小伙伴（原创矢量小宠，非游戏素材） */
+  .book-card .petband{flex:1 1 auto;min-height:0;position:relative;}
+  .book-card .petband svg{
+    position:absolute;right:6px;bottom:0;width:54px;height:54px;
+    opacity:.95;transition:transform .12s ease;
+  }
+  .book-card .petband::after{
+    content:"";position:absolute;right:11px;bottom:1px;width:44px;height:7px;
+    border-radius:50%;background:rgba(0,0,0,.10);
+  }
+  .book-card:hover .petband svg{transform:translateY(-4px);}
+  @media (max-width:560px){.book-card .petband svg{width:46px;height:46px;}.book-card .petband::after{width:38px;right:14px;}}
+  .book-card .petband{cursor:pointer;outline:none;}
+  .book-card .petband:focus-visible svg{transform:translateY(-4px) scale(1.08);}
+  .pet-toast{
+    position:fixed;left:0;top:-999px;z-index:60;max-width:250px;
+    padding:9px 13px;border-radius:10px;
+    background:#f7f0dd;color:#2b2620;border:2px solid #3a3a3a;
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+    font-size:.8rem;line-height:1.55;letter-spacing:.02em;
+    opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease;
+    pointer-events:none;
+  }
+  .pet-toast.on{opacity:1;transform:translateY(0);}
+  .pet-toast.rare{background:#ffd44d;}
+  .pet-toast::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #3a3a3a;}
+  #libEmpty,#libNone{
+    background:rgba(18,58,99,.55);border:1px dashed #3d6b9c;border-radius:8px;
+    padding:26px;text-align:center;color:#9fc3e8;font-size:.9rem;
+  }
+  #libNone{display:none;}
+  @media (max-width:560px){
+    .book-card{height:286px;}
+    .book-card .desc{-webkit-line-clamp:5;line-clamp:5;max-height:6.4em;}
+  }
+  .lib-share{
+    margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:rgba(255,194,14,.08);border:1px solid rgba(255,194,14,.35);border-radius:8px;
+    padding:16px 18px;
+  }
+  .lib-share-txt{font-size:.88rem;color:#e8dfc6;}
+  .lib-share-btn{margin-top:0;padding:9px 18px;font-size:.85rem;flex:0 0 auto;}
+  .lib-share-done{font-size:.82rem;color:#7dffc0;}
+
+  /* ---------- contact (意见与联络) ---------- */
+  .contact-card{
+    margin-top:16px;background:var(--paper);color:var(--ink);
+    border:3px solid #3a3a3a;border-left:8px solid var(--vault-blue);
+    border-radius:8px;padding:20px 22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.45);
+  }
+  .contact-head{font-size:1rem;font-weight:bold;letter-spacing:.06em;color:var(--vault-blue);margin-bottom:8px;}
+  .contact-body{font-size:.88rem;color:#4a4234;line-height:1.8;margin-bottom:10px;text-align:justify;}
+  .contact-line{font-size:.92rem;color:#2b2721;}
+  .contact-mail-link{color:#b52d38;font-weight:bold;text-decoration:underline;word-break:break-all;}
+  .contact-pill{
+    position:fixed;right:16px;bottom:18px;z-index:900;
+    display:flex;align-items:center;gap:6px;
+    font-size:12.5px;letter-spacing:.02em;text-decoration:none;
+    background:var(--vault-yellow);color:#1c1c1c;font-weight:bold;
+    border:2px solid #1c1c1c;border-radius:999px;padding:9px 15px;
+    box-shadow:0 4px 0 #1c1c1c, 0 8px 20px rgba(0,0,0,.35);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .contact-pill:hover{transform:translateY(1px);box-shadow:0 2px 0 #1c1c1c, 0 6px 16px rgba(0,0,0,.3);}
+  .contact-pill:active{transform:translateY(3px);box-shadow:0 0 0 #1c1c1c;}
+  @media (max-width:640px){
+    .contact-pill{right:10px;bottom:12px;padding:8px 12px;font-size:11.5px;}
+  }
+  footer .footer-contact{margin-top:8px;font-size:.78rem;color:#9fc3e8;}
+  footer .footer-contact a{color:var(--vault-yellow);text-decoration:underline;word-break:break-all;}
+
+  /* ---------- save sharing (存档分享) ---------- */
+  .save-card{padding:0;overflow:hidden}
+  .save-shot{display:block;width:100%;height:auto;border-bottom:3px solid #3a3a3a}
+  .save-body{padding:22px 24px 26px}
+  .save-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .save-stat{
+    background:#0d1f38;color:#a8ffd0;border:1.5px solid #274a73;border-radius:6px;
+    padding:8px 14px;font-size:.8rem;letter-spacing:.06em;
+  }
+  .save-stat b{color:var(--vault-yellow);font-size:.95rem}
+  .save-note{font-size:.92rem;color:#4a4234;margin-bottom:18px;text-align:justify}
+  .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px}
+  .dl-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    text-decoration:none;font-family:inherit;
+    background:var(--vault-yellow);color:#1c1c1c;border:2px solid #1c1c1c;border-radius:6px;
+    padding:12px 14px;box-shadow:0 4px 0 #1c1c1c;
+    transition:transform .08s, box-shadow .08s;
+  }
+  .dl-btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #1c1c1c;background:#ffd44d;}
+  .dl-btn:active{transform:translateY(3px);box-shadow:0 0 0 #1c1c1c;}
+  .dl-btn.alt{background:#e9dcc0;}
+  .dl-btn .dl-name{font-size:.86rem;font-weight:bold;letter-spacing:.02em;text-align:left}
+  .dl-btn .dl-size{font-size:.72rem;opacity:.75;white-space:nowrap}
+  .save-steps{
+    background:#f0e6cf;border:1px dashed #b3a276;border-radius:6px;padding:14px 16px;margin-bottom:14px;
+  }
+  .save-steps h4{font-size:.86rem;color:#6d6046;letter-spacing:.1em;margin-bottom:8px}
+  .save-steps ol{margin:0;padding-left:20px;font-size:.86rem;color:#4a4234;line-height:1.85}
+  .save-steps code{
+    background:#e3d7ba;border:1px solid #cbb98d;border-radius:3px;
+    padding:1px 6px;font-size:.76rem;word-break:break-all;
+  }
+  .save-warn{
+    font-size:.8rem;color:#8a6d3b;background:rgba(255,194,14,.14);
+    border-left:3px solid var(--vault-yellow-dark);padding:10px 12px;border-radius:0 4px 4px 0;
+    line-height:1.7;
+  }
+  .save-invite{
+    margin-top:16px;font-size:.9rem;color:#4a4234;
+    background:rgba(18,58,99,.06);border:1px solid rgba(18,58,99,.2);border-radius:6px;padding:12px 14px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin:44px 0 26px;padding-top:20px;border-top:2px solid #2a527e;
+    text-align:center;font-size:.78rem;color:#9fc3e8;letter-spacing:.08em;
+  }
+  footer .fancy{margin-top:6px;color:var(--vault-yellow);letter-spacing:.2em;}
+  footer .stats{margin-top:12px;font-size:.75rem;letter-spacing:.08em;color:#7fa8d4;}
+  footer .stats b{color:var(--vault-yellow);font-size:.9rem;}
+  footer .stats-bz{display:inline;}
+  footer .stats-status{color:#d9a441;font-style:italic;}
+  footer .stats-local b{color:#7dffc0;}
+
+  @media (max-width:640px){
+    header{flex-direction:column;align-items:flex-start;}
+    .hero h2{font-size:1.4rem;}
+    .brand h1{font-size:1.1rem;}
+    .wall-cols{column-count:1;}
+    .wall-form .form-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:860px) and (min-width:641px){
+    .wall-cols{column-count:2;}
+  }
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#ffc20e" stroke="#1c1c1c" stroke-width="2"/>
+      <g fill="#123a63">
+        <rect x="29" y="1" width="6" height="9" rx="1"/>
+        <rect x="29" y="54" width="6" height="9" rx="1"/>
+        <rect x="1" y="29" width="9" height="6" rx="1"/>
+        <rect x="54" y="29" width="9" height="6" rx="1"/>
+        <rect x="6.5" y="6.5" width="6" height="9" rx="1" transform="rotate(45 9.5 11)"/>
+        <rect x="51.5" y="6.5" width="6" height="9" rx="1" transform="rotate(45 54.5 11)"/>
+        <rect x="6.5" y="48.5" width="6" height="9" rx="1" transform="rotate(-45 9.5 53)"/>
+        <rect x="51.5" y="48.5" width="6" height="9" rx="1" transform="rotate(-45 54.5 53)"/>
+      </g>
+      <circle cx="32" cy="32" r="21" fill="#0a2440" stroke="#ffc20e" stroke-width="2"/>
+      <path d="M32 16 L38 30 L32 44 L26 30 Z" fill="none" stroke="#ffc20e" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="32" cy="30" r="2.6" fill="#ffc20e"/>
+    </svg>
+    <div>
+      <h1 data-i18n data-zh="避难所故事墙" data-en="VAULT STORY WALL">避难所故事墙</h1>
+      <div class="sub" data-i18n data-zh="辐射避难所 · 玩家故事分享站" data-en="FALLOUT SHELTER · DWELLER STORIES">辐射避难所 · 玩家故事分享站</div>
+    </div>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="language">
+    <button id="btnZh" class="active" data-i18n data-zh="中文" data-en="中文">中文</button>
+    <button id="btnEn" data-i18n data-zh="EN" data-en="EN">EN</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <img src="assets/hero.jpg" alt="Vault door in the wasteland">
+    <div class="shade"></div>
+    <div class="txt">
+      <span class="tag" data-i18n data-zh="欢迎回到避难所" data-en="WELCOME HOME, DWELLER">欢迎回到避难所</span>
+      <h2 data-i18n data-zh="每一座避难所，都有自己的故事" data-en="Every Vault has a story.">每一座避难所，都有自己的故事</h2>
+      <p data-i18n data-zh="这是《辐射避难所》玩家们的故事墙。写下你与它的相遇：第一次打开避难所大门、第一个S.P.E.C.I.A.L.满级的居民、那一次差点团灭的死亡爪袭击……你的故事，会被全球的避难所居民读到。" data-en="This is a story wall for Fallout Shelter players. Tell us how you met the Vault: opening the door for the first time, your first maxed-out dweller, that almost-wiped deathclaw attack… Your story will be read by dwellers all around the world.">这是《辐射避难所》玩家们的故事墙。写下你与它的相遇：第一次打开避难所大门、第一个S.P.E.C.I.A.L.满级的居民、那一次差点团灭的死亡爪袭击……你的故事，会被全球的避难所居民读到。</p>
+    </div>
+  </section>
+
+  <section id="my-story">
+    <div class="sec-title">
+      <span data-i18n data-zh="我的旅程 · My Journey" data-en="My Journey">我的旅程 · My Journey</span>
+      <small data-i18n data-zh="站长档案" data-en="CURATOR FILE">站长档案</small>
+    </div>
+    <div class="card">
+      <div class="story-body" id="myStoryBody">
+        <p data-i18n data-zh="2023年6月一个炎热的晚上，我躲在空调房里刷手机，无意间发现周围一个闲鱼卖家出售自己闲置的 iPad4，价格很美丽，说服自己立即拍下。" data-en="On a scorching June night in 2023, I was hiding in my air-conditioned room scrolling through my phone when I stumbled upon a second-hand seller nearby offering an idle iPad 4 at a beautiful price. I talked myself into buying it on the spot.">2023年6月一个炎热的晚上，我躲在空调房里刷手机，无意间发现周围一个闲鱼卖家出售自己闲置的 iPad4，价格很美丽，说服自己立即拍下。</p>
+        <p data-i18n data-zh="拿到手才发现 iOS 系统很陈旧，主流 App 一个都装不了，很是懊悔——总不能当个摆设吧。于是在爱思助手里一个一个地试，经过不懈坚持，终于成功下载了一个画面很粗糙的拉力赛车游戏。虽然不好玩，但总好过无用。" data-en="When it arrived, the iOS turned out to be so outdated that none of the mainstream apps would install. Quite frustrating — I couldn't let it sit there as a decoration. So I tried downloads one by one through i4Tools, and after relentless effort I finally got a rather rough-looking rally racing game installed. Not much fun, but better than useless.">拿到手才发现 iOS 系统很陈旧，主流 App 一个都装不了，很是懊悔——总不能当个摆设吧。于是在爱思助手里一个一个地试，经过不懈坚持，终于成功下载了一个画面很粗糙的拉力赛车游戏。虽然不好玩，但总好过无用。</p>
+        <p data-i18n data-zh="就在这个游戏的推荐项里，我发现了“避难所”老版下载包，顺手拿下——这，就是我和《辐射避难所》的“初识”。" data-en="And right there in that game's recommendations, I spotted an old download package of &quot;Shelter&quot; — and grabbed it without a second thought. That, was my first encounter with Fallout Shelter.">就在这个游戏的推荐项里，我发现了“避难所”老版下载包，顺手拿下——这，就是我和《辐射避难所》的“初识”。</p>
+        <p data-i18n data-zh="后面的事，你懂的。😄 欢迎大家在这个小页面也留下你和避难所的小故事。" data-en="And you know the rest of the story. 😄 You're welcome to leave your own little Shelter story on this page too.">后面的事，你懂的。😄 欢迎大家在这个小页面也留下你和避难所的小故事。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="save-share">
+    <div class="sec-title">
+      <span>💾 存档分享 · Save Sharing</span>
+      <small>190 小时生存模式 · 免费下载</small>
+    </div>
+    <div class="card save-card">
+      <img class="save-shot" src="assets/vault-save-preview.jpg" alt="站长 190 小时生存模式避难所全景截图">
+      <div class="save-body">
+        <div class="save-stats">
+          <span class="save-stat">模式 <b>生存</b></span>
+          <span class="save-stat">时长 <b>190 小时</b></span>
+          <span class="save-stat">平台 <b>安卓 手机/平板</b></span>
+          <span class="save-stat">文件 <b>2 个 · 763KB</b></span>
+        </div>
+        <p class="save-note">这是我自己那座避难所的时间胶囊：从一台旧 iPad4 上的老版下载包开始，一路搬到安卓设备，断断续续经营到 190 小时，现在原样放在这里——供同样在上面花过上百小时的朋友下载体验，或者单纯来“参观”一眼。<br><i>English: the curator's own 190-hour Survival-mode save (Android), free to download and explore.</i></p>
+        <div class="dl-grid">
+          <a class="dl-btn" href="downloads/vault190-survival-save.zip" download>
+            <span class="dl-name">📦 打包下载（推荐）</span><span class="dl-size">ZIP · 763KB</span>
+          </a>
+          <a class="dl-btn alt" href="downloads/Vault1.sav" download>
+            <span class="dl-name">Vault1.sav</span><span class="dl-size">当前存档 · 504KB</span>
+          </a>
+          <a class="dl-btn alt" href="downloads/Vault1.sav.bkp" download>
+            <span class="dl-name">Vault1.sav.bkp</span><span class="dl-size">自动备份 · 504KB</span>
+          </a>
+          <a class="dl-btn alt" href="downloads/FalloutShelter_ScreenShot.JPG" download>
+            <span class="dl-name">原始截图</span><span class="dl-size">JPG · 615KB</span>
+          </a>
+        </div>
+        <div class="save-steps">
+          <h4>怎么用（安卓端四步）</h4>
+          <ol>
+            <li><b>先备份你自己的存档</b>：把下面的 files 文件夹整个复制一份存好，随时能退回自己的进度。</li>
+            <li><b>找到存档目录</b>：用文件管理器进入 <code>/storage/emulated/0/Android/data/com.bethsoft.falloutshelter/files</code>（部分机型为 <code>/sdcard/Android/data/...</code>）。</li>
+            <li><b>覆盖同名文件</b>：把压缩包解压出的 Vault1.sav 与 Vault1.sav.bkp 复制进去，覆盖同名文件（只影响 1 号避难所，Vault2、Vault3 不动）。</li>
+            <li><b>重开游戏</b>：完全退出《辐射避难所》再打开，选择 1 号避难所，就能看到这座 190 小时的城。</li>
+          </ol>
+        </div>
+        <div class="save-warn">
+          说明与提醒：① <b>Android 11 及以上</b>系统自带文件管理器常看不到 Android/data，需要授权或用第三方管理器（如 Solid Explorer、FX File Explorer、Files by Google），也可以连电脑用文件传输拷贝；② 这是<b>安卓版</b>存档，iOS 与 PC 版不通用；且存档与游戏版本相关，若导入后闪退，请还原第 1 步的自己的备份；③ 直接接手一座已建成的避难所会跳过成长过程的乐趣，建议先自己玩一段再来“参观”；④ 存档仅为游戏进度数据，不含任何账号信息。
+        </div>
+        <div class="save-invite">
+          🤝 <b>找志同者</b>：如果你的避难所也撑过了上百小时，下载完欢迎到 <a href="#wall" style="color:#123a63;font-weight:bold">留言墙</a> 贴张便利贴报到——报上你的避难所编号和最骄傲的那间房，我们互相当邻居。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wall">
+    <div class="sec-title">
+      <span data-i18n data-zh="留言墙 · The Wall" data-en="The Wall">留言墙 · The Wall</span>
+      <small data-i18n data-zh="草草几句，贴上墙" data-en="ROUGH WORDS WELCOME">草草几句，贴上墙</small>
+    </div>
+    <div class="card wall-form">
+      <form id="wallForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="wallNick" data-i18n data-zh="你的称呼（选填）" data-en="Nickname (optional)">你的称呼（选填）</label>
+            <input type="text" id="wallNick" maxlength="40"
+                   data-i18n-ph data-zh="无名居民" data-en="Anonymous Dweller">
+          </div>
+          <div class="field">
+            <label for="wallMsg" data-i18n data-zh="留言（草草几句即可，我会帮你整理成便利贴）" data-en="Message (rough is fine — I'll polish it into a sticky note)">留言（草草几句即可，我会帮你整理成便利贴）</label>
+            <input type="text" id="wallMsg" maxlength="500"
+                   data-i18n-ph data-zh="例：第一次遇到死亡爪直接团灭" data-en="e.g. my whole vault got wiped by a deathclaw on day one">
+          </div>
+        </div>
+        <button type="submit" class="btn" id="wallBtn" data-i18n data-zh="贴上留言墙 ▸" data-en="PIN IT TO THE WALL ▸">贴上留言墙 ▸</button>
+        <div id="wallStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="wall-board">
+      <div class="wall-cols" id="wallCols"></div>
+    </div>
+    <div class="notice" data-i18n data-zh="提示：留言会自动整理成彩色便利贴并随机配上一张避难所图片，保存在你自己的浏览器里（刷新不丢失；换设备或清理浏览器数据后不保留）。共享留言墙开放后将自动升级。" data-en="Note: messages are auto-polished into colorful sticky notes with a random Vault picture, saved in your own browser (they survive a refresh, but won't sync across devices). Will upgrade to a shared wall when available.">提示：留言会自动整理成彩色便利贴并随机配上一张避难所图片，保存在你自己的浏览器里（刷新不丢失；换设备或清理浏览器数据后不保留）。共享留言墙开放后将自动升级。</div>
+  </section>
+
+  <section id="library">
+    <div class="sec-title">
+      <span>📚 藏书馆</span>
+      <small>站长蒸馏藏书 · 原页阅读</small>
+    </div>
+    <div class="lib-quote">
+      <figure class="lib-quote-photo">
+        <img src="assets/maugham.jpg" alt="威廉·萨默塞特·毛姆肖像" width="440" height="630" loading="lazy">
+      </figure>
+      <blockquote class="lib-quote-body">
+        <p>阅读是一座随身携带的避难所</p>
+        <p class="lib-quote-en">To acquire the habit of reading is to construct for yourself a refuge from almost all the miseries of life.</p>
+        <cite>—— <b>威廉·萨默塞特·毛姆</b>（W. Somerset Maugham，1874—1965）《总结》</cite>
+      </blockquote>
+    </div>
+    <div class="lib-tools">
+      <div class="lib-search">
+        <input type="search" id="libSearchInput" autocomplete="off" spellcheck="false" aria-label="搜索藏书" placeholder="搜书名、题材标签或简介关键词，例如：科幻 / 反乌托邦 / 女性命运">
+        <button type="button" class="lib-clear" id="libClearBtn" aria-label="清空搜索">✕</button>
+      </div>
+      <span class="lib-count" id="libCount">共 <b>0</b> 本</span>
+    </div>
+    <div class="lib-tags" id="libTags"></div>
+    <div class="lib-grid" id="libGrid"></div>
+    <div id="libEmpty">书架已备好，虚位以待——站长的蒸馏藏书将陆续上架，欢迎常来看看。</div>
+    <div id="libNone">没有匹配的藏书。换个关键词试试，或点输入框右侧的 ✕ 看全部书目。</div>
+    <div class="notice">说明：藏书均为站长个人藏书的知识蒸馏笔记，<b>仅供本站在线阅览</b>，已关闭复制、打印与另存；点击书封即可在新标签页阅读原文版式。</div>
+    <div class="lib-share">
+      <span class="lib-share-txt">觉得有用？最好的支持是把它推荐给同样爱读书的朋友</span>
+      <button type="button" class="btn lib-share-btn" id="libShareBtn">📣 复制推荐语，分享给朋友</button>
+      <span class="lib-share-done" id="libShareDone"></span>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="sec-title">
+      <span data-i18n data-zh="去社区灌水 · Join the Community" data-en="Join the Community">去社区灌水 · Join the Community</span>
+      <small data-i18n data-zh="分享你的相遇故事" data-en="SHARE YOUR STORY">分享你的相遇故事</small>
+    </div>
+    <div class="com-grid">
+      <a class="com-card" href="https://www.reddit.com/r/foshelter/" target="_blank" rel="noopener">
+        <h3 data-i18n data-zh="Reddit · r/foshelter" data-en="Reddit · r/foshelter">Reddit · r/foshelter</h3>
+        <p data-i18n data-zh="全球玩家聚集地，用英文发帖，和世界各地居民交换避难所心得。" data-en="The global hub. Post in English and trade Vault tips with dwellers everywhere.">全球玩家聚集地，用英文发帖，和世界各地居民交换避难所心得。</p>
+        <span class="go" data-i18n data-zh="去灌水 →" data-en="OPEN →">去灌水 →</span>
+      </a>
+      <a class="com-card" href="https://tieba.baidu.com/f?kw=%E8%BE%90%E5%B0%84%E9%81%BF%E9%9A%BE%E6%89%80" target="_blank" rel="noopener">
+        <h3 data-i18n data-zh="百度贴吧 · 辐射避难所吧" data-en="Baidu Tieba · Fallout Shelter">百度贴吧 · 辐射避难所吧</h3>
+        <p data-i18n data-zh="中文玩家社区，晒图、答疑、聊攻略，你的相遇故事从这里开始。" data-en="Chinese player community — share screenshots, ask questions, swap strategies.">中文玩家社区，晒图、答疑、聊攻略，你的相遇故事从这里开始。</p>
+        <span class="go" data-i18n data-zh="去灌水 →" data-en="OPEN →">去灌水 →</span>
+      </a>
+      <a class="com-card" href="https://search.bilibili.com/all?keyword=%E8%BE%90%E5%B0%84%E9%81%BF%E9%9A%BE%E6%89%80" target="_blank" rel="noopener">
+        <h3 data-i18n data-zh="Bilibili · 视频 &amp; 弹幕" data-en="Bilibili · Videos &amp; Bullets">Bilibili · 视频 &amp; 弹幕</h3>
+        <p data-i18n data-zh="看别人的避难所日常，也把你的高光时刻录下来发上去，弹幕里全是同好。" data-en="Watch other Vaults' daily life — record your highlights and let the bullet comments roll.">看别人的避难所日常，也把你的高光时刻录下来发上去，弹幕里全是同好。</p>
+        <span class="go" data-i18n data-zh="去看看 →" data-en="OPEN →">去看看 →</span>
+      </a>
+    </div>
+    <div class="notice" data-i18n data-zh="注：本站留言墙已开放体验版（见上方，留言保存在你自己的浏览器中）。想和全球玩家实时交流，点击卡片去社区灌水。" data-en="Note: our message wall is open in experience mode (above — notes are saved in your own browser). To chat with players worldwide in real time, hop into the communities below.">注：本站留言墙已开放体验版（见上方，留言保存在你自己的浏览器中）。想和全球玩家实时交流，点击卡片去社区灌水。</div>
+
+    <div class="contact-card" id="contact">
+      <div class="contact-head" data-i18n data-zh="📮 意见 · 建议 · 联络站长" data-en="📮 Feedback · Suggestions · Contact">📮 意见 · 建议 · 联络站长</div>
+      <p class="contact-body" data-i18n data-zh="对本站的任何想法——想推荐上架的书、页面哪里不好用、想聊的避难所话题、想交换的存档——都欢迎来信。这封信箱是自动值守的，收到会自动回复。" data-en="Any thoughts about this site — books worth shelving, things that don't work well, Vault topics to chat about, saves to exchange — write to us. This mailbox is automated and replies on receipt.">对本站的任何想法——想推荐上架的书、页面哪里不好用、想聊的避难所话题、想交换的存档——都欢迎来信。这封信箱是自动值守的，收到会自动回复。</p>
+      <p class="contact-line">
+        <span data-i18n data-zh="邮箱：" data-en="Email: ">邮箱：</span>
+        <a class="contact-mail-link" id="contactLink" href="#">…</a>
+        <noscript><span>xiaxi1480 [at] agent.qq.com（发信时请将 [at] 换成 @）</span></noscript>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div data-i18n data-zh="本页为玩家自制的非官方粉丝分享站，与 Bethesda 及《辐射》系列无隶属关系。所有相关商标归其权利人所有。" data-en="An unofficial fan-made page, not affiliated with Bethesda or the Fallout franchise. All trademarks belong to their owners.">本页为玩家自制的非官方粉丝分享站，与 Bethesda 及《辐射》系列无隶属关系。所有相关商标归其权利人所有。</div>
+  <div class="fancy" data-i18n data-zh="VAULT-TEC 温馨提示：准备迎接未来 —— 也准备好分享你的故事。" data-en="VAULT-TEC REMINDS YOU: Prepare for the future — and share your story.">VAULT-TEC 温馨提示：准备迎接未来 —— 也准备好分享你的故事。</div>
+  <div class="stats" id="statsBar">
+    <span id="busuanzi_container_site_pv" class="stats-bz">
+      <span data-i18n data-zh="本站总访问量" data-en="Total page views">本站总访问量</span>
+      <b id="busuanzi_value_site_pv">—</b>
+      <span data-i18n data-zh="次" data-en="views">次</span>
+    </span>
+    <span id="busuanzi_container_site_uv" class="stats-bz">
+      <span data-i18n data-zh="· 独立访客" data-en="· Unique dwellers">· 独立访客</span>
+      <b id="busuanzi_value_site_uv">—</b>
+      <span data-i18n data-zh="人" data-en="residents">人</span>
+    </span>
+    <span id="bzStatus" class="stats-status"></span>
+    <span id="mirrorWrap" class="stats-bz" style="display:none">
+      <span data-i18n data-zh="· 备用计数" data-en="· Mirror count">· 备用计数</span>
+      <b id="mirrorValue">—</b>
+      <span data-i18n data-zh="次" data-en="views">次</span>
+    </span>
+    <span class="stats-local">
+      <span data-i18n data-zh="· 本机第" data-en="· Visit no.">· 本机第</span>
+      <b id="localVisits">1</b>
+      <span data-i18n data-zh="次来访" data-en="on this device">次来访</span>
+    </span>
+  </div>
+  <div class="footer-contact">
+    <span data-i18n data-zh="意见与联络：" data-en="Feedback &amp; contact: ">意见与联络：</span>
+    <a class="contact-mail-link" id="contactLinkFooter" href="#">…</a>
+    <span data-i18n data-zh="（自动回复）" data-en="(auto-reply)">（自动回复）</span>
+  </div>
+</footer>
+
+<a class="contact-pill" id="contactPill" href="#contact" title="意见与联络">
+  <span aria-hidden="true">✉️</span>
+  <span data-i18n data-zh="联系站长" data-en="Contact">联系站长</span>
+</a>
+
+<script>
+/* ---------- 访问统计（独立脚本块：主脚本万一出错，计数不受影响；三源互备） ----------
+   一 · 不蒜子 busuanzi：全站 PV/UV（首选）
+   二 · 备用计数 abacus：不蒜子挂了时仍有跨访客累计数（只发计数器名，不含用户信息/Cookie）
+   三 · 本机计数：localStorage，任何网络环境下都有数
+   失败时不静默隐藏，给明确状态文字；迟到成功也会自动转正。 -------------------------- */
+(function () {
+  var BZ_JS = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  var MIRROR_HIT = 'https://abacus.jasoncameron.dev/hit/vault-story-wall/homeviews';
+  var MIRROR_GET = 'https://abacus.jasoncameron.dev/get/vault-story-wall/homeviews';
+  var VISIT_KEY = 'vaultVisitCount';
+  var bzOk = false, bzGaveUp = false, mirrorOk = false;
+
+  function el(id) { return document.getElementById(id); }
+  function isZh() { return String(document.documentElement.lang || 'zh-CN').toLowerCase().indexOf('en') !== 0; }
+  function T(zh, en) { return isZh() ? zh : en; }
+
+  function bzFilled() {
+    var pv = el('busuanzi_value_site_pv'), uv = el('busuanzi_value_site_uv');
+    function num(n) { return !!(n && /\d/.test(n.textContent || '')); }
+    return num(pv) || num(uv);
+  }
+  function bzRenderStatus() {
+    var st = el('bzStatus');
+    if (!st) return;
+    if (bzFilled()) { bzOk = true; bzGaveUp = false; }
+    if (bzOk) { st.textContent = ''; return; }
+    if (bzGaveUp) {
+      st.textContent = mirrorOk
+        ? T('（不蒜子暂不可达，右侧为备用计数）', '(busuanzi unreachable — mirror count shown)')
+        : T('（全球统计暂时不通，页面仍在自动重试）', '(global counters unreachable — still retrying)');
+    } else {
+      st.textContent = T('（全球统计读取中…）', '(loading global stats…)');
+    }
+  }
+  window.bzRenderStatus = bzRenderStatus;
+
+  /* 本机计数 */
+  var visitCount = 1;
+  try {
+    if (window.localStorage) {
+      var prev = parseInt(localStorage.getItem(VISIT_KEY) || '0', 10);
+      visitCount = (isNaN(prev) ? 0 : prev) + 1;
+      localStorage.setItem(VISIT_KEY, String(visitCount));
+    }
+  } catch (e) { visitCount = 1; }
+  var lvEl = el('localVisits');
+  if (lvEl) lvEl.textContent = String(visitCount);
+
+  /* 不蒜子：轮询 → 追加脚本重试 → 放弃后低频复查（迟到也转正） */
+  function bzLateWatch(round) {
+    if (bzFilled()) { bzOk = true; bzGaveUp = false; bzRenderStatus(); return; }
+    if (round >= 8) return; /* 约 2 分钟后停止复查 */
+    setTimeout(function () { bzLateWatch(round + 1); }, 15000);
+  }
+  function bzPoll(attempt) {
+    if (bzFilled()) { bzOk = true; bzGaveUp = false; bzRenderStatus(); return; }
+    if (attempt <= 2) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = BZ_JS + '?retry=' + attempt + '-' + Date.now();
+      document.body.appendChild(s);
+      setTimeout(function () { bzPoll(attempt + 1); }, 4000);
+      return;
+    }
+    bzGaveUp = true;
+    bzRenderStatus();
+    bzLateWatch(0);
+  }
+  bzRenderStatus();
+  setTimeout(function () { bzPoll(1); }, 2500);
+
+  /* 备用计数：abacus。首跳用 /hit 计一次；超时后的重试改用 /get 只读，避免一次浏览计成两次数 */
+  function showMirror(v) {
+    mirrorOk = true;
+    var mv = el('mirrorValue'), wrap = el('mirrorWrap');
+    if (mv) mv.textContent = String(v);
+    if (wrap) wrap.style.display = '';
+    bzRenderStatus();
+  }
+  function mirrorFail(attempt) {
+    if (attempt < 2) setTimeout(function () { bzMirror(attempt + 1); }, 6000);
+  }
+  function bzMirror(attempt) {
+    var settled = false;
+    var url = (attempt <= 1 ? MIRROR_HIT : MIRROR_GET) + '?t=' + Date.now();
+    var guard = setTimeout(function () { if (!settled) { settled = true; mirrorFail(attempt); } }, 10000);
+    function fail() { if (settled) return; settled = true; clearTimeout(guard); mirrorFail(attempt); }
+    function ok(v) { if (settled) return; settled = true; clearTimeout(guard); showMirror(v); }
+    try {
+      if (typeof fetch !== 'function') { fail(); return; }
+      fetch(url, { method: 'GET', cache: 'no-store', mode: 'cors' })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error('http ' + (r && r.status));
+          return r.json();
+        })
+        .then(function (j) {
+          var v = j && typeof j.value === 'number' ? j.value : NaN;
+          if (isNaN(v)) fail(); else ok(v);
+        })
+        ['catch'](fail);
+    } catch (e) { fail(); }
+  }
+  bzMirror(1);
+})();
+</script>
+
+<script>
+'use strict';
+
+/* ---------- i18n ---------- */
+var currentLang = 'zh';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var txt = el.getAttribute('data-' + lang);
+    if (txt) el.textContent = txt;
+  }
+  var phs = document.querySelectorAll('[data-i18n-ph]');
+  for (var k = 0; k < phs.length; k++) {
+    var ph = phs[k].getAttribute('data-' + lang);
+    if (ph) phs[k].setAttribute('placeholder', ph);
+  }
+  document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  renderNotes(); /* re-render wall notes for the selected language */
+  if (typeof bzRenderStatus === 'function') bzRenderStatus(); /* stats status follows language */
+}
+document.getElementById('btnZh').addEventListener('click', function () { setLang('zh'); });
+document.getElementById('btnEn').addEventListener('click', function () { setLang('en'); });
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+/* ---------- message wall: data ---------- */
+var WALL_KEY = 'vaultWallNotes_v1';
+var WALL_IMGS = ['assets/wall-1.jpg', 'assets/wall-2.jpg', 'assets/wall-3.jpg', 'assets/wall-4.jpg', 'assets/wall-5.jpg', 'assets/wall-6.jpg'];
+var WALL_COLORS = ['#ffe9a3', '#ffc9d9', '#c9e8ff', '#d6f5c9', '#ffd9b0', '#e6d9ff', '#ffe8cc'];
+
+var storage = null;
+try {
+  window.localStorage.setItem('__vault_test__', '1');
+  window.localStorage.removeItem('__vault_test__');
+  storage = window.localStorage;
+} catch (e) { storage = null; }
+var memoryNotes = [];
+
+/* Curator's pinned notes (always shown, bilingual) */
+var SEEDS = [
+  { id: 'seed-1', seed: true, nickname: '站长', img: 0, color: '#ffe9a3', rot: -2, sticker: '🚪',
+    ts: '2023-06-15T22:30:00+08:00',
+    titleZh: '初识', titleEn: 'First Encounter',
+    bodyZh: '2023年6月，为了救活一台旧 iPad4，在游戏推荐项里遇见了避难所——后面的事，你懂的。',
+    bodyEn: 'June 2023: while trying to revive an old iPad 4, I met the Vault in a game recommendation — and you know the rest.' },
+  { id: 'seed-2', seed: true, nickname: '站长', img: 5, color: '#ffd9b0', rot: 1.5, sticker: '🔥',
+    ts: '2023-07-02T21:00:00+08:00',
+    titleZh: '站长的忠告', titleEn: 'Curator\u2019s Advice',
+    bodyZh: '记得常备消防居民，别问我是怎么知道的。',
+    bodyEn: 'Always keep firefighting dwellers ready. Don\u2019t ask how I know.' },
+  { id: 'seed-3', seed: true, nickname: '站长', img: 2, color: '#c9e8ff', rot: -1, sticker: '📌',
+    ts: '2023-07-02T21:05:00+08:00',
+    titleZh: '欢迎', titleEn: 'Welcome',
+    bodyZh: '这里是全球居民的故事墙，草草几句也行，贴上来吧！',
+    bodyEn: 'This is the story wall for dwellers worldwide. Rough words are fine — pin yours here!' }
+];
+
+/* Theme detection: rough messages get a themed title + sticker */
+var THEMES = [
+  { keys: ['死亡爪', 'deathclaw'], zh: '死亡爪之夜', en: 'Deathclaw Night', sticker: '🐾' },
+  { keys: ['火灾', '着火', '起火', '灭火', '消防', 'fire'], zh: '救火英雄', en: 'Fire Drill', sticker: '🔥' },
+  { keys: ['宝宝', '孩子', '怀孕', '添丁', 'baby'], zh: '添丁之喜', en: 'New Dweller', sticker: '👶' },
+  { keys: ['传说', '金人', '传奇', 'legend'], zh: '传说居民', en: 'Legendary', sticker: '🌟' },
+  { keys: ['断电', '电力', '发电'], zh: '电力告急', en: 'Power Outage', sticker: '⚡' },
+  { keys: ['尸鬼', 'ghoul'], zh: '尸鬼来访', en: 'Ghoul Visit', sticker: '☢️' },
+  { keys: ['蝎', '巨鼠', '蟑螂', 'molerat', 'radroach'], zh: '虫患来袭', en: 'Pest Attack', sticker: '🦂' },
+  { keys: ['可乐', 'nuka', 'cola'], zh: '核子可乐', en: 'Nuka Break', sticker: '🥤' },
+  { keys: ['rush', '速建'], zh: '速建狂人', en: 'Rush Hour', sticker: '⏱️' },
+  { keys: ['开局', '第一次', '最初', 'first'], zh: '初来乍到', en: 'First Days', sticker: '🚪' }
+];
+
+var TITLES_ZH = ['小纸条', '零碎记忆', '一张便签', '废土小记'];
+var TITLES_EN = ['A Little Note', 'Scraps of Memory', 'From the Wasteland', 'Margin Notes'];
+var STAMPS_ZH = ['已归档 · Vault-Tec 认证', '档案柜 101-C', 'OVRSEER 已阅', '辐射值：安全 ✓', '一切正常，居民'];
+var STAMPS_EN = ['Archived · Vault-Tec Certified', 'Cabinet 101-C', 'Seen by OVRSEER', 'Radiation: Safe ✓', 'All clear, dweller'];
+
+/* Expansion templates for very short messages ({r} = original text) */
+var EXPAND_ZH = [
+  '{r}——就这么一句话，却是我废土记忆里最亮的一盏灯。',
+  '那天，{r}。谁能想到，一个小小的瞬间，让我在避难所一待就是这么久。',
+  '{r}。简单，但足够真实——避难所的日常，就是这样一点点攒出来的。',
+  '「{r}」——每一段避难所记忆，都值得贴上墙。'
+];
+var EXPAND_EN = [
+  '{r} — short and sweet. That\u2019s how Vault stories start.',
+  'It began with: {r}. The wasteland works in mysterious ways.',
+  '{r} — simple, but every Vault memory deserves a spot on the wall.',
+  '\u201C{r}\u201D — every Vault memory deserves a place on this wall.'
+];
+
+/* ---------- message wall: polish logic ---------- */
+function detectTheme(text) {
+  var low = text.toLowerCase();
+  for (var i = 0; i < THEMES.length; i++) {
+    for (var j = 0; j < THEMES[i].keys.length; j++) {
+      if (low.indexOf(THEMES[i].keys[j].toLowerCase()) !== -1) return THEMES[i];
+    }
+  }
+  return null;
+}
+
+function firstSegment(text, cap) {
+  var seg = (text.split(/[，。！？!?.;；,\n]/)[0] || '').trim();
+  if (!seg) seg = text.trim();
+  if (seg.length > cap) seg = seg.slice(0, cap) + '…';
+  return seg;
+}
+
+function polish(raw) {
+  var text = String(raw || '').replace(/\s+/g, ' ').trim();
+  var isZh = /[\u4e00-\u9fff]/.test(text);
+  var theme = detectTheme(text);
+  var title, body;
+
+  if (theme) {
+    title = isZh ? theme.zh : theme.en;
+  } else if (text.length <= 10) {
+    title = isZh ? pick(TITLES_ZH) : pick(TITLES_EN);
+  } else {
+    title = firstSegment(text, 16);
+  }
+
+  if (text.length <= 10) {
+    var pack = isZh ? EXPAND_ZH : EXPAND_EN;
+    body = pick(pack).replace('{r}', text);
+  } else {
+    body = text;
+  }
+
+  var stamp = isZh ? pick(STAMPS_ZH) : pick(STAMPS_EN);
+  if (Math.random() < 0.5) {
+    var num = 1000 + Math.floor(Math.random() * 9000);
+    stamp = (isZh ? '档案 V-' : 'FILE V-') + num + ' · ' + stamp;
+  }
+
+  return { title: title, body: body, sticker: theme ? theme.sticker : '📌', stamp: stamp };
+}
+
+/* ---------- message wall: storage ---------- */
+function loadUserNotes() {
+  if (!storage) return memoryNotes;
+  try {
+    var arr = JSON.parse(storage.getItem(WALL_KEY) || '[]');
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (n) { return n && typeof n === 'object' && typeof n.body === 'string'; });
+  } catch (e) { return []; }
+}
+
+function saveUserNotes(notes) {
+  if (!storage) { memoryNotes = notes; return; }
+  try { storage.setItem(WALL_KEY, JSON.stringify(notes)); } catch (e) { /* keep in memory only */ }
+}
+
+/* ---------- message wall: rendering ---------- */
+var wallCols = document.getElementById('wallCols');
+
+function fmtWallDate(ts) {
+  try {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString(currentLang === 'zh' ? 'zh-CN' : 'en-US', {
+      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+  } catch (e) { return ''; }
+}
+
+function noteEl(n) {
+  var div = document.createElement('div');
+  div.className = 'note' + (n.seed ? ' curator' : '');
+  div.style.backgroundColor = n.color || '#ffe9a3';
+  div.style.transform = 'rotate(' + (n.rot || 0) + 'deg)';
+  var title = n.seed ? (currentLang === 'zh' ? n.titleZh : n.titleEn) : n.title;
+  var body = n.seed ? (currentLang === 'zh' ? n.bodyZh : n.bodyEn) : n.body;
+  var who = n.nickname || (currentLang === 'zh' ? '无名居民' : 'Anonymous Dweller');
+  var img = WALL_IMGS[Math.abs(n.img | 0) % WALL_IMGS.length];
+  div.innerHTML =
+    '<span class="pin"></span>' +
+    '<h4>' + esc(n.sticker || '📌') + ' ' + esc(title) + '</h4>' +
+    '<div class="txt">' + esc(body) + '</div>' +
+    '<div class="pic"><img src="' + img + '" alt="vault memory"></div>' +
+    '<div class="meta"><span>' + esc(who) + '</span><span>' + fmtWallDate(n.ts || Date.now()) + '</span></div>' +
+    (n.stamp ? '<span class="stamp">' + esc(n.stamp) + '</span>' : '');
+  return div;
+}
+
+function renderNotes() {
+  if (!wallCols) return;
+  wallCols.innerHTML = '';
+  SEEDS.forEach(function (s) { wallCols.appendChild(noteEl(s)); });
+  loadUserNotes().forEach(function (n) { wallCols.appendChild(noteEl(n)); });
+}
+
+/* ---------- message wall: submit ---------- */
+var wallForm = document.getElementById('wallForm');
+var wallStatus = document.getElementById('wallStatus');
+var wallBtn = document.getElementById('wallBtn');
+
+wallForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var raw = document.getElementById('wallMsg').value;
+  var nick = document.getElementById('wallNick').value.replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!raw.trim()) {
+    wallStatus.className = 'err';
+    wallStatus.textContent = currentLang === 'zh' ? '先草草写一句吧，居民。' : 'Jot down a rough line first, dweller.';
+    return;
+  }
+  wallBtn.disabled = true;
+  wallStatus.className = '';
+  wallStatus.textContent = currentLang === 'zh' ? '正在整理成便利贴……' : 'Polishing your note…';
+  setTimeout(function () {
+    try {
+      var p = polish(raw);
+      var note = {
+        id: 'n' + Date.now(),
+        nickname: nick,
+        title: p.title,
+        body: p.body,
+        sticker: p.sticker,
+        stamp: p.stamp,
+        img: Math.floor(Math.random() * WALL_IMGS.length),
+        color: pick(WALL_COLORS),
+        rot: +(Math.random() * 4 - 2).toFixed(2),
+        ts: Date.now()
+      };
+      var notes = loadUserNotes();
+      notes.unshift(note);
+      if (notes.length > 100) notes = notes.slice(0, 100);
+      saveUserNotes(notes);
+      renderNotes();
+      wallForm.reset();
+      wallStatus.className = 'ok';
+      wallStatus.textContent = currentLang === 'zh' ? '已贴上墙！' + p.stamp : 'Pinned! ' + p.stamp;
+    } catch (err) {
+      wallStatus.className = 'err';
+      wallStatus.textContent = currentLang === 'zh' ? '出了点小故障，请重试。' : 'Something went wrong, please retry.';
+    } finally {
+      wallBtn.disabled = false;
+    }
+  }, 400);
+});
+
+/* ---------- library (藏书馆, 中文界面) ---------- */
+/* 上架方法：把蒸馏好的 HTML 存为 books/<file>，再在此数组追加一条即可 */
+var BOOKS = [
+  { file: 'books/great-work-essence.html', title: '伟大工作方法论', desc: '蒸馏自 Paul Graham《How to Do Great Work》：以好奇心选对方向、顺风抵达前沿、抵御一切摩擦——做出伟大工作的三步心法，一页读完。', tags: '思维方法|职场进阶', date: '2026-08' },
+  { file: 'books/bauman-essence.html', title: '工作、消费、新穷人', desc: '齐格蒙特·鲍曼经典社会学著作的可执行精华：消费社会中工作伦理如何被消费美学取代，“新穷人”为何不再被市场需要，以及看穿消费叙事、守住主体性的操作清单。', tags: '社会写实|思维方法', date: '2026-08' },
+  { file: 'books/social-intelligence-essence.html', title: '磨砺社交技能的10种方法', desc: '思维导图创始人东尼·博赞的社交智能指南：社交智能 = 读懂自己 + 读懂他人 + 设计关系。2:1 倾听法则、开放式问题、全脑社交与思维导图人脉管理，把技巧变成稳定系统。', tags: '沟通表达|思维方法', date: '2026-08' },
+  { file: 'books/houhei-essence.html', title: '厚黑学', desc: '李宗吾传世奇书的可执行精华：把“厚”与“黑”当成事的双引擎——待人要厚（容人结缘、人情投资、谦而不露），成事要黑（识势用谋、该忍则忍），并附红线自警：黑≠不择手段。', tags: '成功励志|社会写实|人生哲学', date: '2026-08' },
+  { file: 'books/lincoln-essence.html', title: '林肯传', desc: '从《日常生活》原典蒸馏的林肯成事心法：把“诚实”与“公利”焊死在底层操作系统——用讲故事化解对抗、用胸怀收服对手、用耐心等来时机、用肩膀扛住决策。', tags: '人物传记|生活美学', date: '2026-08' },
+  { file: 'books/drucker-essence.html', title: '卓有成效的管理者', desc: '德鲁克管理学圣经的可执行精华：有效性不是天赋，而是一组可以训练的习惯。掌握时间、聚焦贡献、用人所长、要事优先、有效决策——从管理他人先转向自我管理。', tags: '团队管理|思维方法', date: '2026-08' },
+  { file: 'books/zhouhongyi-essence.html', title: '我的互联网方法论', desc: '周鸿祎口述的互联网实战心得：真正的护城河是用户而非技术专利——先免费做用户规模，再微创新侧翼逆袭，让巨头看不懂、看不起、追不上。', tags: '创业经营|思维方法', date: '2026-09' },
+  { file: 'books/monkey-essence.html', title: '别让猴子跳回背上', desc: '安肯经典授权指南：管理者的核心资产是可支配时间，“猴子”（谈话后的下一步）一旦跳到你背上，你就在替部属打工——让猴子留在主人背上，才是授权的本质。', tags: '团队管理|职场进阶', date: '2026-09' },
+  { file: 'books/horowitz-essence.html', title: '创业维艰', desc: '本·霍洛维茨的绝境突围手册：创业真正的难题没有公式可套——在毫无良方时带公司走出深渊。CEO 的决胜技是掌控自己的内心：实话实说，用笨办法穿过前门。', tags: '创业经营|团队管理', date: '2026-09' },
+  { file: 'books/zero-to-one-essence.html', title: '从0到1', desc: '彼得·蒂尔的创新心法：真正的进步不是从1到n的复制，而是从0到1的创造——回答反主流问题，做小市场的垄断者，把资源押在幂次法则上。', tags: '创业经营|思维方法', date: '2026-09' },
+  { file: 'books/eq-essence.html', title: '情商决定高度', desc: '哈佛公开课式的情商训练手册：情商不是天赋而是可练的能力——认识自己、管理情绪、激励自己、识别他人、处理关系；决定人生的常是那80%里你能否不被情绪牵着走。', tags: '心理成长|成功励志', date: '2026-09' },
+  { file: 'books/company-law-essence.html', title: '公司法', desc: '赵学昌《公司法》的可执行精华：公司是披着有限责任铠甲的法律人——用对能挡风险，用错（财产混同、抽逃出资）会被“刺破面纱”连带担责；先按“责任形式×融资需求”选对企业形态。', tags: '涉案司法|教育学习', date: '2026-09' },
+  { file: 'books/character-destiny-essence.html', title: '性格决定命运', desc: '性格不是命运的判决书，而是可锻造的底层操作系统——播种行为收获习惯，播种习惯收获性格；用九型人格认识自己，避开环境决定论与天赋决定论两个极端。', tags: '心理成长|成功励志', date: '2026-09' },
+  { file: 'books/magic-memory-essence.html', title: '魔幻记忆100%', desc: '记忆不是死天赋，而是一台人人可驱动的记忆引擎——注意力、组块、长期储存、意念连结四道工序，让你从“记不住”变成“想得清、连得妙”。', tags: '教育学习|思维方法', date: '2026-09' },
+  { file: 'books/koucai-essence.html', title: '口才+心机', desc: '好口才不是天生的伶牙俐齿，而是练出来的能力——看人下菜、先听后说、给人留面子；先自查六种病态心理，再按角色、场合、对象、心境四个坐标开口。', tags: '沟通表达|成功励志', date: '2026-09' },
+  { file: 'books/history-essence.html', title: '历史是个什么玩意儿', desc: '袁腾飞通史全集的读史认知框架：历史不是死记硬背的年表，而是一台由“制度—地理”双轴驱动、按“论从史出”还原的因果机器——看懂主线才能以史为鉴。', tags: '历史读法', date: '2026-09' },
+  { file: 'books/strengths-essence.html', title: '幸福与成功的简单法则', desc: '盖洛普优势理论之父克利夫顿的核心主张：让兔子教猪唱歌是徒劳的——幸福与成功不是死磕短板，而是发现并反复锤炼天生优势，用关系与期望把它放大。', tags: '心理成长|成功励志', date: '2026-09' },
+  { file: 'books/human-weakness-essence.html', title: '人性的弱点', desc: '卡耐基传世之作的重蒸馏版（2026-10）：与人相处不是“改造对方”——先不批评、真诚赞赏，再顺着人对“自重感”的深层渴望去引导。它是一套以他人感受为起点的沟通工程，不是权谋术。', tags: '沟通表达|成功励志', date: '2026-10' },
+  { file: 'books/speak-to-move-essence.html', title: '怎样说话才打动人', desc: '科尔沟通经典的可执行精华：打动人的从来不是伶牙俐齿，而是让对方“感到被理解、被尊重”——先校准自我信念，再用倾听与“我”陈述把话说进对方心里。附沟通六要素与三V法则。', tags: '沟通表达', date: '2026-09' },
+  { file: 'books/willpower-essence.html', title: '自控力', desc: '斯坦福“意志力科学”课程改编：自控力不是天生死天赋，而是一台可训练的“三思而后行”引擎——用“我想要/我不要/我要做”三种力量，识破道德许可、延迟折扣、讽刺性反弹的连环陷阱。', tags: '心理成长|教育学习', date: '2026-09' },
+  { file: 'books/redefine-company-essence.html', title: '重新定义公司', desc: '施密特复盘谷歌的管理心法：互联网时代的护城河不是资本与专利，而是创意精英——聚集聪明人，赋能而非管理，用用户导向、技术洞见与快速迭代持续造好产品。', tags: '团队管理|创业经营', date: '2026-09' },
+  { file: 'books/mythology-essence.html', title: '1200年希腊罗马神话', desc: '读神话的认知框架：神话不是童话也不是迷信，而是古人用“拟人化”编织的意义网络——神人同形、两套谱系、创世与反叛逻辑；看不懂原型，就看不懂西方一切文艺与隐喻。', tags: '神话传说|文学批评', date: '2026-09' },
+  { file: 'books/asimov-science-essence.html', title: '阿西莫夫最新科学指南', desc: '科学不是答案的清单，而是一套永远向反例开放的自我纠错机制——始于闲暇的好奇心，经观察与归纳建立，把“法则”而非“现实”视为不完美的那一个。', tags: '科学技术', date: '2026-09' },
+  { file: 'books/team-essence.html', title: '给你一个团队，你能怎么管', desc: '赵玉平团队管理亲历谈：团队强弱不取决于你多会下命令，而取决于自主性、思考性、协作性三要素——文化信念立魂、公平制度立骨、宽容而坚决的规则立威。', tags: '团队管理|职场进阶', date: '2026-09' },
+  { file: 'books/dont-sweat-essence.html', title: '别为小事抓狂', desc: '卡尔森175条建议只讲一件事：事情本身不产生压力，压力来自你对它的想法——把注意力从“还缺什么”转回“此刻能做什么”，小事自动缩回本来的尺寸。', tags: '心理成长|生活美学', date: '2026-09' },
+  { file: 'books/beiyang-wusi-essence.html', title: '北洋裂变：军阀与五四', desc: '五四不是单纯的学生运动，而是一个巨大的政治事件场域——学生游行只是表面浪潮，其下是军阀派系博弈与日本借款；拿到通行叙述先找“缺席者”，缺席本身就是信息。', tags: '现当代中国|历史读法|战争军事|五四|北洋|军阀', date: '2026-09' },
+  { file: 'books/time-friend-essence.html', title: '把时间当作朋友', desc: '李笑来：时间不听从任何人的管理，能管理的只有你自己——开启心智、用记录把时间变账本，用提前准备和甘于重复的耐心，把时间从敌人变成朋友。', tags: '思维方法|心理成长', date: '2026-09' },
+  { file: 'books/no-inflammation-essence.html', title: '不上火的生活', desc: '最反直觉的中医科普：火是生机不是敌人，去火的对象是虚实、位置、收支三种错位——同样叫“上火”，一个要泻一个要补，先分虚实再动手，别急着灭火。', tags: '医学健康|生活美学', date: '2026-09' },
+  { file: 'books/japan-essence.html', title: '别跟我说你懂日本', desc: '一本反向校正之书：看懂日本靠的不是记标签，而是抓住“外礼内空、群强个弱、强者崇拜”的结构——礼貌与压抑同源，跟风与集团性同源，只取一面的叙述都是误判。', tags: '国际观察|社会写实', date: '2026-09' },
+  { file: 'books/health-wisdom-essence.html', title: '不生病的智慧', desc: '把健康的管理权从医院前移到厨房与日常：从被动的“求”切换到主动的“保”——学会观察自己、管好入口、看反馈而不是看头衔。蒸馏页自带风险提示，方法论与具体疗法分开看。', tags: '医学健康', date: '2026-09' },
+  { file: 'books/speaking-essence.html', title: '蔡康永的说话之道', desc: '说话是最划算的练习，不需要额外的时间与器械——道高于术：透过说话搞清楚自己和别人的关系、自己在想什么、别人在想什么，落点只有一句“把别人放在心上”。', tags: '沟通表达', date: '2026-09' },
+  { file: 'books/break-wall-essence.html', title: '拆掉思维里的墙', desc: '古典三堂心智拆墙课：那堵墙不是别人砌的，是一次次“是的，但是……”自己垒起来的——安全感是给出来的，投入本身就是乐趣，成功就是越走越近，此刻就很成功。', tags: '心理成长|成功励志', date: '2026-09' },
+  { file: 'books/tibet-code-essence.html', title: '藏地密码', desc: '把十卷探险小说读成长程工程样本：一条可验证的起点线索、一支先训练后出发的互补队伍、一套扛得住牺牲与背叛的纪律——并从“抵达”里分清“兑现”，从照片起，以照片止。', tags: '冒险悬疑|推理悬疑', date: '2026-09' },
+  { file: 'books/carver-love-essence.html', title: '当我们谈论爱情时我们在谈论什么', desc: '卡佛写的不是爱情，是表达的失败——人物不是不爱，而是说不出。他的解法藏在写法里：把话说短，把要紧的留在没写出来的地方，把判断权交还给读者。', tags: '短篇小说|婚姻家庭', date: '2026-09' },
+  { file: 'books/philosophy100-essence.html', title: '成就你一生的100个哲理', desc: '一百个故事剥掉寓言与轶事，真正能改变行为的骨架只有三条：先选定方向、把简单的事重复做、在关系里先给出去。正确的读法是反问：哪几条我本周就能做一次？', tags: '成功励志|人生哲学', date: '2026-09' },
+  { file: 'books/wangxiaobo-essence.html', title: '沉默的大多数', desc: '王小波杂文的方法骨架：沉默不是美德，而是筛选机制的失灵——明理的人闭嘴，开口的必然是浅薄之徒。两条反对（愚蠢与无趣）加一个基本单位：个人是尊严的基本单位。', tags: '散文随笔|人生哲学|现当代中国', date: '2026-09' },
+  { file: 'books/pyramid-essence.html', title: '金字塔原理', desc: '麦肯锡第一位女咨询顾问明托的组织思想标准：结论先行，每组思想同范畴且顺序明确，每一句都引起读者疑问而你在下一层立刻回答——写作是一场由你设计节奏的疑问—回答式对话。', tags: '思维方法|沟通表达', date: '2026-09' },
+  { file: 'books/catch-22-essence.html', title: '第二十二条军规', desc: '一份关于“圈套如何成立”的结构说明书：当规则的制定者、解释者、裁判者同为一方，受约束的人永远无法用规则自证豁免——可迁移的是识别自指闭环、拆解解释权、保住退出权。', tags: '战争军事|反乌托邦|二战|黑色幽默', date: '2026-09' },
+  { file: 'books/ww2-essence.html', title: '第二次世界大战回忆录', desc: '丘吉尔的诺贝尔奖长篇证词：灾难不是爆点而是可追溯的链条——轻微时无人过问，严重时不敢正视；把判断写成可检验的书面指示，用行动澄清疑问而不是等争议消失。', tags: '战争军事|回忆录|历史读法|二战|丘吉尔', date: '2026-09' },
+  { file: 'books/dulala-essence.html', title: '杜拉拉升职记', desc: '不是厚黑学，而是一个没背景的普通人把工作做“可衡量”的进阶模型——专业立身、向上对齐、守界避险。可迁移的是方法论；小说化的潜规则，不能当职场权威模版。', tags: '职场进阶|言情婚恋', date: '2026-09' },
+  { file: 'books/apple-myth-essence.html', title: '缔造苹果神话', desc: '不是个人崇拜传记，是一套可复用的创新创业方法论：做减法（聚焦少数能掌控的战场）、建闭环（硬件软件服务拧成生态）、找对人——少即是多、体验一体、人才优先。', tags: '人物传记|创业经营', date: '2026-09' },
+  { file: 'books/read-body-essence.html', title: '第一时间看透对方', desc: 'FBI 反情报特工 25 年的身体语言功课：边缘系统最诚实、新皮质最会骗——先建行为基线，从腿脚颈等无意识部位读起，用舒适/不适二分法译码。是感知纪律，不是读心术。', tags: '心理成长|沟通表达', date: '2026-09' },
+  { file: 'books/predictable-irrational-essence.html', title: '怪诞行为学', desc: '行为经济学奠基人艾瑞里的认知自卫术：我们都不是执棋的棋手，而是被情境线索推动的卒子——相对效应、初次锚定、免费的诱惑都在替我们做决定；先识别偏差，再用外部机制纠偏。', tags: '心理成长|财经金融', date: '2026-09' },
+  { file: 'books/unborn-child-essence.html', title: '给一个未出生孩子的信', desc: '法拉奇写给腹中孩子的独白：不提供“怎么活”的答案，只给三副诚实活着的眼镜——在虚无与痛苦之间选择诞生，把人当人而非我的延伸，对被许诺的幻象保持清醒与战斗姿态。', tags: '女性命运|婚姻家庭', date: '2026-09' },
+  { file: 'books/evil-children-essence.html', title: '恶童日记三部曲', desc: '战争创伤文学，价值不在“怎么活”，而在演示证据与记忆如何不可靠：叙述越冷静、自洽、互相印证，越要追问独立信源、记忆重构与防御机制——一份极佳的反面标本。', tags: '战争军事|青春成长|二战|战争创伤', date: '2026-09' },
+  { file: 'books/wealth-of-nations-essence.html', title: '国富论', desc: '亚当·斯密 1776 年古典奠基，取其认知模型：分工放大产出、以真实价值为锚的交换、把资源持续投向生产性活动，再由规则下的自利自发协调。不当投资指南，不作现实政策依据。', tags: '财经金融|历史读法', date: '2026-09' },
+  { file: 'books/master-key-essence.html', title: '硅谷禁书', desc: '早期成功学的剥壳取核：可留下的是已被目标设定理论与自我效能研究证实的三件——目标具象化、意念专注化、信念习惯化；须丢掉的是“思想直接改变现实”的灵性包装。', tags: '成功励志|人生哲学', date: '2026-09' },
+  { file: 'books/good-mom-essence.html', title: '好妈妈胜过好老师', desc: '尹建莉 16 年教子手记：最好的“管”是把管理权交还孩子——用“不陪不管”培养自觉，用试误与良性暗示把错误变养分，用保护兴趣替代外部奖惩。是引导哲学，不是管控模板。', tags: '教育学习|婚姻家庭', date: '2026-09' },
+  { file: 'books/jobs-bio-essence.html', title: '活着就为改变世界（乔布斯传）', desc: '不取个人崇拜，只取方法论骨架：被放逐 15 年后重返，靠做减法聚焦能掌控的战场、把硬件软件服务拧成闭环、把最贵的人才放到一线——可迁移的是决策原则，不是性格传奇。', tags: '人物传记|创业经营', date: '2026-09' },
+  { file: 'books/wall-street-essence.html', title: '华尔街', desc: '央视纪录片图书版，美方资本市场三百年（1776–2008）：只提炼“复杂系统如何运转、为何失控、怎样制衡”的认知骨架——系统枢纽、估值真实、守界制衡；美方语境，不作中国依据。', tags: '财经金融|历史读法', date: '2026-09' },
+  { file: 'books/currency-wars-essence.html', title: '货币战争三部曲', desc: '不取结论，只当反面标本：这套书把复杂历史简化为“少数金融家族幕后操控”，恰可用来训练识别阴谋论叙事套路——归因单一化、证据表演化、链条联想化，三条纪律一次看全。', tags: '财经金融|国际观察', date: '2026-09' },
+  { file: 'books/jiayuan-essence.html', title: '家园（隋乱）', desc: '酒徒的隋末长篇，不当争霸秘笈读，只作立身镜鉴：李旭从塞外商贩到守长城，靠的是可验证的实力、可托付的信用、清楚自己究竟在守护什么——最终舍逐鹿、得自由。', tags: '历史演义|战争军事', date: '2026-09' },
+  { file: 'books/finance-logic-essence.html', title: '金融的逻辑', desc: '陈志武全书 60 节提炼：金融的核心不是钱，而是跨时间、跨空间的价值交换——能把未来收入与“死财富”证券化为资本的制度，才让社会更富。蒸馏页已注明：非投资手册、非政策定论，不得迁移类比到巡察公务判断。', tags: '财经金融', date: '2026-09' },
+  { file: 'books/gtd-essence.html', title: '尽管去做——无压工作的艺术', desc: 'GTD 经典的方法骨架：高效能不是更努力地记、更强地忍，而是把每件“未尽事宜”赶出大脑、存进可信的外部系统，只问一句“下一步具体行动是什么”——大脑是用来思考的，不是用来存储的。', tags: '思维方法|职场进阶', date: '2026-09' },
+  { file: 'books/close-up-america-essence.html', title: '近距离看美国（全集）', desc: '龙应台四部曲的方法不在结论而在顺序：权力归谁、制度怎么长出来、每项自由的对价是什么——先把对象描述清楚，再下判断。真正想说的只有一句：别用一句话解释一个国家。', tags: '政治制度|国际观察', date: '2026-09' },
+  { file: 'books/orange-fruit-essence.html', title: '橘子不是唯一的水果', desc: '温特森的成长内核：每个人都被安放进他人写好的“唯一正确”里，真正的成长是先看见剧本、再重写剧本、最后与旧剧本和解——把自我当成一部可以改写的小说。不是心理分析，不是宗教评判，更不是评价他人的模板。', tags: '女性命运|青春成长|性别议题', date: '2026-09' },
+  { file: 'books/invisible-cities-essence.html', title: '看不见的城市', desc: '卡尔维诺用五十五座虚构之城示范“如何描述一个复杂对象”：你永远无法把对象还原成清单，只能为它选一个模型、保留被剔除的例外、并给不可见的部分留出位置。不是城市研究，不是管理方法论，更不是评价现实组织的模板。', tags: '人生哲学|艺术生活', date: '2026-09' },
+  { file: 'books/why-life-so-hard-essence.html', title: '日子为什么这么难', desc: '郎咸平把诸多民生与经济难题归结为：决策只看了表面现象，未触及本质与制度根源。可取的是“看本质、对制度、前置风险”这套方法样本；边界同样明确——非官方定论、非政策依据，不可直接用于评价现实组织与个人。', tags: '财经金融|社会写实', date: '2026-09' },
+  { file: 'books/who-saves-china-economy-essence.html', title: '谁在拯救中国经济', desc: '萧条是“充满机会的时代”，但机会只以亮点汇聚，不会全面复苏。可迁移的是一套经济诊断骨架：先查病因（双重困境）、再辨虚实（钱从哪里来）、后谋造血（产业链整合出利润）。非政策依据，不可照搬到处方。', tags: '财经金融|现当代中国', date: '2026-09' },
+  { file: 'books/new-imperialism-china2-essence.html', title: '新帝国主义在中国 2', desc: '看跨国竞争别停在价格与逆差，要往下追问三件事：产业链哪一环被谁控制、金融定价权在谁手里、规则由谁制定又对谁有利。只是作者个人观点的分析骨架，不是地缘操作手册，也不是对任何国家的定性结论。', tags: '财经金融|国际观察|政治制度', date: '2026-09' },
+  { file: 'books/bloody-career-essence.html', title: '流血的仕途', desc: '曹昇借李斯一生演示体制内进阶的四步结构：价值觉醒 → 主动突围 → 借势定位 → 风险前置。前两步决定你能不能起来，后两步决定你会不会摔死；沙丘之变后的崩塌，败在风险从未前置。注意：这是文学重构不是史实，也不作评价现实干部或组织的模板。', tags: '历史演义|政治制度', date: '2026-09' },
+  { file: 'books/color-psychology-essence.html', title: '每天懂一点色彩心理学', desc: '颜色不是装饰偏好，而是一套可测量的感知接口——它通过物理错觉、生理反馈、社交信号三条通道，真实改变人的判断、情绪与行为。这是一只“把颜色当可调旋钮”的感知工具箱，不是给人贴标签的性格学。', tags: '心理成长|艺术生活', date: '2026-10' },
+  { file: 'books/deadly-record-essence.html', title: '冒死记录', desc: '悬疑长篇的发动机拆解：不可退出的切入点 + 多层身份嵌套 + 真相的代价。一个普通人被“色斑”与神秘组织拖入身份迷宫，主线不是破案，而是“我是谁”。是叙事方法论，不是考据材料。', tags: '冒险悬疑|科幻', date: '2026-10' },
+  { file: 'books/mystery-land-essence.html', title: '谜踪之国（全集）', desc: '探险史诗的骨架：用一门手艺当门票（憋宝）+ 层层下潜的结构（地表秘境到万米地心）+ 科学外壳包装，撑起超长篇叙事。可迁移的是写作架构，不是真实地理考据。', tags: '冒险悬疑', date: '2026-10' },
+  { file: 'books/this-thing-men-essence.html', title: '男人这东西', desc: '渡边淳一。剥掉性别外壳，真正有用的是一种“三层拆解法”：公开说法、私下说法、实际行动——三者不一致的地方，问题就在那里长出来。可用于看人，也可用于自查。', tags: '性别议题|婚姻家庭', date: '2026-10' },
+  { file: 'books/the-secret-essence.html', title: '秘密', desc: '先把“吸引力法则”的伪科学外壳剥掉，剩下三层真能用的东西：仪表盘（觉察自己的感觉）、语言（把目标换成现在时态）、带宽（注意力到底配置在哪里）。方法可取，玄学不可取。', tags: '成功励志|人生哲学', date: '2026-10' },
+  { file: 'books/details-of-democracy-essence.html', title: '民主的细节', desc: '刘瑜。大词（自由、效率、民主）要落到程序上才有意义，程序要落到一件日常小事上才看得见——读一个制度，别先读它的宣言，去读普通人过日子绕不开的那几道弯。', tags: '政治制度|国际观察', date: '2026-10' },
+  { file: 'books/a-book-about-men-essence.html', title: '男人一本书', desc: '一百多个条目，真正值钱的是前言里那几段自我交待：它怎么选、为什么这么选、什么坚决不写。这本书的本事不是教你做事，而是示范什么叫“筛选”。', tags: '性别议题|生活美学', date: '2026-10' },
+  { file: 'books/jobs-magic-talks-essence.html', title: '乔布斯的魔力演讲', desc: '演讲不是“做幻灯片”，而是先设计一段让人记住的故事线，再用极简视觉与反复演练把它交付出去。乔布斯的成功不是表演天赋，而是一套可拆解的三幕工程。', tags: '沟通表达|创业经营', date: '2026-10' },
+  { file: 'books/think-on-these-things-essence.html', title: '人生中不可不想的事', desc: '克里希那穆提：真正的教育不是教你“成为某某人物”，而是帮你在每一个刹那如实观察自己、破除内心依赖，从而生出自由与爱——它是一生不停歇的觉察，不是一套结论。', tags: '人生哲学|宗教哲学', date: '2026-10' },
+  { file: 'books/how-to-read-a-book-essence.html', title: '如何阅读一本书', desc: '全书可压成一句：阅读有基础、检视、分析、主题四个由浅入深的层次，越往上前一层的规则仍然有效，但你得多问一句——我究竟是在读信息，还是在求理解？先判档位，再投入。', tags: '教育学习|思维方法', date: '2026-10' },
+  { file: 'books/aura-field-essence.html', title: '气场', desc: '“气场”不是神秘能量，而是旁人一眼能读出来的你：笑容、风度、从失败里学到的东西、敢不敢争取。蒸馏页已把玄学外壳剥离，只留五个行为抓手——别拿阴阳五行去给团队讲课。', tags: '成功励志|心理成长', date: '2026-10' },
+  { file: 'books/color-eyes-essence.html', title: '色眼识人', desc: '四色不是把人分四等，而是给四种动机取了四个名字：红要自由、蓝要精确、黄要结果、绿要平静。看见动机，就不必再给行为下对错——测完先给自己对号入座，别急着给别人下结论。', tags: '心理成长|沟通表达', date: '2026-10' },
+  { file: 'books/office-natural-selection-essence.html', title: '上班族必懂的 office 天择定律', desc: '办公室不按“努力”分配存活，只按“适应这个生态的速度”分配——要改的不是工作量，是说话的分寸、责任的边界、对上对下的位阶感。49 条天择律收敛成三条主干：嘴上风险先算三条路、做实在先人情后到、对上听全忍住说对。', tags: '职场进阶', date: '2026-10' },
+  { file: 'books/god-dice-5-essence.html', title: '上帝掷骰子吗（量子物理史话）', desc: '物理学的分水岭不在哪场辩论谁赢了，而在一个不等式被实验击穿的那一天。三条带走：先定义怎么测再定义它是什么；吵了三十年，最后是一条不等式和一次换闸门的数据说话；定域实在已出局，“实在”本身还在受审。', tags: '科学技术', date: '2026-10' },
+  { file: 'books/first-chaos-essence.html', title: '史上第一混乱', desc: '张小花的反穿越喜剧，只取结构不取内容：把主客关系对调——不问“我们要改造什么”，只问“他们为什么非要来找我们”；先立规则配额再冲规模，七季 418 章才不散架；收尾要“先给足欢乐，再给一块记得住的板砖”。', tags: '奇幻神话|喜剧', date: '2026-10' },
+  { file: 'books/eleven-solitudes-essence.html', title: '十一种孤独', desc: '耶茨笔下那些漏雨的房子：盖不成不是因为手艺差，而是住在里面的人没找到自己的窗户。材料从哪来、地基多深、谁验收、哪天封顶，四件事有一件不由你回答就会漏雨；判断一个决定是否真属于你，就把它从两侧各讲一遍。', tags: '短篇小说|都市漂泊', date: '2026-10' },
+  { file: 'books/brief-history-of-time-essence.html', title: '时间简史', desc: '霍金：物理学两次撞上同一堵墙——确定性与终极定律。三条带走：不确定性限制的是“这一次会不会”，不是“这类会不会”；两个结论打架时，先找让它们同时成立的条件，矛盾往往意味着少算了一个自由度；统一的终点可能不是某个方程，而是一族只在局部有效、却在重叠处必须彼此一致的图纸。', tags: '科学技术', date: '2026-10' },
+  { file: 'books/tianji-essence.html', title: '天机（全集）', desc: '蔡骏悬疑长篇的结构拆解：好的悬念卖的不是“真相”，而是读者的怀疑方向——注意力从“谁做的”挪到“谁在看”，再挪到“看的装置还在不在”。每次揭谜都不结束谜，只是把谜的载体往后挪一格：谜底永远落在下一层。', tags: '推理悬疑|冒险悬疑', date: '2026-10' },
+  { file: 'books/a-bullet-for-you-essence.html', title: '送你一颗子弹', desc: '刘瑜示范的是同一个动作：把一个被普遍接受的说法拆开，看它靠什么才成立。遇到让你舒服的句子，先问它的前提是什么、能不能被检验、不成立会怎样——连我们自己材料里那些“已进一步”“持续提升”的表述，本质也是未经拆解的断言。', tags: '散文随笔|政治制度', date: '2026-10' },
+  { file: 'books/left-genius-right-mad-essence.html', title: '天才在左疯子在右', desc: '这本书真正示范的是一次立场转换：当一个人的世界观与你不兼容时，先检查自己能不能听懂，而不是先判断对方是否讲得通。作者为与一位少年对话，跑了两星期图书馆、硬读量子物理基础——第七次接触，才有第一次对话。', tags: '心理成长|医学健康', date: '2026-10' },
+  { file: 'books/my-struggle-essence.html', title: '我的奋斗（给剽悍的人生一个解释）', desc: '罗永浩的演讲与成长集。一句话内核：先把“成功”这两个字从标题里删掉，剩下的那部分，才是你真能一件一件做完的。让他动心的不是励志，是一句阵地论——这些阵地我们不去占领，就会被别人占领。', tags: '人物传记|创业经营|散文随笔', date: '2026-10' },
+  { file: 'books/all-things-beautiful-essence.html', title: '万物有灵且美', desc: '吉米·哈利的乡下兽医日常，口吻很轻，每段底下都压着一个动作。可迁移的是三件事：把活儿练到半睡半醒也能完成，把话说到不用认错也能改，剩下的荒唐靠复述成故事来消化。', tags: '动物自然|医疗人文', date: '2026-10' },
+  { file: 'books/not-teaching-you-tricks-essence.html', title: '我不是教你诈（1-5 合集）', desc: '刘墉把同一件事说了五遍，一遍比一遍辣：把人从“好人／坏人”那把尺上取下来，放回“他跟我一样有血有肉、有爱有恨”的位置——看清了，你既不冤枉人，也不冤枉自己。', tags: '沟通表达|社会写实', date: '2026-10' },
+  { file: 'books/psycho-cybernetics-essence.html', title: '心理控制术', desc: '把“自我意象”当作内置伺服机制的目标输入端：你喂给它什么目标与信念，它就朝那个方向自动校准。这是一套自我管理骨架，不是“心想事成”的玄学——改的是输入，不是许愿。', tags: '心理成长', date: '2026-10' },
+  { file: 'books/heart-lonely-hunter-essence.html', title: '心是孤独的猎手', desc: '麦卡勒斯用一群“被世界漏掉的人”围着一个沉默的聋哑人，提出一个母题：孤独如何被投射与填充。这不是社会学报告，而是一部关于“没有人能替你承担孤独”的小说。', tags: '都市漂泊|性别议题', date: '2026-10' },
+  { file: 'books/pre-qin-schools-essence.html', title: '先秦诸子百家争鸣', desc: '易中天把儒、墨、道三家放在“人该如何安顿自己”的同题下对照，各自拎出方法论骨架——儒家的“仁”、墨家的“兼爱”、道家的“无为”，而不是又一部按时间排列的哲学史。', tags: '历史读法|宗教哲学|文学批评', date: '2026-10' },
+  { file: 'books/a-unconventional-pig-essence.html', title: '一只特立独行的猪', desc: '王小波杂文：守住自己的精神家园与心胸，摆脱童稚状态、捍卫个人尊严，把工作当成一生的主题干出样子。不是愤世鸡汤，而是一个写作者对“人该怎样自有主张地活着”的持续辩护。', tags: '散文随笔|现当代中国', date: '2026-10' },
+  { file: 'books/are-you-happy-essence.html', title: '幸福了吗', desc: '白岩松用十年媒体前沿的观察，提出一种“带着不完美继续走”的活法：不美化、不躺平，把每一段到达都当成新的地平线。这不是成功学，而是一份媒体人与时代同行的自我清点。', tags: '散文随笔|社会写实', date: '2026-10' },
+  { file: 'books/one-or-all-questions-essence.html', title: '一个或所有问题', desc: '赵汀阳提出“智慧的复兴”：哲学应从“知识眼光”改为“创作眼光”——不描述世界，而设计文化；存在就是做事，不要问人是什么，要问人将被做成什么样。一套关于“如何思想”的操作主张。', tags: '人生哲学|宗教哲学', date: '2026-10' },
+  { file: 'books/elegant-dress-essence.html', title: '优雅一生的装扮课', desc: '时尚的基调不是追赶潮流，而是“做自己”：整理衣柜、沉淀基调单品、发现自己独有的“自我流派”，由形到神地活出优雅而自在的自我。', tags: '生活美学|女性命运', date: '2026-10' },
+  { file: 'books/marketing-management-essence.html', title: '营销管理', desc: '科特勒。营销的本质是“以市场为导向、以满足顾客需要为中心”去实现潜在交换：STP 定位（细分—目标—定位）加 4P 组合（产品·价格·渠道·促销），再用关系与价值维系长期市场。', tags: '营销谈判|创业经营', date: '2026-10' },
+  { file: 'books/advantage-negotiation-essence.html', title: '优势谈判', desc: '谈判不是拼谁更强硬，而是一套结构化流程：开局敢开高价、中期守策略、结尾巧成交——把每一次让步都变成有条件的交换，让对方觉得赢了，你也没输。', tags: '营销谈判|沟通表达', date: '2026-10' },
+  { file: 'books/meet-unknown-self-essence.html', title: '遇见未知的自己', desc: '张德芬。我们终其一生向外追逐成就、认同与爱，却离真我越来越远；真我的本质是爱、喜悦、和平，找回它才是破解“为什么不快乐”的钥匙。不是成功学，而是一则借小说外壳写下的内在成长地图。', tags: '心理成长|人生哲学', date: '2026-10' },
+  { file: 'books/travel-anyway-essence.html', title: '再穷也要去旅行', desc: '旅行不是有钱人的专利：背起一个包、放下周密计划、随遇而安，就能在路上遇见自由，也遇见天涯海角的同类。不是穷游攻略，而是一个长期漂泊者用脚步写下的“轻装生活”样本。', tags: '旅行见闻|散文随笔', date: '2026-10' },
+  { file: 'books/zhu-rongji-press-essence.html', title: '朱镕基答记者问', desc: '一个务实改革者的施政骨架：用“软着陆”取代“急刹车”，临时调控治标、体制改革治本，国企走两权分离、国家控股、不私有化之路。蒸馏页已注明：答问实录非政策定稿，引用须回具体年份与语境，不得迁移为对干部、班子、组织的评价。', tags: '现当代中国|政治制度|财经金融', date: '2026-10' },
+  { file: 'books/search-modern-china-essence.html', title: '追寻现代中国', desc: '史景迁把四百年中国史织进普通人的命运，可迁移的是读史方法：落小人物、看因果链、放进世界网络、辨作者立场。蒸馏页已注明：海外汉学视角非定论，历史观察不得迁移为对现实干部、班子、组织的评价。', tags: '历史读法|现当代中国', date: '2026-10' },
+  { file: 'books/the-kite-runner-essence.html', title: '追风筝的人', desc: '一个关于背叛与救赎的故事：为赢得父亲的爱，懦弱地背叛了待自己如兄弟的哈桑；成年后用一次奋不顾身的回去，赎回当年那只被自己放走的风筝。看见—承认—行动，是一条完整的赎罪路径。', tags: '青春成长|婚姻家庭|阿富汗|救赎', date: '2026-10' },
+  { file: 'books/english-interpreter-course-essence.html', title: '最新简明英语口译教程', desc: '口译不是逐字翻译，而是在“听清、理解、记忆、表达”的瞬间链条里完成意思传递，以准确、流利、迅速、易懂为标准。技术可训练，真正托底的是双语功底、百科知识与临场心理。', tags: '教育学习|沟通表达', date: '2026-10' },
+  { file: 'books/coldest-winter-essence.html', title: '最寒冷的冬天：美国人眼中的朝鲜战争', desc: '哈伯斯坦从美方档案与亲历者口述复盘一场本不必如此惨烈的战争：麦克阿瑟的致命自负、被政治化的情报、前线血火与后方“圣诞节回家”幻梦之间的鸿沟，在云山战役中总爆发。蒸馏页已注明：单一视角叙事，引用须标注来源与立场，勿当中立通史。', tags: '战争军事|国际观察|朝鲜战争', date: '2026-10' },
+  { file: 'books/the-best-women-essence.html', title: '最好的女子', desc: '写的是女明星，读的是所有女性：在美貌、爱情、婚姻、岁月与孤独面前，没有人能靠被观看活下去。真正“最好”的女子，是把人生剧本从别人手里拿回自己手上、在取舍与寂寞中修出从容的人。', tags: '女性命运|散文随笔|香港', date: '2026-10' },
+  { file: 'books/zeng-xu-nuo-essence.html', title: '曾许诺（全二册）', desc: '桐华把中国上古神话重写为一部“诺言的悲剧”：在族群战争与个人情爱之间，每个人都守住了某种承诺，却又因承诺彼此伤害——写的是“重然诺”的壮美，也是“两全法不可得”的苍凉。蒸馏页注明：神话架空虚构，非史实非民族志，不作现实影射。', tags: '言情婚恋|奇幻神话', date: '2026-10' },
+  { file: 'books/ban-nuan-shi-guang-essence.html', title: '半暖时光', desc: '桐华。写的不是“赢取爱情”的爽文，而是不完美的爱情与成长：两个都被生活打折的年轻人，在门第之隔、家庭创伤与前尘旧债里反复错过。内核是普通人如何在伤痕与阶层之间，仍然选择体面地爱与被爱。', tags: '言情婚恋|都市漂泊', date: '2026-10' },
+  { file: 'books/happy-heroes-essence.html', title: '欢乐英雄', desc: '古龙 著（1938—1985，本名熊耀华，新派武侠小说代表作家），河南文艺出版社 2013 年 6 月版“古龙文集”（上下册，ISBN 9787807658467，全 2 册定价 64 元；另有太白文艺出版社 2001 年版 ISBN 7806059946，电子书所据版本未锁定，以版权页为准）。郭大路、王动、燕七、林太平四个人穷得只剩一坛酒，却把一座破山庄过成了江湖里最快活的地方：古龙用一连串反转与秘密写出“快乐不靠金银，靠肝胆相照的信任”，也写出宽恕比复仇更难、真诚比武功更高。蒸馏页注明：本书是武侠小说（文学虚构），武功、门派、奇遇与江湖规则皆为艺术夸张，不得当作真实武术、社会规则或处事范本；书中打斗、豪赌与以命相搏的情节服务于故事，不可模仿照搬，内地赌博违法，不得据此淡化赌博的违法性与危害；本页只萃取“豁达—信任—宽恕”的可迁移心法，不主张书中的江湖价值观；对江湖义气与牺牲的描写属文学表达，不得迁移类比现实组织、班子与干部，也不构成对任何现实个人与群体的评价；书中女性角色描写须放在虚构语境中理解，勿作单一化理解。', tags: '武侠|人生哲学', date: '2026-11' },
+  { file: 'books/desert-ballad-essence.html', title: '大漠谣', desc: '桐华。一个被狼养大、不通人间规矩的女孩，如何在大漠与朝堂之间找到“做自己”与“被爱”的双重自由——而这份自由，靠的是有人甘愿成全。蒸馏页注明：西汉与匈奴只是文学舞台，霍去病等历史人物不可当作史料依据。', tags: '言情婚恋|历史演义', date: '2026-10' },
+  { file: 'books/science-of-breath-essence.html', title: '呼吸的科学', desc: '阿特金森。呼吸就是生命——书的核心不在神秘，而在把被文明钝化的天生呼吸重新练回来：用鼻、用深、用节奏，让身体回到更省力的供氧与放松状态。蒸馏页注明：属健身养生参考，不能替代正规医疗；部分理论属瑜伽身心体系，非现代医学定论。', tags: '医学健康|生活美学', date: '2026-10' },
+  { file: 'books/black-rules-essence.html', title: '黑色法则', desc: '延北老九的刑侦悬疑。书名指向恶之机制，但真正立住的是重案刑警的逆向信条：真相唯一、证据为王、宁漏案不冤案。蒸馏页注明：凶案与刑讯式描写属情节渲染，绝不可模仿，不可当刑侦手册。', tags: '推理悬疑|涉案司法', date: '2026-10' },
+  { file: 'books/silent-spring-essence.html', title: '寂静的春天', desc: '蕾切尔·卡逊。人类妄图“征服自然”的每一滴化学药剂，最终都会沿食物链回到自己体内；真正的出路不是更毒的农药，而是与生态共生的节制与替代。蒸馏页注明：科普非个体医疗建议，须结合当代监管科学与风险—收益权衡辩证看待。', tags: '动物自然|科学技术', date: '2026-10' },
+  { file: 'books/remembering-baudelaire-essence.html', title: '回忆波德莱尔', desc: '戈蒂耶。波德莱尔的伟大不在“颓废派”这顶帽子，而在他最早以精湛诗艺集中表现了人类与生俱来的“反常性”，把浪漫主义、象征主义与现实主义熔于一炉。蒸馏页注明：印象式传记含主观美化，勿当客观史料逐字引用；十九世纪语境不作当代道德基准。', tags: '回忆录|文学批评', date: '2026-10' },
+  { file: 'books/illness-as-metaphor-essence.html', title: '疾病的隐喻', desc: '苏珊·桑塔格。疾病并非隐喻——看待疾病最健康的方式，就是尽可能消除并抵制隐喻性思考：使词重新返回物，使现象重新返回本质。蒸馏页注明：本书是文化批评非医学专著，绝不可迁移为对任何具体个人健康状况的评价或暗示。', tags: '医疗人文|文学批评', date: '2026-10' },
+  { file: 'books/sea-gazer-essence.html', title: '看海的人', desc: '小林泰三。人类最古老的好奇是“门的另一边是什么”——当物理法则本身可以被旅行穿越，人仍要面对的，是信任、控制与自由意志。蒸馏页注明：书中设定是文学构想，非已验证科学理论，不可当物理或宇宙学结论引用。', tags: '科幻', date: '2026-10' },
+  { file: 'books/silent-tower-essence.html', title: '寂静的疯塔', desc: '卡依斯·阿克巴尔·奥马尔。战争摧毁的是“日常”，而真正撑住日常的恰是日常本身——一个喀布尔家族在苏联入侵、内战与塔利班接连碾压下，以亲情、社区与手艺为锚守住正常生活。蒸馏页注明：个人记忆非权威史实；书中宗教意象属特定文化语境，非宗教宣示，读时回到当时当地。', tags: '医疗人文|国际观察', date: '2026-10' },
+  { file: 'books/masked-restaurant-essence.html', title: '假面饭店', desc: '东野圭吾（中文译本见南海出版公司：中森 2013 年版、宋扬 2016 年新修珍藏版）。每个人都戴着“假面”：住客的礼貌之下可能藏着凶手，服务员的微笑之下可能藏着刑警——真正难的不是识破面具，而是在必须信任所有人的环境里，仍不放过那一道裂缝。蒸馏页注明：不可当真实警务流程引用，不得迁移为对具体职业群体或单位的评价。', tags: '推理悬疑', date: '2026-10' },
+  { file: 'books/mo-yan-collection-essence.html', title: '莫言文集', desc: '莫言用“虚构的故乡”把饥饿、孤独与土地写成沸腾的感官世界——他说“我不说假话”，宁愿让酷刑与血色直陈，也要替被历史碾过的人留下一声不肯驯服的响动。蒸馏页注明：小说皆为虚构，“高密东北乡”非真实地理与事件；暴力描写属艺术呈现，不得类比现实或迁移为对具体个人的评价。', tags: '乡土家族|现当代中国|短篇小说|特殊年代|文革|土改|抗战|高密东北乡', date: '2026-10' },
+  { file: 'books/pearl-harbor-shame-essence.html', title: '美国的耻辱：珍珠港事件内幕', desc: '约翰·托兰。一次“谁该负责”的追问，照见的是信息如何被层层截断、功劳与罪责如何被重新分配——真正危险的不是某一封电报没送到，而是系统如何替所有人准备好“替罪羊”。蒸馏页注明：核心疑云至今无官方定论，属作者推断非铁证；不得迁移为对当下中外关系的评价。', tags: '战争军事|历史读法|二战|珍珠港', date: '2026-10' },
+  { file: 'books/fierce-beauty-essence.html', title: '美女都是狠角色', desc: '李筱懿。书名里的“狠”不是凶狠，而是内心笃定的从容：拿得起、放得下、立得住，不再软趴趴任生活揉捏，却也不必用强势去虚张声势。蒸馏页注明：属经验之谈非学术结论，尤其勿套用于严肃人事评价。', tags: '女性命运|都市漂泊', date: '2026-10' },
+  { file: 'books/lost-youth-days-essence.html', title: '那些回不去的少年时光', desc: '桐华。成长本就伴随痛楚，坚强是层层伤口结成的厚茧；我们终将不回头——只为自己没做过的事后悔，不为做过的后悔。蒸馏页注明：小说属文学虚构，切勿据以评判现实中的个人、家庭或教育现象，更不得迁移为对干部及其子女成长路径的评价。', tags: '青春成长|暗恋', date: '2026-10' },
+  { file: 'books/talent-is-overrated-essence.html', title: '哪来的天才？', desc: '杰夫·科尔文。伟大成就不靠“天生的天才”，而靠有目的的刻意练习——天赋被高估，大量专注、有反馈、走出舒适区的艰苦练习才是把普通人推上顶尖的引擎。蒸馏页注明：“刻意练习万能”学界仍有争论，取方法框架即可；不得迁移为对干部、班子、组织能力水平的评价。', tags: '教育学习|心理成长', date: '2026-10' },
+  { file: 'books/stars-and-sea-essence.html', title: '那片星空，那片海', desc: '桐华。爱上一个人，就爱上了与他有关的一切；真正的爱是心甘情愿的给予与彼此成全，而非占有——当一个人愿意为你放下“取回”的执念，那便是星光与海最深处的承诺。蒸馏页注明：人鱼、灵珠等属奇幻设定，不构成对海洋生物、医学或历史的科学陈述。', tags: '言情婚恋|奇幻神话', date: '2026-10' },
+  { file: 'books/tsinghua-diary-essence.html', title: '清华园日记', desc: '季羡林。日记是最具体的生命痕迹——一位二十岁青年在清华园日复一日的读书、译作、经济压迫与苦闷，未经修饰，却因此比任何“写给别人看”的文章更见真面目。蒸馏页注明：私人日记非校史定论，不得据以评判现实中任何具体个人。', tags: '回忆录|教育学习', date: '2026-10' },
+  { file: 'books/nietzsche-crossing-essence.html', title: '尼采：在世纪的转折点上', desc: '周国平。尼采最关心的是人生意义：惟有健全的生命本能与超越的精神追求，才能成为优秀的自己；哲学不是标准答案，而是投一束光进内心。蒸馏页注明：这是“共鸣式解读”非哲学史定论，且尼采系被纳粹利用过的争议人物，其观念不得迁移为对干部、班子、组织的评价。', tags: '人生哲学|宗教哲学', date: '2026-10' },
+  { file: 'books/the-wind-rises-essence.html', title: '起风了', desc: '堀辰雄。纵有疾风起，人生不言弃——在明知爱人将逝的岁月里，两个人把能相守的每一天认真活完；直面死亡，才更懂如何活着。蒸馏页注明：本蒸馏页所据中文译本有三个版本（烨伊 译，新星出版社 2013 年版；岳远坤 译，南海出版公司 2014 年版；廖雯雯 译，四川人民出版社 2018 年及 2023 年版），引用请以实际所据译本为准；小说虽有自传色彩仍属虚构，书中人物的肺病疗养情节为文学虚构，不构成任何健康或医疗建议，所有诊断、用药与康复方案须由有资质的医疗机构与医生判断，不得据此类比现实中的患者与家属；本书对死亡与离别的书写带有作者个人体验与美学选择，不将其浪漫化，亦不据此消解现实中真实的病痛与丧失；若本人或家人正面对重病、丧亲或持续情绪低落，请依靠正规医疗与心理支持，并与可信赖的人共同面对，不要独自硬扛。', tags: '言情婚恋|战争军事', date: '2026-10' },
+  { file: 'books/kyoto-travel-guide-essence.html', title: '穷游锦囊·京都', desc: '穷游网。京都之行不是“到了再逛”，而是提前做功课、尊重在地、现金为王的清醒规划：行前补一段历史与几句日语，进门守神社寺院的规矩，出门备足日元与应急电话。蒸馏页注明：本锦囊最后修订于 2013 年 8 月，书中票价、汇率、营业时间、交通与地址均为当年资料，出行前务必以景点官网、使领馆与交通部门发布的最新信息为准；书中医疗应急、保险、治安、地震应对均为通用提示，不替代专业医疗与领事建议。', tags: '旅行见闻', date: '2026-10' },
+  { file: 'books/three-kingdoms-supporting-roles-essence.html', title: '三国配角演义', desc: '马伯庸。把目光从聚光灯下的主角移开，看那些被埋在历史夹缝里的配角与小人物——以史料的缝隙为建筑材料，从另一个方向照见一个更丰富、更真实的大时代。蒸馏页注明：作者自陈为“对历史的再想象”，并非严谨历史考据，书中推论（如姜维与费祎之死、宛城幕后）属文学假设，不得当作三国信史引用；书中对权谋、派系、人事的描写属历史题材文学创作，不得迁移类比现实组织、班子或干部，现实人物的评价须依规依纪、以客观证据为准。', tags: '历史演义|历史读法', date: '2026-10' },
+  { file: 'books/crimson-standard-essence.html', title: '深红准则——我的斯坦福', desc: '王文思。名校不是护身符，成长发生在“没有向导”的那些时刻——第一次独自上路、第一次跑不动、第一次面对亲人的离去；所谓“深红准则”，不是进了哪所学校，而是在恐惧里学会松手、在失去里继续活。蒸馏页注明：这是一份私人散文集，不是名校成功学，也不是留学指南，个案不能统计化，其家境、路径与机遇不可复制；书中家庭伤痛与他人隐私属私人领域，引用不作猎奇，不据以评价现实中任何具体个人；中美教育比较只作个体感受读，不作国别优劣的论断。', tags: '回忆录|教育学习', date: '2026-10' },
+  { file: 'books/lewis-space-trilogy-essence.html', title: '空间三部曲', desc: 'C.S.刘易斯。宇宙不是空的，也不是无主的——真正危险的不是外星人，而是人类那套“我们必须扩张，否则就死”的逻辑：它把掠夺说成进步，把奴役说成使命；战争不在星际，在人心肯不肯承认有高于自己的东西。蒸馏页注明：这是写于一九三八至一九四五年的奇幻小说，火星金星的地理与生灵全是文学构想，不是天文学或生物学结论，也不可当作末日预言；作者系基督教护教作家，书中“造物主—堕落—救赎—顺服”框架是他的神学预设、不是普世真理，不得据以评价现实中的任何个人、机构或群体，尤不可把现实组织类比为书中的“国研院”。', tags: '科幻|宗教哲学', date: '2026-10' },
+  { file: 'books/shuangdian-critique-essence.html', title: '双典批判', desc: '刘再复。所谓“双典”指《水浒传》与《三国演义》：一部崇拜暴力，一部崇拜权术，它们不靠宣传影响人，而靠故事的魅力把价值悄悄灌进潜意识——所以愈是经典，愈要批判；批判不是否定文学，而是把“叙事伦理”从艺术光晕里剥出来单独审一遍。蒸馏页注明：本书是立场鲜明的文化批判，属一家之言而非版本考据或文学史定论，举证带有选择性，读时必须与原著对读、与不同意见对读，不可当作唯一结论，更不可当作“禁书”或“打倒经典”的依据；书中引述的暴力杀戮情节属批判对象、绝非示范，“国民性”论述是对文化心理的历史考察，不得本质化为对今日具体人群、机构或干部的评价，现实评价须依规依纪、以客观证据为准。', tags: '文学批评|历史读法', date: '2026-10' },
+  { file: 'books/shakespeare-tragedies-essence.html', title: '莎士比亚悲剧集', desc: '莎士比亚（朱生豪 译）。五部悲剧反复勘探同一个问题：人在命运、激情、权力与猜疑面前，如何一步步走向失控与毁灭；读悲剧不是为了绝望，而是在看清人性的深渊之后，仍选择清醒与怜悯。蒸馏页注明：戏剧属舞台艺术，人物、情节与台词均为艺术创造，不是历史记录、也不是现实案例，引用史实须回史料；剧中暴力、自杀、情欲、疯狂属文学表现与人性勘探，不得模仿，更不得当作行为或心理指导——现实中若遇心理危机或健康问题，请向专业医疗与心理支持求助。', tags: '戏剧经典|文学批评', date: '2026-10' },
+  { file: 'books/shakespeare-and-company-essence.html', title: '莎士比亚书店', desc: '西尔维娅·毕奇（海明威 序）。一家开在巴黎奥德翁路十二号的小书店，如何成为二十世纪现代主义的枢纽——借书给穷人、为禁书担当、不计回报地托举天才；书店不只是卖书的地方，而是把作者与读者连起来的桥。蒸馏页注明：本书是作者晚年凭记忆写成的私人回忆，人名、日期与细节可能有误差、叙述带有主观取舍，研究文学史与出版史须以档案、书信、版本等一手材料交叉核验，不得以回忆录替代史实；书中涉及作家往来信件与私人生活，引用须尊重当事人隐私、不作猎奇式传播，版权之争有复杂法律背景，不宜简单做道德评判，更不得据以评价现实个人。', tags: '回忆录|文学批评', date: '2026-10' },
+  { file: 'books/suitang-buddhism-history-essence.html', title: '隋唐佛教史稿', desc: '汤用彤。佛教入华约在西汉末，到隋唐完成三件大事：南北义理与修行合一、译场与宗派自立、从“外来方术”变成“中国佛教”；而鼎盛的一刻，也正是含着此后分化趋势的一刻。蒸馏页注明：本书是佛教史研究，考察制度、传译、撰述、宗派与传布，不宣扬佛教也不作贬抑，宗教义理的理解与信仰抉择属个人，本页只述史实与治学方法、不做任何劝诱；原书为二十世纪二三十年代授课讲义，个别史料与判断此后已有修正（敦煌文献、新出碑志多有补正），引用须核对晚近研究；书中历史上的政教关系只作史学研究，不得据以评论现实宗教团体、政策与个人。', tags: '宗教哲学|历史读法', date: '2026-10' },
+  { file: 'books/simayi-three-kingdoms-essence.html', title: '司马懿吃三国', desc: '李浩白。司马懿活七十三岁，历曹操、曹丕、曹叡、曹芳四朝，两次装风瘫，一次高平陵之变，最后由子孙完成禅代——这本书写的不是“好人坏人”，而是一个人如何用时间、隐忍与算计把结构上的劣势翻成胜势，以及这套本事的账单最后由谁来付。蒸馏页注明：本书是历史小说，人物的对话、心理、密谋与细节多为文学创作，研究三国与魏晋须以《三国志》《晋书》《资治通鉴》等为据，不可把书中情节当作史料引用；书中诈病、构陷、灭口、屠戮皆为文学情节，不得当作现实职场或组织管理方法，任何以“权谋”为名的违规操作纪法不容；更不得以小说人物比附、评价现实个人尤其干部——评价以事实、书证与组织程序为准。', tags: '历史演义|政治制度', date: '2026-10' },
+  { file: 'books/four-classics-new-read-essence.html', title: '四大名著新说', desc: '三联生活周刊。同一部《三国》，史家看见荆州的地理，小说家看见白脸红脸，说书人看见人情世故，电视剧看见收视率——这本书的做法是把“原著”与“后人怎么读”分开看：一部名著的意义，写的人决定一半，看的人决定另一半。蒸馏页注明：本书是周刊专题合集，收记者报道与学者访谈，不是考据专著、也未经同行评议，其中对作者、原型、影射的推断须与学界研究对读，不可当作定论引用；《三国演义》《水浒传》《西游记》《红楼梦》皆为文学虚构，不得以书中人物性格、权谋情节比附现实个人与组织，更不得据以评价干部——评价须依规依纪、以事实与客观证据为准。', tags: '文学批评', date: '2026-10' },
+  { file: 'books/shadow-thief-essence.html', title: '偷影子的人', desc: '马克·李维。一个瘦弱的小男孩发现自己能“偷”别人的影子，影子会开口，把主人从不敢说的秘密告诉他；他替人保守秘密、替人转达心意，也用一整个年月学会同一个功课——共情不是替人做主，陪伴不是替人活。蒸馏页注明：五部作品均为虚构小说，人物、情节、机构与历史细节不得当作医疗、警务、司法、外交或企业管理的真实材料引用；“偷影子听到秘密”“人生可以重来”是文学设定、现实中不存在，不可据此做任何决定；书中涉及重病、亲人离世、绝望与自我伤害的段落，须以现代医学与心理援助为准，不得把小说里的“撑着”“自己扛”当作应对方式，也不得把书中的亲情与婚姻模式套到现实具体个人身上。', tags: '青春成长|奇幻神话', date: '2026-10' },
+  { file: 'books/sunspots-essence.html', title: '太阳黑子', desc: '须一瓜。三个男人在水库边犯下灭门大案，逃亡十四年，活成了人称道的好人——救人的的哥、拼命的协警、把弃婴背上鱼排养大的看排人；他们用十四年把“善”过成日常、当作赎罪，可法律最终追了上来。这本书问的不是坏人能不能变好，而是善行能不能抵罪、赎罪能不能代替审判——答案是不能，而这正是它最沉重也最清醒的地方。蒸馏页注明：本书为虚构小说（电影《烈日灼心》原著），书中案件、人物与警务细节均为文学创作，不得当作真实刑案、侦查卷宗或协警制度史料引用，对审讯、取证、执行程序的描写服务于叙事、不是可援引的规范；不得据此评价现实中的任何个人、干警、单位或案件——对人的评价须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不能凭一部小说的叙事框架替代调查取证与组织程序。', tags: '推理悬疑|涉案司法', date: '2026-10' },
+  { file: 'books/greedy-brain-series-essence.html', title: '贪婪的大脑系列（共3册）', desc: '丹尼尔·博尔、克里斯托弗·科赫、帕特里夏·丘奇兰德。三本书指向同一个答案：意识不是住在脑里的灵魂，而是脑这团神经元网络在演化中长出的最新功能；它的容量小得惊人，一次只放得下四个组块，所以必须由“注意”把门——而“我”并不是脑的主人，我，就是这团网络本身。蒸馏页注明：科普读物不是医学建议，书中涉及中风、植物状态、自闭症、强迫症、成瘾等内容，不可用于自我诊断、家人诊断或替代就诊，任何症状、用药与康复方案须由有资质的医疗机构与医生判断；意识研究目前没有统一理论（“意识是计算”是一种立场而非定论），部分实验与推断仍在争论，引用须核对晚近文献；尤其不得把脑科学结论迁移为对具体个人（包括干部的健康、心理与能力）的评价，个人评价须依规依纪、以客观事实与证据为准。', tags: '科学技术|心理成长', date: '2026-10' },
+  { file: 'books/search-ideas-essence.html', title: '我的“搜”主意比你多', desc: '黄泰山（中国人民大学出版社 2014 年 9 月版）。两个年轻人同时进公司：一个跑三趟才问清“有几家卖土豆”，一个四十分钟带回三家报价、质量比较和一位愿意送货的农户，人还等在会议室。差别不在勤奋，在“搜商”——有效率地搜寻信息与资源的能力；作者的判断很硬：聪明加勤奋，不等于成功，因为“知道”的人太多，能迅速知道得深、找得到人、拿得到资源的人是少数。它给的不是一堆搜索技巧，而是一种把问题变成“可检索的形状”的习惯：定义它、拆开它、找到这个圈子的行话、再核源辨伪。蒸馏页注明：书中案例、界面与检索语法基于二〇一一至二〇一四年的百度与谷歌，“百度空间”等服务已下线，要学的是“怎么问”，不是照抄哪一步点哪里，具体操作以当下工具的官方说明为准；检索他人信息有法律与伦理底线，绝不可用于人肉搜索、骚扰、侵犯隐私或非法获取个人信息；检索所得只是线索，须核源、辨伪、看时效，不得直接当作事实或证据使用——涉及对人与事的认定，仍须依规依纪、按程序调查取证，以客观证据为准。', tags: '教育学习|思维方法', date: '2026-10' },
+  { file: 'books/wanli-1587-essence.html', title: '万历十五年（经典版）', desc: '黄仁宇（中华书局 2014 年经典版）。公元一五八七年，四海升平，全年并无大事可叙，他偏偏挑这一年动笔——因为那些“表面看来虽似末端小节”的事，实质上却是以前发生大事的症结。书里写万历、张居正、申时行、海瑞、戚继光、李贽，或身败，或名裂，没有一个人功德圆满；原因不在个人，而在制度已至山穷水尽：两千年来以道德代替法制，至明代而极。它真正给的是一副看系统的眼睛——钱粮怎么走、文书怎么转、人事怎么卡，看清一个庞大帝国如何在“四海升平”里慢慢塌掉。蒸馏页注明：“大历史观”“从技术上的角度看历史”是作者个人的解释框架、不是定论，学界对个别章节的史料运用（如李贽一章）有明确驳正，须与晚近明史研究对读，不可当作明代史的最终结论；本书诊断的是十六世纪的官僚体制与财政结构，不得简单挪用于类比、评论今天的机构、制度、班子与个人，也不得以对历史人物的褒贬代替对现实人员的事实认定——评价现实中的组织与个人须依规依纪、以证据为准；对人物的看法须回到史料与制度处境，不以道德好恶代替证据。', tags: '历史读法|政治制度', date: '2026-10' },
+  { file: 'books/plath-grey-seagull-essence.html', title: '未来是一只灰色海鸥', desc: '西尔维娅·普拉斯诗全集，冯冬译，特德·休斯编订并作序（上海译文出版社）。她能把私人的痛写成公共的神话：情绪不是“写出来”的，是找到一个能装住它的东西——一只黑鞋、一个橘子、一门艺术与科学，比一百个“痛苦”更有分量；一个写作者真正的成熟，是敢用自己真实的声音说话，哪怕那声音不好听。蒸馏页同时留了四条边界：诗中的“我”是诗学构造、不等于作者本人，把每一行都当作她的病历、日记或遗书来读，是对诗与人的双重误读；她一九六三年自杀身亡是事实，但笔下的死亡书写是文学，不是方法、更不是出路，绝不可浪漫化、审美化或模仿；《爱丽儿》的篇目与顺序经编者调整、部分诗被移出，读到的顺序是编者的判断，不是作者的原意；中译可作入门，难传那口气，关键诗作宜对照原文与另一译本。本页只作诗艺分析，不作任何美化、示范或暗示——若你或身边人正经历情绪危机，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受。', tags: '诗歌|女性命运', date: '2026-10' },
+  { file: 'books/void-release-essence.html', title: '虚空放生', desc: '佛教居士随笔，以“戒杀放生”为实践核心，借一次次救赎动物的故事申说慈悲、因果与轮回。它真正给的不是“放生能改命”的许诺，而是一份“对生命不忍”的朴素伦理；读它要分两层——情怀可敬，论断不可当事实。蒸馏页注明：书中所述因果、感应、神通、菩萨加持属信仰体验与宗教叙述，非科学事实、亦非可验证证据，只可作信仰与文化视角阅读，不作医学、生物或历史定论；本站对此不宣扬也不贬抑，信仰抉择纯属个人，不作任何劝诱；“放生对治恶疾绝症”“放生改命”一类宣称无科学依据，绝不可替代正规就医；动物救助与放归须遵守生态保护、外来物种管理与法律法规的专业指引，盲目放归反而伤生害物。', tags: '宗教哲学|动物自然', date: '2026-10' },
+  { file: 'books/temple-of-earth-essence.html', title: '我与地坛', desc: '史铁生。一个残废了双腿的青年，在荒芜却“不衰败”的地坛里用十五年想透三件事：要不要去死、为什么活、为什么写作；他把个人最深的创痛写成了关于差别、苦难与欲望的普遍哲思，也把“死是必然会降临的节日”与对母亲迟到的亏欠分开收好。它给的不是“身残志坚”的样板，而是一份把终极问题想透再放下的耐心——读它，要接住它的痛，而不只摘它的通透。蒸馏页注明：书中残疾、病痛、生死的书写属个体生命体验与文学表达，非心理诊疗或健康指南，不构成对任何具体身心状况的医学或行动建议；对命运与苦难的接纳是文学性反思、绝非“吃苦哲学”，切勿把个人不幸浪漫化，也不得以“接受命运”为由放弃必要的医治与求助；其领悟基于他极特殊的遭遇，不能当成人人照搬的人生模板，写于上世纪八九十年代的处境应对不宜照搬到今天；宗教意象是文学倾诉对象，不作教义解读。书中对绝望与抑郁的书写有疗愈意味，但不能替代专业帮助——若你或身边人正经历情绪危机，请立即寻求专业支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受。', tags: '散文随笔|人生哲学', date: '2026-10' },
+  { file: 'books/econovision-essence.html', title: '我在高盛的经济预测法', desc: '〔美〕埃利斯 著，任曙明 等译。别再被每天互相矛盾的经济头条牵着走：用“图表加常识”把一条因果链画出来——实际单位时间收入驱动个人消费支出，再驱动工业生产、资本支出与公司利润，最后才轮到就业——盯住最前端那一环，就能走在曲线之前。它给的不是预测未来的水晶球，而是一套“看清谁领先谁、用长期背景滤噪”的常识框架，把判断权拿回自己手里。蒸馏页注明：作者的结论建立在美国经济七十余年的数据体系上，“各轮周期高度相似”属历史归纳，历史相关不等于未来必然，把它当万能公式恰恰会犯书中所批的“这次不同于以往”式错误；书中图表多截至二〇〇四年，此后金融结构、政策与全球化环境已经变化，框架可复用、具体阈值须更新；跨市场（含中国）应用须重新验证因果次序，行为与心理冲击因素作者自陈未纳入；书中内容只用于理解经济因果与周期位置，不构成任何证券买卖、择时或投资指令，决策须结合自身情况与持牌专业意见；也不得据以对社会制度、宏观政策或现实单位与个人作评价性结论。', tags: '财经金融', date: '2026-10' },
+  { file: 'books/hk-desert-or-oasis-essence.html', title: '香港：是沙漠还是绿洲', desc: '多位内地作者的香港非虚构评论结集。以“生活在香港”的亲历，记录这座中国特别行政区在身份认同、自由价值与社会分化之间的紧张：它究竟是一方文化的绿洲，还是正走向精神的沙漠？可带走的是三条观察透镜——自由价值不进则退、身份认同的两难、资本与地产结构对社会心态的塑造；书名之问没有标准答案，它给的是“下判断前先分清事实、作者视角与自己的情绪”的方法。蒸馏页注明：所录篇目属个人观察与分析，观点多元、时有相左，不代表任何官方立场、亦非政策文件，不可挑一篇顺耳的当作标准答案；香港是中国的一个特别行政区，相关讨论均置于一国两制框架内，脱离这一框架去读既违背事实也会错置命题，本页不作政治判断或单一归因；书中数据与判断写于特定年份（多围绕二〇一三前后），社会与政策此后已有演变，作今昔对照可、当作现状则过时；两地摩擦成因盘根错节，以标签概括任何一方民众只会加深裂痕（书中对此明确警惕）；引用其数据或结论须再核原始来源与最新情况，不得据以评价现实中的组织与个人。', tags: '现当代中国|政治制度|社会写实|香港|一国两制', date: '2026-10' },
+  { file: 'books/wuzheng-zhizui-essence.html', title: '无证之罪', desc: '紫金陈“推理之王”系列第一部（湖南人民出版社·浦睿文化，ISBN 9787543898752；另有湖南文艺出版社·博集天卷 2023 年修订新版）。前宁市公安局刑技处处长骆闻出差归来发现妻女离奇失踪，八年寻亲无果——他化身连环杀手，每次作案后留下“请来抓我”的字条，专挑城西一带的刑释人员下手，要用倒逼的方式逼出当年闯入家中的那个陌生男人。同一座城市里，普通青年朱慧如、郭羽失手杀死骚扰者，骆闻出手替他们掩盖；全省闻名的犯罪逻辑学专家严良介入调查，逐步逼近那个让人不寒而栗的真相。它不给“可怜”自动等于“有理”，只把选择的代价摊开。蒸馏页注明：本页为同名旧版蒸馏页的重发更新，所有命案、凶手与侦破均属文学虚构，非真实案件复现，不构成任何办案、取证或法律指引；现实中的罪与罚只能由法定机关依证据与程序裁决，认定须依规依纪、以客观证据（书证、物证、第三方记录）为准，不得据书中情节评价现实中的任何个人、干警、单位或案件；“以私刑追真相”是作者设置的悲剧悖论与批判对象，不是正义范本——无论什么理由的犯罪都是可耻的，现实中遭遇不法侵害、家人失踪或纠纷应立即报警并通过合法途径解决；书中含连环杀人、勒杀与自刎等暴力描写，原著方提示未成年人请在家长指导下阅读，心理敏感者慎读——若本人或身边人正经历情绪危机、有自伤或自杀念头，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；悬疑推理解谜是文学设定，不提供任何现实作案、反侦查或脱罪方法。', tags: '推理悬疑|涉案司法', date: '2026-10' },
+  { file: 'books/yunzhongge-essence.html', title: '云中歌', desc: '桐华。少女云歌幼时在沙漠救下少年“陵哥哥”并许下诺言，多年寻人却屡屡错过；她与帝王刘弗陵、贵胄孟珏、布衣刘询的命运彼此缠绕，写尽诺言、重逢、错位与时光——个体的痴与痛被放进一个王朝由盛转稳的宏大幕布之下。它不提供情感答案，只把等待、误认、辜负与放手一层层摊开。蒸馏页注明：本书是以西汉昭宣时期为幕的虚构长篇小说，人物、情节、对话均属艺术创作，不可当作真实历史或汉代典章读，帝王、权臣、宫闱皆为文学形象；对典章与战争的着墨服务于情感线，不宜据此评判真实历史的功过得失；宫廷倾轧、错位痴恋与命运悲剧是戏剧张力而非价值示范，切勿把宫斗手段、以爱之名互相损耗当作可效仿的智慧或浪漫——不得把其中的权谋与派系描写迁移类比现实中的组织、班子与个人，更不得据以评价干部，现实评价须依规依纪、以客观证据为准；现实关系宜以坦诚、尊重与双向完整为底色，不必效仿损耗式深情；本提取稿为全集（《绿罗裙》《浮生梦》《忆流年》三部），本页取其贯穿主线、未逐章复述。', tags: '言情婚恋|历史演义', date: '2026-10' },
+  { file: 'books/mei-bu-guo-xiangxiang-essence.html', title: '再美也美不过想象', desc: '耀一。一个自称“捡故事”的人，从湖边、医院、山顶、宠物店捡来一串串平凡人的小故事：初恋的热、人心的冷、等待的长、想象的暖、生死的远、平凡的暖。它不教大道理，只把“悲伤留给故事里的人，快乐留给现实中的自己”轻轻交给你——像一杯温水，不是药，但恰好解渴。蒸馏页注明：书中人物与情节多为他人经历或艺术化改写，不可当作作者本人经历或新闻事实引用；文体介于小说、随笔与网络短文之间，口吻随性，不宜当作严谨文学或纪实报道研究；所写善意、陪伴与放下是情绪抚慰而非问题解法，现实中的疾病、困境与人际裂痕仍需具体行动与专业求助，勿以“留快乐给自己”回避该处理的事；故事多为他人之事，涉及隐私处不作猎奇传播，不得据以类比或评价现实中的具体个人与组织。', tags: '短篇小说|人生哲学', date: '2026-10' },
+  { file: 'books/brilliant-galaxy-essence.html', title: '最璀璨的银河', desc: '刘慈欣科幻短篇结集，收十一篇独立短篇：《鲸歌》里的蓝鲸、《带上她的眼睛》的草原、《流浪地球》的红巨星、《朝闻道》的真理祭坛、《赡养人类》的贫富极端——他用硬核的宇宙尺度写人的渺小与固执，也写冷峻理性之下那点不肯熄灭的悲悯；它不提供温暖的答案，只把“人在宏大尺度下究竟算什么”这个问题郑重交还给你。蒸馏页注明：书中关于天体演化、未来社会与技术的描写皆为文学想象，非科学预测或技术判断，不可当作现实趋势、投资或决策依据，想了解真实知识请回正规科普与学术来源；作者常以宏大尺度俯视个体、以理性写残酷，这是美学风格而非价值主张，书中对生命、暴力、贫富的极端设定是思想实验，绝不能迁移为现实待人接物之道，也不替代法律与道德判断；本提取稿为十一篇结集，风格与主题各异，本页取其共通的精神线索、不以任一篇替代全书；部分篇目创作年代较早，个别表述带有当时语境，宜取其想象力与人文内核，不宜照搬其中个别设定的价值前提。', tags: '科幻|短篇小说', date: '2026-10' },
+  { file: 'books/beautiful-times-essence.html', title: '最美的时光', desc: '桐华。一个女孩把最好的年华默默付给一个也许永远不会回头的人——这场漫长的、不求回应的暗恋，写尽青春里“遇见、靠近、错过”的普遍命题：最美的时光往往不是拥有，而是在爱里认真活过的那段自己。它不提供恋爱教程，只把一种克制的、绵长的深情安放在都市与回忆的双线里，让读者照见自己当年的影子。蒸馏页注明：本书为虚构长篇，人物与情节皆属文学想象，非真实事件或真人传记，请勿对号入座，更勿照搬人物抉择于真实关系；书中情感写法不是现实关系的操作手册，真实亲密关系需要尊重、沟通与双向努力；书中浓墨于默默付出、求而不得与长久守候，是文学化的情感表达、不代表健康关系的范式——若正陷于执念、失落或情绪困境，请向可信的人倾诉，必要时寻求专业心理支持，不要以书中情节自我说服，情绪长期低落者请及时求助（精神科、心理援助热线、可信赖的亲友陪伴）；写的是特定年华的暗恋与成长，成年后的人际关系逻辑并不相同，取其情感体察、不宜照搬其情境设定。', tags: '言情婚恋|暗恋|都市漂泊', date: '2026-10' },
+  { file: 'books/juzhuzhe-essence.html', title: '寄居者', desc: '严歌苓。一九三九年的上海，一名生于美国、长在上海的年轻钢琴女郎，爱上刚从集中营逃上岸的犹太青年——纳粹“终极解决方案”将至，她以一场惊心的身份替换，把爱人藏进这座城市的缝隙里。它写乱世中小人物的连环救助与爱情，取的是对苦难的悲悯与对互救的敬意。蒸馏页注明：本书为虚构长篇小说，书中“何总领事”等形象虽有真实历史原型（二战中向犹太难民发放签证的中国外交官），但人物与情节均为文学虚构与艺术调度，不替代对二战犹太难民史、上海避难史的史实考证，更不替代对具体历史人物的盖棺定论——历史评价须以权威史料与档案为准；不得把“寄居”“离散”读成轻盈的美学，亦不得以小说叙事替代对真实迫害与难民处境的认知与救助。', tags: '战争军事|女性命运|抗战|上海', date: '2026-10' },
+  { file: 'books/cixing-caodi-essence.html', title: '雌性的草地', desc: '严歌苓。一部以一九七〇年代川藏草地“女子牧马班”为舞台的实验长篇：七名女知青、一匹无声暴跳的红马、一片日渐贫乏的草地——写尽极端环境里被忽略、被消耗的女性生命。蒸馏页注明：本书为虚构长篇，知青、草地与“试验”均为文学创作，非历史见证、非纪实报告或口述史，不替代对那段历史的真实认知；对具体历史时期与人群的评价须以权威史料为准，不得据小说情节作定性判断；作者自陈“认真写性”，但书中之“性”是哲学与政治的入口而非感官展示，部分身体与情爱描写直白，请按年龄与心理承受力适配阅读；阅读须以文学之眼视之，不消费、不美化时代苦难与身体叙事，不得把书中极端情境迁移为对现实个人、群体的评价。', tags: '现当代中国|女性命运|青春成长|特殊年代|知青|文革', date: '2026-10' },
+  { file: 'books/ninth-widow-essence.html', title: '第九个寡妇', desc: '严歌苓。中原农村寡妇王葡萄的近半个世纪：丈夫战死后守寡，又在土改中将错划为恶霸地主的公爹藏进红薯窖数十年，以浑然不分的混沌善意，把一个“该死的人”养成了自家的老人。它写乱世苦难、藏匿与生死，是文学对人性的勘探。蒸馏页注明：本书为虚构长篇，土改、运动等背景均为文学创作素材，非史料、非纪实，不替代对那段历史的真实见证；对历史时期、历史事件与人群的评价，须以权威史料、档案与权威结论为准，不得据小说叙事作定性判断，更不得以文学想象替代调查研究与组织程序；阅读须保持文学之距，不浪漫化乱世苦难，不据以类比或评价现实中的组织与个人。', tags: '乡土家族|女性命运|战争军事|土改|大跃进|民间', date: '2026-10' },
+  { file: 'books/fusang-essence.html', title: '扶桑', desc: '严歌苓。十九世纪旧金山，被拐卖到异国的中国妓女扶桑，与白人少年克里斯、江湖大盗大勇之间命运纠葛——作者以“主流与边缘”为底色，写一个被侮辱与被损害的女子身上近乎悖论的从容。蒸馏页注明：本书为虚构长篇，基于十九世纪华人移民与性产业的历史背景创作，但不替代对那段移民史与华工史的学术认知，历史认知请回档案与专门研究；不美化性产业、不浪漫化拐卖与身体交易——现实中的人口拐卖是严重犯罪，发现线索应向公安机关报告；不对特定族群、地域或性别形成刻板印象，不得据书中形象类比评价现实中的人群与个人；含身体与暴力描写，请按年龄适配阅读。', tags: '女性命运|移民|华工|旧金山', date: '2026-10' },
+  { file: 'books/banquet-bug-essence.html', title: '赴宴者', desc: '严歌苓。一个下岗工人被误认作记者，从此以冒牌身份周旋于各大宴席骗吃骗喝、领取车马费，成了名副其实的“宴会虫”——荒诞之下，是一路对照出的贫富落差、宴席奢靡与底层窘迫。蒸馏页注明：本书为虚构长篇，冒牌记者骗吃宴席是文学设定的荒诞情节，并非真实事件或可行路径，切勿模仿，更不得把欺骗行为浪漫化、正当化；书中的社会对照是文学化的观察，不替代对具体社会问题的调查、统计与制度性求解；对现实中的单位、干部与事件的评价，须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不得以小说情节类比或影射，不得凭文学叙事替代调查取证与组织程序；读它取“凝视不公”的眼光，而非情绪化的对立。', tags: '社会写实', date: '2026-10' },
+  { file: 'books/hua-er-yu-shao-nian-essence.html', title: '花儿与少年', desc: '严歌苓。一个比丈夫小三十岁的中国妻子、一个从国内投奔来的青春期儿子、一个两国混血的女儿——作者把一段跨国重组家庭放进旧金山的海风里，写代际、年龄差与移居生活彼此摩擦出的沉默与和解。蒸馏页注明：本书为虚构长篇，人物、婚姻与家庭关系均为文学虚构，非真实事件或婚恋范本，请勿对号入座，勿把代际矛盾、年龄差婚姻直接代入现实判断；书中对移民家庭、亲子关系与夫妻落差的书写是艺术化的心理观察，不构成婚姻咨询、家庭治疗或移民决策建议——现实中的关系困局仍需坦诚沟通、专业帮助与具体协商；涉及他人移民与家庭经历之处不作猎奇传播，不得据以类比或评价现实中的具体个人与家庭。', tags: '婚姻家庭|女性命运', date: '2026-10' },
+  { file: 'books/magao-shi-zuo-cheng-essence.html', title: '妈阁是座城', desc: '严歌苓。从梅晓鸥五代家族的“赌咒”写起：祖奶奶梅吴娘因男人出洋赌光一切、愤而溺死三个男婴，此后近一个世纪，女人们与赌徒、叠码仔、债务纠缠不休。它写的不是赌城的灯红酒绿，而是“瘾”如何把人泡成咸水里的豪杰，如何跨阶级、跨世代地复制。蒸馏页注明：本书为文学虚构，以澳门博彩业态与赌徒为题材，是对赌博毁灭性的冷峻书写——不美化赌城、不浪漫化赌博，不可当作博彩指南或消费符号；不要把梅晓鸥的“清醒”读成赢家，清醒不等于赢，也不要把赌徒的崩塌简单当成个人道德失败；现实中若涉赌博成瘾、债务与家庭危机，须寻求专业戒赌、法律与心理援助，不得以小说情节为赌博行为开脱；赌博在内地属违法行为，本书所写为澳门特别行政区的博彩场景，不得据此淡化其违法性与危害，亦不得类比、评价现实中的具体个人与单位。', tags: '赌博成瘾|婚姻家庭|社会写实|澳门', date: '2026-11' },
+  { file: 'books/jinling-shisan-chai-essence.html', title: '金陵十三钗', desc: '严歌苓。一九三七年南京城破，一座由国际友人主持的教堂成了临时庇护所：一群金陵女学生、十三名秦淮河上的风尘女子——在至暗的暴行之夜里，尊严如何不被身份定义。蒸馏页注明：本书以南京大屠杀为背景，涉及侵华日军暴行与性暴力题材，是历史苦难的文学再现；阅读须怀对真实历史与受难者的哀悼与认知，不消费苦难、不把暴行浪漫化或猎奇化，城墙外的烧杀不是衬托情节的背景板，轻描淡写等于对真实受难者的二次伤害，更不得消解、歪曲或否认这段历史——史实以权威史料、档案与侵华日军南京大屠杀遇难同胞纪念馆的公论为准；十三钗的舍身是绝境中主动的选择与慷慨，不是“她们本就该如此”，其风尘身份不等于对性产业的正当化或浪漫化；不得据书中形象类比、评价现实中的任何群体与个人。', tags: '战争军事|女性命运|抗战|南京大屠杀', date: '2026-11' },
+  { file: 'books/laoshi-haomei-essence.html', title: '老师好美', desc: '严歌苓。以一场法庭审判为框架，回望成年女教师丁佳心与青年男学生刘畅之间那段“经不起细想”的情感——少年把“模拟杀戮”变成真实谋杀，最终站上被告席。它写的是边界失守如何养出悲剧，而不是年龄差与暧昧。蒸馏页注明：本书为文学虚构，是对师生边界失守的伦理勘探与警示，绝非对师生恋的浪漫化或正当化，不构成对师生关系现实规范的参考——现实中师生关系受教师职业准则、校规与法律约束，成年教育者对学生的任何越界都不能以“情”为挡箭牌；“他分不清真假”不是免罪牌，把真实当作可重来的剧情正是灾难本身；悲剧也不能全推给一个“美”的老师，“模拟时代”与家庭、社会的责任同样在场；涉未成年人情感与暴力描写，请按年龄与心理承受力适配阅读，不得据小说情节为越界行为开脱或作猎奇想象。', tags: '师生边界|青春成长', date: '2026-11' },
+  { file: 'books/tie-li-hua-essence.html', title: '铁梨花', desc: '严歌苓（改编自萧马原著）。民国晋陕交界，盗墓贼家的女儿凤儿被雄踞一方的赵旅长强娶为五姨太，怀上赵家独子后奇迹般逃离，从此在盗墓、军阀、战乱与多年追杀里把自己活成一块“铁”——铁梨花是她以命换来的名分。它给的不是传奇的快感，而是一个女人如何在被反复抛掷的处境里守住自己。蒸馏页注明：本书含军阀强娶、盗墓、战乱与追杀等情节，是特定时代的女性传奇，不得把暴力、强占与男权压迫当作浪漫噱头或“爽文”底色，书中的压迫是真实苦难，读它当照见处境而非消费奇观；铁梨花的漂泊与苦难是男权与乱世反复抛掷的结果，不替封建压迫、被物化与被追杀找轻松浪漫的出口，她的抗争值得看见，处境本身不可美化为传奇快感；人物与情节均属文学虚构，不替代对民国地方史、军阀格局与丧葬盗掘制度的史实认知，历史与人物评价须以权威史料为准；不得据书中情节类比、评价现实中的个人、家庭与组织。', tags: '女性命运|战争军事|历史演义|民国', date: '2026-11' },
+  { file: 'books/shao-nv-xiao-yu-essence.html', title: '少女小渔', desc: '严歌苓。二十二岁的小渔漂在异国，为拿到一张能落脚的身份，花钱与一位潦倒的老意大利移民假结婚；把她推向这笔交易的，正是她想托付终身的那个男友。小说最扎人的不是异国的冷，而是她被最亲的人羞辱、第一反应却是替对方着想的那个习惯。蒸馏页注明：本书以假结婚换取居留身份为核心情节，这在现实中属违法且高风险的行为，书中写法是边缘移民处境的文学虚构，不得为假结婚、身份买卖作正当化，更不得从中读出可行暗示——身份与居留问题须依循法律规定与正规途径办理；书中男友江伟的嫉妒、羞辱与精神控制不是“爱”的浪漫表达，可用来识别亲密关系里的控制与精神暴力，但不能替代现实中的判断与求助，若身在其中，现实求助优先于文学共情；不得据书中移民经历对现实中的个人、群体或国家作标签化评价，涉及他人处境之处不作猎奇传播。', tags: '都市漂泊|女性命运', date: '2026-11' },
+  { file: 'books/suizi-wuyu-essence.html', title: '穗子物语', desc: '严歌苓自传性最浓的小说集，以“穗子”——作者自称“少年时代的我的印象派版本”——贯串十二个故事：部队文工团的走廊、大院里的孩子、被批斗与自我审查的成年人。孩子看得见苦难的形状，却读不懂它的名字。蒸馏页注明：本书以“文化大革命”为时代背景，涉及动荡、人性扭曲与创伤，须当作特定历史的文学记忆来读，不消费苦难、不对历史作轻飘的戏说；对“文化大革命”的评价，以《关于建国以来党的若干历史问题的决议》的定性与权威史料为准，小说是镜子不是史书，不得以文学叙事替代对历史事件的认定；穗子的天真、“以恶报善”与错位忠诚是特定处境的产物，不美化、不为时代创伤找轻松借口；作者自陈本书含虚构比重，书中人物与事件不得对应、影射现实中的具体个人与单位，对现实人员与组织的评价须依规依纪、以客观证据为准。', tags: '青春成长|现当代中国|特殊年代|文革', date: '2026-11' },
+  { file: 'books/xiao-yi-duo-he-essence.html', title: '小姨多鹤', desc: '严歌苓。十六岁的日本遗孤多鹤，在战败溃逃里活下来，被中国东北的张家买来传宗接代；她生下的孩子管亲娘叫“小姨”，管买来的妻子叫妈——三个女人在一个锅里吃饭，用一辈子互相撑着，也互相欠着。蒸馏页注明：本书以日本开拓团覆灭、遗孤流落中国开篇，是已出版的人性叙事，不把战争苦难当奇观消费、不借民族伤痕煽情；个体遭遇的悲苦不能改写战争性质，对日本侵华战争与战后遗留问题的评价须以权威史料与国家历史定性为准，不得因个人苦难叙事而模糊侵略责任；张家两女共侍一夫、多鹤生育却只能被唤作“小姨”，是匮乏年代与男性中心的屈从结构，不是可供羡慕的情感模式，不替旧式男权家庭正当化；读它当看见个体在时代碾压下如何不肯碎，也照见女性在生存挤压里的彼此成全与彼此消耗；人物与情节均属文学虚构，不得影射、评价现实中的个人、家庭与组织。', tags: '战争军事|女性命运|乡土家族|战后遗孤|日本遗孤|文革', date: '2026-11' },
+  { file: 'books/nvbing-qiaoqiaohua-essence.html', title: '一个女兵的悄悄话', desc: '严歌苓。文艺女兵陶小童在生命垂危时，把一生的“悄悄话”倒出来：怎么练都难以成熟、怎么改造都难以达标，于是被推进更苦的深处——她靠自嘲与幽默把自己保住。蒸馏页注明：本书以特殊年代的军旅宣传队为舞台，是回望与自省的文学反思，不把那个年代浪漫化、不作怀旧，也不把文学作品当作对制度的评价或背书；女兵的“不达标”“改造不过关”是真实的精神重压，不是可供把玩的文艺伤痕，不美化、不审美化；对历史时期与历史事件的评价，以《关于建国以来党的若干历史问题的决议》的定性和权威史料为准，小说是镜子不是史书，不得以文学叙事替代对历史与个体命运的事实认定；书中人物与部队单位均属虚构，不得对应、影射现实中的个人、单位与军队组织，现实评价须依规依纪、以客观证据为准。', tags: '战争军事|现当代中国|青春成长|特殊年代|文革|军旅', date: '2026-11' },
+  { file: 'books/nvren-shishi-essence.html', title: '一个女人的史诗', desc: '严歌苓。田苏菲从十七岁闹革命那天起就认定要得到欧阳萸，得到之后又用一辈子护着他——穿过战乱、运动与批斗，护得狼狈也护得彻底。所谓“史诗”，写的不是家国而是一个女人的情感，家国只是陪衬。蒸馏页注明：本书横跨数十年、写尽家国动荡，但不把特殊年代浪漫化、不作怀旧，也不借小说消费历史；对历史事件的评价以党的历史决议与权威史料为准；田苏菲以一生守护一个并不完美的男人，是复杂而带刺的真实，不是“痴情即美德”的范本——爱里若有自我消解，值得怜惜而非歌颂，不能替代对自身亲密关系的现实判断，若长期处在被消耗的关系里，应寻求现实沟通与专业支持；书中人物、部队与年代均属文学虚构，不得影射、评价现实中的个人、家庭、班子与干部，认定须依规依纪、以客观证据为准。', tags: '女性命运|婚姻家庭|现当代中国|反右|文工团', date: '2026-11' },
+  { file: 'books/danlian-essence.html', title: '单恋', desc: '东野圭吾（赵峻 译，南海出版公司 2010 年初版、2016 年第 2 版，新经典文库；原作名《片想い》，日文原版文艺春秋 2004 年出版）。西胁哲朗与大学毕业十三年、十年没有见面的旧识日浦美月重逢，昔日的她如今以男性面貌生活，并自称刚杀了人准备自首——为查明真相，哲朗与妻子一同被卷入，牵出一个涉及性别认同群体的庞大秘密。它不是推理小说，却由一桩命案切入，把多被世人忽视的边缘人的挣扎刻写得惊心动魄。蒸馏页注明：本书为文学虚构，人物、案件与机构均非真实，不得当作真实案件、侦查卷宗或司法认定材料引用，更不得据以评价现实中的任何个人、单位或案件——对人的认定须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不能凭小说叙事替代调查取证与组织程序；书中对性别认同障碍的呈现是文学化的严肃书写，不是猎奇设定或可供消费的“反转”，不得为偏见、调侃或简化叙事背书；相关书写不替代现实中性别议题的专业认知与医学、心理支持，若本人或家人正面对类似困扰，现实中的专业帮助与支持网络远比小说隐喻可靠。', tags: '暗恋|性别议题|推理悬疑|性别认同|日本', date: '2026-11' },
+  { file: 'books/tuzi-zhidao-essence.html', title: '兔子什么都知道', desc: '夏正正 文，Q歪歪 绘（吉林出版集团有限责任公司 2011 年《叫一声我的名字好吗》；长江文艺出版社 2015 年、2018 年增订版《刚好有你在》）。在一片以胡萝卜为名的时光森林里，住着兔小白、兔小灰、兔小冷、兔小暖、兔小眠一群长着温柔红眼睛的兔子：它们聊喜欢、聊等待、聊记忆、聊离别，把最轻的小情绪说出最软的道理——“难过过了，快乐就快了”，“枕头才是离梦想最近的地方”。蒸馏页注明：本书是童话式绘本随笔，拟人化的对话是温柔寓言，不是现实关系的指南，勿把童话情感代入现实人际与亲密关系的判断；书中对等待、离别、思念的书写可作情绪抚慰，但不替代现实中真实的情绪支持与专业求助——若正陷在孤独或低落里，现实中的陪伴与求助比纸上的兔子更可靠，情绪长期低落者请及时寻求专业支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；故事与角色均为创作，不涉及现实个人，不得据以类比、评价现实中的具体个人与家庭。', tags: '童话寓言|人生哲学', date: '2026-11' },
+  { file: 'books/dear-life-essence.html', title: '亲爱的生活（Dear Life）', desc: '艾丽丝·门罗（Alice Munro）短篇小说集，也是她的封笔之作；英文原版《Dear Life》二〇一二年年初版（作者时年八十一岁），次年她获诺贝尔文学奖；简体中文版为《亲爱的生活》，姚媛 译，北京十月文艺出版社 2014。十四篇里最后四篇由作者命名为“终曲”，她明言这几篇“并不完全是虚构的故事”，给出的是关于自己生活“最初、最后，也最贴近生活本身的表达”。全书以平静克制的晚年回望视角，写别离与开始、意外与危险、离家与返乡。蒸馏页注明：本蒸馏页依中文译本制作（姚媛 译，北京十月文艺出版社 2014 年《亲爱的生活》；英文原版 Dear Life 二〇一二年年初版，系作者封笔之作），引用请以所据译本为准；书中私密的记忆、遗憾与家庭往事为小说虚构，不等于作者自传定论，不将虚构人物的遭遇等同于真人真事或作家生平；本书对衰老、死亡与家庭裂痕的平实书写是文学观察而非心理或伦理指导，不将其当作处理亲缘关系的操作手册——若正经历亲人离世、家庭关系危机或持续情绪低落，请向可信赖的人倾诉并寻求专业支持，不要独自承受；作者于版权页声明本书为虚构作品，人物与情节不得对应、影射现实中的个人与家庭，涉及事实认定须以客观证据与规定程序为准。', tags: '短篇小说|女性命运|婚姻家庭|加拿大|门罗', date: '2026-11' },
+  { file: 'books/bailuyuan-essence.html', title: '白鹿原', desc: '陈忠实（人民文学出版社 1993 年单行本首版，获第四届茅盾文学奖，被誉为“民族的秘史”）。白鹿原上白、鹿两大家族百年的恩怨起落：乡约与族规撑起秩序，也压碎血肉；从清末、民国、国共合作与分裂、抗日到建政与历次运动，一块土地上的传统秩序与现代冲击反复博弈。田小娥是被宗法吞噬的异类，白嘉轩是撑起乡约也被乡约困住的人，谁都不是完人。蒸馏页注明：本书为文学虚构，宗法礼教、国共博弈、肃反与历次运动、民族与乡土变迁均为文学呈现——不美化宗法礼教、不把传统秩序浪漫化为温情牧歌，也不把动荡历史简化为正邪对立；对近现代历史事件与历史人物的评价，须以党的历史决议、权威史料与档案为准，小说不替代历史认知，不得据书中情节作历史定性，更不得迁移类比、影射现实中的组织、班子、干部与个人，涉及事实认定须依规依纪、以客观证据（书证、物证、第三方记录）为准；对田小娥等女性角色不作猎奇与道德审判式消费，也不把白嘉轩当完人来膜拜；作品含性与暴力描写，请按年龄适配阅读。', tags: '乡土家族|现当代中国|婚姻家庭|民国|抗战|内战|土改', date: '2026-11' },
+  { file: 'books/qingshe-essence.html', title: '青蛇', desc: '李碧华（香港天地出版公司 1986 年初版；内地版本见人民文学出版社 1995、天津人民出版社 2005、新星出版社 2013 及 2021 年收入《李碧华作品》合集）。素贞告诉小青：别对月亮起誓，它每隔十天换一个样儿——可人心比月亮多变。每个男人希望生命里有两个女人：白蛇和青蛇；每个女人也希望生命里有两个男人：许仙和法海。她重述经典，恰恰是为了拆穿浪漫：到手之后没一句话说得准的许仙、仰之弥高却刚强怠慢的法海、以及终于开口的小青，都是被压低了千百年的女性声音。蒸馏页注明：书中欲望、嫉妒与眷恋是女性主体性的文学书写，属寓言式再创作，不是可供调侃或消费的“红颜祸水”叙事，不替任何物化女性、轻佻化情欲的视角背书；对懦弱、执念与修行拉扯的描写不替代现实中健康关系、性别认知与情感支持的判断——小说是镜子，不是情感教科书；涉及寺院、僧人与佛法的情节属文学想象，不宣扬也不贬抑宗教信仰，信仰抉择纯属个人；含直白情欲描写，请按年龄与心理承受力适配阅读；不得据书中形象类比、评价现实中的具体个人与群体。', tags: '奇幻神话|言情婚恋', date: '2026-11' },
+  { file: 'books/anlian-essence.html', title: '暗恋·橘生淮南', desc: '八月长安（时代文艺出版社 2011 年初版《橘生淮南·暗恋》；湖南文艺出版社 2014 年上下册；北京联合出版公司 2020 年精装纪念版）。“洛枳爱盛淮南，谁也不知道。”因为幼时一次遇见，洛枳把一个人的名字在心里放了十一年：日记成了只属于他一个人的独幕剧，北方的振华高中与北京的大学隔着千里，却都让她无处可逃。它最动人的不是“熬”，而是她在卑微里始终守着的清醒、成绩与自尊——暗恋的意义，终要落在有没有把自己长好。蒸馏页注明：本书为青春文学虚构，不美化卑微式暗恋、不鼓励为任何人长期消磨自我，也不把等待浪漫化为牺牲，“痴情万岁”不是它的范本；书中对青春、暗恋、自尊与成长的书写不替代现实中亲密关系、自我价值与情感支持的判断，面对真实的关系困顿，现实中的沟通与专业帮助优先于文学共鸣；若长期陷于情绪低落或自我否定，请及时寻求专业支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；人物与校园情节均属创作，请勿对号入座，不得据以类比、评价现实中的具体个人、学校与家庭。', tags: '暗恋|青春成长', date: '2026-11' },
+  { file: 'books/biexiangxin-essence.html', title: '别相信任何人', desc: '〔英〕S.J.沃森（胡绯 译，中信出版社 2011 年 10 月版，原作 Before I Go to Sleep）。每天醒来，克丽丝都躺在陌生的房间里，身旁是一个不认识的男人——他自称丈夫本，说她今年四十七岁、二十年前遭遇车祸伤了记忆。在纳什医生的电话引导下，她找到衣橱后自己偷偷写下的日记，第一页赫然写着“不要相信本”。全书以顺行性遗忘为核心设定，用第一人称把记忆的脆弱、可塑与被他人塑造的恐惧推到极致：你看到的世界不是真实的，更何况是别人要你看的。蒸馏页注明：书中失忆与创伤性遗忘是虚构的文学设定，不替代现实中记忆障碍、创伤与精神健康议题的专业评估与求助，任何诊断与治疗须由有资质的医疗机构与专业人员判断；书中自称丈夫者的长期隐瞒、篡改过去与肢体暴力是控制与伤害，绝不可读作“深情的保护”，也不得把小说里的“原谅”当作现实处置的参照——现实中遭遇亲密关系中的操控或暴力，应保留证据、及时报警，并向专业机构与可信赖的人求助；人物与情节均属创作，不得对应、影射现实中的个人与家庭。', tags: '推理悬疑', date: '2026-11' },
+  { file: 'books/daqingxiangguo-essence.html', title: '大清相国', desc: '王跃文（作品初版于 2007 年，湖南文艺出版社版，2017 年再版）。康熙朝名相陈廷敬行走政坛五十余年，揭时弊、倡清廉、恤百姓，与明珠、索额图一类的权臣在方寸之地反复周旋；书中最耐读的，是他把“敬、清、忍”三字活成了做人的尺度，而不是升官的诀。它写的是一代群相在特定历史境遇中人格、道德与行为的艰难选择。蒸馏页注明：本书为基于陈廷敬生平的文学创作，人物、情节与对话多有虚构演绎，不替代清史考证与权威史料结论；对历史人物与历史事件的评价须以史料和权威学术定论为准，不得以小说叙事作历史定论，更不得把书中权谋迁移类比、影射现实中的组织、班子、干部与个人——现实中的从政行为须依纪依法，对干部与组织的评价须依规依纪、以客观事实与证据（书证、物证、第三方记录）为准，不得凭文学作品替代组织程序与调查取证；官场周旋、“让你觉得自己有罪”一类权力逻辑是冷峻呈现，只可作读史之镜，不可效法为现实为官处世之术，陈廷敬的敬、清、忍是做人尺度，不是厚黑口诀。', tags: '历史演义|政治制度', date: '2026-11' },
+  { file: 'books/dishiyigenshouzhi-essence.html', title: '第十一根手指', desc: '秦明（法医秦明系列第三部，湖南文艺出版社 2014 年 6 月版；北京联合出版公司 2020 年“法医秦明·万象卷”版，网剧《法医秦明》原著）。一勺泔水倒完，勺底赫然是一截油炸过的手指；一堆碎尸里多出一根不属于任何死者的第十一根手指，牵出连环命案，而法医秦明本人被凶手设局陷害、现场留下他的痕迹，成了最大嫌疑人——手术刀，就是他的“第十一根手指”。作者是一线法医，书里既有硬核的尸检、痕迹与病理常识，也守着“为生者权，为死者言”这句本分。蒸馏页注明：书中案件虽称取材于真实案例原型，人物、侦查过程与结论均为文学演绎，不得据书中情节对应、评价现实中的任何案件、当事人、家属与办案干警；检验手法、证据规则与量刑程序以法医学规范、法律规定与司法程序为准，小说不替代实务认知——现实中对人或事的认定须依规依纪、以客观证据（书证、物证、第三方记录）为准，不能凭小说叙事替代调查取证与组织程序；对逝者与家属须保持尊重，不猎奇、不消费血腥暴力；含碎尸、焚尸等极端描写，未成年人与心理承受力较弱者慎读。', tags: '推理悬疑|涉案司法|医疗人文', date: '2026-11' },
+  { file: 'books/huazhongqingyuan-essence.html', title: '画中情缘', desc: '〔英〕伊莎贝尔·沃尔夫（张晶、王海铭 译，中信出版社 2013 年 1 月版，原作 The Very Picture of You）。女画师埃拉有一条铁律：从不照照片作画，需要活生生的人在眼前；也从不爱上自己的模特。可当那个曾令她憎恶的男人一次次坐到她对面，原则全变了——而在为别人画像的同时，她自己掩藏一生的身世之谜也渐渐浮出水面：一段二战时期父女生死永隔的秘事、一个害怕四十岁的法国妇人、一段不被认可的爱情。每幅肖像都是揭示真相的谎言，每个谎言背后都是很轻的故事、很重的人生。蒸馏页注明：书中的身世之谜、长期隐瞒与信任危机均为虚构的文学设定，不替代现实中家庭关系、身份认同或心理困扰的专业认知与求助；母亲以“保护”为名隐瞒生父真相，是关系的裂痕而非美德，不可读作深情的成全，现实中以爱为名的隐瞒与隔离须被清醒识别；涉及亲子、婚姻、继承等现实议题，应以法定程序、专业鉴定与法律咨询为准，不得据小说情节推断血缘、身份或权利义务；人物与情节均属创作，不得对应、影射现实中的个人与家庭。', tags: '婚姻家庭|艺术生活', date: '2026-11' },
+  { file: 'books/hunger-games-trilogy-essence.html', title: '饥饿游戏（三部曲）', desc: '〔美〕苏珊·柯林斯（耿芳 译，作家出版社）。未来的北美废墟上，帕纳姆国以都城凯匹特为中心，十二个行政区每年被迫交出十二至十八岁的少男少女各一名，在人工竞技场里拼斗至死，全程电视直播、还要被当作节日庆祝。十六岁的凯特尼斯替妹妹签下生死状，被塑造成“燃烧的女孩”，又在革命与宣传之间被推上“嘲笑鸟”的位置——她拒绝向游戏规则屈服，拒绝向死亡屈服，也拒绝向被安排的爱情屈服。作者自陈灵感来自真人秀与战争报道界线的模糊，并借希腊特修斯传说与古罗马角斗士文化入书。蒸馏页注明：书中的饥饿游戏是极权以娱乐包装的杀戮，属反乌托邦寓言与隐喻，不是可供代入的爽感剧本，阅读须保持批判距离；不得据帕纳姆、凯匹特、十三区等设定类比或评价现实中的国家、制度、媒体、组织与干部，现实中的战争、极权与舆论操控须以权威史料与专业研究认知，不据小说下判断；含未成年人生死竞技、暴力与创伤描写，青少年读者请在成年人指导下阅读并区分虚构与现实，书中反抗情节不可模仿，现实中的矛盾与诉求应通过合法途径解决，阅读后若持续不适请暂停并寻求专业支持。', tags: '反乌托邦|科幻|青春成长|竞技|极权寓言', date: '2026-11' },
+  { file: 'books/lufan-essence.html', title: '陆犯焉识', desc: '严歌苓（作家出版社 2014 年版，张艺谋电影《归来》原著小说）。陆焉识——留美出身的教授，才气与毛病一样多的知识分子，在半个世纪的动荡里从上海、美国到西北大荒漠，从牢狱、劳改到逃亡；他一生最奢侈的事，是终于读懂了自己的妻子冯婉喻，而读懂时已隔着二十年的刑期与一场把名字都忘掉的病。它把一个人的才情、负疚与等待铺在近当代政治这块庞大而坚硬的底布上，检视残酷岁月里生命可能达到的高度。蒸馏页注明：本书是以家族记忆为底本的历史小说，人物与细节经文学虚构，不替代、不简化真实历史；对反右、劳改与历次运动等历史问题的评价，须以党的历史决议的定性、权威史料与亲历者的多元记述为准，不得以单一文学叙事作历史结论；书中的政治运动、牢狱与改造是真实人群承受过的劫难，不可读作猎奇情节或“精彩故事”，尊重受害者的尊严是阅读此类作品的底线；人物与单位均属虚构，不得对应、影射现实中的个人、组织与案件，现实中的结论与认定须依规依纪、以客观证据（书证、物证、第三方记录）为准。', tags: '现当代中国|政治制度|婚姻家庭|特殊年代|文革|反右|劳改|知识分子', date: '2026-11' },
+  { file: 'books/langqiao-essence.html', title: '廊桥遗梦', desc: '〔美〕罗伯特·詹姆斯·沃勒（资中筠 译，译林出版社）。一对兄妹整理亡母遗物，翻出一段尘封往事：一九六五年八月，艾奥瓦州麦迪逊县，四十五岁的家庭主妇弗朗西丝卡遇上为拍摄廊桥而来的《国家地理》摄影师罗伯特·金凯——四天，一次迟来的爱情。面对家庭责任她选择留下，他选择成全；四天的完美之恋，换来半生的彼此怀念。“旧梦是好梦，没有实现，但是我很高兴我有过这些梦。”蒸馏页注明：本书为文学作品，两人的相遇是文学中的激情叙事，不浪漫化、不鼓励婚外情，也不美化现实婚姻中的责任与忠诚——现实中此类关系的代价远非四天浪漫所能抵消，请勿把小说当情感范本；短暂激情不等于“永恒之爱”，激情易逝，责任与陪伴才经得起时间，不要把一次相逢读成一生的判决；书中情感抉择不替代现实中的婚姻沟通、家庭协商与专业心理支持，若正处在这种困顿里，请与可信的人谈、必要时求助专业机构；人物属虚构，不得对应、影射现实中的个人与家庭；本页仅为阅读索引，引用请以实际所据译本为准。', tags: '言情婚恋|婚姻家庭|黄昏恋|美国', date: '2026-11' },
+  { file: 'books/oufa-kongque-essence.html', title: '偶发空缺', desc: '〔英〕J.K.罗琳（任战、向丁丁 译，人民文学出版社 2012 年 10 月版；原作 The Casual Vacancy，英文版 2012 年 9 月全球同步上市，是罗琳写给成年读者的第一部长篇小说）。帕格镇的第一家庭、打老婆揍孩子的西蒙、神经质的副校长“鸽笼子”，都盯着巴里·菲尔布拉泽猝死后空出来的那个议席；而镇民共同的“眼中钉”，是一片叫“丛地”的贫民区与那里的戒毒所。罗琳把探照灯打进门后，夫妻、亲子、同事、恋人的种种矛盾撕扯着这座平静小镇，写成一幅众生百态的微缩现实。蒸馏页注明：本书为虚构小说，不是社会观察报告——不把人物与情节当作真实社会调查，不据以画像任何现实地域、阶层或群体；书中阶级隔阂、地域偏见以及未成年人的性事、吸毒、自残与自杀等描写属文学剖析且含成人内容，未成年人须在成年人指导下阅读，切勿模仿，若正面对同类困扰请及时寻求专业医疗与心理支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；涉及贫困、戒毒与社区治理等现实议题，须以调查研究、法律规定与专业评估为准，不得迁移为对任何现实社区、群体或个人的价值归因；对人与事的认定须依规依纪、以客观证据为准，不能凭小说叙事替代调查取证与组织程序。', tags: '社会写实|婚姻家庭|英国|小镇', date: '2026-11' },
+  { file: 'books/neuromancer-essence.html', title: '神经漫游者', desc: '〔美〕威廉·吉布森（Denovo 丹诺沃 译，江苏凤凰文艺出版社 2013 年 6 月版，读客文化；原作 Neuromancer 1984 年，另有上海科技教育出版社 1999 年旧译本）。天才黑客凯斯被雇主从自我放逐里捞出来，去做一件事——偷一把钥匙、拿到一个密码；同行的是一个女杀手、一个特种部队军官和一个意识操控专家，而他们的雇主，是人类将遇到的最强大对手。这本书开创了赛博朋克这一文学类型，把 cyberspace（网络空间）一词送进了语言，囊括雨果奖、星云奖与菲利普·K·迪克奖，是《黑客帝国》《攻壳机动队》的灵感源头。蒸馏页注明：书中“意识脱离肉体、潜入赛博空间”是科幻装置，不是现实可复制的生活方案，不鼓励以虚拟逃避真实身体与社会责任；黑客入侵、义体改造与雇佣暴力只是叙事元素，不作英雄化——现实中的侵入计算机系统、伪造身份与身体改造均受法律与医学伦理约束，切勿效仿；“赛博空间”等概念属文学想象与时代预言，不构成对技术趋势、投资或职业选择的判断依据，相关决策请以权威研究与专业意见为准；人物与情节均属虚构，不得迁移类比现实中的组织、个人或国家，涉及事实认定须依规依纪、以客观证据为准。', tags: '科幻|赛博朋克|人工智能', date: '2026-11' },
+  { file: 'books/the-lover-essence.html', title: '情人', desc: '〔法〕玛格丽特·杜拉斯（王道乾 译，上海译文出版社 2005 年初版，另有 2014 年百年诞辰系列与 2019 年《杜拉斯全集》；原作 L’Amant，1984 年获龚古尔文学奖）。“我已经老了”——小说从这句开场，回望法属印度支那：湄公河的渡轮上，十五岁半的法国少女遇上年长的中国富商之子，一段在殖民秩序与贫穷家庭之间展开的、无望却被清醒注视着的情爱。杜拉斯以诗性的碎片叙事，写欲望、羞耻、母女纠缠与种族隔阂里的权力差。蒸馏页注明：本书涉及未成年人的情欲书写，蒸馏不浪漫化殖民的权力差序与年龄落差，不把被凝视的欲望关系当作解放范本；须以学术与审美的距离对待，未成年人请在成年人指导下阅读；任何针对未成年人的性侵害在现实中都是违法犯罪，如遇此类情形应立即报警并向专业机构与可信赖的人求助，绝不以任何文学叙事为之开脱；本页不替代文本细读，也不作生活指南；殖民史、种族与性别议题的认知请以权威史料与专门研究为准，不得迁移为对现实国家、族群或个人的评价。', tags: '言情婚恋|性别议题|法国|杜拉斯|未成年', date: '2026-11' },
+  { file: 'books/nianqingren-essence.html', title: '所有年轻人都将在黎明前死去', desc: '水木丁的长篇处女作（广西师范大学出版社·理想国 2014 年版）。唐立诺温顺内向、自卑又骄傲；夏念出身良好，有众人艳羡的富家男友；苏金金来自城市里的贫穷家庭，富有野心、一心向上——一群刚入学的大一新生，在成人世界与童年生活的夹缝里、在时代交替的缝隙中，寻找自由和一份单纯的爱情，有的疯了，有的赢了，有的觉得自己正被庸常生活慢慢杀死。它一反时下青春文学常见的矫饰、讴歌与怀旧，是一曲带着反骨的青春挽歌。蒸馏页注明：书中含角色精神疾病与真实死亡，属严肃人生困境，不作猎奇消费、不把痛苦当情节调料，也不把年轻人的心理困境轻描淡写为“矫情”；书名是主题而非青春修辞的贩卖，书中人物的选择不可模仿——若本人或身边人正经历抑郁、自伤或自杀念头，这些都是可以求助的，请及时联系精神科、心理援助热线，并与可信赖的人共同面对，不要独自承受；书中对时代、阶层与性别处境的描写属文学观察，不替代调查研究与事实认定，不得迁移为对现实群体、单位或个人的评价。', tags: '青春成长|心理成长', date: '2026-11' },
+  { file: 'books/tiantang-shenzhen-essence.html', title: '天堂向左，深圳往右', desc: '慕容雪村的都市长篇（作家出版社 2004 年 2 月初版，ISBN 9787506328845；另有万卷出版公司 2009、中国和平出版社 2011、九州出版社 2014 等版本）。一九九二年，肖然、韩灵、刘元、陈启明从全国各地涌进深圳，在淘金潮里创业、打拼、恋爱、沉沦；亿万富豪肖然三十二岁死在凌晨的街头，被回溯出来的却是一代人的欲望清单与账单。作者把镜头对准繁华的背面，写坚硬城市里脆弱的生活与爱情。蒸馏页注明：书中“一夜暴富”是特定年代与圈层的极端个案，不是可复制的奋斗模板，也不构成任何创业、投资或财务决策建议；越界牟利以及赌博、吸毒、雇凶等情节在现实中均属违法犯罪，切勿模仿，赌瘾与药物依赖须寻求专业戒断、法律与心理援助；书中对城市、行业与人群的尖刻判词是特定年代的文学情绪样本，不作为认识深圳或任何城市、任何从业者的依据，不得迁移类比现实中的地域、企业、班子、干部与个人，对改革开放与城市化进程的评价以权威史料与专门研究为准；涉及酗酒驾车、自伤与死亡情节，不作猎奇消费——若本人或身边人正经历情绪危机、有自伤或自杀念头，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；两性关系的写实描写不物化、不浪漫化，现实中的性别歧视与性骚扰受法律约束。', tags: '都市漂泊|社会写实', date: '2026-11' },
+  { file: 'books/woye-ai-shang-bieren-essence.html', title: '我也会爱上别人的', desc: '自由极光的都市言情长篇（湖南文艺出版社 2013 年 9 月版，上下册套装，ISBN 9787540463670）。“三无女”苏青从工人体育馆的喧闹到三里屯的灯影，在北京的地标之间谈了一场又一场恋爱：暗恋无果、与“钻石男”李文博互相折磨、错过与重逢轮流转，直到亲友骤然离场，她才把“非要问个明白”的倔强换成“珍惜眼前人”的释然。书名那句“我也会爱上别人的”不是薄情，而是终于肯放过自己。蒸馏页注明：本书是都市言情与女性成长线的虚构写作，书中“爱如儿戏”的玩世口吻、暧昧与背叛的写法是角色在特定处境里的自我保护，不是恋爱指南，不把损耗式深情与出轨浪漫化；以女性为视点却出自男性作者笔端，不要把书中态度全盘当作女性经验；对都市圈层与演艺、广告行业的描写不得迁移类比现实企业、班子、从业者与个人；书中写到失恋、背叛与亲友离世，不作心理诊断、不消费情感创伤——若因此长时间情绪低落、难以自行缓解，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；把消费水平与个人价值挂钩是一种误读，未成年人请在成年人指导下阅读。', tags: '言情婚恋|都市漂泊|女性命运', date: '2026-11' },
+  { file: 'books/buddenbrooks-essence.html', title: '布登勃洛克一家', desc: '〔德〕托马斯·曼 著，傅惟慈 译（人民文学出版社；1962 年中译初版，2025 年“托马斯·曼文集”上下册本 ISBN 9787020190492；原作 Buddenbrooks 1901 年，作者 1929 年获诺贝尔文学奖）。一八三五至一八七七年，吕贝克粮商布登勃洛克家族四代荣辱：老约翰白手起家，托马斯接棒把家业与门面撑到最亮，孙辈却在婚姻、信仰与体面的惯性里节节败退，曾孙汉诺病弱早夭。它被称为“市民阶级的心灵史”——写的不是财富的消失，而是一整套生活方式的慢慢失效。蒸馏页注明：这是一部虚构的家族编年史，细节经艺术处理，不是史书也不作历史定论，对十九世纪德意志市民阶层、工业革命与宗教变迁的认知以权威史料与专门研究为准；书中婚姻多与经济联盟、家族体面挂钩，等级观念森严，是特定历史阶段的实相并被作者冷静审视而非推崇，不作为今日的婚恋、家教或经营准则，不得迁移类比现实中的家族、企业、组织、干部与个人；涉及的基督教信仰与宿命论描写不宣扬也不贬抑，信仰抉择属个人；叙事基本站在市民上层立场，对下层与异质群体有时代性的距离与偏见，读到这一层才不算盲信；本页所引文句出自傅惟慈中译本，转述不代表译本文句，正式引用请核对人民文学出版社出版物。', tags: '乡土家族|婚姻家庭|社会写实|德国|诺奖|家族衰落', date: '2026-11' },
+  { file: 'books/wuyingdeng-essence.html', title: '无影灯', desc: '〔日〕渡边淳一的医学长篇（中译本三版并存：赵秀娟 译／文化艺术出版社 2004 年版；桑凤平、张维娜、知非 译／文汇出版社 2009 年版；少斌、知非 译／青岛出版社 2018 年版）。才华横溢的外科医师直江庸介忽然辞去大学医院讲师之位，屈就东京一家私立医院：他医术高超、外表冷峻，却藏着谁也不知道的秘密——绝症在身，死期将近。他躲进病房与手术台之间，以性爱与麻醉麻痹对死亡的恐惧；女护士志村伦子用情至深，从崇拜、陪伴到最终在那盏无影灯下化石般等待。渡边淳一以医生的冷眼写肉体与死亡、情欲与虚无的纠缠，是“医学小说”的代表作。蒸馏页注明：本书是绝症与死亡题材，含绝症、临终与安乐死情节，属严肃生死议题，不作猎奇消费，书中人物的选择不可模仿——若本人或身边人正经历情绪危机、有自伤或自杀念头，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；直江以放纵对抗恐惧是病人的症状，不是值得羡慕的活法，情爱描写不物化、不浪漫化，婚外与越界关系不是健康关系范式；安乐死在包括我国在内的大部分法域仍受严格法律限制，不得据小说情节作任何医疗或法律决定，现实医疗决策须与正规医疗机构和专业人员充分沟通；医疗细节来自特定年代日本社会语境，安宁疗护、患者知情权等议题以权威医学文献与现行法规为准，昭和末年的性别关系与职业伦理不迁移为对今日医界、职场或任何个人的评价；本页所引文句出自中译本，因所据版本未能锁定，正式引用请核对页眉所列相应出版物。', tags: '医疗人文|言情婚恋|性别议题|绝症|生死观|日本', date: '2026-11' },
+  { file: 'books/siddhartha-essence.html', title: '悉达多', desc: '〔德〕赫尔曼·黑塞 著（作者 1946 年获诺贝尔文学奖；杨玉功 译，上海人民出版社·世纪文景 2009 年 3 月版，ISBN 9787208081628；2012 年第 2 版丁君君校，另有商务印书馆 2023 年版）。婆罗门之子席特哈尔塔自幼被视为未来的贤者，却感到内心的焦渴无法被教义填满。他告别友人戈文达，先后走过沙门苦修、谒见佛陀、沉溺情爱、周旋商海，最终在一条河边停下，与船夫瓦苏代瓦相伴，从流水中悟出时间与自我的真相——真正的智慧无法被传授，只能由每个人在经历、等待与爱中亲自抵达。蒸馏页注明：书中的“佛陀”“沙门”“梵”是西方作家借来的文学意象，与真实的佛教、印度教义并不等同，宗教与信仰议题不宣扬也不贬抑，信仰抉择属个人，不作任何劝诱，教义与史实的认知以权威经典与学界研究为准，不得据小说对任何宗教或信众下判断；求道、苦修、出世是文学探寻，不是逃避现实责任的通行证，苦修与绝食不可模仿，现实身心困境请寻求正规医疗与心理支持；主人公在河畔低谷段落曾有一闪而过的轻生念头，属文学情节不作效仿，若阅读中被勾起强烈情绪，请及时寻求专业心理支持，不要独自承受；“时间并不存在”“爱是最重要的事”是诗性顿悟，不替代对现实责任与行动的承担；本页所引文句出自杨玉功中译本，源稿带有该版本个别讹字，转述不代表译本文句，正式引用请核对相应出版物。', tags: '宗教哲学|人生哲学|佛学|印度|心灵成长', date: '2026-11' },
+  { file: 'books/wool-essence.html', title: '羊毛战记', desc: '〔美〕休·豪伊 著（陈宗琛 译，湖南人民出版社·浦睿文化 2013 年 9 月版，ISBN 9787543895768；另有湖南文艺出版社 2015 年版，系列含《尘埃记》《星移记》；原作 WOOL 自 2011 年自助出版起登上亚马逊电子书榜首）。人类被困在深入地底、圆筒形的“地堡”里，世世代代相信地面毒气弥漫、出去即死；秩序靠一条铁律维持——谁若“出去清洗”便再不归来。保安官霍斯顿被处决式送上地面后，机械师茱丽叶接任，循线追查，终于发现防护衣被故意做烂、真相被高层封锁，而地堡之外还有彼此隔绝的其他地堡。它是一则关于控制与觉醒的寓言：最坚固的牢笼不是墙，而是被灌输的“常识”。蒸馏页注明：地堡、清洗、“外面”与毒瘴均为虚构设定，不得据“谎言的秩序”“其他地堡”等设定类比或评价现实中的国家、制度、组织、班子、干部与个人，公共治理、信息公开与知情权等现实议题须以法律法规、权威史料与专门研究认知，不据小说下判断；末世与环境设定不构成对现实空气质量、公共卫生或灾难风险的预测，不作任何投资、迁移或生活决策依据；“说出我想出去”即被放逐是故事装置，不是反抗行动指南，现实中的矛盾与诉求应通过合法途径表达，切勿模仿以生命为代价的冒险；涉及处决、密闭空间、群体恐慌与死亡，笔调沉郁，阅读请保持文学距离，若阅读后持续低落或不适请暂停并寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受。', tags: '科幻|反乌托邦|政治制度|末世|封闭社会|知情权', date: '2026-11' },
+  { file: 'books/zhangduo-essence.html', title: '掌舵', desc: '龙在宇 著（福建人民出版社 2014 年 4 月版，ISBN 9787211069019，博集天卷出品；续作《掌舵 2》2014 年 7 月、《舵手：掌舵是一门艺术》2016 年版）。建筑公司老板杜林祥从“空手套白狼”的小生意起步，在洪西的商海与官场之间腾挪，周旋于万顺龙、徐浩成、卓伯均、吕有顺等各色人物之间，把企业做成庞然大物，也一次次在资金链、关系网与危机里险象环生。作者不站队，只把转型期商人的处境摊开：既要靠市场法则，又不得不协调各种关系；书的骨头是冷眼，也是同情。蒸馏页注明：本书为虚构政商小说，人物、企业与机构均属编造，不得对应、影射任何真实企业、官员、案件与个人，对干部与市场主体的评价须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不能凭小说叙事下结论；“找关系、攀高位、玩平衡”“删帖炒作”“白手套代持”等桥段是戏剧逻辑不是操作指南——现实中的行贿受贿、利益输送、违规经商、串通投标与操纵舆论均涉嫌违纪违法，受党纪国法约束，切勿模仿；不把书中个别商人、个别干部读成“商人都如此”“官员都如此”，官商交往的正面边界是“亲”“清”二字；书中对房地产、资本上市与矿业的处理偏戏剧化，不构成任何行业、投资或创业判断依据。', tags: '政商小说|涉案司法|官商|政商关系|房地产', date: '2026-11' },
+  { file: 'books/yinweishi-yisheng-essence.html', title: '因为是医生', desc: '陈罡 著（北京协和医院内科医生，化学工业出版社 2014 年 3 月版，ISBN 9787122191823，丁香园出品）。以“内科总住院医生”的一年为主线，写尽值夜、抢救、会诊、与病人和家属的周旋，也写年轻医生在高压中的成长：只有在别人值班时发生的事情才是小事情，只要是你当班就是大事情。它把手术室外的疲惫、无奈与温热摊开——医生也是会累、会怕、会柔软的人，医护与病人共同的敌人是疾病而非彼此。蒸馏页注明：本书是以医院为背景的小说体原创作品，人物与病例经文学加工，不指向任何真实患者，也不涉及可识别的个人医疗隐私；它不是医学教科书，任何诊疗与用药决定须遵从执业医生与正规临床指南，切勿据书自查自医、自行停药或改量；书中的医患沟通、纠纷与职业暴露是单一三甲医院、2013 年前后语境的切片，不等同于当下或普遍的医院全貌，对医改与医疗行业的判断以权威资料与官方发布为准；不给医护群体或患者群体贴标签，不浪漫化医者牺牲也不妖魔化患者诉求，现实中的伤医、聚众滋扰与“医闹”均属违法犯罪，遇到医疗争议应通过院内投诉、医疗调解、鉴定与诉讼等合法途径解决；若正经历重病、丧亲或情绪低谷，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受。', tags: '医疗人文|职场进阶|医患关系|协和|总住院医生', date: '2026-11' },
+  { file: 'books/leonardo-notebooks-essence.html', title: '达·芬奇笔记', desc: '〔意〕列奥纳多·达·芬奇 著（杜莉 译，金城出版社·七楼书店 2018 年 10 月版，ISBN 9787515517018；2023 年 10 月修订第 2 版 ISBN 9787515524924；文字据艾玛·A·里希特英文版译出，并参考西班牙语版与三联书店、人民美术、台湾晨星等版本）。一部从达·芬奇海量手稿中整理编译的笔记，内容横跨绘画、光与影、透视、人体与解剖、植物与风景、建筑与发明，最后收束于哲学、警句与箴言。它不是系统的理论，而是一位通才在纸边随手写下的世界观察——“画家的心应当像一面镜子”，如实反映是一切创造的底色。蒸馏页注明：本书是十六至十七世纪手稿的现代编译整理本，手稿原迹零散无序、无编码排序，今天读到的“体系”多为编译者按主题重排所赋，引用须注明是编译本，不得当作原稿原序；书中关于解剖、生理、天文、地质、力学乃至“占星学”的观察属十五六世纪认知水平，不少判断已被后世科学修正，不作当代科学、医学或工程依据，切勿据以自我诊断、尝试偏方或自制装置；箴言式片段是即兴感悟，脱离语境即成空洞口号，不作教条、不作“预言”、不作成功学话术引用；神化“通才”会遮蔽他作为具体历史人物的局限与试错；本页不替代文本细读，也不作艺术技法或科学史的教学材料，相关技法与史实以权威资料与专门研究为准。', tags: '艺术生活|科学技术|文艺复兴|手稿|通才思维|观察力|艺术史|科学史', date: '2026-11' },
+  { file: 'books/daguo-zhucheng-essence.html', title: '大国诸城', desc: '罗天昊 著（浙江大学出版社 2012 年 2 月版，副题“21 世纪中国城市与区域竞争”，ISBN 9787308095280）。一部以中国城市与区域竞争为主线的非虚构论著：从上海、广州、天津、北京、重庆，到山东、浙江、武汉、洛阳，再到澳门与台湾地区，逐一拆解各城市的发展逻辑与竞争位势，并反思区域规划中的常见误区。作者的判断落在两处：城市的未来取决于它能否在开放竞争中找到不可替代的定位；“诸侯经济”与行政壁垒，是统一大市场最现实的阻力。蒸馏页注明：本书是作者个人的城市与区域研究观点，属一家之言，不是统计公报、规划文件或政策依据，对各城市、区域的褒贬均为特定时点的判断，不得当作定论或对任何城市的“盖棺定论”，涉及城市评价一律以官方统计、权威规划与实地调研为准；台湾是中国不可分割的一部分，书中澳门、台湾相关章节属作者对区域经济与两岸经贸的观察，必须置于一个中国原则与国家整体框架之下理解，不代表官方立场、不作国际政治判断，也不得据以评价对台政策，两岸关系的认知以党中央权威表述与官方发布为准；行政区划调整属中央事权，书中关于直辖市地位、增设直辖市等主张均为个人推演与学术想象，不是政策建议，不得当作对现行政治体制、区域战略或任何地方政府的评判依据；对重庆、上海、洛阳等城市的评价写于十余年前，带有作者印象与当时数据口径，须以今日发展事实客观校准，不做地域歧视、不以单一指标否定一座城市；书中增速、格局与预测多基于二〇〇九年前后数据，早已过时，不构成投资、置业、招商或就业建议。', tags: '财经金融|现当代中国|社会写实|城市竞争|区域经济|城镇化|重庆|上海|武汉|台湾|中央事权', date: '2026-11' },
+  { file: 'books/mrs-dalloway-essence.html', title: '达洛卫夫人', desc: '〔英〕弗吉尼亚·伍尔夫 著（孙梁、苏美 译，上海译文出版社《达洛卫夫人》2009 年版 ISBN 9787532746330、2022 年精装本 ISBN 9787532788620；另有译林出版社 2024 年王金娥 译《达洛维夫人》等正式译本；原作 Mrs Dalloway 1925 年）。一个普通的上午，克拉丽莎·达洛卫出门为晚宴买花，思绪随之漫溢：青春、爱情、抉择、战争与死亡，在伦敦的街巷与记忆里来回穿梭；与此同时，患弹片后遗症的退役军人赛普蒂默斯在绝望中走向自杀，两条看似无关的生命最终在晚宴上无声交汇。伍尔夫把小说从“发生了什么”转向“此刻想到了什么”，是意识流的奠基之作。蒸馏页注明：赛普蒂默斯的自杀属严肃精神危机议题，蒸馏不美化、不浪漫化，不把它写成“解脱”或审美选择——若本人或身边人正经历抑郁、自伤或自杀念头，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；书中对精神病院、约束式治疗与“比例感”的描写是文学批判，不替代现实精神科诊疗规范，诊断与治疗请遵从执业医生与正规指南，切勿据书自查自诊；弹震症即今日所称战争创伤，尊重亲历者与受害者，不把创伤当情节调料、不消解战争责任，对一战及其性质的认知以权威史料与公论为准；意识流的内心独白是心理真实而非事实真实，人物均属虚构，不得对应、影射现实中的个人、家庭与政治人物；阶层、性别与帝国背景带着一九二〇年代英国的目光，不迁移为对今日任何国家、制度或群体的评价。', tags: '意识流|现代主义|女性命运|婚姻家庭|心理成长|战争创伤|精神疾病|女性主义|英国', date: '2026-11' },
+  { file: 'books/dataogang-essence.html', title: '大逃港', desc: '陈秉安的长篇报告文学（广东人民出版社 2010 年 7 月版，副题“中国改革开放的催生针”，ISBN 9787218068305）。作者以记者身份历时二十余年寻访亲历者、查阅解密的地方档案，把上世纪五十年代末到七十年代末发生在深港边境线的群体偷渡事件写成一部有血有肉的群体记忆：一条浅浅的界河照出生活水平的差距，也照出群众的真实民生诉求；而党正是从这类曲折中汲取教训、把发展生产和改善民生摆到前面，才有了改革开放这一决定当代中国命运的关键一招和深圳经济特区的设立。蒸馏页注明：本书的叙述与判断属作者研究与书写视角，非官方历史定论；对“大跃进”、人民公社化、“文化大革命”等探索中曲折与失误的认识，一律以《关于建国以来党的若干历史问题的决议》等党的历史决议与中央权威表述为准，个人叙事不得替代、不得改写官方定性；逃港人次与涉及省市等数字均为作者据地方档案与口述调查所得，非官方统计口径，引用须注明出处性质；不得以个别情节或个体记忆泛化、否定一个地区、一个时期或一项政策，更不得借历史片段对现实制度作情绪化评判；未经合法手续跨越国（边）境无论历史上还是当下均属违法，把本书读成“越境路径”属误读；对书中人物与干部的评价须以档案和正式结论为准，现实中的认定须依规依纪、以客观证据为准；另按先审口径，页内已删去作者对整个事件的总定性句等易被截图脱离上下文的原句，金句由八条调整为七条。', tags: '现当代中国|社会写实|战争军事|当代史|改革开放|经济特区|深港|移民迁徙|口述史', date: '2026-11' },
+  { file: 'books/dayunhe-zhuan-essence.html', title: '大运河传', desc: '夏坚勇的历史文化大散文（江苏凤凰文艺出版社 2018 年 8 月版，ISBN 9787559408945；另有江苏文艺出版社 2014 年 1 月版；作者获首届鲁迅文学奖、庄重文文学奖、曹禺戏剧文学奖）。作者以“空间篇”与“时间篇”双线并行，从江南、扬州、里下河到临清的砖、杨柳青、京师，把一条运河两千四百余年的开凿、更道、漕运与战争串成一部流动的文明史与心灵史：运河既是维系王朝兴盛的“国家生命线”，也浸透着黎民百姓的苦难；它与长城一柔一刚、互相对视，构成理解民族精神的双轴。全书最动人处是那句“至今没有一首歌是唱给大运河的”。蒸馏页注明：本书是文化散文而非水利史、方志或考古报告，“时间篇／空间篇”是文学结构，“仿佛”“想见”式场景勾连属艺术想象，不得直接当作史实引用；涉及运河沿革、年代、工程数据与人物事迹，一律以正史、地方志、水利史研究与考古成果为准；对历史人物的功过须放在具体历史条件下全面辩证看待，不以文学抒情作历史定论；“运河与长城对视”“母亲河”是审美判断与民族情感表达，不构成对某一工程、河道或地区的价值排序；大运河文化带建设与遗产保护利用以国家文物主管部门和相关规划的最新表述为准，具体河段现状、水利调度与出行信息请查最新权威发布。', tags: '散文随笔|历史读法|运河|文化遗产|历史文化|江南|文明史', date: '2026-11' },
+  { file: 'books/gray-hat-essence.html', title: '一个戴灰帽子的人', desc: '邵燕祥的回忆录（江苏文艺出版社 2014 年 7 月版，“汉唐阳光·个人·家族史经典”丛书，副题 1960—1965：“文革”前夕，一位右派分子的迷失，ISBN 9787539973494）。1958 年初被错划为右派、1979 年改正的作者，在借特赦战犯之机被“摘帽”后回到北京电台继续工作，以“内部控制使用”的政治身份在夹缝中写作、生活与观察；全书按 1960 至 1965 逐年忆述，从“写作不叫写作，叫配合”的文字处境，到初为人父时对“人民”与亲子之情的重新掂量，再到下乡“四清”所见中原农村的贫困，最后以“迟到了五十年的觉悟与良知”收束。它不是通史，而是一帧“个人史”的切片。蒸馏页注明：本书属主观记忆与个体叙事、作者一家之言，非官方历史定论，亦不代表任何机构立场；对“反右”、“大跃进”、人民公社化、“四清”与“文化大革命”等历史事件的认识，一律以《关于建国以来党的若干历史问题的决议》等党的历史决议与中央权威表述为准，个人经历不得改写或替代官方定性；不据个体遭遇泛化定性一个时期或一类群体，也不以此评价任何现实个人与单位；涉及具体人名与事件的评价以组织部门档案、正式平反改正结论与公开权威资料为准；书中所记物质困难与官僚主义问题是特定年代现象，反映的是党依靠自身力量纠正失误、推进作风建设的必要性，现实中的作风与纪律问题须按现行党规党纪与法律法规认识处理；另需交底：源电子书文件名被误标为《大卫·科波菲尔》，站长已按 1960—1965 自述区间、身份背景与文句逐条比对，确认正文即本回忆录，错标仅涉电子书元数据。', tags: '回忆录|现当代中国|反右|摘帽右派|知识分子命运|大饥荒|四清|当代史', date: '2026-11' },
+  { file: 'books/modiano-horizon-essence.html', title: '地平线', desc: '〔法〕帕特里克·莫迪亚诺 著（徐和瑾 译，上海译文出版社 2012 年 6 月版，“莫迪亚诺系列”，ISBN 9787532755639；原作 L’horizon 2010 年，作者 2014 年获诺贝尔文学奖）。年已古稀的博斯曼斯开始回忆过往：他习惯把偶然想起的记忆碎片、一个人名、一个电话号码记在黑色记事本上，像天文学家面对暗物质那样，面对生活中“比可见部分更多”的那些微弱闪光。四十年前与他一起出双入对、都被人跟踪的女孩玛格丽特·勒科兹，为甩开纠缠辗转瑞士与巴黎，最终渺无音讯；四十年后他前往柏林，重新寻找那个神秘的女人。全书以“悬浮”为关键词——短暂的相遇没有未来，却永远悬在现时之中，那条总在远处、无法抵达的地平线就是“过去”本身的隐喻。蒸馏页注明：本书为虚构小说，人物、情节与地点均属文学创作，不得对号入座，也不得当作作者自述或真实人物的传记材料；街名、地铁站与年代的组合服务于文学氛围，不是巴黎或柏林的城市史料，涉及二十世纪欧洲历史的认知以权威史料与专门研究为准，不得迁移类比现实中的国家、组织、单位与个人；书中被跟踪、被纠缠、神秘团体与人物被捕等情节属文学设置，不作浪漫化——现实中的跟踪骚扰、限制他人人身自由与邪教活动均涉嫌违法犯罪，遇到此类情形应及时报警并向可信赖的人与专业机构求助；中年男性追忆视角下女性形象多经由凝视呈现，这是视角的局限而非价值判断，不要把书中的悬置与逃离读成感情范式；记忆与书写不构成心理诊断，若因旧事勾起持续情绪低落，请寻求专业支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；本页所引文句出自徐和瑾中译本，转述不代表译本文句，正式引用请核对上海译文出版社出版物。', tags: '意识流|记忆书写|法国|诺奖|都市漫游|女性命运', date: '2026-11' },
+  { file: 'books/first-close-touch-essence.html', title: '第一次的亲密接触', desc: '蔡智恒（网络昵称痞子蔡，1969 年生于中国台湾嘉义）的华语网络文学开山之作（1998 年在 BBS 首发；简体中文版有知识出版社 2006 年版 ISBN 7-5015-2404-1、万卷出版公司 2008 年与 2010 年“蔡智恒文集”版、花城出版社 2024 年 1 月版 ISBN 9787574900141，曾入选“中国网络文学 20 年 20 部作品”）。研究所在深夜里只有猫叫“三长一短”报时，“痞子蔡”在网络聊天室遇见网名“轻舞飞扬”的女孩，两人在字句往还中生出情愫，从线上走到线下，经历香水雨般的浪漫；那段以“太平洋的水”起誓又自我拆台的句式，成了第一代网民共同的语言记忆。而当感情日深，他才得知她早已知道自己患了绝症——她预先在网络上留下相识以来的日记，让他去读、去回忆。蒸馏页注明：女主角因绝症离世是全书核心转折（公开版本与作者自陈均只称“绝症”，本页不写具体病名以免编造），蒸馏不把绝症写成爱情的升华代价，不浪漫化“以短暂换永恒”，也不把悼亡叙事当作美的范本——若本人或身边人正经历重病、丧亲或因此长期情绪低落，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；本书是 1998 年 BBS 时代的产物，不得当作网络交友指南照搬，网络不是法外之地，冒充身份、骗取财物、骚扰胁迫、非法获取或泄露他人个人信息均涉嫌违法犯罪，遇到可疑情形应保留证据并及时报警，未成年人网络交友须在监护人知情与指导下进行；文中聊天礼仪、感情进度与结局走向都是文学设计，亲密关系以相互尊重、平等自愿、诚实沟通为底线，任何一方都有拒绝与离开的权利；叙事为男性视角，女性形象浪漫化有余、立体不足，不要把书中女性读成现实女性的模板；它的价值在“第一次”的文献意义，读史大于模仿。', tags: '网络文学|纯爱|青春成长|网恋|绝症|临终|女性命运', date: '2026-11' },
+  { file: 'books/third-chimpanzee-essence.html', title: '第三种黑猩猩', desc: '〔美〕贾雷德·戴蒙德 著（王道还 译，上海译文出版社 2012 年 5 月版 ISBN 9787532757398、2016 年 1 月“睿文馆”精装本 ISBN 9787532770625；另有海南出版社 2004 年版《第三种猩猩》与中信出版集团 2022 年 6 月版 ISBN 9787521736885；原作 The Third Chimpanzee 1992 年，获英国科普图书奖，与《枪炮、病菌与钢铁》《崩溃》合称“人类大历史三部曲”）。人与另外两种黑猩猩的基因组有九成以上相同，若从外太空来的动物学家来看，人就是“第三种黑猩猩”。作者从基因证据出发，把性行为、语言、艺术、农业、麻醉自己、仇杀外族与生态破坏都放回自然史的坐标，并追问我们何时“成人”——他的答案是数万年前那场文化突变（原译章名借用一个英文说法，中信 2022 年版译作“跳跃式演化”，本页叙述统一改称“跳跃式演化”）：那一刻之后，艺术、农业、文字与毁灭能力一同降临，文明在演化尺度上只是一瞬。蒸馏页注明：本书是 1992 年的演化科普，基因比例、年代框架与各项“解释”多属当时的研究水平与假说性叙事，不少已被后续研究更新，引用一律以最新科学共识与权威文献为准；严禁用于支持族群优劣、种族主义、社会达尔文主义或环境决定论——现代遗传学与人类学的结论是人群之间的遗传差异远小于人群内部的差异，各民族一律平等是我国的宪法原则与民族政策；论“原住民”与族群冲突、印欧语族扩张等章节属作者对世界史的宏观推演，不得影射、类比或评判我国的民族关系、民族政策与疆域历史，民族与边疆问题须以官方表述与权威史学、考古研究为准；“有演化根源”不等于“正当”，书中关于性行为、婚外情与择偶的论述不作风化评判或出轨、暴力的借口，婚姻关系、家庭责任与个人权利受法律保护与纪律约束；涉烟、酒与毒品的章节只是反面警示，在我国吸食、注射毒品及其他涉毒行为均违法，成瘾应寻求专业戒断、法律与心理援助；生态危机与物种灭绝可作环境议题的历史纵深参考，现实治理以国家生态文明建设的部署、现行法律法规与最新科学评估为准，“天人合一”等宗教与哲学观念的讨论不宣扬也不贬抑；须特别说清：书中借用的那个英文说法与我国 1958 年的那场运动毫无关系，不得混用、类比或据此评判共和国历史，对建国以来历史事件的认识以党的历史决议与中央权威表述为准。', tags: '科学技术|人类起源|演化人类学|族群关系|生态危机|物种灭绝|环境决定论', date: '2026-11' },
+  { file: 'books/oriental-history-review-03-essence.html', title: '东方历史评论03', desc: '许知远 主编（本辑 绿茶 同任编辑），广西师范大学出版社 2013 年 10 月版（“理想国”出品，ISBN 9787549544370，第 3 辑副题“历史新声：中国杰出青年历史学人”）。编者选取十五位中国青年历史学人的访谈与代表作，希望从他们的自述与文章里找寻这个时代的“志气”：从钱穆、张荫麟到陈寅恪、陈垣那一代学人的考据严谨与论辩节制，到今天的史学写作如何在档案、真相与叙事之间自处。全书追问一个核心问题——历史写作如何既求真，又保有思想与审美；它提醒“求真的强烈欲望也可能使人掉入片面真相的陷阱”，也断言“缺少审美意识的历史很难有持久的生命力”。蒸馏页注明：本书为多位作者访谈与评论的结集，各篇为个人学术观点与一家之言，彼此并不一致，不代表本站立场；对本国历史应持“温情与敬意”、理解先于评判，既反对把历史当作任意打扮的工具，也反对以偏概全、否定主流史学的历史虚无主义倾向；涉及近现代史、革命史、土改、冷战与国别比较等议题的认识，一律以《关于建国以来党的若干历史问题的决议》等党的历史决议、党史官方定调与中央权威表述为准，必须坚持“两个不能否定”——不能用改革开放后的历史时期否定改革开放前的历史时期，也不能用改革开放前的历史时期否定改革开放后的历史时期；书中关于史学叙事转向的一类提法只是编者与作者对研究方法的个人主张，不构成对我国革命史、党史与现行历史叙事的评判依据；涉台湾、韩国、土耳其等篇目属学术个案研究，不得影射、类比或评判我国对台政策、民族关系与外交方针，台湾是中国不可分割的一部分，相关讨论须置于一个中国原则与国家整体框架之下；书中访谈对象均为在世学者，其自述与观点由本人负责，本站不作对任何现实个人的评价依据，涉及人与事的评价须依规依纪、以客观证据为准；具体史实、数据与结论须回到原书脚注与原始文献逐一核对。', tags: '历史读法|史学理论|文集访谈|现当代中国|知识分子命运', date: '2026-11' },
+  { file: 'books/dongying-baigui-essence.html', title: '东瀛百鬼', desc: '张小琉 著（本名张智多，1985 年生于黑龙江，毕业于日本专修大学），站长核实的正式出版物为云南人民出版社 2011 年 11 月第 1 版（ISBN 9787222082182，16 开，288 页）；本页原稿页眉另标“北京中文在线数字出版（2013）”，站长未能检索到独立书目记录确认该数字版次，两说并存、所据版本未锁定，正式引用请核对云南人民出版社 2011 年版。全书四十五夜，选取人面疮、裂口女、河童、濡女、飞头蛮、天井尝、桥姬与“本所七不思议”“校园七不思议”等在日本流传最广的妖怪，敷演成一篇篇短篇故事，每篇故事之后再交代传说的来历与演变，虚实交织。书的骨头是：妖怪不是吓人的谈资，而是理解一个民族文化心理的入口——“妖怪即人心”。蒸馏页注明：本书属文学虚构与民俗演绎，书中“鬼怪”并非真实存在，本站不宣扬也不传播任何迷信主张，不搞占卜、驱邪、灵异鉴定之类活动，也不得以书中情节吓唬、诱导、羞辱他人；含恐怖、惊悚与超自然情节，未成年人请在监护人指导下阅读，心理敏感者、失眠与焦虑人群慎读——若阅读后出现持续恐惧、失眠、惊悸或强烈焦虑，请暂停阅读并寻求专业支持（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；各篇“来历”部分为作者梳理与择取，民间传说本多异文，不等同民俗学、历史学结论，把文学演绎当学术定论是最常见的误读；不得据此形成对日本或任何国家、民族的刻板印象与情绪化评判，也不得把怪谈当作他国“诡异”的证据，传说的跨域流传（如“人面疮”起源于中国）恰恰说明文化相互影响、彼此滋养。', tags: '奇幻神话|恐怖怪谈|民间文学|日本|东亚文化交流', date: '2026-11' },
+  { file: 'books/dongjin-menfa-zhengzhi-essence.html', title: '东晋门阀政治', desc: '田余庆 著（1924 年生，湖南湘阴人，北京大学历史系教授），北京大学出版社 1989 年初版、获第一届国家图书奖；本页所据为 2012 年 5 月第 5 版“博雅英华”精装本（ISBN 9787301204351，348 页；另有 2009 年“中国文库”本与 2024 年新版）。全书以江左几家侨姓门阀士族与司马氏皇权结合的兴衰为主线，从“王与马，共天下”切入，依次论及琅邪王氏、高平郗氏与京口重镇的形成、庾氏与江州之争、桓温先世与北伐、陈郡谢氏和太原王氏，直到刘裕代晋、门阀政治终结，并提出核心命题：严格意义上的门阀政治只存在于东晋一朝，它是皇权政治在特定历史条件下出现的“变态”，其存在形式是门阀士族与皇权的共治，具有暂时性与过渡性。蒸馏页注明：本书是断代政治史学术专著，论断建立在史料考据与作者的史学判断之上，属学术观点、非官方历史定论；对历史事件与历史人物的评价须坚持唯物史观，以权威史料、考古成果与专门研究为准，并放在具体历史条件下全面、辩证地看待，理解先于评判；书中对门阀、皇权与士族共治的分析是学术史命题，不构成对现实政治、制度、组织、班子、干部或任何群体的影射与评价，把东晋的权力结构套用到现实组织或个人身上是严重误用；涉及八王之乱、永嘉之乱、南北对峙与“不与刘、石通使”等议题，属民族交往交流交融与政权并立的复杂历史过程，须以权威史学与官方表述为准，不得据此对任何民族、地域作优劣评判，也不得以古代族群关系类比今日民族关系与对台、对外政策；书中人物均为历史人物，本站不作对现实个人的评价依据，涉及现实的人和事的结论须依规依纪、以客观证据（书证、物证、第三方记录）为准；具体史实、引文与结论须回到原书正文与脚注逐一核对，脱离论证摘取断语极易失真。', tags: '历史读法|政治制度|魏晋南北朝|门阀士族|学术专著', date: '2026-11' },
+  { file: 'books/inflight-science-essence.html', title: '飞行中的科学', desc: '〔英〕布莱恩·克雷格（Brian Clegg，1955 年生，剑桥大学物理学学士、自然科学硕士，《自然》《科学美国人》《卫报》撰稿人）著，杨洁羽 译，浙江大学出版社 2014 年 1 月版（ISBN 9787308126717，206 页；原作 Inflight Science: A Guide to the World from Your Airplane Window）。作者把飞机客舱变成一间移动实验室：从候机、安检、起飞，到巡航、观景、降落，逐一解释窗外的云、彩虹、星空与身边的光、电、压力、时间——安检仪如何工作、跑道为何那样编号、飞机何以飞得起来、天空为什么是蓝的、风暴因何而起、导航系统怎样定位、半空中打开舱门会怎样。它要证明：一次寻常飞行里藏着量子物理、相对论、气象学与生理学的鲜活现场，“科学本该是妙趣横生的”。蒸馏页注明：本书是大众科普，不是航空技术手册，也不是飞行安全规章的替代品，安全统计、技术参数与原理阐释均为简化说明，不构成飞行安全承诺、适航建议或医学建议；登机、安检、行李、机载电子设备使用与紧急处置等具体做法，一律以所乘航空公司、机场与民航主管部门的现行规定及机组指令为准，不得据书操作；飞行中的耳压、缺氧、晕动、静脉血栓、慢病与孕期乘机等身体问题请遵循医生与专业机构的意见；“飞行最安全”是概率与统计意义的结论，不等于零风险，不得用来淡化空难造成的真实伤亡，事故原因与责任以官方调查结论为准；成书于 2011 年前后，数据、技术与法规有时效性，行业、气候与投资议题以官方发布与最新权威研究为准；类比不是严格定义，学习与应考请以教材与原书为准。', tags: '科学技术|航空科普|物理|飞行旅行', date: '2026-11' },
+  { file: 'books/seeing-what-others-dont-essence.html', title: '洞察力的秘密', desc: '〔美〕加里·克莱因（Gary Klein，宏观认知公司高级科学家、自然决策研究奠基者，1969 年获匹兹堡大学实验心理学博士）著，邓力、鞠玮婕 译，中信出版社 2014 年 9 月版（“SMART 系列”精装，ISBN 9787508645797；原作 Seeing What Others Don’t）。作者摒弃以在校大学生为样本的实验室方法，改以科学家、商务人士、消防员、警察、军人乃至亲友为对象，收集 120 个真实案例，把“茅塞顿开”的一瞬拆成五条可辨认的路径：触类旁通、巧合事件、好奇心驱使、自相矛盾、急中生智；并进一步追问什么抑制了洞察力——错误的观念、必需经验的缺乏、消极态度、死板的推理方式，以及机构一边倡导创新、一边用过滤机制抹杀员工创造力。绝大多数认知行为学家给洞察力下的定义是“从僵局中解放出来找到解决问题的办法”，而专家的“直觉”，是几十年火场与一线实践压缩成的模式识别。蒸馏页注明：本书是采用自然主义研究的科普归纳，五种来源是理解框架而非封闭公式、更非学术定论，具体结论须回到原书与最新权威文献核对；洞察力高度依赖长期专业经验与具体情境，不可当作万能方法或成功捷径；涉及工作决策、投资判断、组织管理与人事的重大事项不得据书中类比下结论——投资决策须依风险与合规要求审慎评估，干部与人事问题须严格按组织程序办理，对人和事的认定须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不能用“直觉可靠”“第六感”替代调查取证与核验程序；须警惕幸存者偏差与事后归因，把偶然当规律、把叙事当因果正是本书反复提醒的陷阱；案例中的企业、机构与人物属书证转述，不构成对任何现实组织、单位或个人的评价依据。', tags: '心理学|认知科学|决策方法|创新思维|思维方法', date: '2026-11' },
+  { file: 'books/duli-shouchang-essence.html', title: '独自上场', desc: '李娜 著（武汉人，2011 年法国网球公开赛女单冠军、2014 年澳大利亚网球公开赛女单冠军，亚洲首位大满贯单打冠军），中信出版社·企鹅兰登中国 2012 年 8 月版（ISBN 9787508633893，309 页；另有《独自上场（青少版）》2016 年 1 月版）。从少年练球到法网夺冠、从伤病低谷到澳网登顶，李娜以第一人称写下三十年的“独自上场”：职业网球最本质的处境，是一个人站在场上，独自面对所有问题、独自化解所有困难。她写倔强也写脆弱，写教练席上的丈夫姜山，写父亲的离世与家庭的重组，写“心有多远，脚下的路就有多远”，也写胜利最好的礼物不是掌声而是内心的平静——下一站不管在哪里，它有一个不变的名字，叫人生。蒸馏页注明：本书是运动员个人自传，属第一人称回忆与主观感受，非官方体育史定论，赛事结果、时间、名次与人物关系等具体事实须以 WTA、ITF、中国网球协会及权威体育记录为准，不得以回忆替代记录；书中对训练管理、队伍机制与职业化路径的叙述是个人经历与当时语境的表达，不构成对体育体制、对任何单位或对具体在职人员的评价依据，我国竞技体育改革的成就与方向以国家体育主管部门的权威表述为准，既不美化也不虚无化任何阶段；涉及丈夫兼教练、队友、教练与管理者等他人形象，立场由作者本人负责，本站不据此对任何现实个人下定论；不把冠军经历当可复制的成功公式，天赋、时代、团队与偶然因素都不可忽略，伤病与压力情节不作励志化消费；运动员伤病、康复与体能训练的具体方案须遵医嘱并在专业人员指导下进行，切勿据书自训自疗，若长期高压、情绪低落请及时寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；网络上“炮轰”“个性”一类标签化叙述常带夸大与引申，引用须回到原文语境，本站不做二次炒作。', tags: '回忆录|体育人物|女性命运|职业成长|心理成长', date: '2026-11' },
+  { file: 'books/dupojinpingmei-essence.html', title: '读破金瓶梅', desc: '徐景洲 著（笔名大洲，1956 年生，江苏邳州人，江苏明清小说研究学会会员），浙江古籍出版社 2011 年 12 月版（“灵犀书系”，ISBN 9787807157786，327 页），研读底本为《新刻绣像批评金瓶梅》，评点传统上承金圣叹、张竹坡。作者以札记形式逐段细读这部“天下第一奇书”，从“应伯爵暗自先出场”、西门庆的“哼哈二将”、吴月娘并非“百依百顺”，到“草蛇灰线”的洒金川扇儿、三人相不着的做鞋玄机，从小人物看大人生、由小细节写大文章，主张“探幽抉微，不求其全，但求其透”——细读的价值不在面面俱到，而在把一处关窍讲透；面对这座文学高峰，可远观历史风云、可近赏文字之妙、可高寻哲学意蕴、可低视世俗人情。蒸馏页注明：本书是文学研究随笔与品读札记，属作者一家之言，非学术定论、非官方结论，同一细节可有不同解读，观点须回到原著文本与专业明清小说研究核对；《金瓶梅》原著含大量世情与性描写，本页与公开简介只取解读方法与文学洞见，不引用、不转述、不猎奇化任何具体敏感描写，该书及其研究属成人阅读范畴、未成年人不宜，阅读原著须以正规整理出版物为据、以学术姿态对待；书中涉及的明代官场、商贾、请托与帮闲是特定时代的社会写实，不得迁移类比现实中的组织、班子、干部、企业与案件，也不作现实对号或泛道德审判；关于“清官”“人情两尽”等史观评价属随笔式价值判断，不构成对任何现实执法、司法或公职人员的评价依据，现实中对人和事的认定须依规依纪、以客观证据为准；版本（词话本、绣像本、崇祯本、张竹坡评本及各类整理节本）差异明显，涉文字与年代的判断须以权威校勘与影印资料核对，切勿以点评本替代原书。', tags: '文学批评|古典小说|明清小说|文本细读', date: '2026-11' },
+  { file: 'books/feichangzui-feichangmei-essence.html', title: '非常罪 非常美', desc: '毛尖 著（浙江宁波人，华东师范大学教授，译有《上海摩登》），广西师范大学出版社 2010 年版（增订版，ISBN 9787563396917，312 页，曾获全国优秀畅销书奖），“毛尖电影笔记”系列。从嘉宝、黛德丽、瑞芬舒丹到伯格曼、特吕弗、库布里克、张艺谋，从好莱坞到香港，她把观影写成一场带着欲望、激情与感动的私人朝圣——“爱上电影就像爱上爱情”；而散场灯亮起的那一刻，影片的奇观与人世的平凡、梦幻与现实、激情与庸俗互相搏斗又互相照亮。书名落在“美与罪的纠缠”：当美的形式与复杂的历史相遇，评论便进入伦理的灰色地带，“或者，那永远将是一种带罪的美”。蒸馏页注明：本书是影评随笔与个人观影笔记，观点犀利主观，属评论家一家之言，非影史权威定论，同一部影片可有截然相反的评价，“文字漂亮”不等于“论断可靠”；书中涉及二十世纪特定历史时期的影人与作品只讨论影像与美学，绝不构成对相关历史人物、政权与战争性质的政治定性，对法西斯主义与侵略战争的定性和反思以权威历史结论、纪念馆公论与官方表述为准——不因“美”而模糊“罪”，也不以艺术成就为任何历史罪责开脱、洗白或美化；艺术评论不能替代历史研究与历史教育，更不得借影评文字影射、类比或评判现实中的国家、制度、组织、班子与个人；涉及性别、亲密关系与性少数题材的段落不作猎奇消费、不为偏见或简化叙事背书，也不替代现实中相关议题的法律政策依据与专业认知；对在世演员、导演及其私生活的评价由作者负责，本站不据此作任何现实个人的道德定论；涉及外国及我国香港、上海等地的影片与文化表述须置于国家框架之内理解，不代表官方立场、不作政治判断，影片引进与传播情况以主管部门和官方发布为准。', tags: '散文随笔|电影评论|女性主义|艺术生活|历史伦理', date: '2026-11' },
+  { file: 'books/guzhun-zhuan-essence.html', title: '非如此不可 · 顾准传', desc: '吕峥 著（1986 年生，成都人，中国作家协会会员，另著有《明朝一哥王阳明》），辽宁教育出版社 2014 年 9 月版（ISBN 9787554906613，平装，247 页，定价 32 元）。本书以顾准（1915—1974）一生为主线：从上海贫寒少年、立信会计师事务所练习生，到青年财务专家、财政局长，再到晚年于逆境中孤独求索——作者用“立身—立业—立心”的横向骨架与“怀疑—求证—坚守”的纵向主线，写一个知识分子如何在众声一律的年代守住独立思考与求真习惯：“自由从来都不会从天而降”“志不在此”“他所做的一切研究……都是为了生活在这块土地上的人”。蒸馏页注明：本书是对现当代历史人物的个人传记写作与思想评述，属作者一家之言，非官方定论、非史学结论，对人物与事件的评价须回到权威史料与正式结论核对，不得以一本传记替代历史结论；相关历史时期与事件的评价一律以《关于建国以来党的若干历史问题的决议》等权威结论为准，党在社会主义建设探索中既取得重大成就也经历严重曲折，成就与曲折都须放在具体历史条件下历史地看，既不因曲折否定成就，也不回避错误与教训；本页与公开简介只萃取独立思考、实事求是、立信求知的方法论骨架，不采信、不引申、不对号任何具体历史政治评判，不借历史人物评价现实，不作现实对号、不作历史翻案、不作人物定性；书中经济思想属改革开放前夜的学术先行探索，以学术史眼光看待，不构成对现行体制与政策的评价；涉及人物遭遇的叙述不得用于渲染对立情绪或影射现实，引用金句须回到原文语境。', tags: '人物传记|知识分子命运|摘帽右派|现当代中国', date: '2026-11' },
+  { file: 'books/windhaven-essence.html', title: '风港', desc: '〔美〕乔治·R·R·马丁（《冰与火之歌》作者）、丽莎·图托 合著，林南山 译，重庆出版社中文版（2010 版 ISBN 9787229030926，287 页；2015 年 10 月“独角兽书系”版 ISBN 9787229099275，368 页；电子书所据版本未锁定，以版权页为准），原作 Windhaven——其前身中篇《The Storms of Windhaven》（1975）获 1976 年雨果奖最佳中篇提名、星云奖最佳中篇提名并获 1976 年轨迹奖最佳中篇，1981 年扩写为长篇。架空星球上，“飞行者”世代世袭飞翼、“岛民”只能仰望苍穹；渔民女孩玛丽斯穷尽一生突破藩篱，为一双翅膀挑战古老阶级，也让整个星球的习俗与制度被推向变革的风口。蒸馏页注明：设定纯属虚构，与现实航空、地理、族群无关，不得当作科学或社会事实；书中“血统说明一切”“岛民就是岛民”等是反派偏见台词，故事立场正是批判血统论与身份歧视，本页拒绝任何形式的血统论与族群刻板叙事，责任只落具体个人与制度、不落任何现实群体；“无损抗争”“不给对手任何‘镇压借口’”等表述仅为虚构世界内的叙事策略，不得迁移类比任何现实机构、治理、案件与个体行为，更不得用作现实行动指引；情节中的惩戒、绞刑等系虚构冲突，不作猎奇式摘取、不对号现实。', tags: '科幻|奇幻神话|女性命运|反乌托邦', date: '2026-11' },
+  { file: 'books/toyotomi-hideyoshi-essence.html', title: '丰臣秀吉', desc: '〔日〕吉川英治（1892—1962，日本“国民作家”，另有《宫本武藏》等代表作）著，原作《新书太阁记》；孙逢明、余姣、奇遇、范楠楠 等译，哈尔滨出版社 2014 年 2 月版（ISBN 9787548416463，全 6 册，1772 页，定价 180 元）。小说以温婉知性的传奇之笔，写木下藤吉郎从草莽小卒到终结乱世的过程：靠识人之明、顺势之智与守心之定，在等级森严的战国时代一路破局，终成天下人；蒸馏页提炼的是“立项—推进—结算”的成事骨架、乱世中“守本真、重信义”的价值底线，与“把权谋斗智读成成功秘诀”的阅读陷阱。蒸馏页注明：本书是长篇历史小说，设定≠史实，人物对白、心理与情节取舍多为文学虚构，政权更迭的时间、因果与细节须以权威史学著作为准，不得当作史料引用；小说含大量战争杀戮、人质与处刑场景，本页不作猎奇式摘取、不作暴力美化；书中权谋与用人之道属文学叙事，不得迁移类比现实组织、班子、干部与人事，不作现实对号；对历史人物的功过评价须依客观史料与权威定论，不以小说叙事替代史学结论。', tags: '历史演义|日本|团队管理|成功励志', date: '2026-11' },
+  { file: 'books/resurrection-essence.html', title: '复活', desc: '〔俄〕列夫·托尔斯泰 著，王景生 译，北京燕山出版社 2013 年 7 月版“文学文库 040”（ISBN 9787540225360，416 页，25 元；王景生译本另有北京燕山 2001／2004 版、重庆出版社 2008 年“企鹅经典”版、四川人民出版社 2021 年鲸歌版，电子书所据版本未锁定）。贵族青年涅赫柳朵夫引诱女仆玛丝洛娃致其沦落，多年后以陪审员身份重逢于法庭，良心震动后为她奔走伸冤、追随流放西伯利亚；小说借一桩冤案的链条，剖开沙俄的法庭、监狱、官场与教会，也把“认识罪恶—承担责任—宽恕他人”的精神复活之路铺到读者面前。蒸馏页注明：本书是文学虚构，人物与情节均属创作，非史实、非案例记录；对俄国司法、教会与土地制度的批判是作者的时代观察，不作现实制度对号，不得据此评判任何现实机构、制度与国家；书中东正教信仰、道德说教与“勿以暴力抗恶”属人物精神探索与作者思想立场，非宗教教义、非行为准则，本页不宣扬任何宗教主张，我国坚持教育与宗教相分离、宗教活动须在法律法规范围内进行；对人生意义的思考属个人价值判断，读者须独立思考。', tags: '人生哲学|宗教哲学|救赎', date: '2026-11' },
+  { file: 'books/moment-changed-america-essence.html', title: '改变美国的时刻', desc: '刘戈 著（中央电视台财经频道评论员、专栏作家），浙江大学出版社 2013 年 10 月版（ISBN 9787308120425，268 页，42 元；并列题名 The Moment That Changed America）。作者以《纽约时报》百年报道为线索，从摩根重组钢铁、北太平洋铁路逼空，到《屠场》《寂静的春天》、三角工厂大火、福特上市、柯达失手、空调与呼啦圈，用一个个“黑天鹅”式小事串起 20 世纪美国的制度演进与商业博弈。蒸馏页注明：本书属作者个人评述、一家之言，非史学定论，史实、数据与人物评价须以权威史料与专业研究核对；对他国历史的梳理不构成对我国制度、政策与道路的参照或评价，不美化任何他国制度，中美关系等重大议题以我国官方表述为准；涉及种族、劳资、移民等议题的历史叙述须置于特定历史背景理解，不作现实类比、不作群体归因，不借历史案例影射现实；企业成败案例不构成任何经营、投资与合规建议。', tags: '国际观察|财经金融|历史读法', date: '2026-11' },
+  { file: 'books/rich-dad-conspiracy-essence.html', title: '富爸爸 · 富人的阴谋', desc: '〔美〕罗伯特·清崎 著，朱颖 译，南海出版公司 2010 年 11 月版（ISBN 9787544249249，325 页，28.00 元；另有四川文艺出版社 2014 年修订版、四川人民出版社 2020 年版，电子书所据版本未锁定；原作 Rich Dad’s Conspiracy of the Rich）。清崎以次贷危机为切口，追问“为什么富人似乎总能全身而退”，把规则、税收、教育与银行逐条拆开，归结为“用财商、现金流与真实资产保护自己”的八条金钱新规则。蒸馏页注明：本书是财商通俗读物，属作者个人观点与“阴谋论”式叙事，非金融事实定论、非专业投资建议，对次贷危机、中央银行、税收与政治人物的判断带强烈个人立场，须以权威金融史料与监管口径为准，本页不采信、不转述其为事实；所有“致富方法、现金流策略、回报预期”均不构成收益承诺或投资指引，投资有风险、决策须依据本人实际并咨询持牌专业人士；我国金融活动须依法合规，警惕以“财商教育”“财富课程”为名的非法集资、传销与诈骗，涉及境外投资、外汇与加密资产须遵守我国法律法规与监管规定。', tags: '财经金融|成功励志|思维方法', date: '2026-11' },
+  { file: 'books/gongyi-zhidao-essence.html', title: '工艺之道', desc: '〔日〕柳宗悦 著（1889—1961，“日本民艺之父”，1936 年创办日本民艺馆并任首任馆长，1957 年获日本政府“文化功劳者”称号），徐艺乙 译，广西师范大学出版社 2011 年 1 月版（“工艺文化译丛”，ISBN 9787549502790，344 页，38 元；另有北京联合出版公司 2018 年陈文佳 译本，电子书所据版本未锁定，以版权页为准）。柳宗悦提出“民艺”概念，为无名匠人日常使用的器物正名：美不在孤品与天才，而在民众的“无心之美”与“自然的加护”，工艺必须与“用”结合、必须怀有服务之心。全书沿“工艺之美—正宗的工艺—被误解的工艺—走向未来的工艺”层层展开，主张“人必须是机械之主”“手工是对机械的统御而非排斥”，并提醒“美不会在征服自然时出现，相反是在忠顺自然时才会出现”。蒸馏页注明：本书是美学思想随笔，“工艺高于美术”“无名胜于有名”等判断属作者一家之言与审美立场，非科学结论、非艺术定论；对近代机械化与资本主义的批评带有特定时代背景，须批判性看待，不作现实制度、行业与企业的对号入座；书中援引佛教禅宗与净土思想属作者借用的思想资源与类比，非宗教教义宣示、非修行指导，本页不宣扬也不贬抑任何宗教主张，我国坚持教育与宗教相分离、宗教活动须在法律法规范围内进行；民艺与手作理念不构成经营、投资或职业建议。', tags: '生活美学|艺术生活|宗教哲学|日本', date: '2026-11' },
+  { file: 'books/gongsi-de-huaihua-essence.html', title: '公司的坏话', desc: '李天田（笔名“脱不花”）著（咨询顾问、中国软实力研究中心董事合伙人、商业专栏作者），北京大学出版社 2013 年版（ISBN 9787301218044，208 页，32 元；版次著录有 2013 年 1 月与 2 月两说，以版权页为准）。作者把“当面说难听话”当作咨询顾问的本分，从企业正在发生的现象出发顺瓜摸藤，拆掉管理的“黑箱”：先问是不是真问题（“错误的问题，永远没有正确答案”），再看人（很多管理者“缺少那双能看到人性的眼睛”），最后回到经营本分（“用好人，厘清事”）；并提醒“归罪于外和自我安慰是最没有技术含量的事”“没有一家公司的发家史无懈可击，只有问题大小、性质的区别”。蒸馏页注明：本书是企业管理随笔与观点评论，行文犀利、多用戏谑比喻，属作者一家之言，非普适管理定律、非事实定论；书中企业与人物均为泛化观察与文学化概括，不得据此对号入座、指名评价任何现实企业、机构、行业与个人，也不作群体归因；对人和事的认定须以公开事实与客观证据为准，不能凭一本书的推断替代调查、审计与法定程序；相关结论不构成投资、经营、用工与合规建议，亦不得迁移类比现实中的组织、班子、干部与案件；对在世作者的介绍以其自述与公开报道为据，本页不对其本人及所在机构作任何定性。', tags: '团队管理|创业经营|职场进阶|思维方法', date: '2026-11' },
+  { file: 'books/erickson-teaching-seminar-essence.html', title: '跟大师学催眠', desc: '〔美〕杰弗瑞·萨德（Jeffrey K. Zeig，临床心理学家，米尔顿·艾瑞克森基金会创办人及现任执行长、艾瑞克森嫡传弟子）著，朱春林 等译，化学工业出版社 2010 年 1 月版（副题《米尔顿·艾瑞克森治疗实录》，ISBN 9787122064516，342 页，45 元；原作 Teaching Seminar with Milton H. Erickson）。本书是艾瑞克森为期五天教学研讨会的逐字实录：不教“施术”，而教如何跟随来访者——“当病患用他的语言跟你说话时，别转译成你的语言”；不套模板，而是调用其生命史里已有的资源——“改变的力量就藏在病患的内在，治疗师所要做的只是如何去唤醒”；再以故事与隐喻重构经验框架，让一个人在自己的力量与成就上发生转变。蒸馏页注明：本书属心理治疗专业著作，所载催眠诱导、暗示技术与个案均为特定临床情境，须由受过系统训练、具备执业资质的专业人员在合规场景下实施，不可当作日常技巧自行模仿，更不得用于控制、操纵他人或替代法定程序；催眠与心理治疗不构成对任何疾病疗效的承诺；心理与精神疾病须由正规医疗机构与专业人员诊治，本书不能替代诊断与治疗，若正经历情绪危机请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受；本页只萃取“顺应—资源—重构”的沟通与思维骨架，用于自我认知与一般沟通启发，不构成任何医疗建议，也不涉及任何神秘主义与超自然能力之说。', tags: '医学健康|心理成长|沟通表达|心理学', date: '2026-11' },
+  { file: 'books/guaixiao-xiaoshuo-essence.html', title: '怪笑小说', desc: '〔日〕东野圭吾 著（1958 年生，日本推理与讽刺小说作家），李盈春 译，北京十月文艺出版社 2018 年 9 月版（“新经典文库·东野圭吾作品 17”，精装，ISBN 9787530218358，256 页，定价 45 元；繁体中文版另有台湾独步文化 2010 年林佩瑾 译本，电子书所据版本未锁定，以版权页为准；原作《怪笑小説》）。九则短篇从波澜不惊的日常入手：拥挤电车里互相怨气的乘客、花光毕生积蓄追星的阿婆、逼儿子从小练投球的“一彻老爸”、接受返老还童实验的独居老爷爷、认定一切超自然现象都是“超级狸猫”恶作剧的研究者——以荒诞与反讽直刺人心深处的执念与阴影。蒸馏页注明：本书是讽刺短篇小说集（文学虚构），人物、情节与超现实设定皆为文学创作，不是事实、不是社会结论，不得对号入座，不可把其中的偏执、歧视或极端行为当作现实态度；书中对特定职业、年龄与群体的调侃是角色立场与讽刺手法，不得据此形成对现实群体的刻板印象或歧视；涉性、暴力与疾病的内容不作现实投射或模仿，相关话题须以法律与专业认知为准；本书属成人阅读范畴、未成年人不宜；本页只萃取“识破执念—反省日常—保持自嘲”的可迁移视角。', tags: '短篇小说|推理悬疑|黑色幽默|日本', date: '2026-11' },
+  { file: 'books/guojia-yingxiong-essence.html', title: '国家英雄', desc: '漠北狼 著（本名刘洪涛，军事文学作家，1991 年参军，曾任成都军区政治部电视艺术中心专职编剧，另著有《兵王》《兵道》），金城出版社 2011 年 9 月版（ISBN 9787515500409，16 开 412 页，39.80 元）。西南战区代号“城市惊雷”的军地联合演习在即，B 师信息化指挥系统突然全面瘫痪——将军们束手无策之际，一名普通国防生三分钟解除危机；小说以信息化战争为背景，串起技术干部、指挥员、国防生与家属两代军人的荣誉、责任与抉择，写“真正的英雄，是在大是大非面前不糊涂、把职责看得比生命更重的人”。蒸馏页注明：本书是军事题材长篇小说（文学虚构），人物、部队番号、演习代号、装备与技术细节均为文学创作，不是事实、不是军事范本、不是现实战例；书中对抗、侦查与网络战情节不可对号现实、不可模仿，更不得据此讨论现实军队编制、部署与演习安排；涉及国防与军事的专业判断一律以权威公开信息与官方表述为准，本页不构成任何军事、安全或政策建议；家国情怀与英雄叙事是文学主题，不作政治评判、不作现实映射，不得迁移类比现实组织、班子、干部与案件；书中人物均为虚构，不得据此评价任何现实军人、文职人员与国防生。', tags: '军旅|战争军事|人生哲学', date: '2026-11' },
+  { file: 'books/guoji-zhengzhi-sikao-essence.html', title: '国际政治的理性思考', desc: '王缉思 著（1948 年生，北京大学国际关系学院教授，曾任院长），北京大学出版社 2006 年 8 月版（“未名社科菁华·国际关系学”，ISBN 9787301108857，404 页，42 元；并列题名 Rational Reflections on International Politics）。原书分“理论思考、战略分析、读书拾零”三部分，涉及战争与和平理论、国际关系理论、民族与民族主义、美国的世界地位与中美关系等；蒸馏页只取作者自序中的治学心得：以探究知识为目标、以独立人格为准绳、以历史与实证为方法——面对纷繁复杂的世界保持清醒而克制的理性。蒸馏页注明：本书是国际关系学者的学术文集，均为作者个人学术观点，不代表官方立场、不构成事实定论；本页与公开简介只萃取治学方法句，不复述、不评判、不对号任何具体政治事件与议题；涉及国家主权、领土与历史的问题一律以中国官方立场为准，中美关系等重大议题以官方表述为准，作者观点不构成政策主张；学术观点之争属正常学术讨论，读者须以客观证据与权威信源独立判断。', tags: '国际观察|政治制度|学术专著|思维方法', date: '2026-11' },
+  { file: 'books/hbr-2014-08-essence.html', title: '互联网时代组织变革', desc: '《哈佛商业评论》中文版 2014 年第 8 期（月刊，2012 年 7 月起由财讯传媒·中国证券市场设计研究中心推出简体中文版；刊号 CN11-4568／ISSN 1671-4725 据百科与馆藏 MARC 记载，以当期版权页为准），本期主题“互联网时代组织变革”。从海尔“人单合一”、小米的组织重塑，到让一线听见炮声的平台化实践，本期文章共同指向“打破边界、靠近用户、审慎变革”：层级让位于平台，管控让位于激活。蒸馏页注明：本书是商业管理观点汇编，文章观点、案例数据与企业评价均为作者与受访者的一家之言，非定论、非权威结论；涉及投资、养老金融与具体企业案例的内容不构成经营或投资建议，投资有风险、决策须依据本人实际并咨询持牌专业人士，我国金融活动须依法合规，警惕以“管理咨询”“财富课程”为名的非法集资与传销；文中企业案例是公开报道的商业实践梳理，不构成对任何现实企业、机构的评价依据；管理方法有适用条件与责权边界，不可脱离情境照搬，也不得迁移类比现实组织、班子、干部与案件。', tags: '创业经营|团队管理|财经金融|思维方法', date: '2026-11' },
+  { file: 'books/hbr-2014-09-essence.html', title: '战略有国界', desc: '《哈佛商业评论》中文版 2014 年第 9 期（月刊，2012 年 7 月起由财讯传媒·中国证券市场设计研究中心推出简体中文版，刊号 CN11-4568／ISSN 1671-4725，以当期版权页为准；同期刊有《跨国管理与情境智慧》《只有利润，没有繁荣》等文，可与 2014 年麦肯锡奖书单互证），本期主题“战略有国界”。聚光灯“提升跨国管理”从情境智慧、语言战略切入，再到中国企业跨境并购、三星的研发与人才、乐高的创新管理，共同追问：当企业走出熟悉的制度环境，本土的成功经验为何会失灵——答案指向读懂当地情境、管好语言与文化、把价值创造与价值获取一并算清。蒸馏页注明：本刊是商业管理观点汇编，观点、案例与评价均为作者与受访者一家之言，非定论、非权威结论；涉跨国经营中各国制度与市场环境的描述一律不作政治定性、不作现实对号，相关事实以公开权威信息为准；涉及国家主权与领土的表述坚持一个中国原则、以官方表述为准；管理方法有适用条件与责权边界，不构成经营或投资建议；企业案例是公开报道的商业实践梳理，不构成对任何现实企业、机构的评价依据，也不得迁移类比现实组织、班子、干部与案件。', tags: '创业经营|国际观察|团队管理|思维方法', date: '2026-11' },
+  { file: 'books/hbr-2014-10-essence.html', title: '办公室爱与恨', desc: '《哈佛商业评论》中文版 2014 年第 10 期（月刊，2012 年 7 月起由财讯传媒·中国证券市场设计研究中心推出简体中文版，刊号 CN11-4568／ISSN 1671-4725，以当期版权页为准；同期刊有《透明的陷阱》等文），本期主题“办公室爱与恨”。本期围绕“交流—专注—育才”展开：开放办公带来碰撞也带来打扰，真正的取舍不是要不要办公室，而是怎样设计交流的边界、怎样守住专注的时间、怎样把人才当成对未来最重要的投资。蒸馏页注明：本刊是商业管理观点汇编，观点、案例与评价均为一家之言，非定论、非权威结论；涉收入分配等议题的表述是作者视角的学术讨论，不作现实对号、不构成对任何分配政策的评价，相关事实以公开权威信息与官方表述为准；管理方法有适用条件与责权边界，不构成经营或投资建议；办公室设计与人才管理建议仅供反思参考，涉及劳动用工须遵守我国法律法规与规章制度，也不得迁移类比现实组织、班子、干部与案件。', tags: '职场进阶|团队管理|教育学习', date: '2026-11' },
+  { file: 'books/hbr-zengkan-biange-essence.html', title: '变革决断力', desc: '《哈佛商业评论》中文版 增刊（别册）《变革决断力》（编著署名“《哈佛商业评论》中文版”，刊号 CN11-4568／ISSN 1671-4725；中文电子版 2015 年经豆瓣阅读上架，纸质增刊的期号与出版时间未能独立核实，以版权页为准）。别册精选五位曾带领企业走出困境的经营者——李东生、关锡友、施振荣、古森重隆、彭安东，路径各异：有人做加法、有人做减法，共同点是看清瓶颈、敢下决断、把组织与市场重新接上；“要提高决策效率，一定要简化流程”“企业一定要不断变革”是访谈中反复出现的判断。蒸馏页注明：本刊是企业家人物访谈汇编，受访者的经验、判断与企业评价均为一家之言、特定语境下的做法，非定论、非普适公式；文中地区与市场表述一律不作政治定性、不作现实对号，相关事实以公开权威信息为准；“市场机制比权力重要”“除了老婆孩子什么都要变”等属口语化表达，只在企业经营语境中理解，不得迁移类比现实组织、班子、干部与案件，也不构成对任何现实企业与企业家的评价依据；变革方法有适用条件与责权边界，不构成经营或投资建议。', tags: '创业经营|团队管理|决策方法|思维方法', date: '2026-11' },
+  { file: 'books/hbr-zengkan-chaixiao-essence.html', title: '拆除销售机器', desc: '《哈佛商业评论》中文版 增刊《拆除销售机器》· 蒸馏页注明：本刊是商业管理文章汇编（期刊增刊），文章观点、调查数据与企业实践均为作者一家之言、特定语境下的做法，非定论、非普适公式；销售方法与薪酬激励结论有适用条件与责权边界，不构成经营或薪酬决策建议；文中调查数据、薪酬设计有适用条件，企业做法须依公开事实独立核验、勿照搬勿对号……不构成经营或投资建议……', tags: '营销谈判|团队管理|决策方法|思维方法', date: '2026-12' },
+  { file: 'books/hbr-zengkan-guanlishiji-essence.html', title: '管理世纪', desc: '《哈佛商业评论》中文版 增刊·纪念创刊九十周年结集《管理世纪》· 蒸馏页注明：本刊是管理思想史文章汇编（中英对照），叙述的是一家之言的学术梳理，非定论、非价值评判；涉历史、政策与社会事件的表述一律以公开权威信息为准、本页不采信不评判不对号；管理结论有适用条件与责权边界，不构成经营或投资建议……刊号 CN11-4568／ISSN 1671-4725，以当期版权页为准……', tags: '团队管理|思维方法|历史读法|创业经营', date: '2026-12' },
+  { file: 'books/hbr-zengkan-guanggao-essence.html', title: '传统广告已死', desc: '《哈佛商业评论》中文版 增刊《传统广告已死》· 蒸馏页注明：本刊是营销文章汇编（期刊增刊），文章观点与效果数据均为作者一家之言、特定语境下的经验表达，非定论、非效果承诺；数据与预算结论有适用条件与责权边界，不构成营销投入或经营决策建议，广告实践须遵守相关法律法规与平台规则……刊号 CN11-4568／ISSN 1671-4725，以当期版权页为准……', tags: '营销谈判|创业经营|思维方法', date: '2026-12' },
+  { file: 'books/hongzi-essence.html', title: '红字', desc: '霍桑经典虚构小说（苏福忠译，上海译文版）·蒸馏页注明：本书是虚构小说，设定不等于史实，主人公及红字佩戴、当众忏悔等情节全属文学虚构，译本序政治历史评论全避不作现实对号；涉及宗教忏悔、性道德与羞耻惩罚的描写均为特定历史语境下的叙事不代表普遍结论，相关历史以权威信息为准', tags: '人生哲学|文学批评|历史读法', date: '2026-12' },
+  { file: 'books/zhe-fuzashijie-essence.html', title: '在这复杂世界里', desc: '韩寒监制·一个工作室MOOK第五期·二十五篇散文合集（浙江文艺2014年版）·蒸馏页注明：本书是多作者散文随笔合集，内容为个体情感与人生叙事非方法论非社会结论；韩寒等作者为公众人物立场存在争议，不采信其社会评论不引用其政治性表达；涉社会制度历史时期的表述均为作者个人叙述不代表普遍结论，以官方立场与客观事实为准', tags: '散文随笔|青春成长|文学批评', date: '2026-12' },
+  { file: 'books/huckleberry-fin-essence.html', title: '哈克贝里·芬历险记', desc: '马克·吐温经典虚构小说（张万里译，上海译文版）·蒸馏页注明：本书是虚构小说设定不等于史实，哈克、吉木及密西西比河漂流等情节全属文学虚构，译本序政治历史评论不采信不引用不作现实对号；涉及蓄奴制种族宗教与地域方言的表述均为特定历史背景下的人物语言不代表作者立场或普遍结论，相关历史以权威信息为准', tags: '文学批评|历史读法|人生哲学', date: '2026-12' },
+  { file: 'books/guai-momotou-essence.html', title: '乖，摸摸头', desc: '大冰故事集·十二段江湖（中南博集天卷授权版）·蒸馏页注明：本书是作者自述的真实故事但经文学化讲述含大量江湖口语夸张与情绪表达，不把故事细节当事实不当普遍经验，故事里的人与事不作任何现实对号或评价依据；涉民族宗教地域与人生选择的表述均为作品中个体叙述不代表普遍结论，以官方立场与客观事实为准', tags: '散文随笔|人生哲学|短篇小说', date: '2026-12' },
+  { file: 'books/pusongling-zhuan-essence.html', title: '幻由人生：蒲松龄传', desc: '马瑞芳著学者型历史人物传记·蒸馏页注明：本书是学者型传记文学非史料原件，明确声明绝对不是历史小说；书中涉及科举制度评价、历史人物与民族族源的考证均属作者与研究界一家之言非定论，相关史实以权威信息为准本页不采信不对号；聊斋志异的神鬼狐妖是文学想象不是史实，本页只取创作与治学方法不作现实比附', tags: '人物传记|文学批评|历史读法', date: '2026-12' },
+  { file: 'books/huahuo-yuhan-essence.html', title: '画火御寒', desc: '流沙河随笔集（新星出版社2012年版）·蒸馏页注明：本书是个人随笔集含作者对特定年代个人遭遇的回忆，这些经历是一家之言与个体记忆非普遍事实非历史定论；涉政治历史事件的表述本页一律不引用不采信不作现实对号，相关历史以权威信息为准；作者的世相评议带有鲜明的个人趣味与时代印记不代表普遍结论', tags: '散文随笔|人生哲学|文学批评', date: '2026-12' },
+  { file: 'books/hongmo-2013-essence.html', title: '虹膜2013年合订本', desc: '虹膜编辑部编影评合集·蒸馏页注明：本书是影评合集多作者多专栏各家观点仅代表作者本人非定论；书中涉政治历史地区与社会议题的评论一律不采信不引用不作现实对号，相关事实以权威信息为准；影评属主观批评对影片的褒贬不构成对任何群体或现实事件的事实判断，金句全部取自影评方法论与电影史洞见句零政治历史评论句', tags: '文学批评|散文随笔|艺术生活', date: '2026-12' },
+  { file: 'books/lianai-jielv-essence.html', title: '恋爱戒律', desc: '郑洁心两性关系随笔（朝华出版社）·蒸馏页注明：本书是个人经验色彩浓厚的两性关系随笔不是科学研究或普适准则，书中大量关于性别特质的断言属作者个人观点与刻板概括本页一律不采信不作事实引用不对号入座；书中含策略化操控性相处话术本页不将其当作普适方法推荐，涉及亲密关系的描述与涉性内容不在本页取用范围', tags: '心理成长|人生哲学|婚姻家庭', date: '2026-12' },
+];
+
+var libGrid = document.getElementById('libGrid');
+var libEmpty = document.getElementById('libEmpty');
+var libNone = document.getElementById('libNone');
+var libSearch = document.getElementById('libSearchInput');
+var libClear = document.getElementById('libClearBtn');
+var libCount = document.getElementById('libCount');
+var libCards = []; /* 卡片建一次，搜索只做显示/隐藏，避免每次按键重建整片书架 */
+
+function libNorm(s) {
+  return String(s || '').toLowerCase().replace(/[\s\u3000]+/g, '');
+}
+
+/* 八只原创小宠：按书名哈希稳定分配（同一本书每次刷新同一只，整体看是随机分布） */
+var LIB_PETS = [
+  { n: '小狗 · Dog',
+  l: [
+    ['汪！我叼来了今天的巡逻记录。', 'Woof! I brought back the patrol log.'],
+    ['别捏耳朵，我在岗。', 'Easy on the ears, I am on duty.'],
+    ['水芯片我帮你看着，去读书吧。', 'I will guard the water chips. Go read.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 小狗"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><path d="M9 14c-3 6-2 12 1 14s3-5 2-9z" fill="#8a5a2b"/><path d="M39 14c3 6 2 12-1 14s-3-5-2-9z" fill="#8a5a2b"/><ellipse cx="24" cy="25" rx="14" ry="12" fill="#c98d52"/><ellipse cx="24" cy="31" rx="7" ry="5" fill="#f0d3ae"/><circle cx="18" cy="22" r="2.2" fill="#2a2a2a" stroke="none"/><circle cx="30" cy="22" r="2.2" fill="#2a2a2a" stroke="none"/><ellipse cx="24" cy="29" rx="2.6" ry="2" fill="#2a2a2a" stroke="none"/><path d="M20 36c2 2 6 2 8 0" fill="none"/></g></svg>' },
+  { n: '小猫 · Cat',
+  l: [
+    ['喵。你翻书的声音我听见了。', 'Meow. I heard you turn a page.'],
+    ['我先趴在这本上，轻一点。', 'I was napping on this one. Gently.'],
+    ['警报我不管，阳光我管。', 'Alarms are not my job. Sunlight is.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 小猫"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><path d="M13 9l7 9-10 1z" fill="#9aa7b8"/><path d="M35 9l-7 9 10 1z" fill="#9aa7b8"/><circle cx="24" cy="26" r="13" fill="#c3ccd8"/><circle cx="19" cy="24" r="2.2" fill="#2a2a2a" stroke="none"/><circle cx="29" cy="24" r="2.2" fill="#2a2a2a" stroke="none"/><path d="M22 30h4l-2 3z" fill="#e08a9b" stroke="none"/><path d="M10 27h6M10 31h6M32 27h6M32 31h6" stroke-width="1.6"/></g></svg>' },
+  { n: '兔子 · Rabbit',
+  l: [
+    ['耳朵竖着呢，有风声第一时间告诉你。', 'Ears up. I will tell you first.'],
+    ['蹦一下，路就短一段。', 'One hop, one less mile.'],
+    ['萝卜干归我，故事归你。', 'Dried radish for me, stories for you.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 兔子"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><ellipse cx="18" cy="14" rx="5" ry="11" fill="#f2f2f2"/><ellipse cx="30" cy="14" rx="5" ry="11" fill="#f2f2f2"/><ellipse cx="18" cy="14" rx="2.2" ry="7" fill="#e8b6c6" stroke="none"/><ellipse cx="30" cy="14" rx="2.2" ry="7" fill="#e8b6c6" stroke="none"/><circle cx="24" cy="31" r="12" fill="#fafafa"/><circle cx="20" cy="29" r="2" fill="#2a2a2a" stroke="none"/><circle cx="28" cy="29" r="2" fill="#2a2a2a" stroke="none"/><path d="M24 33l-2 2h4z" fill="#e08a9b" stroke="none"/></g></svg>' },
+  { n: '鹦鹉 · Parrot',
+  l: [
+    ['再念一遍：阅读是随身携带的避难所！', 'Once more: reading is a portable refuge!'],
+    ['你刚才提的那个好书名，我记住了。', 'I memorised that good title you mentioned.'],
+    ['嘎！今天也要开口说话。', 'Squawk! Speak up today too.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 鹦鹉"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="27" rx="11" ry="13" fill="#4caf7d"/><circle cx="24" cy="15" r="8" fill="#6fc98f"/><path d="M31 15l6 2-6 3z" fill="#e8a33d"/><circle cx="26" cy="14" r="1.8" fill="#2a2a2a" stroke="none"/><path d="M18 27c4 3 9 3 13 0" fill="none" stroke-width="1.6"/><path d="M20 39l-3 6 7-2z" fill="#e05c5c"/></g></svg>' },
+  { n: '鼹鼠 · Mole',
+  l: [
+    ['地下三层一切正常，放心读。', 'Level three is calm. Read on.'],
+    ['黑暗我不怕，我怕没电。', 'Dark I can take. Dead light, no.'],
+    ['挖到的旧书都送档案馆了。', 'Every buried book went to the archive.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 鼹鼠"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="27" rx="14" ry="11" fill="#d9b3b3"/><ellipse cx="24" cy="30" rx="7" ry="5" fill="#f0cfcf"/><circle cx="18" cy="23" r="1.7" fill="#2a2a2a" stroke="none"/><circle cx="30" cy="23" r="1.7" fill="#2a2a2a" stroke="none"/><rect x="21.5" y="32" width="2.4" height="5" fill="#fff"/><rect x="24.6" y="32" width="2.4" height="5" fill="#fff"/><path d="M11 29l-4 3 5 2z" fill="#e6c2c2"/></g></svg>' },
+  { n: '仓鼠 · Hamster',
+  l: [
+    ['腮帮子里塞了三条要点。', 'My cheeks hold three key points.'],
+    ['存一点，跑一圈，再存一点。', 'Store a little, run a lap, store again.'],
+    ['轮子我踩，你只管翻页。', 'I run the wheel, you turn the pages.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 仓鼠"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><circle cx="16" cy="14" r="4.5" fill="#e0b878"/><circle cx="32" cy="14" r="4.5" fill="#e0b878"/><circle cx="24" cy="26" r="14" fill="#f0cf9a"/><circle cx="16" cy="30" r="5" fill="#f7e0b8" stroke="none"/><circle cx="32" cy="30" r="5" fill="#f7e0b8" stroke="none"/><circle cx="19" cy="22" r="2" fill="#2a2a2a" stroke="none"/><circle cx="29" cy="22" r="2" fill="#2a2a2a" stroke="none"/><path d="M22 28c1.5 1.5 4.5 1.5 6 0" fill="none" stroke-width="1.6"/></g></svg>' },
+  { n: '小马 · Pony',
+  l: [
+    ['路远，但一步步走得完。', 'Long road, but walkable step by step.'],
+    ['鬃毛乱了，任务没乱。', 'Mane messy, mission tidy.'],
+    ['跑完这一章再歇。', 'Finish this chapter, then rest.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 小马"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><path d="M15 11l3 6-7 1z" fill="#9b6bd6"/><ellipse cx="25" cy="26" rx="13" ry="11" fill="#c4a0ea"/><path d="M36 26c3 1 4 4 3 6-2 1-4-1-4-3" fill="#e6d4f7" stroke="none"/><circle cx="28" cy="22" r="2" fill="#2a2a2a" stroke="none"/><path d="M16 15c7-5 13-3 17 3" fill="none" stroke-width="3.4" stroke="#7b4fb5"/><path d="M15 34l-2 8M25 36l-1 7" stroke-width="2.4"/></g></svg>' },
+  { n: '乌龟 · Turtle',
+  l: [
+    ['慢不是输，是省力气。', 'Slow is not losing, it is saving strength.'],
+    ['壳里装着全书，背得动。', 'The whole book fits in my shell.'],
+    ['急什么，我先喝口水。', 'No rush. Water first.']
+  ],
+  s: '<svg viewBox="0 0 48 48" role="img" aria-label="避难所小伙伴 乌龟"><title>避难所小伙伴 · Vault Pet</title><g stroke="#3a3a3a" stroke-width="2" stroke-linejoin="round"><ellipse cx="23" cy="26" rx="15" ry="11" fill="#3f8f5d"/><path d="M11 24h24M17 17l-2 17M29 17l2 17" stroke-width="1.6" stroke="#2c6b45"/><circle cx="38" cy="24" r="5" fill="#7fc98f"/><circle cx="39.5" cy="23" r="1.4" fill="#2a2a2a" stroke="none"/><path d="M12 34l-3 4M22 36l-1 4M30 36l1 4" stroke-width="2.6"/></g></svg>' }
+];
+function libPetHash(str) {
+  var s = String(str || ''), x = 0;
+  for (var i = 0; i < s.length; i++) { x = (x * 31 + s.charCodeAt(i)) >>> 0; }
+  return x;
+}
+function libPetSvg(seed) {
+  return LIB_PETS[libPetHash(seed) % LIB_PETS.length].s;
+}
+
+/* 点小宠弹彩蛋：台词按 (书名 + 第几次点) 取，重复点会换句；1/12 概率抽稀有句 */
+var LIB_PET_RARE = [
+  ['瓶盖 +1，继续读。', '+1 cap. Keep reading.'],
+  ['今天的运气配额用完了，明天再来点我。', 'Daily luck quota spent. Try me tomorrow.'],
+  ['避难所广播站插播：这本书值得读完。', 'Vault Radio interlude: this one is worth finishing.']
+];
+var LIB_PET_COLLECT = ['八只小伙伴都被你点到了，避难所向你问好。', 'All eight companions found. The Vault says hello.'];
+function libPetIndexOf(seed) {
+  return libPetHash(String(seed)) % LIB_PETS.length;
+}
+function libPetEgg(seed, salt) {
+  var x = libPetHash(String(seed) + "@" + salt);
+  var pet = LIB_PETS[libPetIndexOf(seed)];
+  var rare = (x % 12) === 0;
+  var pair = rare ? LIB_PET_RARE[x % LIB_PET_RARE.length] : pet.l[(libPetHash(String(seed)) + Number(salt || 1)) % pet.l.length];
+  return { pet: pet, text: (typeof currentLang !== "undefined" && currentLang === "en") ? pair[1] : pair[0], rare: rare };
+}
+function libPetSeenStore(seed) {
+  try {
+    var cur = JSON.parse(localStorage.getItem("vault-pet-seen") || "[]");
+    var name = LIB_PETS[libPetIndexOf(seed)].n;
+    if (cur.indexOf(name) < 0) { cur.push(name); localStorage.setItem("vault-pet-seen", JSON.stringify(cur)); }
+    return { count: cur.length, total: LIB_PETS.length, fresh: cur.length === LIB_PETS.length && !sessionStorage.getItem("vault-pet-full") };
+  } catch (e) { return { count: 0, total: LIB_PETS.length, fresh: false }; }
+}
+var petToastEl = null, petToastTimer = null;
+function libPetToastShow(rect, text, rare) {
+  if (!document.body || !document.createElement) return;
+  if (!petToastEl) { petToastEl = document.createElement("div"); petToastEl.className = "pet-toast"; document.body.appendChild(petToastEl); }
+  petToastEl.textContent = text;
+  petToastEl.className = "pet-toast on" + (rare ? " rare" : "");
+  var w = petToastEl.offsetWidth || 240, hh = petToastEl.offsetHeight || 40;
+  var vw = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 1200;
+  petToastEl.style.left = Math.max(10, Math.min(vw - w - 10, rect.left + rect.width / 2 - w / 2)) + "px";
+  petToastEl.style.top = (rect.top - hh - 12 < 8 ? rect.bottom + 10 : rect.top - hh - 12) + "px";
+  if (petToastTimer) clearTimeout(petToastTimer);
+  petToastTimer = setTimeout(function () { if (petToastEl) petToastEl.className = "pet-toast"; }, 2800);
+}
+function libPetEggFire(band) {
+  var seed = band.getAttribute("data-seed") || "";
+  var n = (parseInt(band.getAttribute("data-clicks"), 10) || 0) + 1;
+  band.setAttribute("data-clicks", String(n));
+  var egg = libPetEgg(seed, n);
+  var seen = libPetSeenStore(seed);
+  if (seen.fresh) {
+    try { sessionStorage.setItem("vault-pet-full", "1"); } catch (e) {}
+    egg = { pet: egg.pet, text: (typeof currentLang !== "undefined" && currentLang === "en") ? LIB_PET_COLLECT[1] : LIB_PET_COLLECT[0], rare: true };
+  }
+  var r = band.getBoundingClientRect ? band.getBoundingClientRect() : { left: 0, top: 0, bottom: 0, width: 0 };
+  libPetToastShow(r, egg.text, egg.rare);
+  return egg;
+}
+
+
+function buildLibCards() {
+  libGrid.innerHTML = '';
+  libCards = [];
+  BOOKS.forEach(function (b) {
+    var a = document.createElement('a');
+    a.className = 'book-card';
+    a.href = b.file;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML =
+      '<div class="spine"></div>' +
+      '<div class="cover">' +
+        '<h3>' + esc(b.title) + '</h3>' +
+        '<div class="desc">' + esc(b.desc || '') + '</div>' +
+        '<div class="petband" role="button" tabindex="0" aria-label="点一下有小彩蛋" data-seed="' + esc(b.file) + '">' + libPetSvg(b.file) + '</div>' +
+        '<div class="bmeta">' +
+          '<span>' + esc(b.date || '') + ' · 上架</span>' +
+          '<span class="read">翻开阅读 →</span>' +
+        '</div>' +
+      '</div>';
+    libGrid.appendChild(a);
+    libCards.push({
+      el: a,
+      hay: libNorm(b.title) + '@' + libNorm(b.desc) + '@' + libNorm(b.tags) + '@' + libNorm(b.file) + '@' + libNorm(b.date)
+    });
+  });
+}
+
+/* 只在点到小宠时拦截跳转；卡片其余部分照常打开书 */
+if (libGrid && libGrid.addEventListener) {
+  function libPetZone(node) {
+    var el = node;
+    while (el && el !== libGrid) {
+      if (el.className && String(el.className).indexOf("petband") >= 0) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  libGrid.addEventListener("click", function (e) {
+    var band = libPetZone(e && e.target);
+    if (!band) return;
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    libPetEggFire(band);
+  });
+  libGrid.addEventListener("keydown", function (e) {
+    var k = e && (e.key || e.keyCode);
+    if (k !== "Enter" && k !== " " && k !== 13 && k !== 32) return;
+    var band = libPetZone(e.target);
+    if (!band) return;
+    if (e.preventDefault) e.preventDefault();
+    libPetEggFire(band);
+  });
+}
+
+/* 题材标签：由 BOOKS 的 tags 字段自动汇总，点一下即检索，不靠站长手工维护菜单 */
+var libTagsBox = document.getElementById('libTags');
+var LIB_TAG_MAX = 30;
+
+function buildLibTags() {
+  if (!libTagsBox) return;
+  var freq = {}, order = [];
+  BOOKS.forEach(function (b) {
+    String(b.tags || '').split('|').forEach(function (t) {
+      t = t.trim();
+      if (!t) return;
+      if (!freq[t]) { freq[t] = 0; order.push(t); }
+      freq[t]++;
+    });
+  });
+  order.sort(function (a, b) { return freq[b] - freq[a] || a.localeCompare(b, 'zh'); });
+  var show = order.slice(0, LIB_TAG_MAX);
+  libTagsBox.innerHTML = '';
+  if (!show.length) { libTagsBox.style.display = 'none'; return; }
+  libTagsBox.style.display = '';
+  var lab = document.createElement('span');
+  lab.className = 'lt-label';
+  lab.textContent = '按题材挑：';
+  libTagsBox.appendChild(lab);
+  show.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lib-tag';
+    b.setAttribute('data-tag', t);
+    b.innerHTML = esc(t) + '<i>' + freq[t] + '</i>';
+    b.title = '只看「' + t + '」这一题材的 ' + freq[t] + ' 本';
+    b.addEventListener('click', function () {
+      if (!libSearch) return;
+      libSearch.value = (libSearch.value.trim() === t) ? '' : t;
+      applyLibFilter();
+      if (libSearch.value) libSearch.focus();
+    });
+    libTagsBox.appendChild(b);
+  });
+}
+
+function syncLibTags() {
+  if (!libTagsBox) return;
+  var q = libNorm(libSearch ? libSearch.value : '');
+  var chips = libTagsBox.querySelectorAll('.lib-tag');
+  for (var i = 0; i < chips.length; i++) {
+    var on = q && q === libNorm(chips[i].getAttribute('data-tag'));
+    chips[i].className = 'lib-tag' + (on ? ' on' : '');
+  }
+}
+
+function applyLibFilter() {
+  if (!libGrid) return;
+  var q = libNorm(libSearch ? libSearch.value : '');
+  var shown = 0;
+  for (var i = 0; i < libCards.length; i++) {
+    var hit = !q || libCards[i].hay.indexOf(q) >= 0;
+    libCards[i].el.style.display = hit ? '' : 'none';
+    if (hit) shown++;
+  }
+  if (libCount) {
+    libCount.innerHTML = q
+      ? '找到 <b>' + shown + '</b> 本 · 全部 ' + BOOKS.length + ' 本'
+      : '共 <b>' + BOOKS.length + '</b> 本';
+  }
+  if (libClear) libClear.className = 'lib-clear' + (q ? ' on' : '');
+  syncLibTags();
+  if (libNone) libNone.style.display = (q && shown === 0) ? 'block' : 'none';
+  libGrid.style.display = shown ? '' : 'none';
+}
+
+function renderBooks() {
+  if (!libGrid) return;
+  if (!BOOKS.length) {
+    libGrid.innerHTML = '';
+    libCards = [];
+    libGrid.style.display = 'none';
+    if (libEmpty) libEmpty.style.display = 'block';
+    if (libNone) libNone.style.display = 'none';
+    if (libCount) libCount.innerHTML = '共 <b>0</b> 本';
+    if (libClear) libClear.className = 'lib-clear';
+    if (libTagsBox) { libTagsBox.innerHTML = ''; libTagsBox.style.display = 'none'; }
+    return;
+  }
+  if (libEmpty) libEmpty.style.display = 'none';
+  buildLibCards();
+  buildLibTags();
+  applyLibFilter();
+}
+
+if (libSearch) {
+  libSearch.addEventListener('input', applyLibFilter);
+  libSearch.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { libSearch.value = ''; applyLibFilter(); }
+  });
+}
+if (libClear) {
+  libClear.addEventListener('click', function () {
+    if (libSearch) libSearch.value = '';
+    applyLibFilter();
+    if (libSearch) libSearch.focus();
+  });
+}
+
+/* ---------- 藏书推荐给朋友（转化钩子：转发网站而非转发内容） ---------- */
+var libShareBtn = document.getElementById('libShareBtn');
+var libShareDone = document.getElementById('libShareDone');
+
+function siteReferralText() {
+  /* 书目数量随上架增长，这里实时取数，不写死，免得推荐语长期低估 */
+  return '我在「避难所故事墙」读到一批很好的藏书蒸馏笔记，现有 ' + BOOKS.length + ' 本免费在线看：' + location.origin + '/';
+}
+
+function copyReferral() {
+  var text = siteReferralText();
+  /* 手机优先用系统分享面板，体验最顺 */
+  if (navigator.share && (!navigator.maxTouchPoints || navigator.maxTouchPoints > 0)) {
+    navigator.share({ title: '避难所故事墙', text: text, url: location.origin + '/' }).then(function () {
+      libShareDone.textContent = '已分享，感谢推荐！';
+      resetDone();
+    }).catch(function () { /* 用户取消，不打扰 */ });
+    return;
+  }
+  function legacy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    libShareDone.textContent = ok ? '推荐语已复制，去粘贴给朋友吧！' : '复制失败，请手动选中地址栏链接分享';
+    resetDone();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      libShareDone.textContent = '推荐语已复制，去粘贴给朋友吧！';
+      resetDone();
+    }, legacy);
+  } else { legacy(); }
+}
+function resetDone() {
+  clearTimeout(resetDone._t);
+  resetDone._t = setTimeout(function () { libShareDone.textContent = ''; }, 5000);
+}
+if (libShareBtn) libShareBtn.addEventListener('click', copyReferral);
+
+/* ---------- 访问统计已移到独立脚本块（见页脚之后的 stats 脚本），此处仅保留语言切换时的状态刷新 ---------- */
+
+/* ---------- 意见联络邮箱（脚本组装后显示：页面正常可读可点，源码不易被爬虫整段抓取） ---------- */
+var CONTACT_ADDR = 'xiaxi1480' + '@' + 'agent.qq.com';
+(function () {
+  var links = [document.getElementById('contactLink'), document.getElementById('contactLinkFooter')];
+  for (var ci = 0; ci < links.length; ci++) {
+    var a = links[ci];
+    if (!a) continue;
+    a.textContent = CONTACT_ADDR;
+    a.href = 'mailto:' + CONTACT_ADDR;
+  }
+})();
+
+/* ---------- init ---------- */
+renderNotes();
+renderBooks();
+</script>
+<!-- 访问量统计：不蒜子 busuanzi（全球可用、无需注册；仅当脚本可达时显示计数） -->
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>

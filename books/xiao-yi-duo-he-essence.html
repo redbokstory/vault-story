@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小姨多鹤 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>小姨多鹤</h1>
+<div class="by">严歌苓 · 长篇小说 · 战后东北·日本遗孤与两个女人的家</div>
+</header>
+
+<div class="warn"><b>边界一 · 不消费民族创伤 · 不浪漫化战争苦难</b> · 本书以日本开拓团覆灭、遗孤流落中国为开篇，是<b>已出版的人性叙事</b>，写跨越仇恨的养育与相守。<b>不把战争苦难当奇观消费，不借民族伤痕煽情</b>；读它当看见个体在时代碾压下如何不肯碎，而非重写历史阵营。</div>
+
+<div class="warn"><b>边界二 · 不把“一夫二女”的畸形家浪漫化</b> · 张家两女共侍一夫、多鹤生儿却只能被孩子唤作“小姨”，是<b>匮乏年代与男性中心的屈从结构</b>，<b>不是可供羡慕的情感模式</b>。读它当照见女性在生存挤压里的彼此成全与彼此消耗，<b>不替旧式男权家庭正当化</b>。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">十六岁的日本遗孤多鹤，在战败的溃逃里活下来，被中国东北的张家买来传宗接代；她生的孩子，管亲娘叫“小姨”，管买她的中国女人朱小环叫“妈”。两个女人、一个男人，在一间屋檐下吵闹、相嫌、又彼此兜底，把一群孩子拉扯大。严歌苓写的是：当仇恨、匮乏与男权把人挤到墙角，仍有人用最笨拙的方式，把“家”给活了出来。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在“该恨谁”的叙事之外，仍被具体的人情牵动的人。多鹤的沉默、小环的泼辣、张俭的夹缝，都是乱世里普通人的活法。书要我们看的，是仇恨之下那一点不肯断的人味。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看身份——一个人可以被迫藏起国籍、藏起母职，却藏不住被需要时那份真心；二是看家——所谓家，未必体面，却可能是苦难里唯一肯收留你的地方。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你被困在“非此即彼”的阵营里时，记得多鹤和小环——她们本该是仇人，却把彼此活成了骨肉。</div>
+<div class="tags"><span>严歌苓</span><span>女性叙事</span><span>身份与归属</span><span>战后东北</span><span>家庭与人味</span><span>跨民族养育</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>多鹤：藏起国籍与母职的沉默者</h3>
+<p>她是日本女人这个秘密被封存在旁人那里；她生的孩子管她叫“小姨”。她不吵不闹，把每次听到的话记在脑子里，慢慢拼凑意思。沉默，是遗孤在异国屋檐下唯一的铠甲，也是她最深的委屈。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>朱小环：泼辣、精明、又软得下来的当家女人</h3>
+<p>她原是张家正房，失去生育能力后，亲手把“日本婆”迎进门替她生。她骂得扬眉吐气，却也从来没料到自己会如此爱一个孩子——哪怕那孩子流着多鹤的血。她的狠与暖，是同一个人的两面。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>张俭：夹在两个女人之间的“小心眼”男人</h3>
+<p>他既离不开小环的理家，也放不下多鹤的静默。一辈子在两个女人之间玩心眼，到死都在给小环铺排长远未来。他不是英雄，是旧式家庭里被需要的那个“枢纽”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>一间屋檐：三个人缺了谁都不行</h3>
+<p>真相被拧成了麻花——抱孩子的是小姨，当妈的是“妈”。这个畸形又稳固的家，靠的是“打打吵吵一辈子，都吵闹成一块骨肉”。它不体面，却是这几个人在时代裂缝里唯一的落脚点。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“他们三个人中缺了谁也不行，打打吵吵一辈子，但都吵闹成一块骨肉了。”——家未必是血缘的整齐，常常是吵出来的、嫌出来的、又谁也离不了的共生。这句话，送给所有在“不完美家庭”里长大、却仍被它托住过的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在身份里“藏”过自己</h3>
+<p>多鹤藏起国籍、藏起母职，只为在一个屋檐下活下去。书让人看见：多少人为了被收留，把自己的某一部分永久地咽了回去；那份沉默，值得被读见，而不是被当作“懂事”。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在“不该爱”的人身上动了心</h3>
+<p>小环对多鹤的孩子那份没料到的爱，拆穿了所有阵营叙事的虚。书不替历史做结论，却替人心留了一道缝：恨是口号，疼才是身体记得的事。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过长辈“吵闹成骨肉”的家</h3>
+<p>很多中国家庭的爱，是骂出来的、省出来的、谁病了谁急出来的。书替这种不体面的亲密正了名：它糙，但真。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不消费民族创伤 / 不浪漫化战争苦难</h4>
+<p>开篇的集体绝境是真实历史的回声，书中是<b>个体的人性叙事</b>。<b>不可把战争苦难当奇观消费，也不可借民族伤痕煽情或站队</b>；读它当照见具体的人，而非重写历史阵营。小说是镜子，不是史书。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把“一夫二女”的畸形家浪漫化</h4>
+<p>两女共侍一夫、生母被唤“小姨”，是<b>匮乏与男权下的屈从结构</b>，<b>不是情感范本</b>。<b>不可替旧式男权家庭正当化或向往</b>；读它当看清女性在生存挤压里的彼此成全与彼此消耗，而非艳羡。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“中日和解”的样板戏</h4>
+<p>只看见跨民族相拥，会漏掉全书对男权与匮乏的锋利解剖。把书读成政治正确的温情剧，恰恰辜负了它对“家”的复杂与不堪的诚实。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把小环的泼辣当“恶女人”</h4>
+<p>她骂人、争宠、护短，却也接住了张家上下。把她的狠只当性格缺陷，会看不见一个女人在失去生育权后，如何重新挣回“家”里的位置。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把多鹤的沉默当“温顺”</h4>
+<p>她不吵，是因为她的身份经不起吵。沉默是遗孤的求生策略，不是性子的软。把她的藏当成“贤”，是对她委屈的第二次无视。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思身份遮蔽与母职错位；在“非此即彼”的阵营叙事之外，看见具体的人情；辨认那些不体面却真实托住人的“家”。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作民族伤痕的消费品或站队素材；当作“一夫多妻/共侍一夫”的情感范本或正当化依据；替代对历史、性别与家庭结构的现实认知。小说是镜子，不是宣言，也不是史书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>一个人可以藏起国籍、藏起母职，却藏不住被需要时那份真心——多鹤的沉默，是盔甲也是委屈。</li>
+<li>家未必体面：三个人缺了谁都不行，吵闹一辈子，却吵成了一块骨肉。</li>
+<li>恨是口号，疼才是身体记得的事；小环没料到的那份爱，拆穿了所有阵营叙事的虚。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">女人都是很贱的，跟一个男人有了肌肤之亲，就把自己的命化在男人的命里，这女人承认也好，不承认也好。</div><div class="a">一句尖刻到近乎残忍的旁观。它写尽旧式女性把自身系于男人身上的宿命，也照出小环、多鹤共同的软肋——承认与否，命都已交了出去。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">吃糠咽菜也能把孩子拉扯大，来多少，拉扯多少。</div><div class="a">这是小环式的底气，也是中国式母亲的硬核。苦难里不矫情，只盘算“怎么活、怎么养”——一句顶一万句叹气。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">真相给拧了麻花，张俭想拧过来是要费很大劲的。</div><div class="a">抱孩子的是“小姨”，当妈的是“妈”。血缘被时代拧歪，想拧回正，要花掉一家人一辈子的力气。这句是全书身份错位的眼。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">他们三个人中缺了谁也不行，打打吵吵一辈子，但都吵闹成一块骨肉了。</div><div class="a">全书最沉的落点。家不是血缘的整齐，是吵出来、嫌出来、又谁也离不了的共生。糙，但真。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">多鹤总是把每次听到的话记在脑子里，有空时再从记忆里翻出，慢慢拼凑出意思。</div><div class="a">遗孤在异国屋檐下的生存术：不声不响，把旁人的话一句句攒起来，拼出自己的位置。沉默里，藏着最韧的活法。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">小环从来没料到自己会如此爱一个孩子。</div><div class="a">这孩子流着多鹤的血。一句没料到，拆穿所有阵营叙事——恨是口号，疼才是身体先记得的事。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我得活着，死了上哪儿吃这么甜的香瓜去？</div><div class="a">小环给自己找的活下去的借口，可笑又心酸。普通人撑过乱世的，往往不是大道理，而是这样一句傻气的“舍不得”。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">小姨你是去结婚了吗？</div><div class="a">七岁的孩子这样问亲娘。一句童言，把全书最痛的身份错位说尽——生她的，是她唤作“小姨”的人。轻飘飘的问，重得透不过气。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

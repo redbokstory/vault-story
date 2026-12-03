@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="BWtktFhvLobEUbvcVadzLu">
+<head data-page-node-id="GHk1VnDQA5IuoRuRTXHngV">
+<meta charset="UTF-8" data-page-node-id="RoBh8Od2yL7mjaGD4xb8uu">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="oSKiNoEJCEm37UT9nEygSv">
+<title>《成就你一生的100个哲理》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body data-page-node-id="3wZm29YyRjxMH5I41hZyEq">
+<header class="hero" data-page-node-id="Sle9yHx8wuzqaXcvIWcg9s">
+  <div class="kicker" data-page-node-id="oBq6Py024frUX8H5xaVARl">方法论精华 · 仓颉蒸馏</div>
+  <h1 data-page-node-id="FtDcrYWmqHsJ607tMJyj7H">成就你一生的100个哲理</h1>
+  <div class="sub" data-page-node-id="yHq2umRjey1JtRGYbs2pC0">目标先于努力 · 简单的事重复做 · 在关系里先给出去 — 一百个故事背后的三条可执行骨架</div>
+  <div class="ribbon" data-page-node-id="7Efo4ah8xSzs3CGCde7SrZ">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav" data-page-node-id="ZnwIHsLdhLx8tiOSJz4gyY">
+  <button data-target="core" data-page-node-id="POj7DGFAGbzfjtJ0yWhGwk">内核</button>
+  <button data-target="direction" data-page-node-id="PdEUqzgIGsQsg1auOrPJUx">定方向</button>
+  <button data-target="upwind" data-page-node-id="ZZtjRr2qF4IH4i98wxRfbq">下功夫</button>
+  <button data-target="friction" data-page-node-id="DgkG3quHRJ0N7ACphosc2t">处关系·渡逆境</button>
+  <button data-target="traps" data-page-node-id="UTwOuICTaHDdsTXv2lGmHC">陷阱</button>
+  <button data-target="limits" data-page-node-id="TO0UJkMFQDb3Mv8Tt7vEba">边界</button>
+  <button data-target="take" data-page-node-id="4YOVyWpy1JXX6yhumeHPW7">带走</button>
+</nav>
+
+<div class="wrap" data-page-node-id="SAGgnnfgPtFGbmD8uDnFEq">
+
+  <section id="core" data-page-node-id="FwRvkPgcuyubz5Q6h7maDJ">
+    <h2 data-page-node-id="CfuhQvbHqiipUUgHdSZlHf">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="BxJTT2E6oNNeT7EZecgTgZ"><circle cx="12" cy="12" r="10" data-page-node-id="TbIbgPOa3hMWWCjX0MD0eJ"/><circle cx="12" cy="12" r="6" data-page-node-id="RUsve9UUlVzgEY9dolBejB"/><circle cx="12" cy="12" r="2" data-page-node-id="RWZYVAZR3BgKmFHUoCgcut"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead" data-page-node-id="7pjixRSYajKwI4oZy6CLm5">这本书真正的问题不是“道理对不对”，而是“为什么听了上百条，行为一点没变”</p>
+    <div class="one-liner" data-page-node-id="qWIGTCKExOvihDW72aNkLw">
+      <b data-page-node-id="XY7xp6tJkptV9v2UwZ46gq">道理的边际不在“又听到一条新的”，而在“把已经听到的那条做一次”。</b>全书一百个故事，剥掉寓言和名人轶事，真正能改变行为的骨架只有三条：<b data-page-node-id="7v4ZFiOFObAZDOHIAVxmZ8">先选定方向（没有方向，勤奋与能力都白费）</b>；<b data-page-node-id="ElBvecRjiLC1JQFBW21V3G">把简单的事重复做（时间是最硬的复利，也是最容易被低估的力量）</b>；<b data-page-node-id="g9bdRiuDNsSj7vtcRQKuxB">在关系里先给出去（赞美、面子、沉默、施与——四件不花钱却最贵的东西）</b>。其余九十七条，都是从这三根骨头上长出来的枝叶。
+    </div>
+    <div class="quote" data-page-node-id="wa1o0OUGm75CLF8kGWf8bj">
+      “在成功的道路上，你如果没有耐心去等待成功的到来，那么，你只好用一生的耐心去面对失败。”——铁球实验后，老推销员说的唯一一句话
+    </div>
+    <div class="card" data-page-node-id="CxXmZ34AhFqGXrU3CnVJgC">
+      <h3 data-page-node-id="B3ba2VNCQoD4myVGyOPQIr"><span class="num" data-page-node-id="IsMfJlu0delWy7RWzLE61D">读</span>这本书真正的骨架：一百个故事 = 三条可执行 + 九十七条回声</h3>
+      <p data-page-node-id="upebGKJufRraHNiSlj6ngK">它的编排方式本身就说明了它的性质：每条一个故事、一段议论、一句“人生箴言”。这意味着<b data-page-node-id="bwvt9wJ3AX5K9QMuyWSkYf">它不提供新知，只提供复述</b>——适可而止、坚持到底、活在当下、己所欲施于人，这些道理你早就听过。所以正确的读法不是“多记住几条”，而是<b data-page-node-id="mf9rhYNEiT6mGiGDIP1LrG">反过来问：这一百条里，有哪几条我本周就能做一次？做不到的，就是我已经消费过、不需要再消费的情绪安慰。</b></p>
+      <div class="act" data-page-node-id="ZY87QCHsPoGpbbatjkU5HJ"><b data-page-node-id="XQWbFPgR5CYAbeFAIJWuhf">可执行：</b>读之前先给自己定一条硬规矩——全书只挑三条做，其余的允许自己忘记。一百条都想要，通常一条也落不了地（见“不肯放手的孩子”）。</div>
+    </div>
+    <div class="card" data-page-node-id="Y1MV7A8NXtD9Gl5q1TLQib">
+      <h3 data-page-node-id="v1f3Cu84Udk6S4OHsGVMbC"><span class="num" data-page-node-id="7tYyXhig9w1Am9luq8W9Rj">辨</span>它真正有分量的地方：把“做到”拆成了可观察的动作</h3>
+      <p data-page-node-id="WbeOCCWs48zVORa8oyqrep">本书虽是辑录之作，却有少数几条把抽象品格翻译成了<b data-page-node-id="dGbRwxnlHitQVsQHZ3J2EO">看得见的操作</b>：目标是“看得见的射击靶”（查德威克离岸半英里放弃，因为浓雾里看不见海岸）；坚持是“小锤敲四十分钟”（不是意志力，是可重复的最小动作）；赞美是“诚于嘉许，宽于称赞”（史考伯的待人法，而不是空洞的夸奖）；留面子是“让审察员自己承认对白松没经验”（光劳利没有当场反驳，而是提问）。<b data-page-node-id="x9RaSF2EPrE4pYWQ6cdNHR">这几条不是道理，是技术。</b></p>
+    </div>
+    <div class="tags" data-page-node-id="x5jtzPwF3sYWaPwcReGFAD">
+      <span class="tag r" data-page-node-id="GRJ0IgtdKpmXny24EjHalX">目标先于努力</span>
+      <span class="tag r" data-page-node-id="mueRmL6sFE3QWkHZWB317i">简单的事重复做</span>
+      <span class="tag r" data-page-node-id="vCCebBzajaPSnh1poSPhj6">先给出去</span>
+      <span class="tag" data-page-node-id="9jXYfR4RVuusSxnQ9WyRPh">活在当下</span>
+      <span class="tag" data-page-node-id="uJHJa5l6Q6RfCIiIDHR0mt">归零心态</span>
+      <span class="tag" data-page-node-id="XMo11ZUW1B1DuCYHUMyeJt">适者生存</span>
+    </div>
+  </section>
+
+  <section id="direction" data-page-node-id="JtW2jKGdE9nSkvA2CmDJvS">
+    <h2 data-page-node-id="pDHGNdJGmILMy46OAU2p0t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="ZWbXBPlBA8geAQgBDt0ml9"><circle cx="12" cy="12" r="10" data-page-node-id="DtW6XWdCOJZxVmOEXcME3n"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" data-page-node-id="kUe5EjZGgP6hxPazTYmJ7C"/></svg>
+      论点一 · 定方向：没有方向，勤奋会自己绕回原点
+    </h2>
+    <p class="lead" data-page-node-id="dENKmaTaYDDiuHdtWIXFv7">比塞尔人走了八百英里回到出发地，不是因为不努力，是因为不认识北斗星</p>
+
+    <div class="card" data-page-node-id="X5c9cshmZpiERTzgsDgTTQ">
+      <h3 data-page-node-id="U9mMMk0BtHtK5Yb3FKP3BH"><span class="num" data-page-node-id="wjmMyiG1IORsHws5Ddltw7">1</span>先有靶子，再谈勤奋</h3>
+      <p data-page-node-id="jTdkbD8oghChLe7GEgeOdm">肯·莱文从比塞尔村向北走，<b data-page-node-id="vhgbOV14b2vhjyryzxlYEV">三天半走出了沙漠</b>；村民跟着感觉走，<b data-page-node-id="85cZ4RvLqLelwlWtr4vexB">十一天走回原地</b>——差别不在体力与意志，而在于他认得北斗星。阿古特尔照做，三天后成了比塞尔的开拓者，铜像底座刻着：<b data-page-node-id="BdiVqAHfafQnLQDt0I1fiO">“新生活是从选定方向开始的。”</b></p>
+      <p data-page-node-id="ZcBiQuxGfHBJD96jUgILK8">同一件事的另一面是查德威克：她是第一个游过英吉利海峡的女性，1952 年游卡塔林纳海峡时，<b data-page-node-id="jICvHxxZE3zCTQwBEatDB5">在离岸仅半英里处放弃</b>。她说“我不是为自己找借口，如果当时我看见陆地，也许我能坚持下来”——两个月后她重游成功，比男子纪录还快两个小时。<b data-page-node-id="Y32EEV99cdkJP5DL4XocCy">真正让她半途而废的不是疲劳，也不是寒冷，是浓雾中看不见目标。</b></p>
+      <div class="act" data-page-node-id="LqHURMZEc3q1lo7tCRuqQl"><b data-page-node-id="Kud3kaPC3e6Tu3w2oU2wE7">可执行：</b>任何一件正在推进的事，先写出它的“北斗星”——一句话说清终点，再加一个<b data-page-node-id="CUXNlP5LKHmku7QPeuFiFU">本周能验证的节点</b>。写不出节点的，说明目标还没成形，此时加大努力只是在沙漠里多走几圈。</div>
+    </div>
+
+    <div class="card" data-page-node-id="XtWZcYjmYe0JNJAiOFGsXN">
+      <h3 data-page-node-id="z8X7xBSIlCxBIZm20iYRmk"><span class="num" data-page-node-id="0ZSF78UVC8QseiOEBQyfsS">2</span>盖子拿掉以后，跳蚤也不再跳了</h3>
+      <p data-page-node-id="n2rJWpZbHOdepJrXoG8CWW">跳蚤放在广口瓶里、盖上透明盖子，它会不断跳起撞盖；<b data-page-node-id="SExZNtD53lmvwUF5AHBtBq">一段时间后拿掉盖子，它仍然只跳到原来的高度，再也跳不出去</b>——它已经调节了自己的高度并适应了。人也一样：“有什么样的目标就有什么样的人生。”多数人不是没有目标，而是把目标定成了“偿付每月恼人的账单”。</p>
+      <p data-page-node-id="lEWx0nRRG20R9gGaHgjE25">配套的是<b data-page-node-id="9Dmb21xXSBMtqLtdcTWx7Y">归零心态</b>：那个自负聪明的学生，看到第一行“请先看完所有题目之后，再开始作答”却直接动笔，答到第 76 题才发现“本次考卷不需作答，只要签上姓名交卷便得满分，多答一题多扣一分”。<b data-page-node-id="UT47PEmVwbxpeyUADx0aEL">自视过高、不听意见，是一般人常犯的错误。</b></p>
+      <div class="act" data-page-node-id="X9FlmQiDs7BeJnb1XMAomZ"><b data-page-node-id="CL3skqE0VNTYMLixhCpTvq">可执行：</b>动手之前先“看完全部题目”——接到一项任务，先通读完所有材料再形成判断；同时问一句：<b data-page-node-id="ql4tPwksWhfAsj0DWx0ANW">我现在跳的高度，是能力上限，还是被某个旧盖子压出来的？</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="SjWKtXSe4wwVGgogjdzERB">
+      <h3 data-page-node-id="2xWDJLhhSt8TySWpjVVAwq"><span class="num" data-page-node-id="Bk3dpR1W6vV8rxt1w1RQPZ">3</span>分清“可挽救”与“必然”，别把宿命论当豁达</h3>
+      <p data-page-node-id="jsAJqCmzqfIvjqpOq1hwfW">书中这一层极易被读歪。它给的判据其实是两条：<b data-page-node-id="rNnjY1NRqjBSnBhKutYd1L">只要还有一点挽救的机会，我们就要奋斗</b>；<b data-page-node-id="KgOndAqVg5jCbq6Eln7FPp">当事情已不可避免、也不再有任何转机时，为了保持理智，请不要再左顾右盼、无事自忧</b>。阿姆斯特丹那座 15 世纪老教堂废墟上刻着一行字：<b data-page-node-id="E84Y6GGsVE4IH3CgEYD5H7">“事情既然如此，就不会另有他样。”</b>——那句话从耶稣诞生前 399 年流传至今。</p>
+      <div class="act" data-page-node-id="8RElSnLvdDCakl3YUZUe2P"><b data-page-node-id="jYcOlwOIE6hOaxruEATWkD">可执行（两步判据）：</b>遇到坏结果，先问“还有没有可挽救的一点”，有就立刻奋斗；确认没有转机，就明确写下“此事已定”，停止反复推演。<b data-page-node-id="J3X3n3wcyJcOrQCJbtMNgc">顺序不能颠倒</b>——先用“接受现实”劝自己放弃可挽救的事，那是宿命论不是豁达。</div>
+    </div>
+
+    <div class="card" data-page-node-id="UuVKq0asuig8fPfCpSu4ov">
+      <h3 data-page-node-id="Suyy0U5dUVBHxFo7UvyTp5"><span class="num" data-page-node-id="ZCWsah1eGjvOK765fRuWUS">4</span>抓住今天，但不预支明天的烦恼</h3>
+      <p data-page-node-id="nFD9cjw1Cl2ULROaoROZ5c">小和尚嫌每天扫落叶太苦，拼命摇树想一次扫干净，第二天院子照样满地落叶。老和尚说：<b data-page-node-id="PDyd0RONN5YVzTbYKeB0K9">“无论你今天怎么用力，明天的落叶还是会飘下来。”</b>——世上有很多事是无法提前的。佛陀用“你吃了早餐吗、洗了碗吗、把碗晾干了吗”三问，把那个满腹疑问的人请出门：重点在眼前。</p>
+      <div class="act" data-page-node-id="R2HwMK4w0d7qIAVHqYNfzP"><b data-page-node-id="eQLzp6X42XL8XEmghf5yFU">可执行：</b>“明天如果有烦恼，你今天是无法解决的，每一天都有每一天的人生功课要交。” 把“担心明天”识别为一种伪装成认真的内耗——先做完今天的功课再说。</div>
+    </div>
+  </section>
+
+  <section id="upwind" data-page-node-id="hAEbIt6XdW9KWcyE7eeImv">
+    <h2 data-page-node-id="uPavNkkEMQn3JIIZ4oLwZ2">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="XakNSSjLjRS88ZidQkzzEK"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" data-page-node-id="HiK4IpgGtMqvuAJJrq5ga6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" data-page-node-id="aNuTNXpxxdsxwZ8Ypf4Zbc"/><path d="m4.9 4.9 2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" data-page-node-id="94RtgUz7F1d4BkyXKry7Bw"/></svg>
+      论点二 · 下功夫：简单的事重复做，时间是最硬的复利
+    </h2>
+    <p class="lead" data-page-node-id="D5TRuBwh2Kp3GQiwbH7D2e">小锤敲了四十分钟，那个吊着的巨大铁球才开始晃动</p>
+
+    <div class="card" data-page-node-id="PpuNVbr8Mh0e05VPyxX4Y6">
+      <h3 data-page-node-id="YhtICvetMHcrWQWWhJynf1"><span class="num" data-page-node-id="nfKSZPHFvu7NNTnpcRCnoq">1</span>铁球实验：复利的样子，前三十九分钟都看不出来</h3>
+      <p data-page-node-id="ZC7IweaqGXoOCxJmwNGgcC">推销大师告别演说，台上吊着巨大铁球。两个壮汉抡大铁锤猛砸，铁球纹丝不动。老人掏出小铁锤，“咚”敲一下、停一下，持续地做。<b data-page-node-id="15ZvDeqDK4vslB2bS1baop">十分钟、二十分钟，会场骚动、有人叫骂、有人离场；大约四十分钟时，前面的妇女突然尖叫：“球动了！”</b>球越荡越高，拉动铁架哐哐作响。老人只留下一句话：<b data-page-node-id="lB4SOzHtpmLj6XeQBrM0t6">“在成功的道路上，你如果没有耐心去等待成功的到来，那么，你只好用一生的耐心去面对失败。”</b></p>
+      <div class="act" data-page-node-id="c7wFpgysUCnS6BW0ltck1V"><b data-page-node-id="paQmvODj1C6TP58CEtpZJf">可执行：</b>把想做的事压缩成一个“小锤动作”——小到每天不可能失败（十分钟、一页、一次）。铁球不会因为你换一把更大的锤子而提前动，<b data-page-node-id="BmGVDXahezqCx4P37ExaNc">它只对同一个方向的重复次数有反应</b>。</div>
+    </div>
+
+    <div class="card" data-page-node-id="Mr5No3BovY8n2EA41usa0K">
+      <h3 data-page-node-id="YKMlMX2RGPj3Fc6e3G4mQM"><span class="num" data-page-node-id="7s7VguyY4WGvrLjClIiLzj">2</span>在脚下多垫些砖头 / 每天多做一点</h3>
+      <p data-page-node-id="EVTNRHYYESJNUe1HKSi6Ya">峰被分到偏远林区小镇当教师，整天琢磨跳槽，两年下来本职工作一塌糊涂、写作也没收获。学校运动会那天，他站在人墙后看不见，身旁一个很矮的小男孩一趟趟搬砖，在墙后耐心垒起半米高的台子，登上去时冲他粲然一笑。<b data-page-node-id="ctPzZI8HR1XGdpwAb4hxSi">“要想越过密密的人墙看到精彩的比赛，只要在脚下多垫些砖头。”</b></p>
+      <p data-page-node-id="CmYbIhRUsFHfIyVls1VWLy">另一面是卡洛·道尼斯：他注意到杜兰特先生每天下班后仍留在办公室工作到很晚，于是也留下，<b data-page-node-id="znvFA5QF7LFDg12MkVmC2V">没人要求他这样做，但他获得了更多机会</b>，最终成为下属一家公司的总裁。“每天多做一点”的真正收益不是讨好谁，而是：<b data-page-node-id="uKgbrYXVVHHzJqi0oSwVl7">“如果你希望将自己的胳臂锻炼得更强壮，惟一的途径就是利用它来做最艰苦的工作。”</b></p>
+      <div class="act" data-page-node-id="i2kmoe1XMBeC990rM43c27"><b data-page-node-id="WpebHiVKR8F6H3vlX84qrD">可执行：</b>分清两种“多做”——<b data-page-node-id="d2ID3gqsCXDp7DY2FE5NYK">垫砖头</b>（积累可迁移的能力，如峰重新投入教学与写作）与<b data-page-node-id="UmtSQn2G0nrV4gDkqMOQZ9">耗时间</b>（无差别加班）。判据很简单：这件事三年后还算数吗？</div>
+    </div>
+
+    <div class="card" data-page-node-id="nFizJp35WUAtt35BDwKd2J">
+      <h3 data-page-node-id="nTbF7WQdNKGqftN1IzjgxK"><span class="num" data-page-node-id="8BiyEXJ2PEdZfkHTDDropk">3</span>挖一口自己的井：下班后的时间才是分水岭</h3>
+      <p data-page-node-id="RkGULQz5BxhG80XnMaB74Q">两个和尚分别住在相邻两座山上，每天同一时间下山挑水，五年后成了朋友。突然左边山的和尚一个月没来挑水，右边山的和尚爬过去探望，发现他正在庙前打太极。后院有一口井——<b data-page-node-id="9G4dAXKll6geuIJJQRsOEc">“这五年来，我每天做完功课后，都会抽空挖这口井。即使有时很忙，能挖多少就算多少。”</b>如今不必再下山挑水，可以有更多时间练喜欢的太极拳。</p>
+      <p data-page-node-id="qNiNvafNGftNMpqDMdljDw">对照那三个一起进炼铁厂的男人：一个蹬三轮、一个摆修车摊、一个看书写字。十年后修车的开了铺子，<b data-page-node-id="cVWUtGxo9AUm8PNRh5waM2">二十年后看书写字的被出版社看中、调到省城当编辑</b>。书里的判词很朴素：<b data-page-node-id="1LVWfIs4xitRmBGJXad3Vg">“时间无限，生命有限。在有限的生命里懂得把时间拉长的人就拥有了更多做事情的本钱。”</b></p>
+      <div class="act" data-page-node-id="Qc4mwqah4YE61JdqdsfJab"><b data-page-node-id="9dFWfTSov99i3XiAQoa34M">可执行：</b>挑一件“不紧急但三年后极重要”的事，每天固定投入三十分钟。<b data-page-node-id="DY9AW00eVx8dFEHdr6jTrG">不要等有大块时间再开始</b>——那口井是每天抽空挖出来的。</div>
+    </div>
+
+    <div class="card" data-page-node-id="snHpfWmalGSxE4fFvDZImB">
+      <h3 data-page-node-id="NC2AkIBcnjI4CNJ7SYVygY"><span class="num" data-page-node-id="3amZAXKzvETp02l6BIELEb">4</span>用上所有的力量：请求帮助本身就是一种能力</h3>
+      <p data-page-node-id="0V4H8hhro0wiu44C2sJLNC">小男孩在沙箱里搬一块巨大的岩石，手推、肩挤、左摇右晃，岩石一次次滚落回来，最后砸伤手指，他伤心地哭了。父亲问：<b data-page-node-id="FsBnP66jilBpI0DoBGyOTX">“儿子，你为什么不用上所有的力量呢？”</b>他抽泣着说已经用尽全力。父亲纠正他：<b data-page-node-id="t9rrIpNYgHdw7s7TKW7vM1">“你并没有用尽你所有的力量。你没有请求我的帮助。”</b>父亲弯下腰，抱起岩石，搬出了沙箱。</p>
+      <div class="act" data-page-node-id="9M5B15B2jCqOvDaBDYHOfU"><b data-page-node-id="h8sUJFEBawsIYgPMFywrCV">可执行：</b>卡住超过两轮仍无进展时，把它当作流程信号——<b data-page-node-id="AQN1s6JLbEZtJYWz7nmKzb">“人互有短长，你解决不了的问题，对你的朋友或亲人而言或许就是轻而易举的，他们也是你的资源和力量。”</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="TQvDXOXzLY4t0jLBt2Z0wr">
+      <h3 data-page-node-id="VLjLjJrqELoQrq4lomp35d"><span class="num" data-page-node-id="nk0le4aQdEmt9lyQladGVA">5</span>压力效应与潜能：负重时最安全，空船最危险</h3>
+      <p data-page-node-id="qVqX2hG0JEzfk3nwhLXHAh">老船长在风暴中命令水手往货舱灌水，水手们以为他疯了；船一寸寸下沉，狂风巨浪的威胁却一点一点减少。<b data-page-node-id="GqH80x0cNlFpghxEwv8moD">“上万吨的巨轮很少有被打翻的，被打翻的常常是根基轻的小船。船在负重的时候，是最安全的；空船时，则是最危险的。”</b>项羽破釜沉舟、只带三天粮草，九战九胜，是同一机制的另一面。</p>
+      <p data-page-node-id="Soin6sVlrnRZeYREeX721f">潜能则靠“不断升级的难度”逼出来：钢琴教授每周给一份更难的乐谱，学生三个月里持续挫败，直到教授抽出最早那份让他重弹——<b data-page-node-id="Z9SBQf4NTLfMdAdHNQE1cQ">连他自己都惊讶，居然能弹得如此美妙精湛</b>。“如果我任由你表现最擅长的部分，可能你还在练习最早的那份乐谱。”</p>
+      <div class="act" data-page-node-id="pz2ZvoPqjzRIiBIH0cEFeH"><b data-page-node-id="wvMP4uAMxMLBSce37f5RWV">可执行：</b>主动给自己加一点可控的负重（更难的任务、更短的期限），但不要一次加到极限；同时警惕另一面——<b data-page-node-id="KE3hNIPb99NaV2NMYiIZ40">长期只做熟悉的事，能力就停在原地。</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="nVDtSRd1RIkFGgmB0qNtuA">
+      <h3 data-page-node-id="SihEhYCEDZxiU0JrmHxvGa"><span class="num" data-page-node-id="p8NTUcspLH7vE0humAvW6B">6</span>学无止境：把收入的一部分换成能力</h3>
+      <p data-page-node-id="4wOP1EG3vFTaVWCG4gEmov">工程学高年级学生参加最后一场可以带任何资料的考试，看到只有五道论述题时满脸笑容；三小时后，<b data-page-node-id="DJQ4j6lmDjqiFz8Q4kH6h0">没有一个人做完哪怕一道题</b>。教授说：“这些你们不能回答的问题是与每天的普通生活实践相联系的……即使你们现在已是大学毕业生了，你们的学习仍然还只是刚刚开始。”</p>
+      <p data-page-node-id="SzVDUJEV4T4Y7mFn10Szxk">福特年少时在机械商店当店员，<b data-page-node-id="s1zMUzmECNqiXAhLAPoskY">周薪 2.05 美元，却每周花 2.03 美元买机械方面的书</b>；结婚时除了一大堆机械杂志和书籍别无长物。功成名就后他说：<b data-page-node-id="UsEMtkir0aCA0eDgcAH7JJ">“对年轻人而言，学得将来赚钱所必需的知识与技能，远比蓄财来得重要。”</b></p>
+    </div>
+  </section>
+
+  <section id="friction" data-page-node-id="7Ut7qVKKPJ41Vow64PmGFx">
+    <h2 data-page-node-id="IiUU8QhkgJpPqBYQqFDuOl">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="oFefPxRKm6dEy0rnJhlrNh"><path d="M12 21s-6.5-4.6-8.6-9A5.4 5.4 0 0 1 12 5.4a5.4 5.4 0 0 1 8.6 6.6c-2.1 4.4-8.6 9-8.6 9Z" data-page-node-id="9wYXoSR5MYk6Ad6TSbizkA"/><path d="M12 9v6M9 12h6" data-page-node-id="YnRu6uWlyJCrUyIgqecHWO"/></svg>
+      论点三 · 处关系与渡逆境：先给出去，再谈得到
+    </h2>
+    <p class="lead" data-page-node-id="32ICsDYcel7zQ2FqHkAaKD">赞美、留面子、沉默、施与——四件不花钱却最贵的东西</p>
+
+    <div class="card" data-page-node-id="kEuDRMlzCE0lIvqtyoVj7e">
+      <h3 data-page-node-id="S2R4qIbiiPAimYGfl3wBrP"><span class="num" data-page-node-id="NdgNF1EFpdYPwDA41HFlRZ">1</span>先赞美，再提要求（以及它背后的操纵风险）</h3>
+      <p data-page-node-id="5Cq0Lj7RxOBdc6uE0YiCRy">艾尼丝·肯特太太打电话向前任雇主了解女佣，得到的评语贬多于褒。女佣到岗那天，她说：<b data-page-node-id="4XpeC8GvmayS3QbfSeB0P7">“她说你为人老实可靠，而且煮得一手好菜，惟一的缺点就是理家比较外行……我想她的话并非完全可信。”</b>结果她们相处愉快，女佣真的把家里收拾得井井有条。</p>
+      <p data-page-node-id="Db8OBcizMqInqfo13UpArs">史考伯（年薪最早超过百万美元的美国人之一）把自己的高薪归因于一项能力：<b data-page-node-id="H4nG9IPuZa4XntG5zRBgqd">“我那能够使员工鼓舞起来的能力，是我所拥有的最大资产……我诚于嘉许，宽于称赞。”</b>杜维诺缠了饭店经理四年卖不进面包，改而去了解经理热衷的“美国旅馆招待者”组织，谈了半小时——<b data-page-node-id="ZmMaWjrNyNfuK3DuEana2v">几天后饭店主厨主动打电话要样品。</b></p>
+      <div class="quote" data-page-node-id="eMoHS2HNt0nuTSfiBZurVv">“永远使对方觉得重要。”——书中所称的人类举止第一法则</div>
+      <div class="act" data-page-node-id="8j2xtZprSxIbrlBrzcByl8"><b data-page-node-id="ltUPyUtAyEljCWHRu0vY2q">可执行 + 一条警戒线：</b>赞美必须<b data-page-node-id="Wv6RIyt2ebKrEXCQvtKHgC">指向真实存在的具体优点</b>，否则就是操纵。书中自己也写明了这个用法——“要想矫正某人的缺点，不妨反过来先赞美对方的其他优点，<b data-page-node-id="DSXRULCuOUjpMNBCCbvENu">他才会乐于迎合你的期望</b>”。这句话要倒着读：<b data-page-node-id="f7RrY5aYRTFQWsrTqSV1oA">凡是以“让他迎合我的期望”为目的的赞美，对方迟早会感觉到，届时信任清零。</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="6eTTCZWCfWnpnlEXusFdmB">
+      <h3 data-page-node-id="aSlswIi6CVIjkmdniXvy4q"><span class="num" data-page-node-id="61pEUOAYlspWt05BnCaNBq">2</span>避免正面冲突：赢了争论，输了人</h3>
+      <p data-page-node-id="zOBSItYWNBSa8ybmolh7pu">宴会上，邻座先生把“谋事在人，成事在天”误说成出自圣经。卡尔知道正确出处（莎士比亚《哈姆雷特》第五幕第二场），为了表现优越感当场纠正。坐在他左边的老友、研究莎士比亚多年的格蒙在桌下踢了他一脚，然后说“这位先生没说错，圣经里有这句话”。事后格蒙说：<b data-page-node-id="kLwNBwT6tWKbGcOL5IX4iq">“我们是宴会上的客人，为什么要证明他错了？那样会使他喜欢你吗？为什么不给他留点面子？”</b></p>
+      <p data-page-node-id="gMivktzrTRuxA5651k9V0n">卡尔由此得到一个结论：<b data-page-node-id="D6nbDiQQNevWi8eREzoosl">“天底下只有一种能在争论中获胜的方式，那就是避免争论。”</b>十之八九，争论的结果会使双方比以前更相信自己绝对正确；<b data-page-node-id="2j4tOwPhcWnkrpsxnO9yk6">你赢不了争论——要是输了当然输了，即使赢了，实际上你还是输了。</b>林肯斥责那位与同事激烈争吵的青年军官时说：“与其跟狗争道，被它咬一口，不如让它先走。因为，就算宰了它，也治不好你的咬伤。”</p>
+      <div class="act" data-page-node-id="mZZZ7IUk3k6H32peeXfCTQ"><b data-page-node-id="l7ZxCAMCfZk99YWuv7lcuy">可执行（替换句式）：</b>把“你错了”换成<b data-page-node-id="zucFxPP9H7NbT2o6JblEKP">“我也许不对，我常常会弄错，我们来看看问题的所在”</b>。这不是虚伪，而是把注意力从事实对错（对方反而更固执）转向问题解决。</div>
+    </div>
+
+    <div class="card" data-page-node-id="ZugLvrTEaJQYQ7cjsxEE9q">
+      <h3 data-page-node-id="3o9ODFLxp6jGYikDqYJHRq"><span class="num" data-page-node-id="4IjweXD42Fc36VEurOSMGq">3</span>留面子：绕道而行往往比直取更快</h3>
+      <p data-page-node-id="E3QkH5W5pPxJidFvB3634B">光劳利是木材公司推销员，多年与冷酷的木材审察员争辩，虽然常常是他赢，公司却总是赔钱。这次他改变做法：到现场不急于争辩，只请求继续卸货，并让审察员照自己的方式把好材与坏材分开堆；<b data-page-node-id="KX1kWuhj37VJNzNn73Pha5">他一边观察一边友好地提几个问题，并说明对方完全有权挑出不合格的木材</b>。审察员的紧张逐渐消除，最后<b data-page-node-id="XFsLN5RiZoj5czvgeguuzI">主动承认自己对白松毫无经验</b>，虚心征求他的看法——光劳利拿到了全价支票。</p>
+      <p data-page-node-id="VUb3ZXOO0el5tHHENNtDV3">书中另一句话点出方法：<b data-page-node-id="qs61CV5islJCDchgebDWv4">“为了达到目标，暂时绕道走一走与理想相背驰的路，有时却正是智慧的表现。”</b>配上那只反复撞玻璃的蜻蜓——旁边的门开着，只因那边看起来没有这边亮，它就不去试。</p>
+      <div class="act" data-page-node-id="mfjiF1S3ZDG4Nx4eHS2pXx"><b data-page-node-id="r2Bjj4CphHqatIftrdsimi">可执行：</b>需要指出别人的错误时，先给一条可下的台阶（“你完全有权……”“这一点我可能没说清”），再谈事实。<b data-page-node-id="DYW31olhYBJNhwuVsZiB95">目标是事情被纠正，不是对方被击败。</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="Z6ZromGOnHbFSXRB28Imwr">
+      <h3 data-page-node-id="re6jSDo9sQLiO1hA88lK5g"><span class="num" data-page-node-id="rawa0wurhZBkYJGvmMhAkx">4</span>沉默：说得越少，越难被看穿</h3>
+      <p data-page-node-id="2iNDeeWUcuP1sSH8XitOhD">台湾一位印刷业老板打算以不低于 250 万美元出售一批旧机器。买主滔滔不绝地列举机器各种缺点，他几次想发作，想起底价后<b data-page-node-id="h4EUWbVW0x1ANcoRMUqv9M">一言不发</b>，只看着对方说。最后那人自己撑不住：“嘿，老兄，我看你这个机器我最多能够给你 350 万元，再多的话我们可真是不要了。”——<b data-page-node-id="IKEur3oEW9CW1BgEsfVJhC">他比计划多赚了整整 100 万元。</b></p>
+      <p data-page-node-id="HMbeDpwgClLkfnuBJSEdmj">但书中也给了沉默的边界与反例：李列耶夫被处绞刑时绳索断裂，按惯例可获赦免，他却向人群大喊<b data-page-node-id="YfZma2BHjc6ao8hK3fW9G2">“你看，他们甚至连制造绳索也不会”</b>——第二天绳索没有再断。<b data-page-node-id="cmVEYkUwEpEyUBzVOUzGdw">“话一旦出了口，就无法收回。”</b></p>
+      <div class="act" data-page-node-id="wIs0l6ipVcXdpRAn4H6EmM"><b data-page-node-id="wOfnNYC2Gjg9H0McIxGWnF">可执行 + 警戒线：</b>谈判、谈话中刻意多沉默三十秒，让对方先亮底牌；神态要“成竹在胸、沉着冷静”，而非沮丧（后者只会暴露底牌）。<b data-page-node-id="0NfFG338Q6QahtE9KxNnLs">但沉默只适用于利益博弈的场合，涉及原则、违规与公共利益时，沉默就是失职。</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="5nmELX1FgAxz5ds25kwxW5">
+      <h3 data-page-node-id="j1Ed14PVMXjHrSQrUZgJtT"><span class="num" data-page-node-id="hsWY4mPhawTeulnQ8ABKBI">5</span>站在对方的立场：知己知彼的现代用法</h3>
+      <p data-page-node-id="RXFbX9CHoYdCn1eGRj3u1m">松下幸之助总结的人生哲学只有一句——<b data-page-node-id="fnBSuqa6eLYPXKBEkPNrmS">站在对方的立场看问题</b>。给他启发的“犯人的权利”故事：单独监禁的囚犯想要一支万宝路，卫兵傲慢拒绝；囚犯没有继续哀求，而是敲开门说：<b data-page-node-id="gs0Fu1nFMJWBeiiYLPMZBS">“请你在 30 秒之内把你的烟给我一支。否则我就用头撞这混凝土墙……我就发誓说这是你干的。当然他们决不会相信我。但是想一想你必须出席每一次听证会、填写一式三份的报告——所有这些都只是因为你拒绝给我一支劣质的万宝路。”</b>卫兵立刻给了烟，还替他点上——<b data-page-node-id="Vtuv7X00TANmEnKGGAa3hh">因为他马上明白了事情的得失利弊。</b></p>
+      <div class="quote" data-page-node-id="3IfUsZb2Tx6USkAMiaIE95">“在各种交往中，你都可以从容应对，要么伸出理解的援手，要么防范对方的恶招。”</div>
+    </div>
+
+    <div class="card" data-page-node-id="3baBSSQc7PsT7qDSGGTBnG">
+      <h3 data-page-node-id="d1zmDBaVu0KadBBAHrGNhS"><span class="num" data-page-node-id="jUaQssmOx0mDE298SBEkWH">6</span>渡逆境：把柠檬做成柠檬水</h3>
+      <p data-page-node-id="PcyaNrsgA5CgGqTzvLRj47">罗吉斯转述西尔斯公司董事长的话：<b data-page-node-id="yCdRCtfn5Q4hrvxUPPf8Q8">“如果有个柠檬，就做柠檬水。”</b>傻子拿到柠檬就自暴自弃，聪明人会问“从这件不幸的事情中，我可以学到什么”。那位买下既不能种水果也不能养猪、只有白杨树和响尾蛇的农场的农夫，改做<b data-page-node-id="p39KPMRMY8FxsVsUdyUzwD">响尾蛇肉罐头</b>——村子后来改名“响尾蛇村”。小提琴家欧利·布尔在巴黎演出时 A 弦突然断了，<b data-page-node-id="Kpbd0ZkBCAdFHEMq14Ah1v">他用另外三根弦演奏完了整支曲子</b>。</p>
+      <p data-page-node-id="3VVUeJypIVfZ2l4KH5Vcgc">代价这一面写得最重的是“小泥人过河”：泥人想过河得到金子般的心，脚一入水就开始融化，<b data-page-node-id="xGCLxY2HYTzlbbNLKMz4mo">“他忽然明白，他的选择使他连后悔的资格都不具备了——如果倒退上岸，他就是一个残缺的泥人；在水中迟疑，只能够加快自己的毁灭”</b>。上岸后他发现：自己什么都没有了，除了一颗金灿灿的心，<b data-page-node-id="1nJw4ke2EWPjwGFK1J3VWn">而他的眼睛，正长在他的心上。</b></p>
+      <div class="act" data-page-node-id="Znr4m7zxtIws45qYnGLW8F"><b data-page-node-id="GtbLGyyX1Jq5KWo9Nw0YCR">可执行：</b>逆境中只问一句“从这件事里能学到什么、能改变什么”，不问“为什么是我”。同时记住小泥人的判据：<b data-page-node-id="i7kDPvOPxa2a2fljIsZ1su">已经付出不可撤回的代价时，迟疑比前进更昂贵</b>——但这也意味着<b data-page-node-id="w0zcqxOKSfZEFdg2fKlm5k">下河之前必须先确认这条河值得过</b>，而不是盲目歌颂牺牲。</div>
+    </div>
+
+    <div class="card" data-page-node-id="QLWUN5khm4JeUPHtIf5JE6">
+      <h3 data-page-node-id="Qu9XrHPKPGxV7p022LRh46"><span class="num" data-page-node-id="ZFkuERuMsoJXJaBaPZEiQm">7</span>放弃：分清“该放的硬币”与“该守的花瓶”</h3>
+      <p data-page-node-id="YvF8BhmNXh14upu64gyz8z">小孩把手伸进上窄下阔的古董花樽里拿不出来，母亲忍痛打碎价值连城的花樽。孩子手没有皮外伤，<b data-page-node-id="XJG8H8GMxmam1cZAyzt0eW">拳头却张不开——因为他紧握着一枚硬币</b>。“小孩子的手抽不出来，其实不是因为花樽口太窄，而是因为他不肯放手。”</p>
+      <p data-page-node-id="yu29EHEvDQC4jRYCKntoQP">另一则：老人在火车上不小心掉了一只新鞋，<b data-page-node-id="adD09gDeH1uLscD232kLpA">随即把第二只也扔出窗外</b>——“这一只鞋无论多么昂贵，对我来说也没有用了，如果有谁捡到一双鞋，说不定还能穿呢！”被劈去一小片的圆，历尽千辛找回碎片后滚得太快，错过了花开与虫鸣，<b data-page-node-id="FLoS49nV2d9cSRLc37hgtK">于是毅然舍弃了那片碎片</b>。</p>
+      <div class="act" data-page-node-id="7M5CCGzBsfUJssMmrOoYAE"><b data-page-node-id="N2QRBOKTM0tUxQR8FKjpcq">可执行：</b>列出你正握紧的“硬币”，逐条问：<b data-page-node-id="2fXGKWDWMyBtSHGY58eqAb">为了它，我已经打碎/将要打碎什么花樽？</b>放弃不是不思进取，“恰到好处的放弃，正是为了更好地进取”。</div>
+    </div>
+
+    <div class="card" data-page-node-id="boy97WZbPRwMsz3hotDiTK">
+      <h3 data-page-node-id="wowqABhCv9ivH9Mo2DoxaF"><span class="num" data-page-node-id="gqQVxoFstKfTV4HfYq4IWP">8</span>施与：拿出对自己最重要的东西，才叫施与</h3>
+      <p data-page-node-id="YCASDBWVMjn954lZIuBdwb">老妇人素有慈善家之名，但她捐出的“全是自己不再使用的旧东西，再不就是挪用多余的零用钱”。大雨天她去慈善机构准备拒绝捐地的请求，进门时没有拖鞋，<b data-page-node-id="2TEE5virtDD2TqP6GGeilM">女办事员毫不犹豫地脱下自己脚上的拖鞋给她穿，自己赤脚踩在湿地板上</b>。老妇人瞬间明白：<b data-page-node-id="8FRw7z8B5TlMsKjHCzXd86">“所谓的'施与'，应该是拿出对自己来说是最重要的东西，那才有莫大的价值呀！”</b>——她当场决定捐出那块祖传土地。</p>
+      <p data-page-node-id="kp1lrZbOxpaKJE0ESDENrz">天堂与地狱的寓言给的是机制：同样的食物、同样的四尺长刀叉，地狱里人人试图喂自己，结果一直在挨饿；<b data-page-node-id="EwPSZj6xxIvyTVTQ1OvXGJ">天堂里每一个人喂对面的人，也被对面的人所喂。</b></p>
+    </div>
+  </section>
+
+  <section id="traps" data-page-node-id="pPyC6lpCoOGzFHqYXy7hDZ">
+    <h2 data-page-node-id="O11fiKv6m9Wc91XH3mAL3e">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="7KCTeyb4fzTgmK5fl7Xy4q"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" data-page-node-id="FFOk9ynt69FvSt4QSE36Cx"/><path d="M12 9v4M12 17h.01" data-page-node-id="DBWj0KotXkAsx0mEguPbw3"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead" data-page-node-id="Gft5hnJ6Fd4mLEmhIbm3oe">这本书最大的陷阱，恰恰是它自己的体裁造成的</p>
+
+    <div class="trap" data-page-node-id="k8BdBAZSuYRqAaUU1FMRu6">
+      <b data-page-node-id="GSWWuyzFBOG1xaAdFXwg3y">一 · 把“听过”当成“会了”。</b>全书一百条，绝大多数你早已耳熟。读完点头称是、划线收藏，然后行为毫无改变——这不是收获，是<b data-page-node-id="5ftTiEN5PDD6pgdlpnLiYw">用廉价的认同感替代了昂贵的行动</b>。
+      <div class="counter" data-page-node-id="LSa2rxR8Z44jBmrLekMvVL">反例：作者自己写下的对照——“每天多做一点”看似人人认同，“尽管事实上很少有人这样做”。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="Fl7aX5PI3UyCAOP25mFRDn">
+      <b data-page-node-id="K4kuQAgyFC8N3vZTXCzpPU">二 · 把忍耐当美德、把等待当准备。</b>那个人终生等待神仙许诺的财富、地位与妻子，死后质问神仙。神仙回答：<b data-page-node-id="pop4rtn9YD2SUFpBNHzvnz">“我只承诺过要给你机会……可是你让这些机会从你身边溜走了。”</b>
+      <div class="counter" data-page-node-id="jdo5OJcqQHVGEK5Gdwo9F7">判据：机会“寻可得，坐可失”。守株待兔式等待不是耐心，是把主动权交出去。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="fPRnXr15tz2j3pzulUBk5I">
+      <b data-page-node-id="xJpwbq6bRUHZDnDuzf3W5I">三 · 把经验当真理（因以往的成功经验而导致的失败）。</b>蜜蜂与苍蝇实验中，蜜蜂坚信出口必然在光线最明亮的地方，不停重复合乎逻辑的行动，<b data-page-node-id="UqHfBGr8cR52EYS5E71Tpp">直到力竭倒毙</b>；苍蝇四下乱飞，两分钟内从另一端瓶口全部逃逸。
+      <div class="counter" data-page-node-id="KzQIH6AarSxImPX06Iagn7">书的判词：“在这个变化的世界里，混乱的行动要比有序的停滞好得多。”——但反过来也要警惕：苍蝇得救是运气，不是方法；<b data-page-node-id="pAonK9V5NoDKZRWTYVm57X">值得学的是“允许试错”，不是“否定经验”。</b></div>
+    </div>
+
+    <div class="trap" data-page-node-id="yIlh5nLX3BF7JifafbIyTC">
+      <b data-page-node-id="cyJYJJv2UzjU6ct23Evidt">四 · 一次做尽、不留余地。</b>财主见农民献南瓜得骏马，便献上价值连城的骏马，结果国王回赐他——那个南瓜。“人际关系一次用完，做生意一次赚足！以为自己这样做是聪明，殊不知这都是在断自己的路！”
+      <div class="counter" data-page-node-id="Dlx3iOeOvumcqhyUc1UyRX">反例的另一半是那个总选 5 毛硬币的“傻小孩”：选 1 元只能拿一次，选 5 毛能一直玩下去。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="Vhv4hNAIBUGiPbY97hpJQK">
+      <b data-page-node-id="RQVVFYYvaxB5glJi67qNG4">五 · 争赢了，输了人。</b>卡尔在宴会上当场纠正邻座的引文出处，赢了事实、输了关系。欧·哈里靠抬杠“在口头上赢得了不少的辩论，但并没能赢得顾客”。
+      <div class="counter" data-page-node-id="zIMhY5pUgyXC0jwrQ8Z9Dk">“靠辩论不可能使无知的人服气”——而作者补得更准：不论对方才智如何，都不可能靠辩论改变他的想法。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="0e9vwa4u3asajTkEBgTfGC">
+      <b data-page-node-id="UzEblaI0cLyucYIMK7hVAC">六 · 耍小聪明。</b>杨修屡次当众点破曹操心意（“门内添活是阔”“一合酥是一人一口”），最终自取祸端；王熙凤“机关算尽太聪明，反送了卿卿性命”。
+      <div class="counter" data-page-node-id="CM7OyIUGSiYVyA0cOXHxql">查士德·斐尔爵士的忠告：<b data-page-node-id="06HpQTg39jOSLcuNn8KKPC">“要比别人聪明——如果可能的话，却不要告诉人家你比他聪明。”</b></div>
+    </div>
+
+    <div class="trap" data-page-node-id="MAHWyBqo2QkeVpoS7KOGaP">
+      <b data-page-node-id="lkRPK7P45MogJhMa9KYosN">七 · 误把“拥有更多”当成“会更快乐”。</b>捡破烂的夫妻每天唱歌逍遥，员外的伙计送了一贯钱过去——那一夜夫妻俩为钱放哪操心，<b data-page-node-id="NJrKEk8nibtt9AZD6DCGhL">整夜无法成眠</b>，最后把钱还了回去。
+      <div class="counter" data-page-node-id="5rf1AIK03LqRtrDqelatNn">“不被贪婪所诱惑的人最没有负担。” 但要区分：这是关于欲望的提醒，<b data-page-node-id="WSWRC6LvUKAyi935d6CNWU">不是关于贫困的赞美</b>（见边界第四条）。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="OcnosJCC8x32okuefouUH9">
+      <b data-page-node-id="g3ATbkabslgsG9B5aLuKzR">八 · 把执念当成深情，把习惯当成爱。</b>实验中的猴子在笼子一半通电时迅速逃到另一半；当整个笼子都通上电，几次之后<b data-page-node-id="BJggBiBZHtE6UCh7ag3r8P">它不再逃避，而是绝望地、老老实实地呆在角落里——它已经习惯了承受伤害。</b>
+      <div class="counter" data-page-node-id="U7uBNGdgDSEwOst63EKGks">书中那位离婚后又推门回家的女性，被作者直接归入这只猴子。<b data-page-node-id="YLDk65ZnuzJhRXQtnei8N3">“习惯”不是“值得”，这是全书最需要拉响警报的一处。</b></div>
+    </div>
+
+    <div class="trap" data-page-node-id="EwVRun9GbPGppt4hzI6ANV">
+      <b data-page-node-id="Ote2vL92ydHDoNmnVnWNla">九 · 用“知足”“感恩”回避本该改变的事。</b>全书大量“珍惜你所拥有的”“你现在已经很富有”的叙事，对真实的挫败有效，<b data-page-node-id="VAs2IroeEYXbrzM63SWNdj">但对结构性困境（超负荷、不公、侵害）无效</b>。
+      <div class="counter" data-page-node-id="DuLtQjfTGrOKCHDfCf7FuL">判据：问一句“这件事里，有没有什么是我有权改变、也应该改变的？” 有，就先去做，而不是先感恩。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="ovRnYIl0GcoaTG55vDliYf">
+      <b data-page-node-id="uydafwRiFdwLpZqsT73RdS">十 · 因为不完美而迟迟不开始。</b>那位摄影青年获金奖的作品，恰恰是家中失火后<b data-page-node-id="fAagzHslOOk06rLROWpatB">从相册里淘汰下来、被妻子拿到丈母娘家才幸存的那一幅</b>；此后他每次精选又精选，却再未获奖。
+      <div class="counter" data-page-node-id="AALmRcAt0HXETHQGgkD82e">“在别人认为不可能的地方开发出新的市场来，那才是真正的营销高手。”——开始并迭代，优于完美地等待。</div>
+    </div>
+  </section>
+
+  <section id="limits" data-page-node-id="TGlzQVtNfYUmJw3iCAZZPU">
+    <h2 data-page-node-id="25haFSJ0e5DkeGCHgruAFf">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="iOCLLedTUThj9YgbBjEi7s"><path d="M12 3v18M3 12h18" data-page-node-id="ZHvJ293Krj7Hr8xAfGBxRs"/><path d="M8 3h8M8 21h8" data-page-node-id="O7T3JQLCwN1M8ALobk0XRz"/><rect x="5" y="8" width="14" height="8" rx="1" data-page-node-id="1BpWigQdBZefxyiojS9hNU"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead" data-page-node-id="DnjwTgR2Oh3VGu7TBCnXkJ">这本书的源文本状况，必须先说清楚</p>
+
+    <div class="warn" data-page-node-id="zPgJYAfZRoBBYp5ncXlKws">
+      <div class="label" data-page-node-id="tcMGzBFzrPrFq4ORCOD1EQ">必须首先知道：源是残本 + 网络剪贴本</div>
+      本书自称「100 个哲理」，本 EPUB <b data-page-node-id="DfX0lppbNGlmFUhclJmgpk">实收 86 篇</b>（5 章合计 88 条，其中 2 条整篇重复已去重），<b data-page-node-id="YoklGo3V4YRLCmc05sz2YF">缺 14 个编号</b>：7、23、25、34、40、44、57、63、66、73、76、78、79、80。<b data-page-node-id="KLjOo5Vr5ttTayqJOV37LE">编号错乱属源文件原貌</b>，第五章实为补遗章（条目编号乱序排列），第一至第四章内部亦有跳号。<br data-page-node-id="Qd2DBkXmHHi1yyrUefrSKe"><br data-page-node-id="zgVEzYF9a8rtzXCMkiFh7H">
+      此外，源文为<b data-page-node-id="D6A9QMFlS1jAWEEa5U0lr7">网络转贴剪贴本</b>：正文多处夹有百度贴吧转贴残留（如第 1134–1146 行、1670–1677 行的贴吧页脚与广告），并有若干篇目被截断——<b data-page-node-id="js3kUCmSsdXwUgJqLk1U4G">第 68 篇「学会做一个好的听众」正文全缺、只剩标题</b>，第 54 篇开头与第 53 篇正文重复，第 42 篇「都是玩笑惹的祸」仅剩一段箴言，第 94 篇结尾被截断。<b data-page-node-id="c6nVelQyUnL6lfJCCzINCf">本页结论覆盖已收录的 86 篇，不代表缺失的 14 篇。</b>
+    </div>
+
+    <div class="limitation" data-page-node-id="VzBoWoRd1VYqkv2IHAeaxy">
+      <div class="label" data-page-node-id="F7ng2UyeYCZ9t4VFIHHIzc">一 · 二手辑录，非原创研究</div>
+      署名“卢化南”，实为网络汇编。大量内容明显改写自卡耐基《人性的弱点》《人性的优点》、拿破仑·希尔等材料的中文转述；书中人物轶事（华盛顿找马、高斯算数、牛顿逸事一类）<b data-page-node-id="OO6SOzVvxXv2yyeeMUMK8K">多为流传故事，史实不可考，不可作为事实引用</b>。它的定位是“道理的复述本”，不是“道理的论证本”。
+    </div>
+
+    <div class="limitation" data-page-node-id="YNPS1qQnvJALt9WiSneXqk">
+      <div class="label" data-page-node-id="pgtvX3NQ73iRgIBfPwnJg9">二 · 幸存者偏差与因果简化</div>
+      每一条哲理都配一个“某人因此成功”的故事，<b data-page-node-id="Ns8Bn8TU8JZnPWGlr8QveT">但没有对照组</b>——同样勤奋而失败的人不会出现在书里。它把复杂的人生结果归因于单一品格（坚持、热忱、诚实），这在叙事上成立，在因果上不成立。
+    </div>
+
+    <div class="limitation" data-page-node-id="HIEEuhwoMbuU95bBkCAXDn">
+      <div class="label" data-page-node-id="xHXfEVd4cgBH4q1cLpsd3b">三 · 数据无出处、统计已过时</div>
+      书中引用的“全球 8 亿人处于饥饿状态”“有存款即身居世界最富有 8% 之列”“36 国陷于粮食危机”等，<b data-page-node-id="s6qw4Wlss21f3FUNmGF1QV">均无具体来源与年份</b>，且明显年代久远。可作感受性材料，<b data-page-node-id="E3Z8ZyYocEqUrsR1xqV3ui">不可作为事实或数据引用</b>。
+    </div>
+
+    <div class="limitation" data-page-node-id="TnynDGQRyM8eCb6AnHJhB0">
+      <div class="label" data-page-node-id="I5mt2ZxQUEBANVWQc8ijl0">四 · 部分价值观需要辨析（三条）</div>
+      ① <b data-page-node-id="r7wbWhfWkXF4uMHwHz1ra1">“赞美”被明示为操纵技巧</b>——书中原话是“先赞美对方的其他优点，他才会乐于迎合你的期望”。这条必须倒着读：以操控为目的的赞美，与真诚的嘉许是两回事。<br data-page-node-id="EMyj7kiA1MRBmbg6oqpIXH">
+      ② <b data-page-node-id="QKMsdeFxc4g5EHpY8TFEl2">“适者生存”一节的印第安“土法优生”描写极不人道</b>（把新生儿放摇篮顺急流漂下、活着的才带回；成年礼把男孩绑在森林里过夜），属传说性材料，书中却作为正面例证。<b data-page-node-id="brHbmAQFnjgSx8q0YUzqAG">其“适应环境”的抽象结论可用，具体例证不可引用。</b><br data-page-node-id="dBZHM0gG9Dz4qQ7w7dDhXp">
+      ③ <b data-page-node-id="Wci7E4lgoZDVPBpSlf2kPR">“沉默”“不争论”“忍辱”有适用边界</b>——它们是社交与博弈场景的策略，一旦涉及原则、违规、公共利益或人身侵害，沉默即失职、忍让即纵容。
+    </div>
+
+    <div class="limitation" data-page-node-id="IGCwDeBXRwkzcKeX2TluOl">
+      <div class="label" data-page-node-id="R3kJMVbcjpUFTVORVHnJih">五 · 关于“知足”“简单”“放弃”的适用范围</div>
+      书中反复讲“捡破烂的夫妻比员外快乐”“快乐很简单，拥有少一点就可以了”。这类道理对<b data-page-node-id="Nd7lGDQqPsYXvTRVKw4DbO">欲望型焦虑</b>有效；但对<b data-page-node-id="OymNfJCO55SWPnCnUNeack">资源型困境</b>（真实的能力缺口、不公的处境、需要争取的权益）不仅无效，还可能成为不行动的借口。<b data-page-node-id="dk60JYQAEYLjFX2iWlzD05">判据：先问“这件事我有权改变吗”，有则行动，无则安顿。</b>
+    </div>
+
+    <div class="warn" data-page-node-id="7o8ou32BEC4RPurHArVhtC">
+      <div class="label" data-page-node-id="jFNdElAlE5YdTNJMWDhcid">巡察公务场景适配 · 可用与硬界限</div>
+      <b data-page-node-id="V7FEU1ulsweLeDiYPmpwtD">可直接迁移（五条）：</b><br data-page-node-id="1UBaAi31n5pHEpf46rArDL">
+      ① <b data-page-node-id="CNIFDe0fb2Q8CId9GitiuE">目标必须可见</b>——查德威克离岸半英里放弃，只因浓雾中看不见陆地。整改任务、谈话提纲同样要有可验证的节点，否则努力会自己绕回原点。<br data-page-node-id="tPXKv78GML1kndAFvbyI8J">
+      ② <b data-page-node-id="opkh25bIamTPEAtGuegxz1">先看完全部题目再作答</b>——材料未读完不形成判断（那张试卷第 76 题的教训）。<br data-page-node-id="ezgIqh0hfQzcohGZzq00RX">
+      ③ <b data-page-node-id="tgXiPTLGq5Lz7BGyCjn9Rl">避免正面冲突、给人留台阶</b>——个别谈话中用“我也许不对，我们来看看问题所在”替代“你错了”，把目标放在“事情被纠正”而非“对方被击败”。<br data-page-node-id="MYrrW0sHYYepQQrvEjdpyA">
+      ④ <b data-page-node-id="0A4SoYhfvjFBaXdDEMiCSj">沉默三十秒</b>——谈话中让对方先说完、先亮底牌，是获取信息的低成本手段。<br data-page-node-id="nkfUU7YkBEIiwMTAgUno6s">
+      ⑤ <b data-page-node-id="WqF4sRY9LzzQ4BWvKT9yV6">站在对方立场</b>——研判动机与利益结构（知己知彼），但不用于诱导。<br data-page-node-id="KE26obnQ5FTLcpO939fm9b"><br data-page-node-id="WIAxB2lFD6cDKtAhtFk0FT">
+      <b data-page-node-id="cmN0GKkvizCIJWIqGvyMpb">硬界限（五条，不得逾越）：</b><br data-page-node-id="XWD5wsq53TZmvpzswq3XBs">
+      ① <b data-page-node-id="mJfGE1aaj8N4FOZznJZmeV">严禁把“忍耐”“难得糊涂”“不争论”用于问题定性</b>——对违规违纪问题必须查清、必须指出，不得因讲求分寸而回避定性。<br data-page-node-id="M9bhA5bMBDbp3iQBiQUu2w">
+      ② <b data-page-node-id="j8475fQooILRjuE5Zebu0V">严禁以“赞美/迎合对方期望”作为谈话取证手段</b>——属诱导性取证，程序不合规。<br data-page-node-id="sWd1vAbM6wTgpqLGDhCuMq">
+      ③ <b data-page-node-id="0paCx4zXKcJHLGCCjDLC71">不得用“习惯了承受伤害”“放弃也是一种快乐”等表述评价干部或他人的处境</b>——那是情感议题的私人判断，不是组织评价的口径。<br data-page-node-id="j8q1tdrHiB4yXCw9lNKPym">
+      ④ <b data-page-node-id="Gk3HHbytbfPZfnP5o7hFAe">不得引用本书中无出处的统计数字与名人轶事作为事实依据。</b><br data-page-node-id="eM4PpfD8ELVCUtU18B0n7n">
+      ⑤ 对干部的评价必须依规依纪、以事实为依据；本书仅作方法参考，<b data-page-node-id="zKHJoCcWAA8I63QDPy7XlI">不构成任何评价依据</b>。
+    </div>
+  </section>
+
+  <section id="take" data-page-node-id="qhUKcP49m3xPgJEC8ecFJa">
+    <h2 data-page-node-id="89I3BUqgGQOFduQ5Brq202">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="WQg1oUSqx48t7qWOiINQYd"><polyline points="20 12 20 22 4 22 4 12" data-page-node-id="EEgVY2RiMT20ZM4VdOv9yR"/><rect x="2" y="7" width="20" height="5" data-page-node-id="uDlJjMcejF4BACkt7dhMv9"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z" data-page-node-id="0HugIUCaVRlkBU5Tl6mHYM"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead" data-page-node-id="fc1Nao8IWtHmxXy07wwG7a">如果只能记住三条</p>
+    <div class="takeaway" data-page-node-id="iOJwNjEgj0bQatKGCfGAgP">
+      <ol data-page-node-id="oVC5yPCsPzUATGWRhFCqo8">
+        <li data-page-node-id="ws0zZJdwOcJV79Gv82YGM2"><b data-page-node-id="IC7kCcAVlHQvjMKCw0JO33">目标看不见，能力就白费。</b>比塞尔人跟着感觉走，八百英里后回到出发地；认得北斗星的阿古特尔，三天走出了沙漠。<b data-page-node-id="c5N8GPiqe3VTOujNVykBO8">加大努力之前，先确认靶子在哪——包括本周能验证的那个节点。</b></li>
+        <li data-page-node-id="WTezrgzc28z9OgXgS7D1Wx"><b data-page-node-id="uXrKq6FLY8TcD5CGf0hEKD">简单的事重复做。</b>小锤敲了四十分钟，两个壮汉抡大锤砸不动的铁球才开始晃动。<b data-page-node-id="SqCOB9h2TMvoEe39R8RToM">你没有耐心等待成功到来，就只好用一生的耐心面对失败。</b></li>
+        <li data-page-node-id="PyAE3eQUh0pXCeIngY8cSo"><b data-page-node-id="PtObcLaBRp2MpnlDlbJWL1">在关系里先给出去。</b>赞美、留面子、沉默、施与——四件不花钱却最贵的东西。<b data-page-node-id="xHo9tD3FTWhiA7voHvFVBr">但凡是以“让他迎合我的期望”为目的的给予，都不是给予。</b></li>
+      </ol>
+    </div>
+
+    <div class="card" data-page-node-id="Hxni2eKb3lxndr1d2jEXeF">
+      <h3 data-page-node-id="QoZ5cEbEekyjJPB0AMVRUV"><span class="num" data-page-node-id="m6Wijm4DLWfOjMz3LBU63N">做</span>本周就能做完的五件事</h3>
+      <ol class="steps" data-page-node-id="l8h9VS0FrnUCVjrFvwvy1X">
+        <li data-page-node-id="JszVzDL8GmbQ1hjcf0uq82"><b data-page-node-id="dbhoivIxUDApCG8jq4BaBq">给一件正在推进的事写出“北斗星”。</b>一句话说清终点，再加一个本周可验证的节点。写不出节点，说明目标还没成形——此时加大努力只是在沙漠里多走几圈。</li>
+        <li data-page-node-id="SME4JUYkCdhPbPabHIcZ2t"><b data-page-node-id="wENEiO5ZlFlWPgqfBlEAMv">挑一件“简单的事”连续做七天。</b>小到不可能失败（每天十分钟）。判据不是效果，是<b data-page-node-id="WnNjOFEvJeVJSrKaRo3CzU">有没有中断</b>——铁球只对同一个方向的重复次数有反应。</li>
+        <li data-page-node-id="Pauc68nEc8l8DQFKYRZGGA"><b data-page-node-id="TDzLskHhpTeVg1w3KVVW20">本周有一次想纠正别人时，改成“我也许不对”。</b>把“你错了”换成“我常常会弄错，我们来看看问题的所在”，然后只谈事实。事后回看：事情有没有因此更快被解决。</li>
+        <li data-page-node-id="BApEz66eqyqqDyxSoVHECG"><b data-page-node-id="VzVlcLoukQ5x8QBmQHbl8x">一次谈话中刻意多沉默三十秒。</b>让对方先说完、先亮底牌；神态保持成竹在胸，而不是沮丧。<b data-page-node-id="QzCbcA6BY4BhBZOomNHCVW">前提：不涉及原则问题。</b></li>
+        <li data-page-node-id="iyXCSWVNMuvcQcOrBSrJrC"><b data-page-node-id="xduVCajptwaNDx7qcO5fOg">列两张清单：三件“已经拥有却从没当回事”的东西，一件“该放手的硬币”。</b>后者要写明——为了握着它，我正在打碎或将要打碎什么花樽。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note" data-page-node-id="75IUpIcqSnSVeY46XYtdV9">
+    <span class="mark" data-page-node-id="GXMjGo0HL3mtFOGeUle3ke">来源说明</span><br data-page-node-id="OTQT36UdQZtpvcmG6UXySB">
+    源文本：《成就你一生的100个哲理》全文（1789 行 / 393K，署名卢化南，网络辑录本）。<br data-page-node-id="EiSjjAY6HCiMCj7i2C6Rvx">
+    本 EPUB 为残本：实收 86 篇，缺 14 个编号（7、23、25、34、40、44、57、63、66、73、76、78、79、80），编号乱序属源文原貌。<br data-page-node-id="tgGfQU8YxfV9w0Se7F982K">
+    本页为方法论精华，非原著全文；故事与数据均出自源文，<b data-page-node-id="kIinkCs2C9ZS7gogEBQSL5">不作事实引用</b>。<br data-page-node-id="gNhJzWdWenMDUqlc3ylF46">
+    精读覆盖：版本说明、第一章至第五章核心篇目（约全书八成），第五章补遗章与结尾篇目已涵盖。
+  </div>
+  <footer data-page-node-id="JwP7psKNUwgXUvlilqCGdG">本页为方法论精华，非原著全文。源为残本，结论仅覆盖已收录的 86 篇。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

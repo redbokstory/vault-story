@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赵学昌《公司法》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>赵学昌《公司法》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：赵学昌《公司法》（Freesource / 当当 EPUB，原 2006）</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    公司是一具披着<strong>有限责任</strong>铠甲的<strong>法律人</strong>——<br>用对它，能把个人风险挡在门外；<br>用错它（财产混同、抽逃出资），铠甲会被<strong>刺破</strong>，<br>股东要<strong>连带担责</strong>。<br>懂公司法的核心，是既会借有限责任之盾，<br>又守住不刺破它的底线。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先定“责任形式 × 融资需求”坐标系
+  </h2>
+  <p class="section-sub">成立公司前，先想清楚你要的是“无限责任但灵活”还是“有限责任但规范”，以及未来要不要募资上市。四种形态各有代价，选错等于一开始就把风险结构定错。</p>
+
+  <div class="card">
+    <h3>四种企业形态的代价权衡</h3>
+    <p class="lead">按“出资人责任形式”划分，企业只有两条路：要么自己兜底（无限责任），要么只以出资为限（有限责任）。有限责任公司与股份有限公司才是法人、能独立担责。</p>
+    <ol class="steps">
+      <li><strong>个人独资 / 合伙企业：</strong> 无独立法人资格，投资人或合伙人承担无限（连带）责任——欠债要用个人财产兜底。优点是灵活、不必设章程；代价是风险无上限。适合小规模、低风险、重个人信誉的生意。</li>
+      <li><strong>有限责任公司：</strong> 股东以认缴出资额为限担责（50 人以下），公司是独立法人，可起字号、可诉讼、可融资。最常用、最平衡的选择；但必须设章程、有组织机构、财务规范。</li>
+      <li><strong>股份有限公司：</strong> 资本分为等额股份，可公开募股、上市，发起人 2–200 人。适合要大规模融资或上市的企业；治理更严（必设董事会 5–19 人、每年开股东会；上市公司另设独立董事、董事会秘书）。（注：文中最低注册资本 500 万、首期 20% 实缴等属 2006 版规则，已废止，见局限边界）</li>
+      <li><strong>一人公司 / 国有独资的特殊规则：</strong> 一人公司自然人只能设一个、且不能投资新的一人公司，<strong>财产独立举证责任在股东</strong>（证明不了就连带）；国有独资不设股东会，由国资监管机构行使职权。特殊形态，规则更严。</li>
+    </ol>
+    <div class="tags"><span class="tag">无限责任</span><span class="tag">有限责任</span><span class="tag">股份有限公司</span><span class="tag">一人公司</span><span class="tag">国有独资</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：搭好“三会分权 + 董监高义务 + 小股东武器”
+  </h2>
+  <p class="section-sub">"staying upwind"在这里 = 站在治理正确的一边：把股东会、董事会、监事会三权分立搭好，让董监高守住忠实勤勉，并用法律给小股东的三件武器防住大股东滥权。</p>
+
+  <div class="card">
+    <h3>三会分权是治理骨架</h3>
+    <ol class="steps">
+      <li><strong>股东会（权力机构）：</strong> 决定重大事项（选董监、增减资、合并分立解散等）。特别决议——修章、增减资、合并分立解散、变更形式——须 <strong>2/3 以上表决权</strong>通过；其余过半数。</li>
+      <li><strong>董事会（执行决策）：</strong> 3–13 人（有限公司）/ 5–19 人（股份公司），任期不超 3 年，1 人 1 票。对股东会负责，行使经营决策权；可设经理，由董事会聘任。</li>
+      <li><strong>监事会（监督）：</strong> 不得少于 3 人，职工代表 ≥ 1/3，董事高管不得兼任监事。职权含查财务、提罢免建议、对违规董高提起诉讼。规模小的公司可只设 1–2 名监事。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>董监高义务 + 小股东的 Three 件武器</h3>
+    <p class="lead">章程是“公司宪法”。治理不只是分权，还要把董监高的红线写清，并给小股东留反制通道——否则三会制度会变成大股东的工具。</p>
+    <ol class="steps">
+      <li><strong>忠实义务（不可触碰的红线）：</strong> 不得收受贿赂、侵占/挪用公司资金、私存账外账户、违规担保/借贷、未经同意与本公司自我交易、篡夺公司商业机会、同业经营、擅自披露秘密。</li>
+      <li><strong>勤勉义务：</strong> 像善良管理人一样谨慎经营。我国未定具体标准，但一旦因盲目决策致公司受损，股东可请求监事起诉、乃至代位诉讼追责。</li>
+      <li><strong>小股东武器① 累积投票制：</strong> 选举董监时，每股表决权数 = 应选人数，可集中投给一人，保障中小股东选出自己信任的董监（见案04：持 15 股也能集中 105 票选出董事）。</li>
+      <li><strong>小股东武器② 异议股东股份收购请求权：</strong> 连续 5 年盈利不分红、合并分立转主要财产、章程到期修章续存等情形，反对股东可要求公司按合理价格收购其股权。</li>
+      <li><strong>小股东武器③ 股东代位诉讼（派生诉讼）：</strong> 董高损害公司利益，符合条件的股东（有限公司股东 / 股份连续 180 日以上持 1% 以上）可书面请求监事起诉；被拒或紧急时，可以自己名义直接起诉，赔偿归公司。</li>
+    </ol>
+    <div class="tags"><span class="tag">三会分权</span><span class="tag">忠实勤勉</span><span class="tag">累积投票</span><span class="tag">收购请求权</span><span class="tag">代位诉讼</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：守住“不刺破面纱 + 出资 + 财务 + 清算”四条底线
+  </h2>
+  <p class="section-sub">最大的摩擦不是市场，而是因违规被“揭开公司面纱”、被罚款、被追究连带。四条底线守住，铠甲才真正护身。</p>
+
+  <div class="card">
+    <h3>四道合规红线</h3>
+    <ol class="steps">
+      <li><strong>别让法人人格被否认（财产混同 = 连坐）：</strong> 股东不得滥用法人独立地位和有限责任逃避债务。郑某案：以甲公司名义接预付款、转至乙公司，甲公司空账，法院判<strong>法人人格否认</strong>，郑某对甲债务连带。个人账户与公司账户严格分离，是最基本的护身符。</li>
+      <li><strong>出资真实、不抽逃：</strong> 虚假出资、抽逃出资，处虚假/抽逃金额 <strong>5%–15%</strong> 罚款。注意：注册资本 ≠ 净资产，考察责任能力看净资产而非注册数字。</li>
+      <li><strong>财务合规：</strong> 每年编财报并经会计师事务所审计；税后利润先补亏、再提 <strong>10% 法定公积金</strong>（累计达注册资本 50% 可停），之后才能分红；不得另立账外账（罚 5 万–50 万）。资本公积金不得补亏。</li>
+      <li><strong>退出合规：</strong> 合并/分立/减资须 10 日内通知债权人、30 日内报纸公告，债权人 45 日内可要求清偿或担保；解散须 15 日内组清算组，清算顺序——清算费 → 职工工资社保 → 税款 → 债务 → 剩余财产（未偿债前不得分配）。任何一步跳着走都是罚则。</li>
+    </ol>
+    <div class="tags"><span class="tag">人格否认</span><span class="tag">出资真实</span><span class="tag">法定公积金</span><span class="tag">清算顺序</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：以为“有限公司”等于“啥都不用担”</h4>
+      <p>有限责任是有限度的。财产混同、抽逃出资、一人公司举证不能，都会被“刺破面纱”。反例：郑某案——用甲公司接款、转空乙公司，债权人主张法人人格否认，郑某对甲债务承担连带责任。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：注册资本写得虚高当门面</h4>
+      <p>注册资本不代表公司现在拥有的资产，不能真实反映责任能力。考察一家公司能否担责，看的是净资产。虚报注册资本、提交虚假材料，处虚报金额 5%–15% 或 5 万–50 万罚款，情节严重吊销执照。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：小股东只能被大股东碾压</h4>
+      <p>法律给了三件反制武器。反例（案04）：股东甲仅持 15 股，普通投票制下必败；但累积投票制让他把 105 票集中投给 1 人，仍能选出自己信任的董事。配合收购请求权、代位诉讼，小股东并非任人宰割。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：公司亏损也先分红</h4>
+      <p>税后利润分配顺序法定：先补亏 → 提法定公积金 → 才能分红。违规在补亏提公积金前向股东分配利润，股东须将利润退还公司。反例（案05）：经理盲目购进过时生产线，违反勤勉义务，股东可请求监事起诉、乃至代位诉讼。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：不清算直接散伙分钱</h4>
+      <p>公司解散须 15 日内成立清算组，严格走“通知公告 → 申报债权 → 按序清偿 → 注销”流程。清算期间不得开展无关经营；未清偿债务前分配财产违法，对公司与直接责任人双罚。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    本书的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 基于 2006 版《公司法》，核心数字已大改</h4>
+    <p>本书依据 2005 年修订、2006 年施行的《公司法》。其中“有限公司最低注册资本 3 万、一人公司 10 万、股份公司 500 万、首期 20% 实缴、2 年缴足”等规则，已被 <strong>2013/2014 修订取消</strong>；2023 年修订、<strong>2024.7.1 施行</strong>的新《公司法》改为认缴制、五年实缴，并新增横向人格否认、董监高对第三人责任、双重代表诉讼等。本页数字仅作原理示例，实务须以现行法为准。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 教学 / 普法定位，不含裁判规则</h4>
+    <p>全书偏基础概念与制度框架梳理，是普法与考试向材料，不含司法解释、司法裁判规则与最新案例，不能直接当作办案依据。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 偏传统公司法结构</h4>
+    <p>未覆盖 2023 新法亮点（如横向人格否认、董监高对第三人赔偿责任、类别股、授权资本制等），也未涉及公司诉讼实务操作细节。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 适用场景清晰</h4>
+    <p>适用：创业前扫盲、法考/普法学习、建立治理框架认知。不适用：作为现行法律意见书、合同文本或诉讼依据——遇到具体事务请查现行法条或咨询律师。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">有限责任是盾不是免死金牌——财产混同、抽逃出资、一人公司举证不能，都会被“刺破面纱”连带追责。</div>
+  <div class="takeaway">章程是公司的宪法；三会（股东/董事/监事）分权 + 小股东三武器（累积投票、收购请求权、代位诉讼）是治理底线。</div>
+  <div class="takeaway">合规顺序不能乱：先补亏、提公积金，才能分红；先通知债权人、走清算，才能注销——跳步即罚则。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自赵学昌《公司法》（Freesource / 当当 EPUB，原始出版 2006-07-01，电子化处理 2011-11-20）。核心依据第一~九节（企业法概述 / 公司法概述 / 有限责任公司的设立与组织机构 / 股份有限公司的设立与组织机构 / 公司董事监事高管的资格和义务 / 公司财务、会计 / 公司的合并分立增资减资 / 公司的解散和清算 / 法律责任），逐节精读后提炼。重要提示：本书基于 <strong>2006 版《公司法》（2005 修订）</strong>，其中注册资本、实缴等规则已被 2013/2014 修订及 2023 新《公司法》（2024.7.1 起施行）改写，本页相关数字仅作原理示例，实际事务请以现行法条为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

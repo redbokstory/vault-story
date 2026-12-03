@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《北洋裂变：军阀与五四》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>北洋裂变：军阀与五四</h1>
+  <div class="sub">从学生游行的表面浪潮，到军阀政治的幕后交易 — 缺席者 · 钱流 · 委屈感</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">方向</button>
+  <button data-target="upwind">方法</button>
+  <button data-target="friction">博弈</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">五四不是一个思想事件，而是一个巨大的政治事件场域。</p>
+    <div class="one-liner">
+      五四不是一场单纯的学生爱国运动，而是<b>一个巨大的政治事件场域</b>——学生游行只是表面的浪潮，其下汹涌的是军阀政治的派系博弈；真正决定走向的，是那些在以往叙述中“全体失踪”的军阀与政客，以及那笔来自日本的借款。
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      论点一 · 选对方向：重新校准坐标系
+    </h2>
+    <p class="lead">把五四从“思想史事件”重定位为“政治史的事件场域”，是这本书的第一刀。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>先找“缺席者”：谁本该在场，却从叙述中消失了</h3>
+      <ol class="steps">
+        <li><b>学术史的盲区</b>：自周策纵、彭明起，五四研究关心的都是思想文化，然后就是文学，说人物也就是北大那几位；只有台湾的吕芳上谈到过五四跟国民党的关系。</li>
+        <li><b>集体失踪的要角</b>：跟五四关系密切的军阀和政客——直皖之争、官僚政客中的亲日派与亲英美派之争——“全都为人忽视了，好像五四期间，这些政坛上的要角，全体失踪了一样”。</li>
+        <li><b>连运作本身都是糊涂账</b>：五四作为一个政治事件，怎么动员的、怎么宣传的？学生跟商民是什么关系，跟军警又是怎么回事？</li>
+      </ol>
+      <div class="act"><b>可操作：</b>拿到一个事件的通行叙述，先列“谁在场”清单，再标出<b>缺席者</b>——本该出现却消失的人，往往正是最关键的一方。缺席本身就是信息。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>不要以为领域已经被人研究完了</h3>
+      <p>作者本来的成见是：五四跟太平天国一样，下手的人太多，大鱼早都捞没了。转机来自编辑一句恭维——“别的人路数我都熟悉，能写成什么样子，我现在就可以估计出来，<b>唯独你可以写个跟别人笔下不一样的五四出来</b>。”</p>
+      <p>做完之后他得到的教训是：“千万不要认为什么领域已经被人研究完了，晚近的历史更是如此……留下的大块空地，在哪个事件上都很多。<b>只要有水，大鱼没有小鱼还是会有的。</b>”</p>
+      <div class="act"><b>可操作：</b>先问“大家默认的切入口是什么”，然后<b>换一个切面</b>——别人都从思想文化切，你就从钱和枪切。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>分清“台前浪潮”与“幕后场域”</h3>
+      <ol class="steps">
+        <li><b>表层</b>：学生运动。这是看得见的浪潮。</li>
+        <li><b>深层</b>：那个时代纷繁复杂的军阀政治——各个军阀和政坛派系<b>都在捣鼓五四</b>。</li>
+        <li><b>作用</b>：五四对民国政治走向“起着扳道工的作用”——在直皖之争上扳了道岔，在走向激进的大方向上也推了一把。皖系因此被弄臭，直系因此获得机会，最终北洋分裂、直皖开战、皖系倒台。</li>
+        <li><b>但立刻自我设限</b>：“中国最终走到今天，原因其实很多，<b>五四绝非根本性的推动力</b>。”</li>
+      </ol>
+      <div class="tags">
+        <span class="tag r">缺席者</span>
+        <span class="tag r">扳道工</span>
+        <span class="tag">事件场域</span>
+        <span class="tag">换个切面</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      论点二 · 进入前沿：追踪钱流与利益链
+    </h2>
+    <p class="lead">看穿政治表象最可靠的办法，是跟着钱走。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>先问：这笔钱为什么给得这么痛快</h3>
+      <ol class="steps">
+        <li><b>规模</b>：西原借款共 8 项，合计 <b>1.45 亿日元</b>（交通银行 500 万＋2000 万、有线电信 2000 万、吉会铁路 1000 万、吉黑金矿森林 3000 万、满蒙四铁路 2000 万、济顺徐高铁路 2000 万、参战借款 2000 万）；另有军械借款 3208 万余日元。</li>
+        <li><b>条件确实“优厚”</b>：王芸生评“利息低，无回扣，无切实抵押，诚借款条件之优者矣”；曹汝霖说抵押物是电线、森林等“等于空头支票，一无用处”。</li>
+        <li><b>但算的是政治账</b>：真实目标是通过交通银行推行“日中货币混合”，进而以“保护资金为名”派宪兵驻守中国国家银行，从根本上掌握中国金融命脉。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>遇到一笔钱，先问“条件<b>优厚得反常</b>吗”。反常的慷慨背后，账一定算在别处——算的是政治账、控制权账，而不是利息账。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>再追：钱最后去了哪里</h3>
+      <ol class="steps">
+        <li><b>名义用途 → 实际用途</b>：济顺、高徐铁路借款 2000 万，有 <b>1700 余万被用在国会和总统选举上</b>。</li>
+        <li><b>养人的价码</b>：安福俱乐部成员每月津贴 300 元，由徐树铮从陆军部截留。</li>
+        <li><b>结果</b>：两院 472 席，安福系拿下 335 席（71%），研究系仅得 21 席（不足 5%）。</li>
+        <li><b>徐树铮的两手</b>：金钱收买（他称之为花钱“买鱼”）＋ 督军干预。据张朋园据其电稿研究，17 个参加选举的省份中他能影响 13 个，多数情况下直接把要当选的名单发给督军，“这些督军也就真的照单接受”。</li>
+        <li><b>市面指标</b>：买票卖票交易所在地“尤以茶楼、酒馆、妓院为利市数倍”；保定“一等妓院只余三家，近自选举盛行，忽又添六家”。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>追一笔钱，追到它的<b>最终用途</b>，而不是名义用途。名义用途写在项目书上，最终用途写在账本和市面的热闹里。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>找“预演”：大事件之前的小规模重复</h3>
+      <ol class="steps">
+        <li><b>完整的质疑链条</b>：段政府是不是跟日本有私下交易 → 日本人才肯大笔借钱 → 拿了钱打内战 → 组织安福俱乐部操纵选举 → 编练嫡系参战军 → 皖系一统天下。</li>
+        <li><b>预演</b>：1918 年 5 月 25 日，即五四游行差不多整整一年前，北大等校 2000 余学生闻中日签订密约，齐聚新华门请愿；学生张传琦慷慨演说、当场断指，“血凝讲坛，为状至惨”。“整个过程，<b>几乎像是五四运动的一次预演</b>”。</li>
+        <li><b>坐实</b>：1918 年中日间关于山东的换文，章宗祥签下例行的“欣然同意”四字——这四个字在巴黎和会上成了威尔逊的借口，也被国人视为证实了怀疑。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>解释一个大事件，去找它<b>之前发生过的小规模重复</b>。预演是因果链最硬的证据，比事后追认的动机可靠得多。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>为什么是 1919 年，而不是更危险的 1915 年</h3>
+      <ol class="steps">
+        <li><b>反直觉的事实</b>：1915 年二十一条时中国最危险，却没有爆发运动；1919 年处境反而更好——德奥租界收回了、在华财产没收了、连作为耻辱的克林德碑也拆掉了，日本也改行怀柔、口头承诺归还山东。</li>
+        <li><b>解释</b>：美国学者格尔（Gurr）的“相对剥夺感”（relative deprivation）。运动爆发之际，正是“相对剥夺感”最强烈的时刻，因此最容易产生反抗行动。<b>原先的期待太大，此时落差也就更大。</b></li>
+        <li><b>期待从哪来</b>：威尔逊的 14 点声明（废除秘密外交、各国一律平等）。胡适自承，他们“也不免都受了威尔逊大总统'十四点原则'的麻醉”。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>判断群体情绪，<b>别看绝对处境，看“期待—现实”的落差</b>。处境改善而情绪恶化，正是落差在扩大，不是处境在变坏。</div>
+      <div class="tags">
+        <span class="tag r">西原借款 1.45 亿</span>
+        <span class="tag r">1700 万用于选举</span>
+        <span class="tag">安福系 335/472 席</span>
+        <span class="tag">相对剥夺感</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 抵御摩擦：看穿民族主义叙事的力学
+    </h2>
+    <p class="lead">谁占了民族主义的制高点谁就胜利——但“胜利”的力学，藏在“不敢做什么”里。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>算“不敢做什么”的成本，而不是“想做什么”的意愿</h3>
+      <ol class="steps">
+        <li><b>作者的核心判断</b>：“不仅军阀的政争，谁占了民族主义的制高点谁就胜利。”</li>
+        <li><b>军警为什么不敢动学生</b>：不是学生有武力，而是“卖国”这顶帽子的政治成本太高。在军阀混战的时代，一个军头背上这样的黑锅，不仅意味着得罪当地绅民，而且意味着<b>在日后可能的战争中丧失生存的合法性</b>——在战前的电报战中，自己先失一局。</li>
+        <li><b>结果</b>：北京当局“特想镇压，又不敢镇压，内部态度不统一，只伸出半只手，还要遭到痛批和痛打”。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>分析一场对抗，别问各方<b>想</b>做什么，先算各方<b>不敢</b>做什么、以及不敢的代价有多高。真实的行为边界由“不敢”划定。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>学生是猫，警察是老鼠</h3>
+      <ol class="steps">
+        <li><b>档案里的“顽赖”</b>：1919 年 6 月 2 日北京警察报告——北大学生刘仁静、张国焘等在东安市场卖国货，巡官劝至三小时不走，坚称“送其到署则为违法逮捕”，非让警察把他们抓起来不可。警署无奈的电文原话是“该学生等蓄意顽赖”。</li>
+        <li><b>跪地哀求</b>：到 6 月 4 日，军警不仅不敢再抓捕学生，“而且极力苦劝学生不要再外出演讲，甚至于有跪地哀求的”。</li>
+        <li><b>坐监如度假</b>：天津杨以德抓的学生，在拘押期间可以读书、开讨论会、开晚会茶话会，唱京剧、大鼓书、演相声；要聚餐买酒，所长说按规矩不能喝，“学生发了脾气，所长只好妥协”。</li>
+        <li><b>一线执行者的真实口径</b>：上海警察厅长徐国梁对警察的“慰谕”——“他如要骂，我们假装听不见。他如要骗，我们不要受骗……<b>总要和平，不要激烈</b>。”</li>
+      </ol>
+      <div class="act"><b>可操作：</b>一手档案里的“无奈之状”——“婉言劝谕”“委长和平劝解”“用婉言劝谕”——是官方真实态度最诚实的记录，比任何公开表态都可靠。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>两造都说对方“汹涌”：三步核查</h3>
+      <ol class="steps">
+        <li><b>学生说</b>（武昌高师事件通电）：军警“用刺刀乱刺”，陈开泰“身中数刀，立即晕倒，血流满地”，“其余受伤者十数人”，军士“后欲开枪射击”。</li>
+        <li><b>督军说</b>：学生“各持木棍、石块向警察痛击”，不得已用枪托搪抵，“致有一生误触刺刀，伤及腿部”。</li>
+        <li><b>作者的核查</b>：记者实地探视，陈开泰的伤在腿，刺刀由左腿穿透到右腿——<b>说明刺刀是向下的，军警有所节制</b>，并非“乱刺”；而所谓另外受伤的几十人，“后来也没了下文”；真正在医院里接受各方慰问的，只有陈开泰一人。</li>
+        <li><b>结论</b>：“就像督军渲染学生手持木棍、石块如何凶悍一样，学生所说的军士欲开枪屠杀，也不大可能。”两造都夸张。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>冲突事件的核查三步——① 比对双方说辞，找出分歧点；② 找中立证据（伤情位置、就医记录、慰问报道）；③ 看事后<b>有没有下文</b>。渲染出来的数字，事后一定接不上。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>弱国无外交：先看清这是辩论赛还是交易场</h3>
+      <ol class="steps">
+        <li><b>占理不等于得分</b>：1919 年 1 月 28 日顾维钧的陈词赢得全场握手，威尔逊、劳合·乔治、贝尔福、蓝辛都来祝贺，日本人被冷落在一边。但——“巴黎和会不是公平的辩论赛，<b>大家都是来做交易分糖果的</b>。”</li>
+        <li><b>排位即实力</b>：中国被列为最末一等出席国（准派 2 人）。会后巴西、比利时、塞尔维亚经力争各增 1 席，“<b>中国仍属向隅</b>”。</li>
+        <li><b>借口总会有的</b>：威尔逊最终拿 1918 年中日换文的“欣然同意”作借口。作者评：“即使没有 1918 年的中日换文……<b>借口总是会有的</b>。只是，在 14 点声明中反对秘密外交的威尔逊，居然会找这么一个秘密协定为借口，不经意中自己就打了自己的一记耳光。”</li>
+        <li><b>丘吉尔的判词</b>：“要是威尔逊是单纯的理想主义者或者是政党事务的政治家，他可能成功，但他试图两者兼而有之，这是他不成功的原因。”</li>
+      </ol>
+      <div class="act"><b>可操作：</b>开口之前先判断场合是<b>讲理的</b>还是<b>做交易的</b>。在交易场里据理力争，赢了辩论也输掉结果——而且对方找借口时，根本不介意自相矛盾。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>别把火柴当成大火</h3>
+      <ol class="steps">
+        <li><b>余英时的亲历证词</b>：1937—1945 年他在离陈独秀出生地仅六七英里的村子住了八年，1945—1946 年在桐城派故地桐城住了一年，仍被鼓励用古文写散文诗歌；直到 1946 年回到大城市，“才开始受到源自西方的激化论的影响”。“就我的记忆所及，无论是马克思主义还是反偶像崇拜的反传统主义都没有左右普通城市知识分子的日常生活。”</li>
+        <li><b>真正的断裂在哪里</b>：“令传统真正失落的，还是革命和后来的政治运动。”让余英时能写古文的农村环境，“如果不能说完全荡然无存，也所存无几”。</li>
+        <li><b>作者的定性</b>：“五四这根火柴跟后面的燎原大火之间，<b>不存在对应的因果关系</b>。”即使没有五四，很多没有发生类似运动的国家，一样发生了革命。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>当有人把一个宏大结局归因于某一个早期事件时，问一句：<b>没有它，结局会不会不同？</b>——还要问：同期没有它的地方，结局是不是一样。</div>
+      <div class="tags">
+        <span class="tag r">民族主义制高点</span>
+        <span class="tag r">相对剥夺感</span>
+        <span class="tag">学生是猫，警察是老鼠</span>
+        <span class="tag">火柴 ≠ 大火</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+
+    <div class="trap">
+      <b>① 只看台前，不见幕后</b>——把五四当成纯粹的学生爱国运动与思想文化事件。
+      <div class="counter">反例：“跟五四关系密切的军阀和政客……全都为人忽视了，好像五四期间，这些政坛上的要角，全体失踪了一样。”段祺瑞、徐树铮、曹汝霖在幕后，梁启超、林长民在电报与报纸背后。</div>
+    </div>
+    <div class="trap">
+      <b>② 结果倒推动机</b>——因为皖系最终被定性为“亲日卖国”，于是把段政府此前的每一项作为都预先打上卖国印记。
+      <div class="counter">反例：西原借款的客观条件比袁世凯时代的善后大借款优厚（后者抵押的是中国命脉盐税）；日本经手人胜田、寺内、西原后来“受其国人之攻击”，在日本国内被骂得臭死；1915 年签订二十一条时，段祺瑞是最激烈的反对者，“宁为玉碎，不为瓦全”。</div>
+    </div>
+    <div class="trap">
+      <b>③ 把宣传当史实</b>——运动中“军警残暴、学生挨打流血”的报道满天飞。
+      <div class="counter">反例：作者核查后指出，这类说法“多为宣传的需要，众多被打受伤的人，好像没有几个进了医院，更看不到对伤员慰问方面的报道”。而在 1949 年之后、五四已被抬到天上的当事人的回忆里，连“最残暴的济南军警，都相当仁慈”——军警要关城门，学生把腿塞进门缝，他们就不敢关。</div>
+    </div>
+    <div class="trap">
+      <b>④ 采信单方说辞</b>——只听一面之词就下判断。
+      <div class="counter">反例：武昌高师事件，学生通电说“身中数刀”“欲开枪射击”，督军说学生持木棍石块“势甚汹涌”；记者实地探视发现伤在腿且刺刀向下，说明军警有所节制——<b>两造都夸张</b>。</div>
+    </div>
+    <div class="trap">
+      <b>⑤ 事后归罪于“一二人”</b>——把结构性事件简化为个人道德问题。
+      <div class="counter">反例：《秘笈录存》按语“此时舆论咸归咎于一九一八年订约之人，遂在北京发生五四之变”。而林长民“放了一把野火”的动机，在曹汝霖看来不过是借钱受怠慢、思以报复——<b>动机与效果必须分开看</b>。</div>
+    </div>
+    <div class="trap">
+      <b>⑥ 把暴力浪漫化或妖魔化</b>——对火烧赵家楼各取所需的评价。
+      <div class="counter">反例：海峡两岸的运动参与者“一则以喜，一则以忧，评价不一”。而当天的事实层面：章宗祥“浑身受伤 50 多处”，几十个带枪的警察在一旁“束手无策，无所作为”；事后取证，派给曹宅的保安队员包括受了轻伤的人，“居然没有一个出来指证学生的”。</div>
+    </div>
+    <div class="trap">
+      <b>⑦ 押宝式决策 + 对强国的道义期待</b>——把希望寄托在别人的善意上。
+      <div class="counter">反例：中国 1917 年参战“有点像押宝”，在一战胜负未卜之际押注协约国，“说他们明智固然可以，说他们运气好，也许更合适”。胡适自承，他们“受了威尔逊大总统'十四点原则'的麻醉”。结果游行队伍高呼“威尔逊大总统万岁”要赴美使馆请愿时，美国公使正好不在。</div>
+    </div>
+    <div class="trap">
+      <b>⑧ 因果过度归因</b>——把后来的激进化和革命一股脑算到五四头上。
+      <div class="counter">反例：作者明确写道，“五四对于中国政治的走向，不仅在直皖之争上扳了道岔，在走向激进的大方向上，也推了一把。但是，中国最终走到今天，原因其实很多，<b>五四绝非根本性的推动力</b>。”</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      作者的局限与适用边界
+    </h2>
+
+    <div class="warn">
+      <div class="label">首要提醒：本源文本是残本</div>
+      所用 EPUB 源文件为<b>不完整版本</b>。原书目录列 4 幕 24 章，源文件实际只含「写在前面的话」、第一幕全 6 章、第二幕前 3 章（至《学生与军警》第 14 节止）与后记，<b>约 8 万字，约为全书的 1/3</b>。这意味着：书名所承诺的正面命题——<b>「被五四引爆的北洋裂变」</b>（直皖由裂痕到沟壑、中国的火药桶湖南、吴佩孚与驱张运动、吴佩孚变脸），以及第三幕「五四运动好玩的零碎」（花界里的爱国运动、洋人下毒的魔咒、三个卖国贼、在亲日与卖国之间），<b>本版全部缺失，尚未读到</b>。本页结论基于已读部分，完整论证请参原著。
+    </div>
+
+    <div class="limitation">
+      <div class="label">一、作者的自我声明</div>
+      张鸣自承是“野路子出来的人，没有家法，也就没有限制”；这本书写成<b>散文体</b>，未按学界惯例先做学术史爬梳、再写研究思路与理论预设，而是“一个事一个事地写下来了”。加注释只为“让注释给我做个证明，说明我没有乱说”，并自承这样写“也许两面不讨好”。
+    </div>
+
+    <div class="limitation">
+      <div class="label">二、作者自陈的未解之谜</div>
+      上海十几万工人罢工与帮会的关系，作者明言“<b>我没有弄清楚，很遗憾</b>”。他掌握的旁证是：上海的工人“基本上很少有不在帮的“；张国焘回忆中华工业协会”号称有过万会员……实际上只是这个工厂有几个人，那个工厂有几个人“；筹备工会的露脸名单上有闻兰亭等知名帮会中人。但”尽管看上去近在咫尺，但就是差那么一点”——<b>这是猜想，不是结论</b>。
+    </div>
+
+    <div class="limitation">
+      <div class="label">三、史料性质</div>
+      大量依赖<b>当事人回忆录</b>：顾维钧、曹汝霖、西原龟三、张国焘、匡互生、冯玉祥等。回忆录自带辩白倾向——曹汝霖的回忆尤其明显（他反复强调自己经手的借款条件如何优厚、如何为国家考虑）。作者对同一事件常并列两种来源（如《秘笈录存》与王芸生所录陆徵祥电文的出入），但取舍之间仍有主观判断。
+    </div>
+
+    <div class="limitation">
+      <div class="label">四、作者立场</div>
+      自由主义史观，对革命与群众运动持明显的保留态度（“不管怎么说，五四本身，却没什么过错”的同时，又反复强调它绝非根本推动力）。把“民族主义”作为分析框架，<b>不等于对民族主义的价值肯定</b>。书中对历史人物的评点——段祺瑞“志大才疏”、徐树铮“纵横捭阖”、曹锟“曹三傻子”、张敬尧“饭桶将军”——是史家笔法，不是定论。
+    </div>
+
+    <div class="limitation">
+      <div class="label">五、方法论的适用边界</div>
+      本书的方法——追钱流与利益链、找缺席者、找“预演”、比对双方说辞、核查宣传性表述、算“不敢做什么”的成本——是<b>极强的历史与政治分析工具</b>。但它建立在民国初年军阀割据、中央弱势、舆论多元的特殊生态上；在权力结构不同、信息环境不同、规则约束不同的场景中，不可机械套用。
+    </div>
+
+    <div class="limitation">
+      <div class="label">六、对巡察公务场景的适配提醒</div>
+      上述方法可用于<b>问题线索研判与证据意识训练</b>：查一笔资金，追名义用途之外还要追最终用途；看一份材料，先列“谁在场、谁缺席”；遇冲突性说法，必须比对双方说辞并找中立证据（就医记录、签收单据、第三方在场人），特别注意“有没有下文”。<b>但历史类比须谨慎</b>——民国政治生态与当下国企治理不可简单对应。涉及对组织与干部的现实评价，必须依规依纪、以事实为依据，<b>不得把书中对历史人物的具体判断移植到工作评价中</b>；“追利益链”只能作为线索方向，不能作为结论依据，结论必须由证据支撑。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li>看见台前的浪潮，先问幕后的钱和枪——<b>谁出钱、谁得利、谁缺席</b>，答案往往不在讲台上，而在账本和“集体失踪”的那份名单里。</li>
+        <li>愤怒不来自处境本身，而来自<b>处境与期待的落差</b>：五四爆发在 1919 年，而不是更危险的 1915 年。</li>
+        <li>别把火柴当成大火——一个事件改变了走向，不等于它决定了结局；<b>占理也不等于得分</b>，开口前先看清那是辩论赛还是交易场。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：张鸣《北洋裂变：军阀与五四》<br>
+    精读：「写在前面的话：我为什么会研究起五四来」、第一幕全 6 章（山东和青岛问题 / 二十一条 / 西原借款 / 日元背景里的两件大事 / 皖系“帝国” / 武力统一：巅峰上的噩梦）、第二幕前 3 章（巴黎和会上的中国外交迷失 / 外交疑云下的学生运动 / 学生与军警）、后记<br>
+    说明：源文本为残本（约全书 1/3），第三幕、第四幕缺<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源文本为残本，第三、四幕缺失，完整论证请参原著。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

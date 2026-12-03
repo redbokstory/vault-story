@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《沉默的大多数》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>沉默的大多数</h1>
+  <div class="sub">反对愚蠢 · 反对无趣 · 个人是尊严的基本单位 — 王小波杂文的方法骨架</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">拆幻觉</button>
+  <button data-target="upwind">说对</button>
+  <button data-target="friction">守住</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+      一句话内核
+    </h2>
+    <div class="one-liner">
+      沉默本身不是美德，而是一种筛选机制的失灵——当明理的人因为珍视清白而闭嘴，开口的就必然是浅薄之徒。所以真正的活法不是“明辨是非”，而是：<b>把看法交付公论，把是非交给检验，把个人当作尊严的基本单位。</b>
+    </div>
+    <div class="quote">
+      “我对自己的要求很低：我活在世上，无非想要明白些道理，遇见些有趣的事。倘能如我所愿，我的一生就算成功。”
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个决心 + 两条反对 + 一个基本单位</h3>
+      <p>二十来岁读萧伯纳，痛下决心“这辈子我干什么都可以，就是不能做一个一无所能就能明辨是非的人”——这个决心是全书的地基。往上立的是<b>两条反对</b>：<b>反对愚蠢</b>（找不到什么不言而喻的事，而大多数愚蠢里含有假装和弄假成真的成分）与<b>反对无趣</b>（“假如一个社会的宗旨就是反对有趣，那它比寒冰地狱又有不如”）。落点是一个基本单位：<b>个人是尊严的基本单位</b>——一个人独处荒岛而且谁也不代表，就像鲁滨逊那样，也有尊严。</p>
+      <div class="act"><b>可执行：</b>读的时候先问自己一句——我最近一次说“这难道不是显而易见的吗”，是在哪一个判断上？那就是第一个需要拆的地方。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">反对愚蠢</span>
+      <span class="tag r">反对无趣</span>
+      <span class="tag r">个人是尊严的基本单位</span>
+      <span class="tag">负筛选</span>
+      <span class="tag">减熵</span>
+      <span class="tag">反讽</span>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      论点一 · 拆幻觉：先拆掉“我会明辨是非”
+    </h2>
+    <p class="lead">这件事难倒了一切科学家、政治家、哲学家，怎么你都不会，就会一个明辨是非？</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>萧伯纳那一记闷棍：会明辨是非是最容易的事</h3>
+      <p>《巴巴拉少校》里，工业巨头安德谢夫问多年不见的儿子斯泰芬对做什么有兴趣。这个年轻人在科学、文艺、法律等一切方面一无所长，但他说自己有一项长处：<b>会明辨是非</b>。老爷子把儿子暴损了一通——这件事难倒了一切科学家、政治家、哲学家，怎么你都不会，就会一个明辨是非？</p>
+      <p>作者读到时二十来岁，“登时痛下决心，说这辈子我干什么都可以，就是不能做一个一无所能就能明辨是非的人”。到年登不惑才明白萧翁的见解原有偏颇之处——但那是后话，因为萧翁的这些议论“对那些浅薄之辈、狂妄之辈，总是一种解毒剂”。</p>
+      <div class="act"><b>可执行：</b>把“会明辨是非”从你的能力清单里划掉，换成两件具体的事：<b>能说清事实</b>与<b>能讲明推理</b>。前者可核查，后者可反驳，唯独“是非感”两者都不。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>负筛选：你闭上嘴，剩下的就都是喊得最响的</h3>
+      <p>全书最有解释力的一段推理：假设有一个领域，谦虚的人、明理的人以为它太困难、太暧昧，不肯说话，<b>那么开口说话的就必然是浅薄之徒、狂妄之辈</b>。这导致一种负筛选——<b>越是傻子越敢叫唤</b>。而且这些傻子也不见得真的傻，但喊出来的都是傻话。久而久之，“对中国人的名声也有很大的损害”。</p>
+      <div class="quote">“我认识很多明理的人，但他们都在沉默中，因为他们都珍视自己的清白。但我以为，伦理问题太过重要，已经不容我顾及自身的清白。”</div>
+      <div class="act"><b>可执行：</b>遇到“这个不好说”的场合，先区分两种沉默——一种是<b>事情太复杂，我还没弄清</b>（可以暂不表态，但要把“我还没弄清”说出来），另一种是<b>说出来对我没好处</b>（这一种才是负筛选的来源）。两者外表一样，后果完全相反。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>“无人有权论是非”是一句玩笑，权力在先</h3>
+      <p>安德谢夫家族每代留一句至理名言，其中一句是：<b>人人有权争胜负，无人有权论是非</b>。作者说这话很有意思，但它是句玩笑——因为<b>“实际上，人只要争得了论是非的权力，他已经不战而胜了”</b>。</p>
+      <p>这一句是全书最锋利的政治观察：<b>判定标准的归属，先于胜负的归属</b>。谁定义了什么是“是”、什么是“非”，争胜负这件事在开始之前就已经结束了。</p>
+      <div class="act"><b>可执行：</b>进入任何一场争论前，先问一句：<b>这一局由谁来定义标准？</b>如果标准不是你能质疑的，那你在争的就不是胜负，而是资格。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>反对愚蠢：装傻是会弄假成真的</h3>
+      <p>“一个只会明辨是非的人总是凭胸中的浩然正气做出一个判断，然后加上一句：<b>难道这不是不言而喻的吗？</b>任何受过一点科学训练的人都知道，这世界上简直找不到什么不言而喻的事，所以这就叫做愚蠢。”</p>
+      <p>更要紧的是他对装傻的剖析：傻有时能成为一种威慑——“假如乡下一位农妇养了五个傻儿子，既不会讲理，又不懂王法，就会和人打架，这家人就能得点便宜。聪明人也能看到这种便宜，而且装傻谁不会呢——所以装傻就成为一种风气”。作者自己就装过：“'文革'里谁没写过批判稿呢？”但他给出了最要紧的一句警告：<b>“装傻是要不得的，装开了头就不好收拾，只好装到底，最后弄假成真。”</b>举例是某人装傻写批判稿想搞点小好处，谁知上了《人民日报》头版头条成了风云人物，“到了这一步，就只好装下去了，真傻犯错误处理还能轻些呀”。</p>
+      <div class="act"><b>可执行：</b>给自己的“装傻”列一次账。判据是萧伯纳《匹克梅梁》里息金斯教授那一问：<b>“你是恶棍还是傻瓜？”</b>——你假傻真傻？作者自己的回答是“两样都有点，先生，凡人两样都得有点呀”，但他在自己身上诚实排序：<b>“后者的成分多，前者的成分少。”</b></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>科学与艺术：怎么做对 vs 怎么做好</h3>
+      <p>他念过文科也念过理科，却说“在课堂上听老师提到艺术这个词，还是理科的老师次数更多”。理科老师教给他的区分极清楚：<b>“怎么做对是科学，怎么做好则是艺术；前者有判断真伪的法则，后者则没有；艺术的真谛就是要叫人感到好，甚至是完美无缺；传授科学知识就是告诉你这些法则，而艺术的修养是无法传授的，只能够潜移默化。”</b></p>
+      <p>由此推出一句极清醒的自限：<b>“没有科学知识的人比有科学知识的人更容易犯错误；但没有艺术修养的人就没有这个缺点，他还有容易满足的好处。”</b>——因为一个社会里人们一点文学修养都没有，那么任何作品都会使他们满意。</p>
+      <div class="act"><b>可执行：</b>开工前先定维度：这件事当前阶段要的是<b>“做对”</b>（有对错、可检验、能追责）还是<b>“做好”</b>（无标准、靠积累、靠潜移默化）。两者的做法完全相反，混用则两头落空。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">划掉“会明辨是非”</span>
+      <span class="tag r">区分两种沉默</span>
+      <span class="tag r">谁定义标准</span>
+      <span class="tag r">装傻会弄假成真</span>
+      <span class="tag">做对 vs 做好</span>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="4"/></svg>
+      论点二 · 说对：三件可以立刻上手的思维工具
+    </h2>
+    <p class="lead">公众从常识的观点得出的结论和专家能做出的结论是不一样的。倘非如此，专家就不成其为专家</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>尺度意识：先问这把尺子是第几等的</h3>
+      <p>《关于格调》是全书写得最精密的一篇。他从孟子“嫂子掉水里要不要拉”和“舜不告而娶”两个“从权”的困境切入，指出一句要害：<b>“一个理论里只要有了'从权'这种说法，总是有点欠严谨。”</b>因为想从权就从权，“礼重色轻就成了一句空话”。</p>
+      <p>然后他搬出统计学四种尺度：<b>定类（nominal）、定序（ordinal）、定距（interval）、定比（ratio）</b>，“这四种尺度越靠后的越精密”。格调有高低，至少属于定序；但只要引入“事急从权”，就必须升级到定比——孟子的格调之说应视为定比的尺度，<b>一份礼大致等于一百份色</b>：一份礼对九十九份色不可从权，遇到一百零一份色就该从权了。</p>
+      <div class="quote">庐山那部电影：男女主角在热恋中不说“我爱你”，而是大喊"I love my motherland"。外国人看了的评价是——“虽然女主角很迷人，但不知拍了些啥。”</div>
+      <div class="act"><b>可执行：</b>听到“这个更重要”时，追问一句：<b>是定序还是定比？</b>如果只知道排序而说不出换算比例，那么任何“事急从权”都是事后找补，而不是决策规则。作者的结论：<b>“我反对把一切统一到格调上，这是因为它会把整个生活变成一种得分游戏。”</b></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>反验概率：两个方向的数字不能互相替代</h3>
+      <p>《摆脱童稚状态》是全书方法论最硬的一篇。他批评一种常见立论——报刊上“指出有多少性犯罪的青少年看过'不良'书刊或者黄色录像带”，然后说：<b>“但是这样立论是错误的。实际上有效的立论应是指出有多少看过'不良'书刊的青少年犯了罪。在概率论上这是两个不同的反验概率，没有确定的关系，也不能够互相替代。”</b></p>
+      <p>接着是因果模型的拆解：家长说孩子看了性相关书刊影响了学习，这提出了一个因果模型——看某些书刊→影响学习。<b>“有经验的社会学家都会同意，建立一个可靠的因果模型是非常困难的。”</b>首先要证明先后次序（先看书，后成绩下降），其次要证明<b>没有一个因素既影响到孩子看某种书，也影响到孩子的学习</b>——“我知道有一个因素要影响到这两件事，就是孩子的性成熟。故而上述家长的抱怨不能成立”。</p>
+      <p>他还检查了主张审查的那个理论本身：它“在科学上我们只能承认它是一种假设，必须经过验证才能成立；而且它又是一种最糟不过的假设，<b>定义不清，以致无法设计一种检验方法</b>”。</p>
+      <div class="act"><b>可执行：</b>拿到任何一个“A 中有多少 B”的统计，立刻反过来问“那 B 中有多少 A”。两个数字可以相差几十倍，而结论完全相反。再问一句：<b>有没有第三个因素同时影响这两件事？</b></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>心胸与“绝不能”：比好坏二分更重要的第三条标准</h3>
+      <p>《工作与人生》里有一句被很多人忽略、但方法论价值极高的话。他说人知道某种文章好，也知道某种文章坏，“<b>仅知道这两条尚不足以开始写作。还有更加重要的一条，那就是：某种样子的文章对我来说不可取，绝不能让它从我笔下写出来，冠以我的名字登在报刊上。</b>”</p>
+      <p>这条标准的载体是他称为“心胸”的东西：<b>“某件事有悖于我的心胸，我就认为它不值得一做；某个人有悖于我的心胸，我就觉得他不值得一交；某种生活有悖于我的心胸，我就会以为它不值得一过。”</b>罗素说“对人来说，不加检点的生活，确实不值得一过”，他同意，并补上关键的一句——<b>“人必须过他可以接受的生活，这恰恰是他改变一切的动力。”</b></p>
+      <div class="quote">八宝山骨灰墙上那位大叔的墓：系副主任、支部副书记、副教授、某某教研室副主任……而他看到的美国公墓只写两件事：生卒年月，某年至某年服兵役。</div>
+      <div class="act"><b>可执行：</b>在你的标准清单里加上第三条。<b>好 / 坏</b>是能力判断，<b>可做 / 不可做</b>是边界判断——后者不因收益改变，且往往是唯一能让你长期做下去的东西。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>减熵：判断一件事值不值得，看它是不是在往低处流</h3>
+      <p>《我为什么要写作》给出全书最好的一个隐喻。登山家的回答“因为那座山峰在那里”被他读出幽默感——“明明是自己想要登山，偏说是山在那里使他心里痒痒”。接着他做了个热力学类比：人总是趋利避害，热力学上把自发现象叫做熵增，所以<b>趋害避利肯定减熵</b>。写作于他就是个不折不扣的减熵过程：家训不准学文科、写的东西一点不热门、有时还要倒贴。</p>
+      <p>而全书最狠的一句在结尾：<b>“光有熵增现象不成。举例言之，大家都顺着一个自然的方向往下溜，最后准会在个低洼的地方汇齐，挤在一起像粪缸里的蛆。”</b>——但他紧接着自限：“但是这也不能解释我的行为。我的行为是不能解释的，假如你把熵增现象看成金科玉律的话。”</p>
+      <div class="act"><b>可执行：</b>给你正在做的事打一次分——<b>它是在顺流而下，还是在逆流而上？</b>顺流的不一定错，但你要知道自己在顺流；而真正有价值的创造，多数都发生在减熵的那一侧。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>文字是用来读的：把标准交给耳朵</h3>
+      <p>他把杜拉斯、王道乾、穆旦看作自己的老师，并说出一个简单的真理：<b>“文字是用来读的，不是用来看的。看起来黑鸦鸦的一片，都是方块字，念起来就大不相同。”</b>诗不光押韵还有韵律，散文也有节奏快慢——“或低沉压抑，沉痛无比，或如黄钟大吕，回肠荡气——这才是文字的筋骨所在”。</p>
+      <p>他还示范了什么叫“精心的安排”：作家朋友以为《情人》是信笔写来的自由发挥，他的看法相反——<b>“我认为这篇小说的每一个段落都经过精心的安排：第一次读时，你会感到极大的震撼；但再带着挑剔的眼光重读几遍，就会发现没有一段的安排经不起推敲。”</b>写作方法具体到了可操作的程度：把文件调入电脑反复调动段落，<b>“花上比写原稿多三到五倍的时间就能得到一篇新小说”</b>，一直改到改不动才交稿。</p>
+      <div class="act"><b>可执行：</b>任何写完的东西<b>念一遍</b>。判据很简单：念不顺的地方，就是没想清楚的地方。另外记住他那个“三到五倍”——改稿时间应当数倍于写稿时间。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">四种尺度</span>
+      <span class="tag r">反验概率</span>
+      <span class="tag r">排除第三变量</span>
+      <span class="tag r">绝不能的第三条标准</span>
+      <span class="tag">减熵</span>
+      <span class="tag">念一遍</span>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 守住：有趣、尊严，以及承认的勇气
+    </h2>
+    <p class="lead">什么正经、什么庄严，最后都是一回事：把一件没滋没味的事做得更加没滋没味</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>反对无趣：寒冰地狱与参差多态</h3>
+      <p>他说在宽松的社会里人们收获优雅，在呆板的社会里至少还能收获幽默（黑色的），“就是在我待的这个社会里，什么都收获不到，这可是件让人吃惊的事情”。接着是全书最好的一个比喻——但丁《神曲》里刀山剑树火海油锅都不算严酷，<b>最严酷的是寒冰地狱，把人冻在那里一动都不动</b>。</p>
+      <div class="quote">“假如一个社会的宗旨就是反对有趣，那它比寒冰地狱又有不如。”</div>
+      <p>他给的正面标准是罗素那句：<b>参差多态乃是幸福的本源</b>。而反面现象被他命名为“<b>犯贫</b>”——当一种现象开始贫了的时候，就该兜头给它一瓢凉水，“要不然它还会贫下去”。他读红学读到烦：<b>“我觉得全中国无聊的男人都以为自己是贾宝玉，以为自己不是贾宝玉的，还算不上是个无聊的男人。”</b></p>
+      <div class="act"><b>可执行：</b>给手头的事做一次“有趣度”检查：如果我把它讲给一个聪明的外行听，他自己会不会想追问一句？如果不会，多半是“贫”了，这时候该做的是换题目或换写法，而不是加码。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>反讽是解毒剂：容许它存在，是为了防止干到没滋没味</h3>
+      <p>《文明与反讽》开篇是那个烤肉的圣徒：被异教徒穿在烤架上用文火烤，看到下半截冒泡上半截没动静，就说“喂！下面已经烤好了，该翻翻个了”。那些野蛮人没办他的大不敬罪——“这倒不是因为他们宽容。人都在烤着了，还能拿他怎么办”。作者由此点题：<b>“只要你不怕做烤肉，就没有什么阻止你说俏皮话。”</b>但“那些野蛮人听了多半是不笑的：总得有一定程度的文明，才能理解这种幽默”。</p>
+      <p>核心主张只有一句：<b>“任何一个文明都该容许反讽的存在，这是一种解毒剂，可以防止人把事情干到没滋没味的程度。”</b>他用维多利亚时期说明反讽缺失的后果：上等人说话不提腰以下部位，连钢琴腿都用布遮起来，餐桌上鸡胸脯叫白肉、鸡大腿叫黑肉——<b>“问题不在于该不该禁欲，而在于这么搞实在是没劲透了。”</b>结果是一大批匿名出版的地下色情小说。</p>
+      <div class="act"><b>可执行：</b>在一个组织里，判断健康度可以看一个指标：<b>有没有人敢开玩笑？</b>不是荤段子，而是那种“指出皇帝没穿衣服”的俏皮话。没有，就是干到没滋没味的信号。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>尊严的经纬线：一个可以直接使用的判据</h3>
+      <p>《个人尊严》给出全书最清晰的一个分析框架：在国外，人们对时事作价值评判总是从两个独立方面进行——<b>国家或社会的尊严像是时事的经线，个人的尊严像是时事的纬线</b>。“回到国内，一条纬线就像是没有，连尊严这个字眼也感到陌生了。”</p>
+      <p>然后是那个可直接套用的判据：<b>“人有无尊严，有一个简单的判据，是看他被当作一个人还是一个东西来对待。”</b>这件事有两重性：其一是别人把你当人还是东西，其二——更要紧——<b>你把自己看成人还是东西，也是你的尊严所在</b>。春运硬座车厢挤三四百人，“大家会说国家的铁路需要建设，说到铁路工人的工作难做，提到安全问题，提到所有的方面，就是不提这些民工这样挤在一起，完全没有了个人的尊严”。</p>
+      <div class="quote">“中华礼仪之邦，一切尊严，都从整体和人与人的关系上定义，就是没有个人的位置。一个人不在单位里、不在家里，不代表国家、民族，单独存在时，居然不算一个人，就算是一块肉。”</div>
+      <div class="act"><b>可执行：</b>遇到“这么干合不合适”的争论，用这个判据一刀切：<b>这个做法把当事人当人还是当东西？</b>另外记住他引的两条——罗素说中国文化只重家族内的私德不重社会公德公益，费孝通说中国社会有“差序格局”，“与己关系近的就关心，关系远的就不关心或少关心。结果有些事从来就没人关心”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>知识分子的虚伪（含作者自揭）：言必称天下</h3>
+      <p>这是全书最值得公职人员读的一段，因为他解剖的是自己。<b>“假如我看到火车上特别挤，就感慨一声道：这种事居然可以发生在中华人民共和国的土地上！假如我看到厕所特脏，又长叹一声：唉！北京市这是怎么搞的嘛！”</b>——其中有点幽默，也有点当真，他的确觉得国家和政府的尊严受了损失。</p>
+      <div class="quote">“当然，我自己也想要点个人尊严，但以个人名义提出就过于直露，不够体面——<b>言必称天下，不以个人面目出现，是知识分子的尊严所在</b>。当然，现在我把这作为虚伪提出，已经自外于知识分子。但也有种好处，我找到了自己的个人面目。”</div>
+      <p>同类还有公厕那一例：北京公厕改观“是因为外国人到了中国也会内急”，“假如外国人不来，厕所就要臭下去”。他点破那个被忘掉的半句：<b>“不雅的景象外人看了丢脸，没有外人时，自己住在里面也不体面——这后一点总是被人忘掉。”</b></p>
+      <div class="act"><b>可执行：</b>提意见时做一次自查：<b>我是以“我”的名义在说，还是借“大家”“上级”“形势”的名义在说？</b>后者更安全，但也更容易把你真正想说的那件事替换掉。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>承认的勇气：认傻是美德，不是丢脸</h3>
+      <p>《年轮》里姑娘惨呼一声“我是可以教育好的子女”投入情郎怀抱。作者说他更希望听到这样的解释：<b>“这女孩本是个聪明人，只可惜当时正在犯傻；但是这样的解释是很少能听到的。”</b>知青文学的作者总这样解释当年的事——“这是时代使然，历史使然。好像出了这样的洋相，自己就没有责任了”。</p>
+      <p>核心命题：</p>
+      <div class="quote">“人生在世，常常会落到一些'说法'之中。有些说法是不正确的，落到你的头上，你又拿它当了真，时过境迁之后，应该怎样看待自己，就是个严肃的问题。”</div>
+      <p>他的答案是刘二师傅教的。这位模具钳工师傅“长了一双牛一样的眼睛，胡子拉碴，穿着不大干净”，在班组里高谈阔论：<b>我是傻×</b>。证明如下：师傅加师母加两位世兄全靠他三十五块五的工资养活，很不够用，想不出路子搞钱，所以他是傻×。“<b>假如你相信是你自己，而不是别人，该为家庭负责，就会相信这个结论。</b>”</p>
+      <div class="quote">“人生在世有如棋局，<b>输一着就是当了回傻×，懂得这个才叫会下棋</b>。”</div>
+      <p>而全书最沉的一句在结尾：他前后两种生活互为参照，于是大体上知道什么是对的——<b>“这就是我的智慧：有这种智慧也不配叫做智者，顶多叫个成年人。很不幸的是，好多同龄人连这种智慧都没有，这就错过了在我们那个年代里能学会的唯一的智慧——知道自己受了愚弄。”</b></p>
+      <div class="act"><b>可执行：</b>写下一件自己确实做过、且当时以为对的事，用一句“我那时在犯傻”收尾。注意他划的界线：<b>“假如我办了什么傻事被你撞见了，你叫我傻×，我是不会介意的。但我不会说别人是傻×。”</b>——对内的承认，不能变成对外的指控。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span>伟大一族与君子：两种不够用的活法</h3>
+      <p><b>伟大一族</b>是作者给“想要开创伟大事业的人”起的名字，定义用的是排除法：<b>“伟大一族不是空想家，不是只会从众起哄的狂热分子，更不是连事情还没弄清就热血沸腾的青年。”</b>正面标准是“他们相信，任何美好的梦想都有可能成真——<b>换言之，不能成真的梦想本身就是不美好的</b>”。失败归因也极清醒：<b>“假如事情没做成，那是做得不得法；假如做成了，却不美好，倒像是一场噩梦，那是因为从开始就想得不对头。”</b></p>
+      <p><b>君子</b>则被他判为“不配作为人的典范；因为他太文弱、太窝囊、太受人欺”。例子是北京一位人大代表发言：儿童医院挂号费一毛钱，公厕收费两毛钱，这样的收费标准有损医务工作的尊严——但结尾只是“呼吁有关领导注意这个问题”。作者的点评极准：<b>“我总觉得这位代表太君子，没把话讲清楚——直截了当的说法是：我们要收两块钱。别人要是觉得太贵，那你就还个价来——这样三下五除二就切入了正题。”</b></p>
+      <div class="act"><b>可执行：</b>提诉求时砍掉所有铺垫，直接说数字和条件。判据是：<b>这句话能不能当场被还价？</b>能还价，说明进入正题了；不能，说明还在绕。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">寒冰地狱</span>
+      <span class="tag r">反讽是解毒剂</span>
+      <span class="tag r">当人还是当东西</span>
+      <span class="tag r">言必称天下</span>
+      <span class="tag r">知道自己受了愚弄</span>
+      <span class="tag">绝不当面绕圈子</span>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">下面每一条，作者都在书里给出过正面或反面的示范</p>
+
+    <div class="trap">
+      <b>一 · 把“明辨是非”当成一种能力。</b>它恰恰是一无所能者最后的庇护所——因为不需要任何专业训练，只要有一点浩然正气就能做。
+      <div class="counter">作者的做法：二十来岁就把这项能力从自己身上划掉，改学一门“外行人弄不懂而又是有功世道的专业”。</div>
+    </div>
+
+    <div class="trap">
+      <b>二 · 把沉默当成清白。</b>“他们都在沉默中，因为他们都珍视自己的清白”——但沉默的代价由整个舆论场承担：越是傻子越敢叫唤。
+      <div class="counter">区分两种沉默：事情太复杂可以先不表态，但要说出“我还没弄清”；因为没好处而不说，才是负筛选的来源。</div>
+    </div>
+
+    <div class="trap">
+      <b>三 · 装傻换好处。</b>“装开了头就不好收拾，只好装到底，最后弄假成真。”那个上了《人民日报》头版头条的人，从此“真傻犯错误处理还能轻些呀”。
+      <div class="counter">作者的界线很清楚：他承认自己身上“假傻的成分多”，但“讨厌装傻，渴望变聪明”。</div>
+    </div>
+
+    <div class="trap">
+      <b>四 · 把格调当成唯一的评价尺度。</b>“它会把整个生活变成一种得分游戏。一个得分游戏不管多么引人入胜，总不能包容全部生活，包容艺术，何况它根本就没什么意思。”
+      <div class="counter">那部庐山电影就是样板：男女主角在热恋中大喊"I love my motherland"，格调极高，但离题太远。作者的取舍：“正如谈恋爱时我绝不从爱祖国谈起。”</div>
+    </div>
+
+    <div class="trap">
+      <b>五 · 混淆两个反验概率。</b>“有多少性犯罪的青少年看过不良书刊”与“有多少看过不良书刊的青少年犯了罪”，是两个不同的反验概率，没有确定关系，不能互相替代。
+      <div class="counter">这是全书最可迁移的一条。任何“A 中有多少 B”的统计，都必须反过来算一遍才算读过。</div>
+    </div>
+
+    <div class="trap">
+      <b>六 · 把因果模型当成常识。</b>家长说孩子看书影响学习，既没证明先后，也没排除第三变量（性成熟同时影响两件事）。
+      <div class="counter">作者的判据：“关于……公众从常识的观点得出的结论和专家能做出的结论是不一样的。倘非如此，专家就不成其为专家。”</div>
+    </div>
+
+    <div class="trap">
+      <b>七 · 用“时代使然、历史使然”给自己免责。</b>“好像出了这样的洋相，自己就没有责任了。”
+      <div class="counter">他更愿意听的版本是“这女孩本是个聪明人，只可惜当时正在犯傻”——保住了人，也保住了责任。</div>
+    </div>
+
+    <div class="trap">
+      <b>八 · 以审美的态度看待自己过去的丑态。</b>国人总不肯承认自己傻过，“仿佛这样就能使自己显得聪明”；再配上审美化的回忆，就更糟。
+      <div class="counter">作者的评语极重：“像这种傻法，简直连×都不配做了。”而正解是刘二师傅那一句“我是傻×”，理由是“假如你相信是你自己，而不是别人，该为家庭负责”。</div>
+    </div>
+
+    <div class="trap">
+      <b>九 · 把“言必称天下”当成体面。</b>看到火车挤就说“这种事居然可以发生在中华人民共和国的土地上”，其实自己也想要个人尊严，只是以个人名义提出“过于直露，不够体面”。
+      <div class="counter">作者把它作为虚伪提出来，代价是“已经自外于知识分子”，收益是“我找到了自己的个人面目”。</div>
+    </div>
+
+    <div class="trap">
+      <b>十 · 把“只要能活着就是好的”当通达。</b>“因为抱有这种想法的人就可能活成任何一种糟糕的样子，从而使生活本身失去意义。”
+      <div class="counter">他的替代方案是第三条标准：“某种样子的文章对我来说不可取，绝不能让它从我笔下写出来，冠以我的名字登在报刊上。”</div>
+    </div>
+
+    <div class="trap">
+      <b>十一 · 以为顺流而下最省力。</b>“大家都顺着一个自然的方向往下溜，最后准会在个低洼的地方汇齐，挤在一起像粪缸里的蛆。”
+      <div class="counter">但他同时也承认这个比喻解释不了自己的行为——“假如你把熵增现象看成金科玉律的话”。这是他难得的自限。</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      作者局限与适用边界
+    </h2>
+    <p class="lead">这是一本 1997 年定稿的杂文集，作者是小说家——这两点决定了它的适用范围</p>
+
+    <div class="warn">
+      <div class="label">必须首先知道：书名与内容不符，且为节选版</div>
+      <p>本 EPUB 文件名为《沉默的大多数》，<b>正文实为王小波杂文集《我的精神家园》</b>（王小波全集第二卷）——共 74 篇，起于「序」，止于「我的精神家园」，与《沉默的大多数》是两部不同的杂文集。<b>需特别注意：真正题为《沉默的大多数》的那篇同名杂文，本版并未收录</b>——本页关于“沉默的大多数”的全部引述均出自<b>《我的精神家园》的序</b>，而非那篇文章。</p>
+      <p>另据版本说明，本版对照通行目录（约 82 篇）<b>未收录约 10 篇</b>，集中在影视主题部分（「我对国产片的看法」「为什么要老片新拍」「商业片与艺术片」「电影·韭菜·旧报纸」「旧片重温」「有关爱情片」「都市言情剧里的爱情」「《祝你平安》与音乐电视」）及末尾的「门前空地」。本页所有结论只覆盖已收录的 74 篇，请勿当作全书结论使用。</p>
+    </div>
+
+    <div class="limitation">
+      <div class="label">一 · 杂文不是论文，靠比喻与反讽推进</div>
+      全书的方法论散落在比喻里——熵增、寒冰地狱、烤架上的圣徒、低洼处汇齐的蛆、钢琴腿上的布。这些比喻精彩、好记、能打中要害，但<b>它们不是论证，不能当作实证结论引用</b>。「定类/定序/定距/定比」与「反验概率」两条是例外，属于可检验的正规方法，可以放心使用；其余多为洞察而非证据。
+    </div>
+
+    <div class="limitation">
+      <div class="label">二 · 丹麦实验等数据是转引，非一手研究</div>
+      他引述的丹麦开放色情品的实验结果（猥亵儿童发案率下降 80%、露阴癖大幅下降等）来自李银河所译约翰·盖格农《性社会学》一书的转述，且他本人明确声明：<b>“笔者引述这个例子，并不是主张什么，只是说明有此一事实而已。”</b>这一条请照他的态度使用——当作一个待核验的例证，而不是可引用的结论。
+    </div>
+
+    <div class="limitation">
+      <div class="label">三 · 时代语境很强，批评对象已部分变化</div>
+      这批杂文写于 1995—1997 年，针对的是当时的文坛论争与社会氛围（人文精神大讨论、红学热、文化衫、国产片）。今天读必须放回语境。书的内容简介说“王小波批评的对象有些还活得好好的”——这是编者的判断，也是本页不展开具体批评对象的原因：<b>我们萃取的是方法，不是靶子。</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">四 · 涉性内容的处理说明</div>
+      「关于格调」「文明与反讽」「摆脱童稚状态」等篇大量涉及性话题与色情文学的讨论，这是他论证“假正经”与“犯贫”的主要材料。<b>本页只萃取其中的方法骨架</b>（尺度理论、反验概率、因果模型、反讽作为解毒剂），不复述性描写细节，也不评价他关于色情作品的具体主张。他在《关于格调》里对正常性心理的定义倒是中性可用：<b>“正常的性心理是把性当作生活中一件重要的事，但不是全部。不正常则要么不承认有这么回事，要么除此什么都不想。”</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">五 · 作者立场鲜明，不是中立的学术论证</div>
+      自由主义立场贯穿全书，他自己也承认“篇篇都在明辨是非，而且都在打我自己的嘴”——这句话很诚实：<b>他知道自己在做他年轻时发誓不做的事，只是把姿态从“断言”改成了“交付公论”</b>。读的时候请保留这个自觉：他的价值判断是明确的，方法论是可迁移的，两者应当分开取用。
+    </div>
+
+    <div class="warn">
+      <div class="label">巡察公务场景适配 · 可用与硬界限</div>
+      <p><b>可直接迁移的六条：</b>① <b>两个反验概率</b>——巡察中最常见的定性错误就在这里：“涉及某类问题的单位中有多少存在违规”≠“存在违规的单位中有多少涉及某类问题”，混淆会直接导致结论失真；② <b>因果模型要排除第三变量</b>——看到“整改不到位→问题复发”时，先问有没有第三个因素同时影响两者；③ <b>判据意识</b>——他用“被当人还是被当东西”判断尊严，巡察中可对应“这项制度是在管理人，还是在应付检查”；④ <b>反“言必称天下”</b>——谈问题落到具体人、具体事、具体条款，不以宏大叙事掩盖具体问题；⑤ <b>承认的勇气</b>——认错不丢人，“知道自己受了愚弄”是智慧，且他明确划了界：对内的承认不能变成对外的指控；⑥ <b>容许反讽</b>——一个组织里还有没有人敢提不同意见，是防止工作“变得没滋没味”的低成本监测指标。</p>
+      <p><b>硬界限（不可逾越）：</b>① <b>严禁</b>把书中对特定历史时期、特定社会现象的批评，迁移为对当前组织、班子或干部的评价；② 不得使用“装傻”“愚蠢”“傻×”等书中语汇评价同事、下属或谈话对象；③ 对干部的评价必须依规依纪、以事实为依据，<b>本书的反讽笔法一律不得进入公文、谈话记录或问题定性表述</b>；④ “言必称天下”的批评指向的是知识分子的发言方式，<b>不得反向理解为鼓励在公文中以个人名义发表判断</b>；⑤ 不得因“反对无趣”“反对假正经”而放松程序合规与留痕要求——公文的庄重不等于无趣，有趣也不是规范的替代品；⑥ 书中涉性话题的内容不进入任何公务场景。</p>
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M12 2v7"/><path d="M6.5 6.5 12 2l5.5 4.5"/><path d="M5 13a7 7 0 0 1 14 0v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li><b>先划掉“我会明辨是非”。</b>它是一无所能者最后的庇护所，不费任何训练就能拥有。换成两件具体的事——能说清事实，能讲明推理，前者可核查，后者可反驳。</li>
+        <li><b>任何“A 中有多少 B”，都反过来算一遍。</b>两个反验概率不能互相替代，因果模型要排除第三变量。<b>公众从常识得出的结论和专家能做出的结论是不一样的。</b></li>
+        <li><b>在好坏之外，立一条“绝不能”。</b>“某种样子的文章对我来说不可取，绝不能让它从我笔下写出来，冠以我的名字。”<b>人必须过他可以接受的生活，这恰恰是他改变一切的动力。</b></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">做</span>本周就能做完的五件事</h3>
+      <ol class="steps">
+        <li><b>抓一次自己的“不言而喻”。</b>本周每当你想说“这难道不是显而易见的吗”，记下来，然后为它找一条可核查的证据。<b>找不到，那句话就是需要拆的地方。</b></li>
+        <li><b>把一个统计反过来看。</b>挑一个你最常引用的“A 中有多少 B”，去查“B 中有多少 A”。两个数字往往相差几十倍，而结论会完全相反。</li>
+        <li><b>找出一件“有悖于心胸”的事。</b>写下来，然后决定不做。判据是罗素那句——<b>不加检点的生活，确实不值得一过</b>。</li>
+        <li><b>用“我们要收两块钱”的句式提一次诉求。</b>砍掉所有铺垫，直接说数字和条件。判据：<b>这句话能不能当场被还价？</b>能，说明进入正题了。</li>
+        <li><b>承认一件自己傻过的事。</b>写下一件你当时以为对、现在知道不对的事，用“我那时在犯傻”收尾。记住他划的界：<b>对内是承认，对外不是指控。</b></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：王小波杂文集（846 行 / 396K，<b>文件名为《沉默的大多数》，正文实为《我的精神家园》</b>，王小波全集第二卷；共 74 篇，起于「序」止于「我的精神家园」；对照通行目录缺约 10 篇，集中在影视主题与末尾「门前空地」）<br>
+    精读覆盖：版本说明 → 序（萧伯纳与明辨是非／负筛选／反对愚蠢／反对无趣／人人有权争胜负无人有权论是非）→ 有关“伟大一族” → 摆脱童稚状态（反验概率／因果模型／丹麦实验）→ 我为什么要写作（减熵）→ 用一生来学习艺术（科学与艺术／文字是用来读的）→ 关于格调（四种尺度／从权／得分游戏）→ 文明与反讽（烤架上的圣徒／犯贫／文学的使命是制止无趣）→ 承认的勇气（刘二师傅／棋局／知道自己受了愚弄）→ 个人尊严（经纬线／尊严判据／言必称天下）→ 君子的尊严（我们要收两块钱）→ 工作与人生（心胸／第三条标准）→ 我的精神家园（童心／维特根斯坦）<br>
+    说明：本书为 1990 年代杂文集，靠比喻与反讽推进论证，多数表述属洞察而非证据；仅「四种尺度」与「反验概率」两条属可检验的正规方法。涉性内容只取方法骨架，不复述细节<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为节选版，结论仅覆盖已收录的 74 篇。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

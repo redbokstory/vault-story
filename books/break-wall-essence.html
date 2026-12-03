@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="O9jPbEV0UlWdCUctN55vjB">
+<head data-page-node-id="ps0VEKhbkzC9qWujJqxLhl">
+<meta charset="UTF-8" data-page-node-id="lNrhFFMvnN4KzC8jHIo2Dc">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="BZQbiIGqIDlvG7SlEhNgei">
+<title>《拆掉思维里的墙》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body data-page-node-id="sWAWoUtFpS6XoL256yiSo4">
+<header class="hero" data-page-node-id="u0Ee2vZIjoxRWgN0C8Ti4X">
+  <div class="kicker" data-page-node-id="GdEL7HVplYOwUndRcpVWWU">方法论精华 · 仓颉蒸馏</div>
+  <h1 data-page-node-id="eoc5nEUzsZiOF3pQll5cF4">拆掉思维里的墙</h1>
+  <div class="sub" data-page-node-id="dheNrVBTyMt4lAMAGAy3Ds">安全感是给出来的 · 投入本身就是乐趣 · 成功就是越走越近 — 古典三堵墙的方法骨架</div>
+  <div class="ribbon" data-page-node-id="E2rfGxCtpgocCnhSGLpNCM">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav" data-page-node-id="ZPSPAj9lmZih6T7A1nTi4s">
+  <button data-target="core" data-page-node-id="k8ud7R3hogw8w9Qwb1vSrm">内核</button>
+  <button data-target="direction" data-page-node-id="ptZZS68cGYL3E0RaFRYtze">看清墙</button>
+  <button data-target="upwind" data-page-node-id="a26hKSMZCLw0NCBBz6frIo">拆墙</button>
+  <button data-target="friction" data-page-node-id="nfJwBKQ4UXGr5EewFBIMLF">换模式</button>
+  <button data-target="traps" data-page-node-id="lHlS3RH9jZD4zwZ5v19GEF">陷阱</button>
+  <button data-target="limits" data-page-node-id="q7RBpytRPY2whun3X4ocSn">边界</button>
+  <button data-target="take" data-page-node-id="VIRvXAcCkgtiimWEY3hiA1">带走</button>
+</nav>
+
+<div class="wrap" data-page-node-id="J949IaiXacxUBuT3dn9hWt">
+
+  <section id="core" data-page-node-id="H0zNJ8PZUKsHfCeU6F6Mvg">
+    <h2 data-page-node-id="mNNzm4FSyf9w3UOKyMeiLb">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="zhyAbydtiT755ecLMeXj5H"><circle cx="12" cy="12" r="10" data-page-node-id="J2L7lYVmStCEefJamDh1Ro"/><circle cx="12" cy="12" r="6" data-page-node-id="4XwcEmzyGlyX5v0Wova2et"/><circle cx="12" cy="12" r="2" data-page-node-id="mD6u7FA6vY2lp7VluvZdzf"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead" data-page-node-id="EAh7eAmrzQvtnP2VXLtQGb">书里那堵墙不是别人砌的，是一次次“是的，但是……”自己垒起来的</p>
+    <div class="one-liner" data-page-node-id="3bF2xSzl52EDCsRHgT48bz">
+      <b data-page-node-id="LjlCtA9SAVv45aZshZpK9C">安全感不是拿回来的，而是给回来的</b>；<b data-page-node-id="gmfJFUP5qUkEW5Nf09XRAo">乐趣不是投入之后换来的，投入本身就是乐趣</b>；<b data-page-node-id="kUWcmKFD79jbXWJeqyCS1X">成功不是生命的高度，而是生命的速度——成功就是越走越近，所以此刻就很成功。</b>拆墙的方法不是喊口号，而是三步：<b data-page-node-id="36MpsPhS1mYXcYPUGU4Ps0">认出自己被安装了哪个心智模式 → 小范围试一次 → 事后回看有多少担心真的发生了。</b>
+    </div>
+    <div class="quote" data-page-node-id="xYfEkBdjcdkLiRDNrq3yJN">
+      “安全感是一个力量强大的主子，他用一个看不见的牢房来囚禁他的奴隶们，这个房间用恐惧做墙，用恶毒的信念做水泥。”
+    </div>
+    <div class="card" data-page-node-id="gAGuRPpSPtPO1Lq7vq4nLq">
+      <h3 data-page-node-id="rY1FXjkveoMcKy7vPz91A4"><span class="num" data-page-node-id="P6cvBFDUfE3HJJ6iDQ243R">读</span>这本书真正的骨架：三堵墙 + 一套工具</h3>
+      <p data-page-node-id="jxEJ2OeHhQGfPwdzrmbvCc">全书其实只讲三件事。<b data-page-node-id="cSQV5qlxdmZegQNSxTrSRI">第一堵：安全感之墙</b>——我们花掉最宝贵的十年，去买一件并不真正提供安全感的东西；<b data-page-node-id="ounYza33zoII3KBBf5EUNy">第二堵：兴趣之墙</b>——不是没兴趣，是不敢投入；<b data-page-node-id="oJvHsqfjKBGaX34haTqjNZ">第三堵：成功之墙</b>——把成功定义在外界，于是永远焦虑。而拆墙的工具不是励志，是六件可以当天就做的具体动作（恐惧保险箱、成功日志、触底反弹……）。</p>
+      <div class="act" data-page-node-id="AOKpQRV2FzY4x3UcAmvrll"><b data-page-node-id="mm4qJCj1WAbSqQKDUfKVtZ">可执行：</b>读的时候给自己对号入座——先圈出哪一堵墙是你的主墙，其余两堵先放。三堵一起拆，通常一堵也拆不动。</div>
+    </div>
+    <div class="tags" data-page-node-id="aXdGiCJGbJPDgyO5MCv9lf">
+      <span class="tag r" data-page-node-id="5aNlWyNzlHVnZdohzcnUOV">安全感是给出来的</span>
+      <span class="tag r" data-page-node-id="RwV5LFznmfsAEH9xVwi9K4">投入即乐趣</span>
+      <span class="tag r" data-page-node-id="KarlaSqatLqt2vISoAUDCy">成功是越走越近</span>
+      <span class="tag" data-page-node-id="S8RAc2XjrlA70mW9I3MIrt">心智模式</span>
+      <span class="tag" data-page-node-id="4W4HCRnZiJMTRHWR1zhfje">yesbuter</span>
+    </div>
+  </section>
+
+  <section id="direction" data-page-node-id="JAHhujttJavZJiTHY8vyc0">
+    <h2 data-page-node-id="RpNdN0Ts4XDLhgNT2kUXcl">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="AZIscvqnRmc9Mqw0zQj3Wp"><polygon points="3 11 22 2 13 21 11 13 3 11" data-page-node-id="83xLVnqs1Mj2beb5rQttm1"/></svg>
+      论点一 · 看清墙：安全感是给出来的，不是要回来的
+    </h2>
+    <p class="lead" data-page-node-id="XHSenoDYw51tO5EjBWUvhV">我们购买的其实是一种莫名其妙的心智障碍，一种对自己能力的深深不自信</p>
+
+    <div class="card" data-page-node-id="vJPe4Plt5b4DIL9XBkKbrA">
+      <h3 data-page-node-id="0QivbRLa50MEHICZNEEQgJ"><span class="num" data-page-node-id="OofBCVYzAEGRa0ZqD2fJLT">1</span>一套房子消灭一个梦想：把机会成本算出来</h3>
+      <p data-page-node-id="qcesW45G11oALIIllzzWsQ">巴菲特 1952 年裸婚，妻子苏珊选了“让这 1 万美金去投资”而不是买小房子——“她为巴菲特做了这一辈子最重要的一次投资决策，<b data-page-node-id="zhP8BgsgFn0aBrLHOnF8cd">投资自己，而不是投资一套房子</b>”。作者的算法更狠：小强买房月余 300 元，小明租房月余 1800 元；十年后小强 3 次升职年薪 19.5 万，小明 6 次升职年薪 68 万；更关键的是<b data-page-node-id="ab86liFGpRGUpQEVqKXz2j">转换成本</b>——一个好机会前三个月只有 3000 元试用期，小明一个月就能跳，小强需要 17 个月；一个创业机会一年内只发 2000 元，小明准备 8 个月可以试，小强“<b data-page-node-id="L1GCEYgtD3B7JAWbD5xMnc">永远无法跳</b>”。</p>
+      <div class="quote" data-page-node-id="3sPXbKE6o1AvPgV5TAJFNR">“我们尝试翻阅国内大部分创业者的成功档案，发现他们都在最适合开始创业的年代，选择创业而不是买房。”——1998 年马化腾五人凑 50 万、史玉柱借 50 万，1999 年丁磊 50 万、陈天桥炒股赚的 50 万、马云团队 18 人凑 50 万。</div>
+      <div class="act" data-page-node-id="keZUCnpS5KSOOrpMMEcd09"><b data-page-node-id="0FrC7ZpxS2AjeITif1szDO">可执行：</b>做任何大宗支出前，不只算“要花多少钱”，要算<b data-page-node-id="ppmVF5nAEzvJOQa8fbWFXR">“这会锁死我未来十年哪几种选择”</b>。作者的自问句是：如果我每月有 6000 多月供，我绝对不敢离开新东方创办新精英——“所有这一切，都是一个房子所无法比拟的”。</div>
+    </div>
+
+    <div class="card" data-page-node-id="BAX8tVgjTCROPnSeH7dktW">
+      <h3 data-page-node-id="TpzqN0CQU14zpJGus1UBjU"><span class="num" data-page-node-id="fJgCqJFfUh8TXqjpSa1kmq">2</span>yesbuter：抓住“是的，但是……”后面的那句话</h3>
+      <p data-page-node-id="vFlS0V8w2v0kd2hejptgwl">小城市那位老师：害怕枯燥、害怕找不到工作、害怕考不上研、害怕爱情成为阻碍——“仅仅是四个恐惧，她就把自己隔绝在有意义的生活、考研、工作和爱情之外”。作者给这种人起了名字：<b data-page-node-id="1sHhQsV0XtBf1CWD254LqK">yesbuter</b>。而破解的关键是往下一层挖——<b data-page-node-id="ny1iWIE25niLjW9zm2Ziwr">恐惧背后的恐惧信念</b>：为什么不考研？“是的，但是我不擅长学习。”为什么不找伴侣？“是的，但是我听说男人都不喜欢妻子太好强。”</p>
+      <div class="act" data-page-node-id="CQCr7JWJW7ya6jaPoU0X5l"><b data-page-node-id="ahs5PYYj68aGajQcDt6GlX">可执行：</b>把自己每一句“是的，但是”记下来，逐条问“这个'但是'是事实，还是我听到的说法？”作者的原话是——<b data-page-node-id="tnT7RBUBKvSVCDHA2dcl34">“我们都是被几个信念，囚禁一生。”</b>找出那几个信念，墙就现形了。</div>
+    </div>
+
+    <div class="card" data-page-node-id="ety9H3Jr9MylmMEmW70EGM">
+      <h3 data-page-node-id="qqYL5GGgJrYHuxC8WHXj4W"><span class="num" data-page-node-id="SWQE2NdDPY2FJ511yWuxOg">3</span>爱奴：那不是爱情，而是恐惧</h3>
+      <p data-page-node-id="RVg9p1SKV7h93qm6njssD2">书里那个“凄美”的爱情故事——献出第一次留住他、结婚留住他、生孩子留住他、最后自杀——作者连发三问后给出答案：<b data-page-node-id="LmKorrkY46Jj9e7hgg0boJ">“事实上，亲爱的，那不是爱情，而是恐惧。”</b>更锋利的是他拆出的<b data-page-node-id="esmVVO6uFH8Lm8r59N8LPP">三级递进</b>：安全感主子先说“结个婚吧”，结完说“结婚还可以离，生个孩子吧”，生完说“生个孩子不一定听你的，所以一定要掌控他”。于是“你的安全感主人成功的为他从小养育了一个小奴隶”。</p>
+      <p data-page-node-id="kkW8xtf8HnNtpCHGB3cEwB">破局的例子是李欣频——害怕一个人呆着，一年跑三十几次医院，直到在印度学会“<b data-page-node-id="ETRH1Jr6C46Wd29djBRWcw">与自己独处的能力</b>”：“人在最痛苦的时候，在你身边的只有你自己。”她的结论：<b data-page-node-id="IbR8qQOJdKYOBwwo0n4Lkb">“如果你是抱着想要安全感而进入婚姻的话，这个婚姻 80% 会出现问题。”</b></p>
+      <div class="quote" data-page-node-id="aXyrVFjy79fyMbNmscH6Pa">打开笼门，/ 让鸟儿飞走 / 把自由还给 / 鸟笼 —— 非马。作者问：“你是不是那个费劲巴拉的鸟笼呢？”</div>
+      <div class="act" data-page-node-id="xLr60B0Gz7ZWGCK5DQIHnY"><b data-page-node-id="w8rqA9nBoHKG6qWstslvnd">可执行：</b>分辨三种误把恐惧当爱的时刻：<b data-page-node-id="tgi6mzqaFfmznb3eKK7l58">把依赖当成爱</b>（对方没你也过得好，你就生气）、<b data-page-node-id="ISTF6qUimZF4EdSJFgl97J">把爱自己当成爱别人</b>（发完“我爱你”一分钟看三次手机，其实是在等回信）、<b data-page-node-id="vbLRvTJHUQzqmwBlAqXrza">把喜欢与爱搞混</b>（“你得了一百分，妈妈好爱你啊”）。作者给的界线很准：<b data-page-node-id="aYSBJRgScPdPfh53gwO6iC">喜欢指向行为，爱指向人本身。</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="W3IePhHnhPUoq7Njn2o3dA">
+      <h3 data-page-node-id="Rj9pivonvQ4UBMNEXlxdFZ"><span class="num" data-page-node-id="4nRFob7WDGv68YU4QfnwBg">4</span>“女人不认路”：一个信念如何摧毁一项能力</h3>
+      <p data-page-node-id="wN5h3DUFf5Ny2x5LAEZ0re">销售经理小 M 在楼盘里方向感极佳，一开车就彻底崩溃。原因不是天赋，是买车第一天就有无数人告诉她“女人是完全不认路的哦”，于是她装了 GPS、有人时用人肉 GPS——<b data-page-node-id="VyNTywNyggaliyuV9YPFrf">能力 = 天赋 × 时间，她完全没有自己认路的时间，能力就近乎等于 0</b>。工程师 Paul 的案例更典型：小组讨论时滔滔不绝，代表小组发言就磕巴，根子在小时候——他一发表意见就被哥哥揍，“所以我只好先告诉他，然后哄他这是他的主意”。找到这个源头，他的领导力自信回来了。</p>
+      <div class="quote" data-page-node-id="11Y4jFVfh4cgUZhAfQomFo">“女人不认路的！”关上认路的门 → 依赖 GPS；“一个女人活不下去！”关上独立生活的门 → 天天想嫁个好男人；“世界是不安全的！”关上开拓奋斗的门 → 存钱买房；“你没有价值！”关上自信的门 → 用名牌与头衔包装自己。</div>
+      <div class="act" data-page-node-id="hTieGpE4D1xjUA7rOWO1Cl"><b data-page-node-id="4zpcHrlXlCBSQ9jSq1SPLN">可执行：</b>列出你“天生不擅长”的三件事，逐件问：是没天赋，还是从没给过自己练习的时间？</div>
+    </div>
+
+    <div class="card" data-page-node-id="b7ACMMaJKb0P2JTg2xjCM7">
+      <h3 data-page-node-id="IpOJ27DPmNoHosLY9GviFM"><span class="num" data-page-node-id="wzpomPw75PLpb5yteZwu7I">5</span>安全感是给出来的，不是要回来的</h3>
+      <p data-page-node-id="vksjHGmY9ZwMgnquaxoN1T">洗脚妹刘丽：高中学历、每天工作 12 小时、月入两三千，七年资助一百多名贫困学生，钱够在厦门付一套小户型首付。她最绝望的时刻是被父母赶出家门——“我连死的心都有”，刀都准备好了。救她的是那一转念：<b data-page-node-id="Gft7CwRm2GDzIcCVWj6cih">“我还不能死，我弟弟妹妹还要读书。我要让村里面出两个大学生。”</b>作者由此给出全书最重要的一句：<b data-page-node-id="lvlrS2Ay1Jo2OPhAujEUxr">“安全感不是从别人身上拿到些什么，而是为这个世界给予些什么。”</b></p>
+      <div class="act" data-page-node-id="ePyFD9BVw1HbVRQNWn3zFC"><b data-page-node-id="Qn4deUYOB3ZVgopyKFHzxr">可执行：</b>奥普拉在斯坦福毕业典礼上的话可直接照做——“如果你受了伤，你要帮助他人减轻伤痛。”作者补了一句极实用的判据：<b data-page-node-id="TKKQx7ayneXfroTkj7WpvI">“如果你真的是一个没有安全感的人，你能为此做的最好的事情，就是在自己最恐惧的地方，无条件地去支持一个人、一些人、一群人。支持别人是这个世界上最安全的事情，他永远不会失败。”</b></div>
+    </div>
+
+    <div class="tags" data-page-node-id="eft3NwFYTk4k5Z3GMJgLjl">
+      <span class="tag r" data-page-node-id="DEKuPMGgUmtFiHz5gZRu2v">机会成本算出来</span>
+      <span class="tag r" data-page-node-id="BFobhx6EoufQT1RWUycBFK">yesbuter</span>
+      <span class="tag r" data-page-node-id="kqXjr6bjqDTJtRBVZ5DBGG">那不是爱情是恐惧</span>
+      <span class="tag" data-page-node-id="Y7BYyoihN9X3noW77PNa4E">能力=天赋×时间</span>
+      <span class="tag" data-page-node-id="ZXsHqtF3aUfruqubqjK4mp">安全感是给出来的</span>
+    </div>
+  </section>
+
+  <section id="upwind" data-page-node-id="XqtO1VZTNUz5TCa4ooRS40">
+    <h2 data-page-node-id="77Kzb9DUmUY8uDvSlaEq5j">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="vQKD0veER5LdBCIwQYGtFX"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" data-page-node-id="fEXm74KN883aOiJw9woAjS"/></svg>
+      论点二 · 拆墙：六件当天就能做的工具
+    </h2>
+    <p class="lead" data-page-node-id="Nwfv2RGT9Sfmiycc25dU30">这六招是全书写得最实在的部分——不谈信念，只谈动作</p>
+
+    <div class="card" data-page-node-id="E5WoevjoyQqKfKbZHetpbS">
+      <h3 data-page-node-id="Pv2fTOBIhBRZ6IlsDkLVc9"><span class="num" data-page-node-id="IiFhi4FjcFh2e8PH2o4Ho1">1</span>小范围冒一冒险</h3>
+      <p data-page-node-id="GT5MUghZtOo0J4iWEIc7Wh">“<b data-page-node-id="Jojr95OxiuZfaKYXqJ5eg4">上帝不是要你成功，他只是要你尝试。</b>”（特蕾莎修女）作者的原话是“在安全的环境，小范围的冒一冒险吧！这是一个对你那些思维之墙很好的试探，<b data-page-node-id="iEzqyyCzPoFC5ANMhvtcP4">看看他们是不是只是看上去坚固，其实虚弱</b>”。具体清单：不着急时关掉 GPS 走一段路；只用房子一平方米的钱安排一次旅游；在一两个你永远不再去也不可惜的小群体里，做一直不好意思做的事；给那些可去可不去的职位打电话推销自己；把一件不准备要的衣服按自己的心意剪了。</p>
+      <div class="act" data-page-node-id="BoKAcMR9hGJ5l0o7Emif9d"><b data-page-node-id="gZbMXnJ2gLdyZtoFD9knSV">可执行：</b>本周挑一件“失败了也无所谓”的小事做掉。判据只有一条——<b data-page-node-id="HK86e5OufLwY1EPJT5NbTh">这件事的失败代价你是否完全承受得起</b>。承受不起，就再切小一点。</div>
+    </div>
+
+    <div class="card" data-page-node-id="EbEBAWvgA1YVL8CA1mWb48">
+      <h3 data-page-node-id="kvQCpR69fD9XHnbpWSST0z"><span class="num" data-page-node-id="YaxxylcWGHvA4T1jW5ISED">2</span>远离那些太容易获得的安全感</h3>
+      <p data-page-node-id="SzkvlZqtNphJIiiFYumNqw">养鸟行家的驯化法：野性足的鸟不能一下关起来，要用软网让它“无法休息，也无从撞死”，力竭掉在网底时慢慢给食物——一个多月后即使飞出去也会回来，“因为他们已经被植入一个信念：我是无法依靠自己生存下去”。作者自己的北京三房两厅先后住过 6 个人，6 个人都没太好发展，他的结论是：<b data-page-node-id="7c7N3vhGw3wHll71EfrcWH">“如果你想搞废一个人，那就提供一个没有经济压力，随时可以上网看书吃饭的房子吧。”</b></p>
+      <div class="act" data-page-node-id="wYFdJaexrSjGk6H0UdQi1B"><b data-page-node-id="4b5oKGZYgcn58ptcQcBxnM">可执行：</b>主动给自己的生活留一点必要的压力。作者列的清单值得抄下来——<b data-page-node-id="lf7NnIjOQDWnGyAIrcjjN9">“远离那些让你容易获得安全感的事情！包括一对过于关心你的父母，一张可以任意刷的卡，一个不会犯错的任务，和一个养老般的工作。那会驯化你为安全感奴隶！”</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="XR4moXvG7suL6Dy26kA9WU">
+      <h3 data-page-node-id="UChwEFEKFwKWYWSBc8zsr1"><span class="num" data-page-node-id="k7ATDU28ABms18tMwdqSEA">3</span>珍爱生命，远离恐惧</h3>
+      <p data-page-node-id="pKKfWWGWufwlzm7xnGLtlR">“少看一些凄惨的电影、恶俗的电视剧和惨淡的杂志吧。也少和那些没有安全感的人呆在一起。<b data-page-node-id="5Cb3j5vQg8ozyiipZNXrtS">他们就好像垃圾车，里面满怀恐惧的信念。</b>接近那些简单快乐的人，看看那些干净明亮的电影和书籍，做一些无缘无故的快乐事情。站在阳光里，你会慢慢晒走黑暗。”</p>
+      <div class="act" data-page-node-id="H59tNoxE68pklEMXa5k0jc"><b data-page-node-id="SQEVOW3LobhbM28cVeGyls">可执行：</b>这条要打折使用（见边界区第三条）——可执行的内核是<b data-page-node-id="0Ikkl4WL0IdjdzeHjz9Bh6">信息输入管理</b>：你反复接触的信息，会慢慢变成你的心智模式。不是要切断关系，而是要有意识地配比。</div>
+    </div>
+
+    <div class="card" data-page-node-id="b6rKA10qTubgFeyDlwV9zI">
+      <h3 data-page-node-id="jYnQy7FkV68OihCjXG5VUS"><span class="num" data-page-node-id="M4JkubegpJfOsfjfXRGxQw">4</span>恐惧保险箱：把担心写下来，事后再来核对</h3>
+      <p data-page-node-id="WA2BxDfm148WyI6PZz3K1X">这是全书我最推荐的一招，出自学习专家宋少卫在 512 灾区带东汽中学高三学生的方法。步骤：<b data-page-node-id="kTThFSjcrMGIDGOmrLNE8R">① 把最恐惧的事写在纸上，至少 10 条，越细越好，写到挖空心思也想不出更多为止；② 找一个信任的人或一个安全的地方做“恐惧保险箱”，把纸叠好放进去；③ 告诉自己：我担心的事有可能发生，但我要去做我自己的事，所以先把恐惧安全地存在这里，等我做完再回来取；④ 大胆去做；⑤ 回来看看有多少担心真的发生了。</b></p>
+      <div class="quote" data-page-node-id="NC8jxFpMcYcyXsz5hL9sVY">“我会在和重要人物谈话之前做这个游戏，这让我释然很多。因为我自己曾担心的那些东西，几乎从来没有发生过。”</div>
+      <div class="act" data-page-node-id="FrFoYiKUMXobMnFid3lu1D"><b data-page-node-id="GEHegFYoA0CaVgBQgZElgQ">可执行：</b>任何重大谈话、汇报、决策之前做一遍。第五步千万别省——<b data-page-node-id="PzWcvNpLEEggjuYIeuldm5">回看才是这一招的全部价值所在</b>：它会用你自己的记录，反复证明“我担心的绝大多数事并没有发生”。</div>
+    </div>
+
+    <div class="card" data-page-node-id="mD9NNV55l7CjVkRA34uYQD">
+      <h3 data-page-node-id="xi0bEfY1qg2MMDiMpvFZXC"><span class="num" data-page-node-id="mfL1PWQaNZokCkaNjUGlBU">5</span>成功日志：每天 10 分钟，对抗“我其实不行”</h3>
+      <p data-page-node-id="HcFYHAIXpy8en6jCkOPdFx">出自《小狗钱钱》，唐骏也用同款（一个存着所有让他振奋的邮件的邮箱）。规则：<b data-page-node-id="WjbdhonmW0M0FCnYCZUqNO">每天至少写 5 条自己的成果，任何小事都算</b>；拿不准算不算成果时，“<b data-page-node-id="10CIDKn2J0z6GhfCrik9pn">永远应该做出肯定的回答，过于自信比不够自信要好得多</b>”。还要写下<b data-page-node-id="4jMOx1WjY19HuYv5EgZnVE">取得成绩的原因</b>——“比如我发现自己很勇敢，就算当时害怕也无妨。勇敢的人也会害怕，一个人虽然害怕但仍勇于前进，这才叫勇敢。”</p>
+      <div class="quote" data-page-node-id="yxJ6gR5fvAkgh0Cc4rGWDc">“你为此花费的时间不超过 10 分钟，但就是这 10 分钟会让一切变得不同。大多数人总是在现有的水平上停滞不前，就是因为他们没有拿出这 10 分钟。”</div>
+      <div class="act" data-page-node-id="3hiiJ8c4gyj0St2XqYb5a4"><b data-page-node-id="hf4PgiOUqZkgBc9pDaxvQa">可执行：</b>开一个专用本子或邮箱，今晚写满 5 条。低落、受挫、被否定时翻——它对抗的正是第一章说的“对自己能力的深深不自信”。</div>
+    </div>
+
+    <div class="card" data-page-node-id="lOBH6SuMFbnT7Uw2zg7Q8i">
+      <h3 data-page-node-id="4GQH9E21VHm8vz9NrVxnu5"><span class="num" data-page-node-id="3ZtjvI95SaV7HKYpIsS8Yv">6</span>面对恐惧，触底反弹：找出恐惧的三个层次</h3>
+      <p data-page-node-id="pIFOpXOzsQFmikBUEL0TjI">《Feel the Fear And Do It Anyway》的三层：第一层，恐惧<b data-page-node-id="JCNkX50Cc5RyXULpocgHmz">事情本身</b>（公众演讲）；第二层，害怕<b data-page-node-id="avUdfkLFdbbxHGuxmQFTnD">失去背后的价值</b>（怕讲砸、怕不被评委认同）；第三层，<b data-page-node-id="A0kN6c3c3K4uvqSWApTBKB">真正的恐惧</b>——“你觉得自己没有能力去应对这个失去”。那位新东方老师一路挖到底，喊出的是“<b data-page-node-id="9GKOLIbJoqXA4JYrpgjmFU">fuck you! That's me, anyway! 我就这个水平，还就是本地第一名，你们爱听不听！</b>”——第二天竞聘成功。汶川那个梦见同学从土里伸手抓她腿的女学生，是在被引导着真正抬起脚踢出去的那一刻痊愈的。</p>
+      <div class="quote" data-page-node-id="BiXLDgb8HRqbEUxA73fXy9">“恐惧就是这样一个懦夫，当你触及他的底线，接受事情最坏的结果，然后开始准备和他大干一场的时候，他早就不知道躲到哪里去了。”</div>
+      <div class="act" data-page-node-id="dlrYW1TPEms51DUweLWspy"><b data-page-node-id="jCQDyaqJaXg03RgUFCXVPP">可执行：</b>配一格鲁夫的两问（英特尔被迫放弃存储器、转身做芯片的那一夜）：<b data-page-node-id="GADCoLDgpZo9CaeiY5wga8">① 如果我失败了，新来的那个人会怎么做？② 既然这样，为什么我们不这样去做呢？</b>——把“最坏的结果”具体化，恐惧就失去了模糊的威慑力。</div>
+    </div>
+
+    <div class="tags" data-page-node-id="aOjHl3j3ZhTjioeeJypIPN">
+      <span class="tag r" data-page-node-id="w4BFr3cIRBgXtqzce7kQHf">恐惧保险箱</span>
+      <span class="tag r" data-page-node-id="fzKcI5YV4uzS2nIlWQmKx0">成功日志</span>
+      <span class="tag r" data-page-node-id="IxKvzxzB6yIKmVuIRZJTtL">触底反弹</span>
+      <span class="tag" data-page-node-id="Ou5gqOR2hV7NyszmQLBsOO">小范围冒险</span>
+      <span class="tag" data-page-node-id="uwpLcH8Ekvr2Wlzd8BEG5A">远离廉价安全感</span>
+      <span class="tag" data-page-node-id="pMVBRdh4B06feCFbNBnwdR">格鲁夫两问</span>
+    </div>
+  </section>
+
+  <section id="friction" data-page-node-id="du54YhcZQO3OhSGjhuAgBX">
+    <h2 data-page-node-id="LT5L65iDDEGuo4r2rzf2tf">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="26FamKEk68prZjHkDb1iih"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" data-page-node-id="p5EFB0c7jGN6hh9EEzigev"/></svg>
+      论点三 · 换模式：从“没兴趣”到投入，从模仿到越走越近
+    </h2>
+    <p class="lead" data-page-node-id="kIEUKvOAGH04uNf3vEuEq5">心智模式不是性格，是可以被察觉、被更换的东西</p>
+
+    <div class="card" data-page-node-id="M5HVXXRIuYQlBHGOscOvmw">
+      <h3 data-page-node-id="JqHkV3vLdYsHiuBID4l5iG"><span class="num" data-page-node-id="EhWfj2bZ6hrDymJlRUBdg1">1</span>没兴趣一族 vs 感兴趣一族：岔路口的实验</h3>
+      <p data-page-node-id="rMcBDXC90BKh9C5PnY5SWO">同一个岔路口、同一条错路、同一条拦路的大河。小强走错了退回来，兴致勃勃讲路上看到的风景，“那是我犯过的最美丽的错误”；小明等到不得不走，慢慢吞吞，坐在河边沮丧——“我早就应该想到的！”作者拆字说兴趣 interesting = <b data-page-node-id="zCuOXv5ByUf70WXqeU87sS">inter（在……之间）+ est（最高级）+ ing（当下）</b>——<b data-page-node-id="YKpRDWsrDO8sxlSjAi2Ivz">以最高级的形式投入到当下的事情中去</b>。禅宗那则更直接：“他吃饭时不肯吃饭，百种需索，睡时不肯睡，千般计较，所以不同也。”</p>
+      <div class="act" data-page-node-id="Y6pP145TjvBNITBSHBzivg"><b data-page-node-id="t6geaV2o9BvkJOwFGcUuiY">可执行：</b>识别“无趣模式”的自我台词：遇到新事物 → “我不感兴趣”。作者点破这条模式的真相——<b data-page-node-id="aNoEVcfMjAtRzquJAlIerl">“这总比对自己说'我的能力很糟糕'要好。”</b>下次想说“没兴趣”时，先换成“我怕努力了也没收获”试试。</div>
+    </div>
+
+    <div class="card" data-page-node-id="CJHREfQ8KsAJbAjH893LCF">
+      <h3 data-page-node-id="37OdjLY14G5EKseRw8EWpH"><span class="num" data-page-node-id="lCP4qln0kL3tIwhsBAi1TH">2</span>投入的四条：乐趣来源于投入本身，而不是结果</h3>
+      <ol class="steps" data-page-node-id="3qKjxFqBnx7vnsSGW6wxXl">
+        <li data-page-node-id="xd0kxA3kITuXZSaS9CGtgC"><b data-page-node-id="QwdAxLjX15NTWkXi8kGfZD">尝试有可能成功，也有可能失败。</b></li>
+        <li data-page-node-id="awb98GlY2brv0OqCjw1qxg"><b data-page-node-id="aVGTRKRE8aGG5V7iVoXuM5">成功的尝试能收获到成果。</b></li>
+        <li data-page-node-id="C7DkqziofjMuo3CdcWyQWz"><b data-page-node-id="AxKaMNEx6AchoC8tzO5Y0S">不成功的尝试能收获到智慧。</b></li>
+        <li data-page-node-id="eulDZZtLg6HosEBrCasdpi"><b data-page-node-id="otZP3QpGV3ALBLgBFlKn7A">不管成不成功，投入能带来快乐。</b></li>
+      </ol>
+      <p data-page-node-id="lkxeG89IUsjNhkK9E2Cc2b">作者学橡皮筋魔术的例子是最好的注脚：一开始最笨手笨脚，不是穿帮就是把橡皮筋弹飞到别人碗里，被人笑“你表演的不是魔术，而是魔术揭秘吧”；回家路上边开车边比划，下载刘谦所有视频一帧一帧看，一星期后成了。<b data-page-node-id="CE3krM4YOzHS84yeGuqkvr">“乐趣来源于全情投入，而不是投入后的结果，正是因为这样，乐趣可以是无条件的。”</b></p>
+      <div class="act" data-page-node-id="R9fMFR14PhMSXS1AG5yEw0"><b data-page-node-id="1QdTV4jj0lv17amfmUTSje">可执行：</b>那则背诵大赛的对照值得记住——Maggie 只背下 4 篇半也照样上台，还问“老师，很抱歉我没有背过这篇，但是我特别喜欢另一篇文章，我可以背给你们听吗？”旁观者的感叹是：<b data-page-node-id="cnHUCv6pWmD8PuBPGeuw2J">“如果我不是花时间去评价和围观，是不是我也能够做到？”</b></div>
+    </div>
+
+    <div class="card" data-page-node-id="q5dlXYaxWWc7Q5zFST1cY7">
+      <h3 data-page-node-id="Q1D1tIld5tHHQA5CYZNQmM"><span class="num" data-page-node-id="VinrmEwbdvmklZ8Bf4RT3V">3</span>心智模式会自我实现：艾森克的三次实验</h3>
+      <p data-page-node-id="HgHaEnFwohGZ8zXHYxRef6">第一次实验，2000 多名<b data-page-node-id="PhJ2op5UsmfYmBpONDSVx6">笃信星座的人</b>——结果与占星学描述<b data-page-node-id="DpZlVpfCfno7yfEMaFj5lq">完全一致</b>，占星学界欢呼“本世纪占星学上最为重要的进展”。艾森克本人却怀疑样本有问题：这些人<b data-page-node-id="4pNtbzJsK4KYDqRUuz2jIm">已经被安装了“星座决定性格”的心智模式</b>。第二次实验对象换成 1000 名几乎不可能听说过星座的<b data-page-node-id="jfYjDknJrPrA5k2FtoMp6A">孩子</b>——<b data-page-node-id="pEgE1DeGPQewSXOcZ549AJ">性格与星座毫无关系</b>。第三次选<b data-page-node-id="QpHsSCrzjRPSIvzhVS3Cqx">对占星学了解深浅不一的成人</b>——越了解，问卷结果越吻合传说。</p>
+      <div class="quote" data-page-node-id="hGA1mbtEcjxbaPDmxbXvas">“人们真的会变成自己觉得'应该成为'的人。”——心智模式不仅让他们看到那样的世界，也让他们按那样的性格去生活，最后真的成为那样的人。</div>
+      <p data-page-node-id="IBnH0zGu5WADuka95CEgKV">同理还有“四分钟跑一英里”：1954 年前无人做到，被认为超出人类体力极限；班尼斯特跑出 3 分 59.4 秒后<b data-page-node-id="GRTxNuIf5Tthnn9IxVfAcC">两个月内被再次打破，三年内其他 16 名选手纷纷破纪录</b>。“不是基因突变，是<b data-page-node-id="Ww4CCexQM7wyghpw19VfKd">人类不可能的极限被彻底打破了</b>——一旦意识到一件事是可能的，剩下的就只是技术和时间问题。”</p>
+      <div class="act" data-page-node-id="qLFL9EHQBfQSAo60W0yFM8"><b data-page-node-id="kbqgrJyAJrnAwbCv9uEDVh">可执行：</b>作者给的觉察公式是——<b data-page-node-id="l9caf28qNUq3w4cHgVchpf">“仁者见仁而得仁，智者见智而得智”</b>。检查你脑子里的预言：“你觉得'男人没有一个好东西'，那么你就能遇到一系列的流着坏水的男人。”把预言换掉，看到的世界也会跟着换。</div>
+    </div>
+
+    <div class="card" data-page-node-id="CCa3NQfgbbANmBHB1zfKL2">
+      <h3 data-page-node-id="vEdrFyD8WAgOW8X5a3Eb8N"><span class="num" data-page-node-id="yLfxAKYi9eGbNAsZGmqoMz">4</span>成功学不能学：人人成功不可能，故事多是传奇</h3>
+      <p data-page-node-id="NMzPtwZDeHqmw6fLpYty0o">作者的证伪做得很扎实。<b data-page-node-id="OVhWvYI6OPnXp5gm3g6ukY">史泰龙</b>不是街头混混、不是“什么都干不了才去当演员”，他在迈阿密大学戏剧学院读过三年戏剧，成功作是 1976 年自编自演的《洛奇》——“他老老实实学习了不少专业知识，<b data-page-node-id="xAG8de4IkSEWpJHCQ9g18H">心态能改变一些，但不能改变一切</b>”。<b data-page-node-id="lLPcTlLKRtGX8DWK3NtETW">肯德基上校</b>：官方生平里从头到尾没有“1009 次”这个数字；破产后想的更可能是怎么脱离债务；创业年纪是 66 岁而非 65 岁。作者的刻薄很到位：“如果讲的是真话，我估计肯德基上校一定是个心思缜密、内心阴暗的家伙，他身上一定有一个笔记本，每一次被拒绝就拿出来在人家名字后面划一个横，然后回家数'正'字。”</p>
+      <div class="quote" data-page-node-id="2PN8FsUIWCqAZTbuC2e7rE">“几个世纪以来，却没有一个人公布他成功的炼成了金子……这些不知疲倦的炼金术士们忽略了这样一个经济学常识：如果任何金属都能够变成金子，那么金子还值钱么？”——人人都成功，成功就不值钱。正态分布决定了<b data-page-node-id="GWj2O0h6YtWIK3GrzDL9B2">成功永远是小概率事件</b>。</div>
+      <div class="act" data-page-node-id="PulSgPM31pz701zEnkQYo9"><b data-page-node-id="xdAoicMBVmta1BHeexIgmE">可执行：</b>遇到“只要 XXX 就能 YYY”的句式一律警惕。作者给的标准动作是<b data-page-node-id="Lbe47DQtiuTlxDWkZ7LCcr">查一手资料</b>（维基、官网、官方生平），而不是接受转述。</div>
+    </div>
+
+    <div class="card" data-page-node-id="Ee48NE4hBkpEGnODeHAvwr">
+      <h3 data-page-node-id="lYy7XPaA4vZRt9Qkv7qPtq"><span class="num" data-page-node-id="Hmu8kEv6NMefK6ussaztMm">5</span>坚持不一定成功，模仿更不行</h3>
+      <p data-page-node-id="ry3jglYxV6Fk8l8hAN3C9P">反例组：释迦牟尼放弃王位、鲁迅弃医从文、李开复从法学院转到当时只开了一年的计算机专业——“可惜，他们都放弃了”。对照组：坚持追星十三年、父亲跳海身亡的杨丽娟——“杨丽娟倒没有放弃，一直在坚持。不过刘德华和朱丽倩结婚了。”结论：<b data-page-node-id="bghoLDncu8heLVCg8InGzV">“坚持不等于成功。坚持只是成功的必要工具之一。放弃也是成功的必要工具。”</b>——修车时你会只坚持用扳手、不用螺丝刀吗？</p>
+      <p data-page-node-id="ZMiikDqbartCQyiXXlaxOB">模仿那条更狠——乌鸦和猪坐飞机，乌鸦对空姐耍横没事，猪照做，五分钟后两个一起被扔出去，乌鸦说：<b data-page-node-id="I801RdekeyQjhx88o7O4HI">“小样，我有翅膀，你有么？”</b>比尔·盖茨能退学，是因为他的母亲玛丽·盖茨与 IBM 高层同在联合劝募会董事会、他 13 岁就用上了学校花 3000 美元买的 ASR-33 编程终端、且“这个年纪的他没有父母亲的负担”。</p>
+      <div class="act" data-page-node-id="ZRtzIhsGqH0jC78wrdLwSz"><b data-page-node-id="9PiBGrg0SS4ekfyaht3snu">可执行：</b>区分<b data-page-node-id="t7jMgvcUkPTQfPXdAmOZrV">坚持结果</b>与<b data-page-node-id="VF2AelZVEz7EqXrZiuFzBP">坚持方式</b>。作者引佛教三毒之“痴”——“就是指这种执着于形式而不是结果的行为”。判问句：你今天这样苦苦坚持，是在坚持结果，还是只在坚持方式？</div>
+    </div>
+
+    <div class="card" data-page-node-id="AcdzPUCH5z4J01ePH1CUTY">
+      <h3 data-page-node-id="ut3WvwAXBPcBLlHXprn9jk"><span class="num" data-page-node-id="xOR067wAbdyxQ3j3IeMaAg">6</span>重新定义成功：不是生命的高度，是生命的速度</h3>
+      <p data-page-node-id="rzdeZjHsflZViSDNnilkxP">把公司上市当成功 → 上市也可能退市、也可能金融危机；把结婚当恋爱成功 → 9 块钱就能“成功”，但对着一个不爱的人，成功了又怎样。作者的替换方案是<b data-page-node-id="rpoSmwnAKpVQzMLCqF8x6A">把定义从外界挪回内心</b>：成功是“成为一个担当责任的人”——赚 1 万担 1 万的责任，赚 100 万担 100 万的责任，<b data-page-node-id="QOeZ6iJtN5T779yiHWgmCP">“只要你勇于承担自己可以承担的，你就在越走越近”</b>。</p>
+      <div class="quote" data-page-node-id="SUwBbMd1mnc8vEwfGkxC5w">
+        “当你把成功的定义放在外界，你会把自己陷入一种不可控的焦虑，一种获得前恐惧、获得后空虚的生活当中。<b data-page-node-id="clQG2y2ABmvMT55uH5AqBm">你的天花板是别人的地板，而你总在向上看，从来没有留意过窗边的风景。</b>”
+      </div>
+      <p data-page-node-id="8HHe3TGK7Sttt9CmfdyH3e">全书最后落在《当幸福来敲门》里那个地铁站厕所的夜晚——被房东赶出来的父子踢开厕所门，父亲顶着门、翻开书，脸上满是坚定。<b data-page-node-id="msGlLFjb8N4KIn18Grqdaa">“成功不在前方。成功就在当下，成功就是越走越近。当你疲惫，那就歇息。当你苦恼，那就哭泣。只要你继续前行，你在成功。”</b></p>
+      <div class="act" data-page-node-id="c21TOL3KQeAlFJUtrg2lEj"><b data-page-node-id="hlFByJrIf5GCGwaNnYuNWA">可执行：</b>把“我要达成 X”改写成“我要在 X 上比昨天更近一点”。判据是<b data-page-node-id="Xff1nJ7uE2ZSC1N1p3HcaN">可 Today 完成</b>——能今天完成的，才是你自己能掌控的成功。</div>
+    </div>
+
+    <div class="tags" data-page-node-id="rfzKJsJZOboMSF9e4VlqNU">
+      <span class="tag r" data-page-node-id="58PRWKN57kGHaFgkx3zQ6n">投入即乐趣</span>
+      <span class="tag r" data-page-node-id="9ywSOV2O7LLA3RECfWLJ9i">人们会变成自己觉得应该成为的人</span>
+      <span class="tag r" data-page-node-id="G97LFgmxyr3hdBpdhJLSHA">成功是越走越近</span>
+      <span class="tag" data-page-node-id="168IK0QmZiBS44PVROE2kq">坚持结果而非方式</span>
+      <span class="tag" data-page-node-id="eFaUIwtqmRnGcCRKuB6eEg">小样，你有翅膀么</span>
+    </div>
+  </section>
+
+  <section id="traps" data-page-node-id="h6yXnJEwkUZnrBbDu8sHCs">
+    <h2 data-page-node-id="8aVeB1IoTI89HpLBE0XJC5">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="FA3o0ZFVuuEzhTK6XFqgg6"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" data-page-node-id="9J6TC0mOONIYnLhv2kWiA2"/><line x1="12" y1="9" x2="12" y2="13" data-page-node-id="aZ9gDETjYMVwX3XbJ3C1oV"/><line x1="12" y1="17" x2="12.01" y2="17" data-page-node-id="OJeAEP1VW92cXbxEj9FuTx"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead" data-page-node-id="pGxlfeNsWbKeTE6ix7MGGc">以下十一条，多数是作者亲自点名的</p>
+
+    <div class="trap" data-page-node-id="02EkV8hM9B3ghE4BHYWTFr">
+      <b data-page-node-id="u9Lqr3nDm6pqzPQLEZn8zd">1. 把依赖当成爱。</b>对方出差在外过得开心，你就伤心“你都不想我”——这不是爱，是依赖。
+      <div class="counter" data-page-node-id="6VaEfoDojDylV1ULCCQtxd">反例校正：作者引非马的诗《鸟笼》——“把自由还给鸟笼”。真正的爱是给对方自由，也给自己自由。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="i0IssOODcP5RsIPMm6wTV2">
+      <b data-page-node-id="yUz9fvck4XvLsABc6qwrJI">2. 把爱自己当成爱别人。</b>发完“我好爱你”一分钟看三次手机。
+      <div class="counter" data-page-node-id="XFlOEfSyPXLEUShXr5tlXW">反例校正：翻译过来是“我对你这么好，所以你必须听我的话”——这是打着爱的旗号索取。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="2lAMs8PQ4Ve8GHZ2iWstY0">
+      <b data-page-node-id="2AY1KxggDLd6ToYA79AZGk">3. YES, BUT 循环。</b>每条出路后面都跟着一个“是的，但是”。
+      <div class="counter" data-page-node-id="0FvZ8emHwKqaBWL6lY5l3e">反例校正：职业规划师都解决不了——“这不是一个职业规划的问题，而是一个心理问题”。要挖的是“但是”背后的信念。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="Y3pQGtNJZ41wscjnKjf5LB">
+      <b data-page-node-id="xnYm8txTbDuvKU4BIaGam8">4. 用外物购买安全感。</b>房子、男人的钱与权、父母的钱、名牌衣服、吓人的头衔。
+      <div class="counter" data-page-node-id="VxFrk9FSn3d7NVRBHkOEEU">反例校正：“外物是无法完全掌控的，而我们又无比依赖这些东西”——于是活在“不相信自己，又随时害怕失去”的两重煎熬里。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="HESamL0z4BaaEtiul4GTis">
+      <b data-page-node-id="UqXqbuBdF9GCEuBbleKx7k">5. 贪恋太容易获得的安全感。</b>一张可以任意刷的卡、一个不会犯错的任务、一份养老般的工作。
+      <div class="counter" data-page-node-id="C735jZDBC2hvEIHvt1fpgr">反例校正：驯鸟的软网——先让你无法休息也无从撞死，再给一点食物。“如果要害一个人，让一个人恐惧、没有自信，就给他提供一个无需努力就可以获得的安全感。”</div>
+    </div>
+
+    <div class="trap" data-page-node-id="KMsTPbi6LBNUuJr27tCDmf">
+      <b data-page-node-id="tlBBAIM0DN6zSXU6RlzLAW">6. 用“我不感兴趣”代替“我怕努力了没收获”。</b>
+      <div class="counter" data-page-node-id="gpAUafuWWeQkSb5br8lDs2">反例校正：这总比说“我的能力很糟糕”要好——所以这个说法会被大脑反复选中。它是自我保护，不是事实判断。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="KmwVHXhXVE4mKDJBxzunf1">
+      <b data-page-node-id="gFAbXyKCsv9M7AjTh6vuQ2">7. 每看一页小说都要翻到结局。</b>“读这本书，有什么用处？”“万一做不好怎么办？”
+      <div class="counter" data-page-node-id="Fd0aC5jjvdB3R21EJ5fwUw">反例校正：“担忧之墙永远把你和乐趣隔离开来了。你就好像一个糟糕的读者，每看一页小说都要翻到最后去看看结局，那么你就完全失去了阅读的快乐。”</div>
+    </div>
+
+    <div class="trap" data-page-node-id="n1GcS4DjV0aWQwd2cOO16L">
+      <b data-page-node-id="70wsdY0QcKqvxHkYyqkd5q">8. 相信成功学故事。</b>史泰龙被拒 1300 次、肯德基上校被拒 1009 次。
+      <div class="counter" data-page-node-id="s532tNTN9j8vA7ZETBUwkW">反例校正：查一手资料就能拆掉一半。作者的提醒值得反复念——“<b data-page-node-id="ZjUkWeD18wovQp09k6Njfl">成功有风险，相信应谨慎。</b>”</div>
+    </div>
+
+    <div class="trap" data-page-node-id="zg6FatzE6JaKqgYACwA5bw">
+      <b data-page-node-id="PQ5nDExfNxI9kNJsnUjV4X">9. 坚持方式而不是坚持结果。</b>“我对你这么好，你却都不听我的话”，而且坚持不懈。
+      <div class="counter" data-page-node-id="1wsINAYAPq3MzUnYHIkPWt">反例校正：佛教三毒之“痴”，指的就是执着于形式而不是结果。修车不能只用扳手不用螺丝刀。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="dSYJGDUPoXXF9upddlwNbx">
+      <b data-page-node-id="tmdqjHkJAJ0oA3VeBGoo4k">10. 模仿成功者。</b>猪学乌鸦对空姐耍横。
+      <div class="counter" data-page-node-id="UfrsB5o6peHDMH2FuO8HXJ">反例校正：先问一句“他有的那个东西，我有吗”——比尔·盖茨的翅膀是母亲的社会关系网、13 岁就有的编程终端、以及无需养家的家庭条件。</div>
+    </div>
+
+    <div class="trap" data-page-node-id="gIHj86uYgtQro8iHNB5lim">
+      <b data-page-node-id="pRC8BuysT0PJGnokDMHnIs">11. 把成功定义在外界。</b>上市、结婚、年薪、头衔。
+      <div class="counter" data-page-node-id="gwzrBgCtTG81UHLAeGZzAt">反例校正：“你的天花板是别人的地板，而你总在向上看，从来没有留意过窗边的风景。”换成“越走越近”，成功就回到自己手里。</div>
+    </div>
+  </section>
+
+  <section id="limits" data-page-node-id="gQPOD9s6ORZG65tONnZtr0">
+    <h2 data-page-node-id="hvPHfjoaP8cLbLW80CZT5f">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="AZzsklgdALIwfH1kwsQTBK"><circle cx="12" cy="12" r="10" data-page-node-id="ymqo0k4h8kRao8lCBQgM0e"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" data-page-node-id="YN1UDioZWiR6YPWvqmK6Rv"/></svg>
+      作者局限与适用边界
+    </h2>
+    <p class="lead" data-page-node-id="DIU4WXMw4BEzvnzAv07bgO">这本书写于 2010 年前后，作者是新东方背景的职业规划师——这两点决定了它的适用范围</p>
+
+    <div class="warn" data-page-node-id="fcSfsuOJ2GHAwxA6zrUbFH">
+      <div class="label" data-page-node-id="6XK8mcNBR0qJ6Z8dTDy9nw">必须首先知道：源文本是残本，约全书四成</div>
+      <p data-page-node-id="sYRj6MXxr3o4S7FT0nEvaN">本 EPUB 为<b data-page-node-id="TAVXx6qERE2nG7xFzYGF8F">腾讯读书频道连载版</b>，收录范围止于原书第四章末尾。<b data-page-node-id="gtG4UrrGKL02v5RCBUNB4z">已收录</b>：第一章「你是不是安全感的奴隶」（完整）、第二章「让有趣的生命扑面而来」、第三章「心智模式决定我们的命运」、第四章「成功学不能学」的连载部分。<b data-page-node-id="PS6QHQfilVAU2kwk6hYO31">缺失</b>：<b data-page-node-id="pTavDI4oPMuYPZR96va2oi">第五章「如何找到热衷一生的事业」及此后全部章节</b>——原书共九章、约 15.3 万字，本版约 6.2 万字。也就是说，<b data-page-node-id="Jmt3rOdGLcaWc7SUdk9d5u">书名所承诺的正面落点之一“如何找到一生的事业”，本版完全没读到</b>。本页所有结论只覆盖前四章，请勿当作全书结论使用。</p>
+    </div>
+
+    <div class="limitation" data-page-node-id="G5JCAocyy5bWkqdiMDqyz1">
+      <div class="label" data-page-node-id="mMnFjhXhqzeRKzViJvWKDD">一 · 论证靠故事与推演，不是实证</div>
+      “小强小明”的十年对比是一套<b data-page-node-id="3DExa94OOXmMMJti7FQObd">理想化模型</b>（假设职业每升一级收入 1.5 倍、一年发 13 个月、升职周期固定），用来说明机会成本的方向，不能当作精确预测。马化腾、马云“不买房”是典型<b data-page-node-id="AmjehWxGYTFZICQFvGKLLP">幸存者样本</b>——同一时期没买房也没成事的人不会出现在名单里。同样，比尔·盖茨的案例恰恰说明结构条件（家庭、教育、关系网）比个人选择更有解释力，而这一点与作者强调“选择”的立场存在张力。
+    </div>
+
+    <div class="limitation" data-page-node-id="ukQb7nZ7pmWm9rzWecmp7Q">
+      <div class="label" data-page-node-id="jaxEBwXG9enpBEG4QuyXBH">二 · 时代局限明显，框架仍成立</div>
+      写于房价快速上涨期，文中数据（北京五环 1.2 万/平、深圳 3000 元/平）已严重过时；“40 岁之前租房为好”这类判断在今天的利率、租售比与政策环境下需要重算。<b data-page-node-id="tTSCxUpr7pipENQ0C4Nk5q">但“大宗支出会锁死未来十年的选择权”这一机会成本框架，本身不随价格变动而失效。</b>同理，“买房 vs 投资自己”不是一道通用题——对缺乏职业上升通道、或所在城市无稳定租赁供给的人来说，结论要另行推导。
+    </div>
+
+    <div class="limitation" data-page-node-id="LV9H7bggE1HMHSbYSrSBeY">
+      <div class="label" data-page-node-id="GE2mgAbLypCEClwFQI5UId">三 · 作者立场与样本偏差</div>
+      作者是新东方出身的职业规划师，全书案例集中在一二线城市、教育与互联网行业、<b data-page-node-id="j9zOU3lOmCHj1VRNgSZRRO">有职业选择空间</b>的年轻人。书中对“稳定工作”的描述带有明显贬义，对低收入、缺乏选择空间、需要赡养家庭的人群适用性要打大折扣。此外部分表述较为刻薄——如“少和那些没有安全感的人呆在一起，他们就好像垃圾车”，以及使用杨丽娟的极端个案作为论据。<b data-page-node-id="3SMbt0F3Gp1Vv2oKiECboH">这类表达可取其洞察，不宜照搬为待人方式。</b>
+    </div>
+
+    <div class="limitation" data-page-node-id="uP3xaAk2jE9SDGClRItwYc">
+      <div class="label" data-page-node-id="wjcGHGOVzO29HD4kxNMRr6">四 · 心理学引用经过通俗化改写</div>
+      艾森克的星座实验是真实研究（且结论方向大体如书中所说），但书中转述省略了方法细节与学界后续争议；“恐惧保险箱”“成功日志”的效果书中只给了 anecdote，<b data-page-node-id="cIEmyOX8xPU80ndAHOB54x">没有对照组数据</b>。这些工具好用、无害、可自测，但<b data-page-node-id="TzjL4B5dh08JjxHeKYZRiu">不宜宣称其有临床疗效</b>。若确有焦虑症、抑郁等困扰，应寻求专业帮助，而不是靠自助工具硬扛。
+    </div>
+
+    <div class="limitation" data-page-node-id="XEwt2d6K6AHIEidDvGpFDJ">
+      <div class="label" data-page-node-id="7F6I58dTbULAKaJqGtMWt5">五 · “成功学不能学”这一章本身也是叙事</div>
+      作者批判成功学用传奇代替事实，他自己的举证同样带有立场（“我不怀好意地继续推测”）。可取的是他的<b data-page-node-id="vlV6LmFDMzaVXTphLGtxVw">方法</b>——查一手资料、警惕“只要 XXX 就能 YYY”、区分坚持结果与坚持方式；<b data-page-node-id="V5RxQQZAecKb16XWysB77u">不宜把他的结论当成对励志类内容的全面否定</b>。同一套方法，反过来也适用于检验本书里的每一个故事。
+    </div>
+
+    <div class="warn" data-page-node-id="02hT3lnVKJMyqg39j8nFnR">
+      <div class="label" data-page-node-id="QD5OY64jYXVXfUYp82Tjuu">巡察公务场景适配 · 可用与硬界限</div>
+      <p data-page-node-id="BXptSwaD4eGXPUAAAcFq5g"><b data-page-node-id="KyTXT3Fe4JrMKck93pMBLA">可直接迁移的五条：</b>① <b data-page-node-id="YZsdfgEyEXnG9Te0oYvTbn">恐惧保险箱</b>——重大谈话、汇报、定性之前，把担忧逐条写下封存，事后再核对有多少真的发生，这是对抗“想当然”与情绪化定性的极好工具；② <b data-page-node-id="lXXrMgm3CAwxIW6vbxzKaO">成功日志</b>——每日记录完成事项与原因，在长期、高压、反馈稀少的任务中维持判断力的稳定；③ <b data-page-node-id="o2xUr4eDQTq4BIWTSXQC5h">识别自己的心智模式</b>——先察觉再判断，“仁者见仁而得仁”提醒你：预设会筛选证据；④ <b data-page-node-id="SMqx3GNE4yTJkaxQP7fEd2">区分坚持结果与坚持方式</b>——很多分歧不是目标之争，是路径之争；⑤ <b data-page-node-id="In8SLibvyaRk7XcEA9sDVY">把“只要 XXX 就能 YYY”当作警报句式</b>，核查方案与汇报材料时尤应警惕。</p>
+      <p data-page-node-id="0shBzbhQwJ5DZdGya5i1ig"><b data-page-node-id="LpVVHREHTGkC9qyxD9vEGe">硬界限（不可逾越）：</b>① 对干部的评价必须依规依纪、以事实为依据，<b data-page-node-id="AiKWm9bqq6dzhBEXF0BF3Z">严禁</b>使用“安全感缺失”“心智模式有问题”“不投入”等心理学概念评价干部；② 不得把书中对成功学的批判，迁移为对组织培训、主题教育、励志教育的否定；③ 不得用“远离那些没有安全感的人，他们好像垃圾车”式的表述对待同事、下属或谈话对象；④ <b data-page-node-id="zq8vqJ6fxWHDqsylyrYskR">不得因“成功是越走越近”而降低整改标准、放宽完成时限</b>——个人成长可以重过程，整改任务必须看结果、看节点、看销号；⑤ 个人成长方法与组织纪律要求是两回事，不得以“拆掉思维里的墙”为由突破制度约束或程序要求；⑥ 涉及干部个人隐私与家庭情况（如房产、婚姻、健康）的信息，巡察中不得涉及、不得打听、不得记录。</p>
+    </div>
+  </section>
+
+  <section id="take" data-page-node-id="OL4vqiIpzBVgqHxBhmGWSn">
+    <h2 data-page-node-id="NwGSfSabupM8m8anUdqPW2">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="wVtlTCtTNrEQbLiQhtZlbU"><path d="M9 18h6" data-page-node-id="8RENN1juGwvzP638vLKFFr"/><path d="M12 2v7" data-page-node-id="cEJYHdyOvVS0UYJqQw9Ddo"/><path d="M6.5 6.5 12 2l5.5 4.5" data-page-node-id="Jwssegd0VXqlEyP52CG4xD"/><path d="M5 13a7 7 0 0 1 14 0v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" data-page-node-id="ccy8SOqnimky5nTaEwZtZA"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway" data-page-node-id="vYeWosCNE089nO9fEieTvD">
+      <ol data-page-node-id="pjcSDKIf4PbesvU6HJcBI0">
+        <li data-page-node-id="W9tlMvali54tTtQ2t8xAfP"><b data-page-node-id="G2zcvDKOlsScJU11gttU6q">安全感是给出来的，不是要回来的。</b>买房、依赖、掌控，买的都是“对自己能力的深深不自信”。在你最恐惧的地方无条件地支持一个人——“支持别人是这个世界上最安全的事情，他永远不会失败”。</li>
+        <li data-page-node-id="Oj7HxEvss2KMVTvmIIEGuk"><b data-page-node-id="CiJAZ22rt2iSpYmrFYfaZZ">乐趣来自投入本身，不是投入后的结果。</b>尝试成功收获成果，尝试失败收获智慧，而投入本身带来快乐。所以把“万一做不好怎么办”换成“先投入一次看看”——“那是我犯过的最美丽的错误”。</li>
+        <li data-page-node-id="XA6lmR0ZB26NtHlhpiB6wf"><b data-page-node-id="UI6ClCiTPHhYBUCCfyP4Cu">成功不是生命的高度，是生命的速度。</b>“你的天花板是别人的地板，而你总在向上看，从来没有留意过窗边的风景。”把定义从外界挪回内心：<b data-page-node-id="1ISTK1NWWpdoRsIErDmsx4">成功就是越走越近，那么我现在，就很成功。</b></li>
+      </ol>
+    </div>
+
+    <div class="card" data-page-node-id="vL5iForYSQurzvO7HRM5J7">
+      <h3 data-page-node-id="Xxa9WxpI6UsV4Oa527ns2H"><span class="num" data-page-node-id="Bz3Ejrchf8ZsfRyi2ZhSGn">做</span>本周就能做完的五件事</h3>
+      <ol class="steps" data-page-node-id="Pifh38oXhTocIvSjjQg223">
+        <li data-page-node-id="ZolGzBDsRrUuS3pD6WHnvD"><b data-page-node-id="uNwgOtUBBmhHvqy0N3sXiM">做一次恐惧保险箱。</b>写下至少 10 条担忧，封存，去做事，事后再回看有多少真的发生——<b data-page-node-id="YeIP8hkxBtRVK0hvLRQEAA">第五步才是这一招的全部价值</b>。</li>
+        <li data-page-node-id="vh3CMyU9JpanmAGvtjH4d2"><b data-page-node-id="Jc9MYXWa7lUfDCUdPThpF1">开一本成功日志。</b>每晚 5 条，任何小事都算，拿不准就“永远做出肯定的回答”；同时写下取得成绩的原因。</li>
+        <li data-page-node-id="dZFbrKFiqCdTtDsANCFiII"><b data-page-node-id="qpwTFcjJ3q49VzTwT24Ypj">小范围冒一次险。</b>挑一件失败代价完全承受得起的事（关掉 GPS 走一段、给可去可不去的职位打个电话），验证那堵墙是不是“只是看上去坚固”。</li>
+        <li data-page-node-id="xqTK5pYVoMV7EpTtlFr09o"><b data-page-node-id="ovshggmTQO03yZ5t04gINQ">挖三层自己的“是的，但是”。</b>每一句 BUT 都往下问一层，直到触到“我没有能力应对失去”这个底，然后问自己：最坏会怎样？之后呢？</li>
+        <li data-page-node-id="KSwHi1v83pgNV2kmfDH3ro"><b data-page-node-id="Ow65wEiQ97FXWif59SGcZF">把一条“我要达成 X”改写成“越走越近”。</b>判据是——<b data-page-node-id="TnaCx6KOYM1qRthlxNl2mB">这件事今天能不能做</b>。能今天做的，才是你自己能掌控的成功。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note" data-page-node-id="oRVkyeNXBOKjEjOo1wxTUu">
+    <span class="mark" data-page-node-id="SatiwvSIBci3gZXm0IeDRb">蒸馏来源</span>：古典《拆掉思维里的墙》（1022 行 / 171K，<b data-page-node-id="t3LIE0YsakOEd8CfuGZRoW">腾讯读书连载版残本，约全书四成</b>；已收录四章，缺失第五章「如何找到热衷一生的事业」及此后全部）<br data-page-node-id="tdRvVm26B51lUsCgEDOpJ7">
+    精读覆盖：版本说明与前言 → 第一章安全感奴隶（巴菲特裸婚／小强小明十年量化对比／创业者 50 万名单／高晓松与王石／yesbuter 与恐惧背后的信念／爱奴与李欣频／非马《鸟笼》／“女人不认路”与 Paul／提高安全感六法）→ 第二章让有趣的生命扑面而来（格鲁夫两问／洗脚妹刘丽／奥普拉）→ 第三章心智模式（没兴趣一族 vs 感兴趣一族／投入四律／Maggie／艾森克三次实验／自我实现的预言／四分钟跑一英里）→ 第四章成功学不能学（炼金术与正态分布／史泰龙与肯德基证伪／坚持不一定成功／乌鸦与猪／比尔·盖茨的翅膀／成功就是越走越近）<br data-page-node-id="e9OOlq2hACwI1Qg4Cajn1N">
+    说明：本书为职业规划师视角的通俗读物，写于 2010 年前后，房价数据已过时、案例为幸存者样本、心理学引用经过通俗化改写；本页只提炼可迁移的方法骨架，具体结论请按自身处境重算<br data-page-node-id="XdvQnrP2nmWbSCPACdEv55">
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer data-page-node-id="ffo2Psq2PyaATnWvxanXqa">本页为方法论精华，非原著全文。源为残本，结论仅覆盖前四章。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

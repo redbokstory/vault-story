@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一个女人的史诗 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>一个女人的史诗</h1>
+<div class="by">严歌苓 · 长篇小说 · 一个女人用一生写下的情感史诗</div>
+</header>
+
+<div class="warn"><b>边界一 · 不戏说历史 · 不把特殊年代当背景板</b> · 本书横跨数十年、写尽家国动荡，但“史诗”说的是<b>一个女人的情感</b>，家国只是陪衬。<b>不把特殊年代浪漫化、不替历史站队</b>；读它当照见个体情感在时代洪流里的形状，而非借小说怀旧或消费历史。</div>
+
+<div class="warn"><b>边界二 · 不把女性痴情浪漫化</b> · 田苏菲用一生守护一个并不完美的男人，是<b>复杂而带刺的真实</b>，<b>不是“痴情即美德”的范本</b>。读它当看清：爱里若有自我消解，值得怜惜而非歌颂；不替代对自身亲密关系的现实判断。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">田苏菲从十七岁闹革命的那天起，就认定要得到欧阳萸；得到之后，又用一辈子去护着他——穿过战乱、运动、批斗，护到两鬓斑白、互相搀着在护城河边走。可以说，一个女人的情感史就是她的史诗，国家的命运很多时候反在陪衬她。严歌苓写的是：当一份爱里掺进了怜爱，便再也拔不出来；而那份“拔不出来”，到底算幸运，还是算劫数。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾在爱里把自个儿放得很低、又隐隐知道不该如此的人。田苏菲的“一颗好心，满脑糊涂”，是无数痴情人的共相；书要我们看明白的，是爱与自我消解之间的那道窄缝。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看爱——崇拜与欣赏都不可怕，怕的是再添出怜爱来，那便“致命”；二是看自我——一个人可以爱得很深，却不该爱到把自己活没了。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你发现自己正为一段关系不断放低底线时，想想田苏菲——怜爱一旦掺进爱里，便难再拔出来；先把自己捡回来，再谈深情。</div>
+<div class="tags"><span>严歌苓</span><span>女性叙事</span><span>情感与自我</span><span>时代洪流</span><span>婚姻与守护</span><span>痴情反思</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>田苏菲：用一生写情感史诗的女人</h3>
+<p>“一颗好心，满脑糊涂。”她十七岁为爱投奔革命、为爱守住一个并不完美的丈夫，穿过所有动荡。她的爱不精巧，却最顽固——到老仍想“守着他孤孤静静享几年清福”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>欧阳萸：被爱着的、疏离的才子</h3>
+<p>风度、才华、愤世嫉俗，让她崇拜又欣赏。可他清高、拈花惹草、对她的好浑然不觉。田苏菲晚年才懂：她爱的，正是这个不完美的他——“但他若不是这么个人，小菲会这样爱他吗？”</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>都汉：始终在外的另一份深情</h3>
+<p>握过田妈妈手的首长，一生敬着、护着这一家，却始终隔着一层。他的存在，照出田苏菲那份痴情的“唯一”与“盲目”——有人用一辈子站在门外，有人用一辈子困在门里。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>怜爱：让爱“致命”的那一味</h3>
+<p>“女人一旦对男人动了怜爱就致命了。”崇拜加欣赏都不可怕，怕的是再添出怜爱。田苏菲对欧阳萸，正是从崇拜滑到了怜爱——这一滑，便是一生。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“晚年时小菲想，她对自己的孩子都没有这一刻看着欧阳萸走去的身影更动怜爱心。”——爱到尽头，是连骨肉都比不上的那点怜惜。这句话，送给所有在一段关系里渐渐弄丢了自己、却还舍不得放手的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在爱里把自个儿放得很低</h3>
+<p>田苏菲的守护，是深情也是消解。书不骂她，却替所有“满脑糊涂”的痴情人照了一次镜：爱可以很深，但不必以丢失自己为价。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你分不清崇拜与怜爱</h3>
+<p>书把这两样拆得很清：崇拜欣赏是仰视，怜爱是俯身去兜。一旦开始“兜底”，爱便从平等滑向依附。看清这一味，是这本书给亲密关系最冷的清醒。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在时代里弄丢了“外部历史”</h3>
+<p>田苏菲眼里，“其他东西都模糊成一片”。书让人看见：当一个人被情感填满，外界的山河便成了陪衬——这既是深情，也是某种失明。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不戏说历史 / 不把特殊年代当背景板</h4>
+<p>数十年家国动荡是本书的<b>时间幕布</b>，不是怀旧对象。<b>不可把特殊年代浪漫化，也不可借小说为历史站队或消费</b>；读它当照见个体情感在时代洪流里的真实形状，而非 怀旧。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把女性痴情浪漫化</h4>
+<p>田苏菲的终身守护是<b>复杂而带刺的真实</b>，<b>不是“痴情即美德”的范本</b>。<b>不可把自我消解式的爱当作可羡</b>；读它当看清爱里自我边界的紧要，不替代对自身亲密关系的现实判断。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“伟大爱情”的颂歌</h4>
+<p>只看见一生的守护，会漏掉全书对“满脑糊涂”的冷眼。把田苏菲读成痴情圣女，恰恰辜负了严歌苓对爱与自我消解的诘问。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把欧阳萸的清高当魅力</h4>
+<p>他的才子气里有凉薄与拈花。把“愤世嫉俗”读成性感，会看不见被他浑然无视的那份好，以及这份好背后的委屈。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把时代读成纯背景</h4>
+<p>只当乱世烘托爱情，会错过书的真重力——正是动荡，把一份不完美的婚姻逼成了“生死相守”。时代从来不是布景，是推手。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思亲密关系里的崇拜、欣赏与怜爱之别；辨认爱中自我消解的征兆；在深情与失己之间，找回那条该守住的线。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作“痴情即美德”的浪漫范本或情感教科书；当作特殊年代的怀旧消费或历史站队；替代对亲密关系、婚姻与自我的现实认知。小说是镜子，不是宣言。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>崇拜与欣赏都不可怕，怕的是爱里再添出怜爱——那便“致命”，拔不出来。</li>
+<li>田苏菲的一生：一颗好心，满脑糊涂；深情值得怜惜，自我消解却不该被歌颂。</li>
+<li>一个女人的情感史就是她的史诗，但家国可以是陪衬，自个儿不能。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">可以说，一个女人的情感史就是她的史诗，国家的命运很多时候反而是在陪衬她的史诗。</div><div class="a">全书题眼。把“史诗”从家国挪到一个人心里，举重若轻，也暗藏锋利：当情感填满一生，外界山河便成陪衬。这句是严歌苓最傲人的一句反写。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">特别是田苏菲这样重感情的人，这么希望得到爱的女人，其他的东西，在她眼睛里都模糊成一片，她不清楚外部的历史长河发生了什么。</div><div class="a">深情到某种程度，便是失明。她不是不关心世界，是被爱占满了。这句写尽：一个人如何因爱，把山河读成了背景。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">女人一旦对男人动了怜爱就致命了。崇拜加上欣赏都不可怕，怕的就是前两者里再添出怜爱来。</div><div class="a">全书最冷的一条定理。仰视不可怕，俯身去兜底才致命——爱一旦变成“护着他”，便从平等滑向依附。读来背脊发凉。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">但她对自己真正悟透，要在白发丛生、撒谎撒得不错的时候。</div><div class="a">懂自己，原来要等到老了、连自欺都圆熟了。一句轻飘的叹，道尽人认识自己的迟到与无奈。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">晚年时小菲想，她对自己的孩子都没有这一刻看着欧阳萸走去的身影更动怜爱心。</div><div class="a">爱到尽头，是连骨肉都比不上的那点怜惜。这句话，是全书最软也最疼的一刀——深情至此，已分不清是福是劫。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">田苏菲的一生都是这样：一颗好心，满脑糊涂。</div><div class="a">七字盖棺。她的好是真的，糊涂也是真的。多少痴情人，都是这颗好心、这满脑糊涂——被这句轻轻说尽。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">但他若不是这么个人小菲会这样爱他吗？</div><div class="a">爱他，竟是因为他的不完美。这句把“痴”拆穿：我们爱上的，往往正是对方的不可救药。反诘里，是认命，也是清醒。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">让我守着他孤孤静静享几年清福。</div><div class="a">暮年相携，风雨过尽，只剩这一句朴素的愿。全书收在“守”字上——她用一生，把一份不完美的爱，守成了自己的史诗。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

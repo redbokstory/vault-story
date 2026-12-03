@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最好的女子 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>最好的女子</h1>
+<div class="by">黄佟佟 著 · 女性人物随笔（非虚构 · 女明星人生况味与女性命运观察）</div>
+</header>
+
+<div class="warn"><b>边界一 · 人物随笔非传记定论</b> · 本书是作者对数十位女明星的随笔式描摹，取材于访谈与公开报道，带作者个人情感与选择，<b>并非严谨传记或定论</b>；文中情史、婚姻、外貌等描述须以“作者视角”理解，勿当事实全集。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 书中所述女性命运、婚恋得失、公众人物形象等，属社会文化观察，<b>不得迁移为对具体干部、班子、组织的评价</b>；评价须依规依纪、以客观证据为准，不得凭叙事替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">写的是女明星，读的是所有女性——在美貌、爱情、婚姻、岁月与孤独面前，没有人能靠被观看活下去；真正“最好”的女子，终究是那些把人生剧本从别人手里拿回自己手上、在取舍与寂寞中修出从容的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：被看 → 抉择 → 自处</h3>
+<p><b>美貌是礼物，不是答案</b>：李嘉欣、林青霞美到震古烁今，却仍要在婚姻与自我里颠簸。<b>爱情的输赢不在外貌</b>：蔡琴输给的从不是容貌，而是“嫁了不够爱自己的人”。<b>婚姻与爱情是两回事</b>：张曼玉是梁朝伟的知己，刘嘉玲才是他的“驱魔人”。<b>独立与自我世界</b>：张艾嘉、麦家碧、莫文蔚各自守住一方天地。<b>取舍与寂寞</b>：钟楚红懂取舍，章小蕙试尽繁华终归孤独——命运的分野，常在“知道自己要什么”。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一种对女性命运的平视：不艳羡、不怜悯，而是看清“被观看”与“自我掌舵”之间的那条界线。读它是为了照见自己在关系与自我中的位置，而非八卦他人的情史。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你在一段关系里开始“为别人改写自己”时，先问——这是我想要的，还是被期待的？</div>
+<div class="tags"><span>女性命运</span><span>美貌与自我</span><span>爱情婚姻之别</span><span>独立</span><span>取舍</span><span>寂寞</span><span>黄佟佟</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>美貌是礼物，不是答案</h3>
+<p>① 李嘉欣被作者称为“职业是美女”，美到毫无缺陷，却仍要“战无不胜的美貌与坚定性格”并行才过得体面。② 林青霞息影十五年后重现，美在无破绽，更在无所谓自己美、肯露破绽——爱哭就哭、爱笑就笑。③ 二人都证明：美可以打开门，但门后的日子仍要自己过。</p>
+<div class="quote">美，是一种可怕的东西！可怕是因为无从捉摸。</div>
+<div class="act"><b>做法：</b>把外在优势当入场券而非终点；真正的安全感来自可控的内在，而非被他人注视的光环。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>爱情的输赢，不在外貌</h3>
+<p>① 蔡琴接受“无性婚姻”的提议，十年后前夫另娶更美更能生的女子，她花了多年才消化。② 作者冷峻点破：男人常常只爱能折磨他们的美女，读书再多、心灵再美也未必抵得过一根睫毛。③ 但结论不是认命，而是“千万别嫁不够爱自己的人”——输赢在对方爱不爱，不在你够不够好。</p>
+<div class="quote">作为一个女人，他给我的寂寞比甜蜜多。</div>
+<div class="act"><b>做法：</b>在关系里先确认“被爱与否”这个硬指标，别用自我付出填补对方爱的缺口。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>婚姻与爱情，是两回事</h3>
+<p>① 张曼玉与梁朝伟是二十年知己，却始终没成眷属；刘嘉玲俗世、热闹，却是他的“驱魔人”，把他从云端拉回人间。② 梁朝伟自己说：嘉玲让他回到现实。③ 作者总结：恋爱的归恋爱，婚姻的归婚姻，知己的归知己——各安其事，生活才继续。</p>
+<div class="act"><b>做法：</b>别把“灵魂契合”误当“可共生活”；长期关系要的是互补与空间，不是永远的心动。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>独立与自我世界</h3>
+<p>① 张艾嘉说职业女性要“自私一点，多爱自己一点”，她有母亲、妻子、女儿、导演多重身份却始终留出自我的世界。② 麦家碧“单纯而无用”，却因守住画画这一表达方式而富足自在。③ 莫文蔚把艺人当一盘生意经营，开公司、做品牌，理性得紧——她们的共同点是：世界可以热闹，内心要有自己的房间。</p>
+<div class="act"><b>做法：</b>无论多忙多被需要，都保留一项“只为自己”的事；那是抵御迷失的锚。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>取舍与寂寞</h3>
+<p>① 钟楚红最懂取舍：知道自己肩膀漂亮就穿跌膊装，知道左侧脸美就永远左侧，嫁人后淡出影坛、孀居后独来独往——“我这个年纪已不在乎”。② 章小蕙正相反：美衣、爱情、投机一样不落，最终两个男人为她破产，自己成现代“妖精”。③ 分野就在：前者早早明白“上帝给的小盒子酸甜苦辣都有，不可能全得”，后者直到被生活教训醒。</p>
+<div class="act"><b>做法：</b>认清自己真正要的那一两样，其余学会放手；贪全的人，往往最后连本带利输掉。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把人生剧本拿回自己手上</h3>
+<p>无论被多少人观看、被多少期待裹挟，最终活的是自己。李嘉欣说“编写自己的人生剧本”比拍戏重要，林青霞选了书与静修——掌舵权永远在自己。</p>
+<div class="act"><b>拿走：</b>重大决策前先问“这是我要的，还是被期待的”，把主动权留在自己手里。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>关系是互补，不是拯救</h3>
+<p>梁朝伟需要刘嘉玲的世俗与笑声把他拉回地面；再高雅的人也要有人收拾千疮百孔的人生。期待一个人既是知己又是保姆又是灵魂伴侣，常会落空。</p>
+<div class="act"><b>拿走：</b>选长期伙伴看“能否互补共生”，别用浪漫叙事替代过日子的现实。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>懂取舍，才不被欲望拖垮</h3>
+<p>钟楚红的从容来自早早划定边界；章小蕙的狼狈来自什么都想要。资源、精力、情感都有限，取舍能力决定生活质地。</p>
+<div class="act"><b>拿走：</b>列出“真正要的”一两样，对其余学会体面放手，是成年人最基本的自保。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>随笔非传记定论</h3>
+<p>本书取材访谈与公开报道，带作者情感与选择性，文中情史、婚恋、外貌描述须以“作者视角”理解，不可当事实全集或权威定论。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>样本局限于特定圈层</h3>
+<p>书中人物多为香港与华语娱乐圈女星，其命运轨迹（名利场、婚恋公开化）不具普遍代表性，推及普通女性须谨慎。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>时代与语境已变</h3>
+<p>成书于十余年前，娱乐生态、女性观念、婚恋结构均已变化，书中结论须放回当时语境，不可直接套用今日。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>书中女性命运、公众人物形象等属社会文化观察，不得迁移为对干部、班子、组织的评价；评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把美貌当安全感来源</h4><p>李嘉欣、林青霞美到极致仍颠簸，说明被观看的光环会变；把自我价值绑在容貌上，老去即是崩塌。</p></div>
+<div class="trap"><h4>陷阱二 · 用付出填补对方爱的缺口</h4><p>蔡琴式的“爱比较多”换不来对等；关系的硬指标是被爱与否，不是你付出多少。</p></div>
+<div class="trap"><h4>陷阱三 · 把灵魂契合误当可共生活</h4><p>张曼玉与梁朝伟知己一世却未成家，证明心动不等于能过日子；长期关系要看互补与空间。</p></div>
+<div class="trap"><h4>陷阱四 · 什么都想要</h4><p>章小蕙美衣爱情投机全占，反致两夫破产、自身狼狈；贪全者常连本带利失去。</p></div>
+<div class="trap"><h4>陷阱五 · 把他人情史当自己的人生模板</h4><p>书里是特定圈层的样本，普通读者的处境、资源、约束完全不同，照搬择偶与取舍必水土不服。</p></div>
+<div class="trap"><h4>陷阱六 · 把随笔当事实定论</h4><p>作者有选择与情感滤镜，文中细节多来自访谈与传闻；当铁证引用会失真，须标注“作者视角”。</p></div>
+<div class="trap"><h4>陷阱七 · 把书中女性类比现实人事</h4><p>公众人物命运属文化观察，类比到具体干部或组织属违规迁移；现实评价须凭书证物证与组织程序。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是人物随笔，不是女性主义理论</h4><p>可取的是对命运、关系、自我的平视观察，不是系统性的性别理论；读它为了照见自己在关系中的位置。</p></div>
+<div class="limitation"><h4>样本的圈层与时代局限</h4><p>香港娱乐圈女星的经验高度特殊，且成书已逾十年；推及普通人或今日情境须大幅折现。</p></div>
+<div class="limitation"><h4>不提供关系操作手册</h4><p>书以故事呈现领悟，不给放之四海皆准的方案；它给的是“被看与自处”之间那条界线的样本。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对干部、班子、组织的评价必须抛开叙事滤镜，以书证／物证／第三方记录为准，不得凭随笔类比替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>美貌与爱情都是<b>入场券而非终点</b>；真正的安全感来自可控的内在，不是被他人注视的光环。</li>
+<li><b>婚姻与爱情是两回事</b>：灵魂契合不等于能共生活，长期关系靠互补与空间，而非永远的心动。</li>
+<li>懂取舍才不被欲望拖垮——<b>认清自己真正要的一两样，对其余体面放手</b>，是成年人最基本的自保。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是八卦，而是一面镜子——<b>照见每个女性在“被观看”与“自我掌舵”之间，终要自己完成的那次成长。</b></div>
+<div class="tags"><span>女性命运</span><span>美貌非答案</span><span>爱情婚姻之别</span><span>独立自我</span><span>取舍</span><span>寂寞即美丽</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《最好的女子》（黄佟佟，非虚构·女性人物随笔与女性命运观察）· 书中为作者基于访谈与公开报道的随笔式描摹，带个人情感与选择性，非严谨传记或定论，引用须标注作者视角；书中人物命运不得迁移为对干部、班子、组织的评价</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

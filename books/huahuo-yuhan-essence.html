@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画火御寒 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:“Noto Serif SC”,“Songti SC”,SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:“Heiti SC”,“SimHei”,sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:“Heiti SC”,“SimHei”,sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:“·”;color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 当代随笔 · 流沙河</div>
+  <h1>画火御寒</h1>
+  <div class="ribbon">自守不卑 · 以善求善 · 旧书御寒</div>
+  <p class="one-liner">这不是史学，也不是鸡汤，而是一位老书生在世相流转中写下的随笔：用汉字考据、旧书、蟋蟀与茶馆，抵住心头的寒。可迁移的是“自得不自傲、以善求善、以文明度人”的修身骨架，不可迁移的是作者个人的遭遇与时代记忆。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是<b>个人随笔集</b>，含作者对特定年代个人遭遇的回忆。这些经历是<b>一家之言与个体记忆，非普遍事实、非历史定论</b>；涉政治历史事件的表述本页<b>一律不引用、不采信、不作现实对号</b>，相关历史以权威信息为准。</div>
+<div class="warn"><b>边界前置（二）：</b>作者的世相评议带有鲜明的个人趣味与时代印记，<b>不代表普遍结论</b>。本页只提炼“自守不卑、以善求善、以文明度人、以旧书御寒”的<b>修身与认知方法</b>。依规依纪、以客观证据为准的硬界限在此完全适用，严禁把书中评议迁移到对人的评价。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这本书在讲什么</h3>
+  <p>新星出版社 2012 年版，流沙河著，书名取自自序“写些随笔文章自娱……也就是纸上画火抵御心寒了”。全书六十余篇短章，题材极杂：考汉字、说蟋蟀、记茶馆、忆旧友、谈读书、论世相。文字里有考据家的较真，也有过来人的通达——在最热的时代里，用最旧的书，给自己降降温。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>阅读骨架：自守不卑—以善求善—以文明度人</div>
+    <ul>
+      <li><b>自守不卑：</b>自得而不自傲，自爱而不自恋，守住自尊这道德的根。</li>
+      <li><b>以善求善：</b>待人以善意，连不善者也会跟着善起来。</li>
+      <li><b>以文明度人：</b>看一个人的文明程度，看他怎样对待不相干的人。</li>
+    </ul>
+  </div>
+  <p>本页取走的是“如何安顿自己、如何看待世相”的修身视角，不涉及作者的具体遭遇与时代评价。</p>
+  <div class="tags"><span class="tag">自守不卑</span><span class="tag">以善求善</span><span class="tag">文明尺度</span><span class="tag">旧书御寒</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>自守化：四分法安顿自己</div>
+    <ul>
+      <li>开篇《回望流年》给出一组对仗的修身准则，句句带“可以……但不应……”的分寸。</li>
+      <li>它承认人的正当需求（自得、自守、自爱、自伤），同时划出不能越过的界（自傲、自卑、自恋、自弃）。</li>
+      <li>这种“给欲望留位置、给行为设边界”的思路，比一味压制更可持续。</li>
+    </ul>
+    <div class="quote">“所以我要劝人：你可以自得，但不应自傲；你可以自守，但不应自卑；你可以自爱，但不应自恋；你可以自伤，但不应自弃。”<span class="src">——《回望流年》：全书的修身总纲。</span></div>
+    <div class="act">可执行：为一件让你纠结的事，仿此写出“可以做 A，但不做 B”的分寸句，把边界说清。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>自尊化：道德修养从自尊心起</div>
+    <ul>
+      <li>作者回忆旧时学校免除监考，学生以“不受监视”为光荣，靠的是自尊心。</li>
+      <li>他的判断直白：人有了自尊心，才谈得上道德修养。</li>
+      <li>这一层把外在约束（监考）与内在约束（自尊）的关系讲透：后者才是根本。</li>
+    </ul>
+    <div class="quote">“人必有自尊心，而后才谈得上道德修养。”<span class="src">——《有过这样的考场》：对自律根源的判断。</span></div>
+    <div class="act">可执行：设计规则时少一点“防贼式监控”，多给当事人一份可被信任的自尊。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>善化：以善求善的处世经验</div>
+    <ul>
+      <li>作者讲自己问路必先含笑尊称、道谢，得到的答复“多具善意”。</li>
+      <li>由此得出“以善求善，不善者亦善矣”——善意会互相激发。</li>
+      <li>这是可迁移的处世方法：先给出善意的姿态，往往能唤醒对方的善意。</li>
+    </ul>
+    <div class="quote">“不耐烦的应付容或有之，恶声相向则无，以善求善，不善者亦善矣。”<span class="src">——《问路于翁》：待人接物的经验总结。</span></div>
+    <div class="act">可执行：在一次容易起冲突的沟通里，先给出明确的善意姿态，观察对方的回应是否随之改变。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>尺度化：三分钟看一座城</div>
+    <ul>
+      <li>作者以“让座”这一日常细节，给出判断文明程度的两个尺度。</li>
+      <li>看人要看相处三天，看城只看车上三分钟——因为细节藏不住习惯。</li>
+      <li>可迁移的方法：判断一个环境，不看它的口号，看它无人监督时的细节。</li>
+    </ul>
+    <div class="quote">“欲判断某人的文明程度，至少需要相处三天。”<span class="src">——《让座于老》：以细节观察世相。</span></div>
+    <div class="quote">“欲判断某城的文明程度，只需要车上的三分钟便够了。”<span class="src">——《让座于老》：同篇的都市观察尺度。</span></div>
+    <div class="act">可执行：评估一个团队或场所，记录三个无人监督时的细节，比看制度条文更真实。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>无常化：接受人生没有必然</div>
+    <ul>
+      <li>作者回望一生，发现每个十年都想不到下一个十年会变成什么样。</li>
+      <li>由此得出“人生无常，没有什么规律，没有什么必然”。</li>
+      <li>这不是消极，而是提醒人：别把一时的境遇当成永恒的定论。</li>
+    </ul>
+    <div class="quote">“每一个前十年都想不到后十年我会演变成何等模样，可知人生无常，没有什么规律，没有什么必然。”<span class="src">——《回望流年》：对人生变化的体察。</span></div>
+    <div class="act">可执行：为一时的顺境或逆境标注“这只是阶段”，避免把它们当成对自己的终局评价。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>书卷化：以旧书为友，不随流俗</div>
+    <ul>
+      <li>全书反复写旧书、点灯读书、与古人神交，把读书当作抵御心寒的方式。</li>
+      <li>“书生不死，其故在此”——支撑人熬过来的，是那些陪伴他的古人与书。</li>
+      <li>可迁移的姿态：在热闹中保留一块安静的读书时间，不随流俗起舞。</li>
+    </ul>
+    <div class="quote">“任他世人赏花饮酒，诗人独自点灯读书，不随流俗。”<span class="src">——谈宋诗与读书，写古人也写自己。</span></div>
+    <div class="act">可执行：每天留一段不被打扰的读书时间，把它当作给自己的“降温和取暖”。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>守界</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>节制化：礼须有所节制</div>
+    <ul>
+      <li>作者讲问路时藏在心里的一句“谢谢你的信任”——不能说出口，说了就太假。</li>
+      <li>由此点出“礼节礼节，礼须有所节制”，太诚实有时反而效果不好。</li>
+      <li>这是分寸感：善意要表达，但表达也要合乎场合，过犹不及。</li>
+    </ul>
+    <div class="quote">“礼节礼节，礼须有所节制，太诚实了反而效果不好。”<span class="src">——《问路于翁》：对礼貌分寸的拿捏。</span></div>
+    <div class="act">可执行：表达感谢或好意时，先想一句“说到什么程度刚好”，避免用力过猛。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>共鸣化：好诗让人不知不觉进入</div>
+    <ul>
+      <li>作者以自己一段经历为证：一首古诗之所以打动人，是因为它与处境相通。</li>
+      <li>“好诗能让我们不知不觉进入其中，仿佛这是我们自己做的。”</li>
+      <li>可迁移的理解：真正有效的表达，不是宣讲，而是让对方自己走进去。</li>
+    </ul>
+    <div class="quote">“好诗能让我们不知不觉进入其中，仿佛这是我们自己做的。”<span class="src">——《锯齿啮痕录》：谈诗的感染力。</span></div>
+    <div class="act">可执行：写材料或做表达时，多问“对方能否把自己放进去”，而不是只堆结论。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>边界化：把时代记忆留在记忆里</div>
+    <ul>
+      <li>书中大量篇幅是作者对特定年代个人遭遇的回忆，情绪真切但属个体记忆。</li>
+      <li>本页只取“如何安顿自己”的修身方法，不把个人遭遇上升为普遍结论。</li>
+      <li>涉政治历史的表述一律不引用、不采信，以权威信息为准。</li>
+    </ul>
+    <div class="quote">“书生不死，其故在此。”<span class="src">——《锯齿啮痕录》：谈精神支撑，仅取“以书自守”之意。</span></div>
+    <div class="act">可执行：读这类回忆文字时，只取“它如何安顿自己”，不取“它如何定性时代”。</div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <div class="trap"><b>误读一：把个人遭遇当历史定论。</b>作者的坎坷经历是一家之言与个体记忆，据此谈历史是非，是把回忆录当史书，本页明确拒绝。</div>
+  <div class="trap"><b>误读二：把时代情绪当普遍道理。</b>书中部分世相评议带着特定年代的情绪。抽掉语境当普适结论，是误读。</div>
+  <div class="trap"><b>误读三：把“不随流俗”读成清高避世。</b>作者是入世地读书、认真地考据，不是逃避。只学其“躲进书里”而不学其“认真做事”，是错失了真精神。</div>
+  <div class="trap"><b>误读四：把趣味当标准。</b>作者谈茶、谈蟋蟀、谈汉字，带着个人趣味。这些趣味可欣赏，但不是评判他人的标尺。</div>
+  <div class="trap"><b>误读五：把“自伤不自弃”读成自怜。</b>这是承认情绪、守住底线的分寸，不是沉溺自怜。混淆二者，就丢了这句话的力量。</div>
+  <div class="trap"><b>误读六：忽略文字背后的考据功夫。</b>作者谈字词来历句句有出处，只当随笔闲谈读，会错过最见功力的部分。</div>
+  <div class="trap"><b>误读七：以书中评议替代评价。</b>依规依纪、以客观证据为准的硬界限在此完全适用——不得用作者的世相评议替代对具体人的调查与评价。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>随笔体裁：</b>这是随笔集，不是系统的修身著作。观点零散、随感而发，蒸馏时取其闪光的判断，不指望它提供完整体系。</div>
+  <div class="limitation"><b>时代与个人印记：</b>作者经历特殊年代，部分篇章有强烈个人情绪与时代语境。本页金句全部取自修身、世相与读书的普遍化句，政治历史叙事一句未取。</div>
+  <div class="limitation"><b>趣味的私人性：</b>书中大量篇目谈作者的私人趣味（蟋蟀、茶馆、汉字），共鸣与否因人而异。本页只取其中可迁移的认知态度。</div>
+  <div class="limitation"><b>采样的边界：</b>精读覆盖自序与三十篇随笔的浓缩采样，未逐字通读全书。金句均经整句级回源核验，但不排除未采样篇章中有更贴切的表达。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <div class="takeaway">
+    <ol>
+      <li><b>用四分法安顿自己：</b>给正当需求留位置，给行为设边界——“可以做，但不过分”，比一味压制更可持续。</li>
+      <li><b>以善意和细节待人：</b>先给出善意姿态，善待不相干的人；判断一个环境，看它无人监督时的细节。</li>
+      <li><b>以书卷御寒：</b>接受人生无常、不把一时境遇当终局；每天留一段安静读书时间，守住自尊这条道德的根。</li>
+    </ol>
+  </div>
+  <div class="tags"><span class="tag">自守不卑</span><span class="tag">以善求善</span><span class="tag">细节看文明</span><span class="tag">书卷御寒</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <p style="font-size:14px;color:var(--muted)">以下十句均取自本书正文的修身、世相与读书感悟句，逐字回源核校（去空白比对，零遗漏）；涉政治历史与个人遭遇的叙事句一句未取。</p>
+
+  <div class="quote">“所以我要劝人：你可以自得，但不应自傲；你可以自守，但不应自卑；你可以自爱，但不应自恋；你可以自伤，但不应自弃。”<span class="src">【赏析】全书的修身总纲——给欲望留位置、给行为设边界，四组对仗把分寸感写到了极致。</span></div>
+  <div class="quote">“人必有自尊心，而后才谈得上道德修养。”<span class="src">【赏析】把道德的根源落在自尊上——外在监控管不住人心，内在的自尊才是根本。</span></div>
+  <div class="quote">“不耐烦的应付容或有之，恶声相向则无，以善求善，不善者亦善矣。”<span class="src">【赏析】处世经验的凝练：善意会互相激发，先给出善意的人，往往能改变对方的回应。</span></div>
+  <div class="quote">“欲判断某人的文明程度，至少需要相处三天。”<span class="src">【赏析】看人不听口号看细节，且要足够长的相处——这句的“三天”是一种认真观察的态度。</span></div>
+  <div class="quote">“欲判断某城的文明程度，只需要车上的三分钟便够了。”<span class="src">【赏析】与上句成对：看一个人要三天，看一座城只要三分钟，因为公共习惯在无人监督处最真。</span></div>
+  <div class="quote">“每一个前十年都想不到后十年我会演变成何等模样，可知人生无常，没有什么规律，没有什么必然。”<span class="src">【赏析】过来人的通达——别把一时境遇当永恒定论，这份“无常感”反而让人更从容。</span></div>
+  <div class="quote">“书生不死，其故在此。”<span class="src">【赏析】最简短的一句却最重：支撑人熬过苦难的，是那些夜夜相伴的古人与书。</span></div>
+  <div class="quote">“好诗能让我们不知不觉进入其中，仿佛这是我们自己做的。”<span class="src">【赏析】谈诗的感染力，也是谈表达的真谛——最好的表达让对方自己走进去，而不是被灌输。</span></div>
+  <div class="quote">“旧书愈读愈生趣味，便有了一系列随笔文章，多年前已经辑为《流沙河随笔》出版。”<span class="src">【赏析】书名的来处——在最热的时代读最旧的书，读出趣味，也读出这一本本随笔。</span></div>
+  <div class="quote">“任他世人赏花饮酒，诗人独自点灯读书，不随流俗。”<span class="src">【赏析】写古人也是自况：热闹由人热闹，我自点灯读书，这份“不随流俗”正是全书的精神底色。</span></div>
+</section>
+
+<footer class="source-note">
+  蒸馏来源：流沙河《画火御寒》（新星出版社 2012 年版，随笔集）。精读覆盖：自序与三十篇随笔的浓缩采样，重点精读《回望流年》《这家伙》《有过这样的考场》《笔与人》《问路于翁》《让座于老》《蜀人吃茶》《锯齿啮痕录》《晚窗偷得读书灯》等篇。<br>
+  处置说明：按“含个人历史遭遇的随笔集”从严处理；双边界区前置，声明个体记忆非历史定论、政治历史事件不引用不采信不对号；金句全部取自修身、世相与读书的普遍化句；逐字回源核校（去空白比对）零遗漏。本页为本地中间产物，仅“go”未授权，未同步云端。
+</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

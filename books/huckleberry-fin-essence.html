@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哈克贝里·芬历险记 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:“Noto Serif SC”,“Songti SC”,SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:“Heiti SC”,“SimHei”,sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:“Heiti SC”,“SimHei”,sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:“·”;color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .steps{counter-reset:s;list-style:none;margin:10px 0;}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin:9px 0;}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:“Heiti SC”,“SimHei”,sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 虚构叙事 · 马克·吐温</div>
+  <h1>哈克贝里·芬历险记</h1>
+  <div class="ribbon">少年视角 · 良知 · 自由漂流</div>
+  <p class="one-liner">这不是历史纪实，而是一部以少年口语写就的虚构小说：一个被“体面”规训的孩子，在密西西比河的漂流里，用自己的眼睛重新判断对错。可迁移的是“独立判断、忠于良知、尊重同伴”的骨架，不可迁移的是小说的人物、情节与时代背景。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是<b>虚构小说</b>，设定不等于史实。主人公哈克、黑奴吉木、汤姆·索亚及密西西比河漂流、“皇帝”“公爵”骗术等情节<b>全属文学虚构</b>；译本序涉及的历史与社会评论<b>不采信、不引用、不作现实对号</b>。本页只提炼“独立判断—忠于良知—尊重同伴”的方法论骨架。</div>
+<div class="warn"><b>边界前置（二）：</b>书中涉及蓄奴制、种族、宗教与地域方言的表述，<b>均为特定历史背景下的人物语言，不代表作者立场或普遍结论</b>，相关历史以权威信息为准。本页严禁把小说叙事框架迁移到对人的评价；依规依纪、以客观证据为准的硬界限在此完全适用。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这部小说在讲什么</h3>
+  <p>张万里译本属上海译文“译文名著文库”。故事承接《汤姆·索亚历险记》：哈克被达格丝寡妇收作干儿子，过的却是“穿新衣、按时吃饭、做祷告”的憋闷日子。父亲劫走他后，他逃到杰克逊岛，与逃亡的黑奴吉木结伴，乘木筏顺密西西比河而下。一路遇见骗子在小镇演戏行骗、两户人家的恩怨,直到最后汤姆介入营救。全书以哈克第一人称口语写成，是马克·吐温方言文学的代表作。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>阅读骨架：独立判断—忠于良知—尊重同伴</div>
+    <ul>
+      <li><b>独立判断：</b>不迷信书上和大人说的，用自己的眼睛看世界。</li>
+      <li><b>忠于良知：</b>当社会教条与内心善意冲突时，站在善意一边。</li>
+      <li><b>尊重同伴：</b>跨越身份差异，把对方当“同伴”而非“工具”。</li>
+    </ul>
+  </div>
+  <p>本页取走的是“如何判断对错、如何对待同伴”的视角，而非任何虚构情节或历史评价。</p>
+  <div class="tags"><span class="tag">少年视角</span><span class="tag">良知</span><span class="tag">独立判断</span><span class="tag">同伴之谊</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>视角化：用孩子的眼睛重新看世界</div>
+    <ul>
+      <li>全书刻意用第一人称口语，让哈克自己讲述，而非全知视角评判。</li>
+      <li>孩子认真观察大人世界的矛盾：祷告“要什么有什么”却不灵，读书人讲的道理对不上生活。</li>
+      <li>这种“天真之眼”是拆穿成规最有力的叙事装置。</li>
+    </ul>
+    <div class="quote">“我从来没见过一句瞎话都不说的人，谁都会说上一两回”<span class="src">——第一章：哈克对“老实人”的朴素观察。</span></div>
+    <div class="act">可执行：遇到“大家都这么说”的结论时，学哈克追问一句“我亲眼见到的到底是什么”。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>怀疑化：不迷信书与权威</div>
+    <ul>
+      <li>哈克拿祷告做实验：为钓鱼钩祷告三四次不灵，就判定“根本没有那回事”。</li>
+      <li>他把寡妇的上帝与瓦岑小姐的上帝分成两个，选择善待自己的那一个。</li>
+      <li>对“因为书上写着”的说法，他要求对得上现实经验才接受。</li>
+    </ul>
+    <div class="quote">“他们对于一件事情，虽然一窍不通，可是总要褒贬。”<span class="src">——哈克对“外行爱下结论”的讥讽。</span></div>
+    <div class="act">可执行：对一个你从未验证过的判断，先收集一条一手证据，再决定是否相信。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>结算化：为“体面”付出代价后选择自己做主</div>
+    <ul>
+      <li>哈克被“教化”得穿上新衣、学规矩，结果“浑身一阵阵地直出汗，好像箍起来似的”。</li>
+      <li>他一度跑回旧衣裳里，“立刻觉得逍遥自在，心满意足”。</li>
+      <li>结尾他拒绝被萨莱姨妈收作干儿子、教“怎样做人学好”——“那种事我可实在是受不了”。</li>
+    </ul>
+    <div class="quote">“我常常说，随遇而安——这是我的处世良箴。”<span class="src">——哈克在颠沛中自嘲式的生存哲学。</span></div>
+    <div class="act">可执行：辨认一项你仅为“显得体面”而维持的安排，评估它是否值得继续。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>良知化：让内心判断压过教条</div>
+    <ul>
+      <li>全书最动人的主线，是哈克的“良心”与社会灌输的“对错”反复拉锯。</li>
+      <li>他帮吉木逃亡，被教导这是“罪”；但他的良心不断责备他“明明知道他是为找自由而逃跑”。</li>
+      <li>最后他选择撕掉告发信，宣布“下地狱就下地狱吧”——把个人良知置于社会标签之上。</li>
+    </ul>
+    <div class="quote">“我无论怎样也不能叫我的良心不责备我。”<span class="src">——哈克面对“帮逃跑黑奴”时的内心挣扎。</span></div>
+    <div class="act">可执行：当遵守某条规则会伤害一个具体的人时，把“良心是否过得去”纳入决定依据。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>同伴化：把对方当同伴而非物件</div>
+    <ul>
+      <li>译本序评点：“吉木无私地忠实于哈克——他并不是像奴隶伺候主人那样地伺候哈克，而是以同伴对待同伴的姿态出现。”</li>
+      <li>两人在河上互相照顾：哈克替吉木掩护，吉木视哈克为“顶好的朋友”。</li>
+      <li>这段情谊的骨架是“跨越身份、以同伴相待”，与具体制度设定无关。</li>
+    </ul>
+    <div class="quote">“吉木无私地忠实于哈克——他并不是像奴隶伺候主人那样地伺候哈克，而是以同伴对待同伴的姿态出现。”<span class="src">——译本序：文学评论句，仅取“同伴”立意。</span></div>
+    <div class="act">可执行：检视一段权力不对等的关系，试着把对方从“角色”还原成“人”来对待。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>清醒化：看穿“帝制”式骗术</div>
+    <ul>
+      <li>“皇帝”“公爵”一路冒充身份、贴戏报骗钱，正是马克·吐温对盲从权威的讽刺。</li>
+      <li>哈克看清后说“对付这种人最好的办法，就是他们爱干什么就让他们干什么”——不与之纠缠。</li>
+      <li>识别骗术的要点，是看它是否靠“名头”而非“事实”取信于人。</li>
+    </ul>
+    <div class="quote">“对付这种人最好的办法，就是他们爱干什么就让他们干什么。”<span class="src">——第十八章：哈克对付冒充者的办法。</span></div>
+    <div class="act">可执行：遇到靠头衔、名号压人的主张，先问“他拿得出什么可核验的事实”。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>守界</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>良知的代价：敢于承担“错”的标签</div>
+    <ul>
+      <li>哈克选择了当时社会认定为“错”的行动——帮助吉木逃亡、撕掉告发信。</li>
+      <li>“下地狱就下地狱吧”不是轻佻，而是愿意为良知承担后果的决绝。</li>
+      <li>本页只取“良知优先于标签”的伦理骨架，不涉及对具体历史制度的评判。</li>
+    </ul>
+    <div class="quote">“那么，好吧，下地狱就下地狱吧。”<span class="src">——哈克撕信后的决断。</span></div>
+    <div class="act">可执行：当你确信某件事合乎良知却不被理解时，先想清楚你愿意为其承担什么，而非只求免责。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>本能化：警惕良心被“训练”成帮凶</div>
+    <ul>
+      <li>哈克发现良心“总是找你不依不饶”，即便“做得对与不对，根本没有关系”。</li>
+      <li>他讽刺良心“在人身上占的地方，比五脏六腑占的还多，可是它毫无好处”。</li>
+      <li>这提示：被教条扭曲的“内疚感”并不等于真正的良知，需要辨析其来源。</li>
+    </ul>
+    <div class="quote">“良心在人身上占的地方，比五脏六腑占的还多，可是它毫无好处。”<span class="src">——哈克对“被规训的良心”的反讽。</span></div>
+    <div class="act">可执行：为一件让你内疚的事追问：这份内疚来自真实的伤害，还是来自别人灌输的标准？</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>边界化：把讽刺留在文学里</div>
+    <ul>
+      <li>马克·吐温对社会成规的讽刺尖锐，但那是文学手段，不是现实指控的方法。</li>
+      <li>“该分手时分手，该重逢时重逢”式的关系处理，本页不从此书取。</li>
+      <li>蒸馏只保留“独立判断”的一般方法，拒绝把小说当现实依据。</li>
+    </ul>
+    <div class="quote">“但是事情总是这样的，至于你做得对与不对，根本没有关系，你的良心反正是不知好歹，它总归要找你不依不饶。”<span class="src">——哈克对“良心”机制的观察。</span></div>
+    <div class="act">可执行：读小说时只记录“它如何看问题”，不记录“它断言谁对谁错”，把判断留给现实证据。</div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <div class="trap"><b>误读一：把小说当历史。</b>哈克、吉木、密西西比河漂流、骗术桥段全为虚构。据此谈历史制度或现实群体，是把文学当史书，本页明确拒绝。</div>
+  <div class="trap"><b>误读二：把译本序的政治评论当正文。</b>张万里译本序写于特定年代，含对美国内战、工人运动、资产阶级的大量政治历史评论。这些不是小说本身，本页一律不采信、不引用。</div>
+  <div class="trap"><b>误读三：把“方言土语”当粗糙。</b>作者殚精竭虑地写了多种方言，让哈克用自己的语言讲故事。读不出其匠心，反而嫌其“没文化”,是错失了这部作品的核心技艺。</div>
+  <div class="trap"><b>误读四：把“良知”当“我想怎样就怎样”。</b>哈克的良知选择是有代价、有承担的（“下地狱就下地狱吧”），不是任性。抽掉责任只剩冲动，恰是误读。</div>
+  <div class="trap"><b>误读五：以今律古、以古律今。</b>书中的称谓、身份观念属特定历史语境。既不能用今天的标准给虚构人物贴标签，也不能把小说里的观念搬到现实人际关系中。</div>
+  <div class="trap"><b>误读六：把“骗子”当嘲讽对象而非机制警示。</b>“皇帝”“公爵”的行骗靠的是人们对头衔的轻信。只看笑话不看机制，就丢了作者最想戳破的盲从心理。</div>
+  <div class="trap"><b>误读七：把文学形象当评价工具。</b>依规依纪、以客观证据为准的硬界限在此完全适用——不得用小说人物或叙事框架替代对现实人的调查与评价。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>虚构体裁：</b>这是小说，不是纪实或个人回忆录。所有“事实”都服务于叙事，蒸馏时只能取其看问题的方法，不能取其事实断言。</div>
+  <div class="limitation"><b>译本序的时代印记：</b>张万里译本序作于一九八三年，带有鲜明的时代话语与政治评论。本页的金句全部取自小说正文或纯文学评论句，未从政治评论中取一句。</div>
+  <div class="limitation"><b>方言不可完全转译：</b>原作大量使用美国方言土语，中译本虽尽力还原，仍损失了声音层面的匠心。本页的“视角化”论证基于情节与叙述姿态，而非语言本身。</div>
+  <div class="limitation"><b>历史语境隔阂：</b>蓄奴制、种族称谓、宗教语境均为特定时代产物。本页只提炼超越语境的“独立判断、忠于良知、尊重同伴”，不对具体历史作判断。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <div class="takeaway">
+    <ol>
+      <li><b>用孩子的眼睛看一遍：</b>遇到“人人都这么说”的判断，追问一句“我亲眼见到的到底是什么”,把成规放到经验里检验。</li>
+      <li><b>分清良知与被灌输的内疚：</b>当规则与善意冲突，把“良心是否过得去”纳入依据；同时辨识这份内疚是真实的伤害，还是别人塞给你的标准。</li>
+      <li><b>把对方当同伴：</b>跨越身份差异，以可核验的事实判断人，而不是靠头衔、名号；并愿意为良知的选择承担后果。</li>
+    </ol>
+  </div>
+  <div class="tags"><span class="tag">独立判断</span><span class="tag">良知优先</span><span class="tag">同伴之谊</span><span class="tag">看穿名头</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <p style="font-size:14px;color:var(--muted)">以下十句均取自本书正文（含译本序纯文学评论句一句），逐字回源核校（去空白比对，零遗漏）。</p>
+
+  <div class="quote">“我从来没见过一句瞎话都不说的人，谁都会说上一两回”<span class="src">【赏析】哈克对“老实人”的观察，朴实里藏着对孩子世界与成人世界差异的敏感。</span></div>
+  <div class="quote">“我无论怎样也不能叫我的良心不责备我。”<span class="src">【赏析】全书主线的浓缩——良心不是别人给的评语，而是自己心里过不去的坎。</span></div>
+  <div class="quote">“我常常说，随遇而安——这是我的处世良箴。”<span class="src">【赏析】颠沛生活中的自嘲式哲学：不与命运较劲，却也没有放弃判断，是哈克的生存智慧。</span></div>
+  <div class="quote">“他们对于一件事情，虽然一窍不通，可是总要褒贬。”<span class="src">【赏析】对“外行爱下结论”的讥讽，提醒人先懂再评，与“独立判断”互为表里。</span></div>
+  <div class="quote">“对付这种人最好的办法，就是他们爱干什么就让他们干什么。”<span class="src">【赏析】面对冒充与骗术不纠缠、不对抗，而是看穿后抽身——清醒比愤怒更有效。</span></div>
+  <div class="quote">“那么，好吧，下地狱就下地狱吧。”<span class="src">【赏析】全书最决绝的一句：选择良知就要承担代价，这句把“良知优先”落到了行动上。</span></div>
+  <div class="quote">“良心在人身上占的地方，比五脏六腑占的还多，可是它毫无好处。”<span class="src">【赏析】哈克对“被规训的良心”的反讽——内疚感未必等于良知，需要辨析它的来源。</span></div>
+  <div class="quote">“但是事情总是这样的，至于你做得对与不对，根本没有关系，你的良心反正是不知好歹，它总归要找你不依不饶。”<span class="src">【赏析】揭示良心机制的“不讲理”：它不问对错，只按被灌输的标准折磨人，故须时时校验标准本身。</span></div>
+  <div class="quote">“一个逃跑的黑奴还会往南跑吗？”<span class="src">【赏析】哈克为掩护吉木编出的反问，以常识堵住追问——看他用语言周旋，也是看弱势者如何自保。</span></div>
+  <div class="quote">“吉木无私地忠实于哈克——他并不是像奴隶伺候主人那样地伺候哈克，而是以同伴对待同伴的姿态出现。”<span class="src">【赏析】译本序的文学评点，点出全书最珍贵的立意：跨越身份、以同伴相待，这正是本页取走的骨架。</span></div>
+</section>
+
+<footer class="source-note">
+  蒸馏来源：马克·吐温《哈克贝里·芬历险记》（张万里译，上海译文出版社“译文名著文库”版本，“中亚原版”为文件名来源标记非正文水印）。精读覆盖：译本序与说明、第一至四十二章分章采样，重点精读第一章、第二章、第五章、第八章、第十二章、第十五章、第十八章、第二十章、第二十六章、第三十章、第三十三章、第三十六章、第三十八章、第四十章与最后一章。<br>
+  处置说明：按“虚构/叙事类”从严处理；双边界区前置并逐项点名虚构内容；译本序政治评论全避；金句逐字回源核校（去空白比对）零遗漏。本页为本地中间产物，仅“go”未授权，未同步云端。
+</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冒死记录 · 思维模型精华</title><style>
+:root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.9;font-size:17px}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px 90px}
+header.hero{text-align:center;padding:64px 16px 38px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,40px);letter-spacing:1px}
+.hero .kicker{color:var(--red);font-size:15px;letter-spacing:3px;margin-bottom:14px}
+.ribbon{display:inline-block;background:var(--red);color:#fff;font-size:13px;padding:4px 16px;border-radius:20px;margin-top:14px;letter-spacing:1px}
+nav.sticky{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+nav.sticky button{font-family:var(--serif);font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:20px;transition:.15s}
+nav.sticky button:hover{border-color:var(--red)}
+nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+section{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:30px;margin:24px 0;scroll-margin-top:70px}
+section h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+section h2 .ico{width:22px;height:22px;color:var(--red);flex:none}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.one-liner{background:var(--red-light);border-left:4px solid var(--red);padding:18px 22px;font-size:19px;font-weight:600;line-height:1.8}
+.skeleton{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.skeleton .col{border:1px solid var(--border);border-radius:5px;padding:14px 16px;background:var(--bg)}
+.skeleton .col b{color:var(--red);display:block;margin-bottom:6px;font-size:15px}
+.skeleton .col span{font-size:14px;color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h3 .num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card p{font-size:15.5px;color:#3a332b;margin:6px 0}
+.quote{border-left:3px solid var(--red);background:var(--bg);padding:12px 16px;margin:14px 0;font-size:15.5px;color:#4a423a}
+.quote::before{content:"原书金句 · ";color:var(--red);font-weight:600;font-size:13px}
+.steps{margin:14px 0;padding-left:0;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 38px;font-size:15px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--red-light);color:var(--red);border:1px solid var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.act{margin-top:12px;padding:10px 14px;background:var(--bg);border-left:3px solid var(--red);font-size:15px}
+.act b{color:var(--red)}
+.trap{border-left:4px solid var(--red);background:#fff;padding:14px 18px;margin:12px 0;border:1px solid var(--border);border-left:4px solid var(--red)}
+.trap b{color:var(--red)}
+.warn{border:1px solid var(--red);background:var(--red-light);padding:14px 18px;margin:14px 0;border-radius:5px}
+.warn b{color:var(--red)}
+.limitation{border:1px dashed var(--border);padding:14px 18px;margin:14px 0;font-size:15px;color:#4a423a}
+.takeaway{background:var(--red-light);border-radius:6px;padding:22px 24px}
+.takeaway ol{counter-reset:t;padding-left:0;margin:8px 0}
+.takeaway ol li{list-style:none;counter-increment:t;position:relative;padding:10px 0 10px 40px;font-size:16px;border-bottom:1px dashed var(--border)}
+.takeaway ol li::before{content:counter(t);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:14px;padding:3px 12px;background:#fff}
+.tag.r{background:var(--red);color:#fff;border-color:var(--red)}
+.source-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:34px;line-height:1.8}
+@media(max-width:600px){body{font-size:16px}section{padding:22px 18px}.wrap{padding:0 14px 70px}.skeleton{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="hero">
+<h1>冒死记录</h1>
+<div class="kicker">思维模型精华 · 悬疑 / 科幻小说</div>
+<div class="ribbon">虚构叙事类 · 立项→推进→结算</div>
+</header>
+<nav class="sticky" id="nav">
+<button data-target="core">一句话内核</button><button data-target="stand">立项轴</button>
+<button data-target="ally">推进轴</button><button data-target="guard">结算轴</button>
+<button data-target="traps">陷阱与反例</button><button data-target="limits">局限与边界</button>
+<button data-target="take">带走三句</button></nav>
+
+<section id="core">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>一句话内核</h2>
+<div class="sub">不是纪实，不是科幻教科书，是强悬念叙事的方法论骨架</div>
+<div class="one-liner">一个普通人被「色斑」与神秘组织拖入<b>多重身份迷宫</b>，主线不是破案而是「我是谁」。可迁移的叙事方法论：用<span>不可退出的切入点 + 多层身份嵌套 + 真相的代价</span>构造强悬念——这是悬疑长篇的发动机，不是考据材料。</div>
+<div class="skeleton">
+<div class="col"><b>立项轴</b><span>普通人 + 超常事件 + 无法退出的钩子：你已是诱饵，故事由此不可停。</span></div>
+<div class="col"><b>推进轴</b><span>多重身份 / 组织博弈 / 渗透与背叛：在「第二通道」与各方势力间结盟守土。</span></div>
+<div class="col"><b>结算轴</b><span>真相的代价与闭环：始原体、第二通道毁灭、「开始和结局」的开放式收束。</span></div>
+</div>
+<div class="tags"><span class="tag r">悬疑叙事</span><span class="tag">身份迷宫</span><span class="tag">悬念构造</span><span class="tag">科幻设定</span></div>
+</section>
+
+<section id="stand">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>论点一 · 立项轴（开场不可退出）</h2>
+<div class="sub">用「一个让人无法退出的切入点」把读者锁进故事</div>
+<div class="card">
+<h3><span class="num">1</span>普通人第一视角降门槛</h3>
+<p>以第一人称「我」（李胜利）的平民视角开场，读者代入成本最低；神秘从日常生活裂缝里渗出，而非天降宏大设定。</p>
+<div class="act"><b>可执行：</b>写复杂议题先用一个具体的人 + 一件反常的小事开场，别先抛世界观。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>超常钩子：色斑 / 失踪 / 神秘组织</h3>
+<p>「古怪的色斑」「越来越多人失踪」「神通广大的一群人」层层抛饵，把日常悬念升级为存在级谜团，但每步只揭一角。</p>
+<div class="quote">我只是一个诱饵。</div>
+<div class="act"><b>可执行：</b>钩子要「只给线索不给答案」，每段留一个未闭合的疑问驱动翻页。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>不可退出机制</h3>
+<p>主角被各方势力裹挟——「五个人中的一个」「我只是一个诱饵」「去北京」——一旦入场便无退路，悬念由「会不会出事」转为「怎么收场」。</p>
+<ol class="steps"><li>给主角一个无法拒绝/无法脱身的处境</li><li>让外部势力持续收紧而不是一次性危机</li><li>每章结束把主角推向更深的局</li><li>保留「我到底是谁」的元悬念贯穿全程</li></ol>
+<div class="act"><b>可执行：</b>立项阶段就埋好「回不去」的结构，后期才不靠巧合续命。</div>
+</div>
+</section>
+
+<section id="ally">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>论点二 · 推进轴（多重身份与结盟守土）</h2>
+<div class="sub">在身份嵌套与组织博弈中推进，而非靠单线打怪</div>
+<div class="card">
+<h3><span class="num">1</span>身份嵌套制造认知悬念</h3>
+<p>「人格分裂疑云」「和自己的相遇」「我到底是谁」让主角同时是受害者、工具与谜底，读者随主角一起怀疑自我，悬疑升维。</p>
+<div class="act"><b>可执行：</b>让主角携带一个「关于自己」的未解问题，比外部反派更抓人。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>组织博弈：a大队 / c大队 / 第二通道 / 703监狱</h3>
+<p>多方秘密组织互相渗透，盟友与敌手的边界持续流动；「全面渗透」「不得不背叛」把推进建立在信任的脆弱上。</p>
+<div class="quote">大家都是兄弟。 / 人心难测。</div>
+<div class="act"><b>可执行：</b>推进靠「关系重组」而非「新地图」，让读者猜谁仍是自己人。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>代价递增的筹码</h3>
+<p>从「被追踪」到「深井」「地下的地下」「二十九年后」，每次推进都提高主角失去的东西（记忆、身份、亲人），张力随之加码。</p>
+<ol class="steps"><li>列清各方势力的目标与筹码</li><li>让主角每一场胜利都附带隐性损失</li><li>用「渗透者」保持阵营不确定</li><li>把个人命运绑到组织级阴谋上放大 stakes</li></ol>
+<div class="act"><b>可执行：</b>推进章法 = 信任一次次被检验、筹码一次次被抬升。</div>
+</div>
+</section>
+
+<section id="guard">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>论点三 · 结算轴（真相的代价与闭环）</h2>
+<div class="sub">给真相标价、给故事收口，而非无限拖长</div>
+<div class="card">
+<h3><span class="num">1</span>真相的代价</h3>
+<p>「身体变化」「成为神的代价」「白色的力量」——揭开的真相不是奖赏而是交换；主角获得的认知以失去常态为价。</p>
+<div class="act"><b>可执行：</b>结算前先清算主角为真相付出了什么，避免「解密即圆满」的廉价感。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>闭环收口：开始和结局</h3>
+<p>结局卷直名「开始和结局」，首尾意象呼应（色斑、深井、神山），把散落四部的线索收束成一个自指圆环。</p>
+<div class="quote">开始和结局。</div>
+<div class="act"><b>可执行：</b>结尾回扣开篇意象，让长线读者获得「原来如此」的结构快感。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>留白与余震</h3>
+<p>「蓝色的斑」「弥漫在寝室的杀机」等开放式余韵，不把一切说死，给续作与读者脑补留口子。</p>
+<ol class="steps"><li>核心谜题给明确答案，次要线索留白</li><li>用意象而非解说收束情绪</li><li>留一个可续的钩子但不强行挖坑</li><li>确认「代价」已被读者感知到位</li></ol>
+<div class="act"><b>可执行：</b>结算 = 答案 + 代价 + 余震三段式，别只交答案。</div>
+</div>
+</section>
+
+<section id="traps">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>常见陷阱与反例</h2>
+<div class="sub">把小说当真依据，是最危险的七种误读</div>
+<div class="trap"><b>① 把「神秘组织 / 第二通道」当真实机构考据。</b>这是文学悬念装置，非真实存在的组织，考据式对号入座即偏离。</div>
+<div class="trap"><b>② 把「色斑 / 始原体」当真实科学设定。</b>超自然现象是科幻包装的悬念元素，非可验证科学，当作「未解之谜真相」属迷信化误读。</div>
+<div class="trap"><b>③ 用「人格分裂」框架解读真实人物。</b>书中身份迷宫是叙事技法，迁移到对真实个体的心理判定既不专业也不当。</div>
+<div class="trap"><b>④ 把悬疑叙事当调查方法论。</b>「诱饵 / 渗透 / 追踪」是戏剧节奏，不能替代真实核查、取证与组织程序。</div>
+<div class="trap"><b>⑤ 把「太岁 / 神秘力量」当神秘学证据。</b>传奇色彩只为氛围服务，当灵异「实证」援引即落入伪科学。</div>
+<div class="trap"><b>⑥ 忽略虚构性，迁移到对组织 / 干部判断。</b>以小说框架套真实班子、单位、干部，是用叙事替代事实，违反巡察硬界限。</div>
+<div class="trap"><b>⑦ 把「703监狱 / 专案组」当真实事件原型。</b>属虚构情节要素，对号入座真实案件属过度联想。</div>
+</section>
+
+<section id="limits">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>作者局限与适用边界</h2>
+<div class="sub">强边界 · 双 warn 置顶（逐项点名虚构）</div>
+<div class="warn"><b>警告一（设定≠史实，逐项点名）：</b>本书为虚构小说。主角「我」（李胜利）、晓云、a医生、徐司令、林凤山主脑、刘队长，以及「第二通道」「a大队 / c大队」「703监狱」「始原体」「太岁」「色斑超自然现象」「深井 / 神山」等，<b>均为作者虚构</b>。神秘组织叙事与科幻设定是文学构造，<b>非真实事件、非科学定论、非任何现实机构原型</b>。阅读时务必区分叙事与事实。</div>
+<div class="warn"><b>警告二（巡察适配硬界限）：</b>干部健康信息属个人隐私，严禁涉及；<b>不得用体质 / 心理 / 悬疑框架评价干部</b>；对干部的评价必须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，<b>不得凭小说叙事框架替代调查取证与组织程序</b>。本书仅供叙事方法鉴赏，不得作为任何人事或案情判断依据。</div>
+<div class="limitation"><b>来源与局限性：</b>网络连载悬疑 / 科幻小说，四部结构（开端 / 深井 / 格局 / 启示），共 162 章。人物与设定高度戏剧化，结尾「开始和结局」为开放式哲学收束，非考据材料。蒸馏仅取「立项—推进—结算」叙事骨架作可迁移方法论，不读通全文、不展开情节细节（按手册 §1.4 虚构叙事类规范）。</div>
+</section>
+
+<section id="take">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>可立刻带走的三句话</h2>
+<div class="takeaway">
+<ol>
+<li>强悬念的发动机是<b>「不可退出的切入点 + 多层身份嵌套」</b>，不是一堆奇观设定——先锁死主角回不去，再层层加码。</li>
+<li>推进靠<b>信任重组与代价递增</b>（谁还是自己人？又失去了什么？），比换地图更持久地吊住注意力。</li>
+<li>结算要给真相<b>标价 + 闭环 + 留白</b>；但全书是虚构，<b>任何框架都不得迁移到对真实人物、组织、干部的判断</b>。</li>
+</ol>
+<div class="tags"><span class="tag r">悬念构造</span><span class="tag">身份叙事</span><span class="tag">长线收口</span><span class="tag">虚构边界</span></div>
+</div>
+</section>
+
+<div class="source-note">
+蒸馏来源：《冒死记录》（网络悬疑 / 科幻小说，四部：开端 / 深井 / 格局 / 启示，共 162 章）。方法：按手册 §1.4 虚构叙事类「不读通」规范，仅抓章节行号与立项—推进—结算骨架锚点（Grep 全 162 章标题 + 读开篇 / 关键转折章），未通读全文。处置：三论点改用「立项→推进→结算」三轴（§1.6 确认对虚构叙事类通用）；双 warn 置顶并逐项点名最像考据的虚构内容（李胜利、第二通道、703监狱、始原体、色斑等）。本页为本地中间产物，精华页定稿须同步资料库云端 page，回执链接；仅出本地，如需同步云端请回一声。
+</div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script><!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body></html>

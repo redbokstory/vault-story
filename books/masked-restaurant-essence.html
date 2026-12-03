@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>假面饭店 · 东野圭吾 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>假面饭店</h1>
+<div class="by">〔日〕东野圭吾 著 · 中文译本见南海出版公司版（中森 译 2013 年版 ISBN 9787544259095；宋扬 译 2016 年新修珍藏版 ISBN 9787544283830）· 推理长篇小说 · 封闭空间、连续杀人预告与“人人皆可疑”</div>
+</header>
+
+<div class="warn"><b>边界一 · 不替代真实安防与刑侦专业</b> · 本书是<b>虚构推理作品</b>，情节中的犯罪手法、饭店安防漏洞、警方布控均为<b>戏剧设定</b>，<b>不替代现实中的公共安全认知与专业刑侦逻辑</b>。现实中遇到可疑情况，以专业部门与法定程序为准。</div>
+
+<div class="warn"><b>边界二 · 不模仿、不美化犯罪行为</b> · 书中的杀人预告、作案手法与“匿名共谋”均为<b>虚构叙事</b>，<b>切勿模仿，亦不可将犯罪行为浪漫化为“智力游戏”或“正义私刑”</b>。犯罪在现实里只有伤害，没有浪漫。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">凶手预先向警方宣告：近日内，东京柯迪希亚饭店将发生命案，且“某人想杀害某人”。警方别无选择，只能派刑警新田浩介伪装成饭店礼宾员潜入，与饭店人山岸尚美并肩，在觥筹交错间盯紧每一个房客与员工。东野圭吾把“饭店”变成一座人人戴面具的舞台——你不知道谁在表演、谁在窥视、谁手里握着刀。它写给所有在封闭系统里必须“一边服务一边怀疑”的人：信任是职业，怀疑也是职业。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在职场与人际中被迫“读人”的人——前台、销售、安保、管理者，以及任何需要在微笑背后保持警觉的人。它把“专业地观察人”与“对人保持善意”之间的张力，放进一桩精密的连续杀人案里。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3><p>取走两层：一是“面具”的隐喻——在高度职业化的空间里，每个人都按角色出演，真实动机藏在角色之下；二是“怀疑的尺度”——对他人的合理警觉，与对他人的基本尊重，如何同时成立。</p></div>
+<div class="act"><b>当天能用：</b>当你需要在“信任协作”与“保持核验”之间拿捏时，记住新田与尚美的分工——一个负责看穿，一个负责不让对方感到被看穿。</div>
+<div class="tags"><span>东野圭吾</span><span>本格×社会派</span><span>封闭空间推理</span><span>连续杀人预告</span><span>职业观察</span><span>信任与怀疑</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>新田浩介：卧底在礼宾台后的刑警</h3>
+<p>警视厅刑警，伪装成饭店礼宾员。他的任务是观察所有来住宿的客人，第一时间掌握饭店内发生的全部异常。对客人的观察“超乎必要以上，且眼神锐利，看起来根本不像饭店人”——他是舞台上唯一知道自己拿着剧本的人。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>山岸尚美：把专业演成本能的饭店人</h3>
+<p>饭店前台与礼宾核心。无论发生什么事都“绝对不会仓皇失措，总是能迅速妥当地处理问题”，这是她理解中的“专业态度”。她与新田互为镜面：一个用警觉看人，一个用善意待人。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>连续杀人预告：被锁定的舞台</h3>
+<p>“近日内这间饭店会发生命案，只知道某人想杀害某人。”凶手把警方请进自己选好的剧场，时间地点已知、凶手与受害者未知——悬念被倒转成“在满场演员里揪出凶手”。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>饭店：人人皆可疑的封闭空间</h3>
+<p>“说来遗憾，从住宿房客到前来饭店的人，所有人都必须加以怀疑。”豪华套房、婚宴厅、地下网站共谋……饭店把各色人等装进同一栋楼，让“邻居可能就是凶手”成为结构性前提。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“为了要观察所有来住宿的客人，以及在第一时间掌握饭店里发生的所有事情，光只是让搜查员乔装房客住进来是不够的。”——这句话的潜台词是：真正看懂一个系统，要进去扮演它的角色。送给所有需要在“参与”与“旁观”之间来回切换的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在职业里长期“读人”</h3>
+<p>前台、销售、安保、教师、医护——任何需要一边提供服务一边判断风险的人，都能在尚美身上看到自己：专业，正是把警觉藏进礼貌里。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾在信任与怀疑间两难</h3>
+<p>新田的困境是普遍的：不怀疑会漏掉危险，太怀疑会伤人不浅。“每个人都戴面具”不是愤世，而是对环境的基本诚实。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 区分虚构设定与现实安防</h4>
+<p>书中饭店的漏洞、布控方式、匿名作案通道，皆为推进剧情的装置。现实中公共安全靠制度、技术与法定程序，切勿把小说当“攻略”或“漏洞清单”研读。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 警惕“把人当嫌疑”的习惯外溢</h4>
+<p>“所有人都必须加以怀疑”是特定案件下的侦查纪律，不是日常人际准则。把职业警觉无差别地带进生活，会侵蚀信任、制造孤立。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 把情节当真实犯罪指南</h4>
+<p>杀人预告、地下网站共谋、调包通讯录等皆为戏剧设计。现实里模仿任何一环，都是犯罪本身，不存在“聪明的例外”。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 对号入座地怀疑身边人</h4>
+<p>小说的快感来自“谁都可能是凶手”。回到生活，把同事、邻居预设为潜在威胁，是误把娱乐场所当认知模型。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 相信“完美犯罪”可行</h4>
+<p>东野圭吾恰恰在写：再精巧的伪装也会在细节处露馅。书里真正的胜利者，是看穿而非作案的人。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>它擅长什么</h4>
+<p>把“观察人、扮演角色、在密闭空间里维持秩序”的张力写得丝丝入扣；对服务行业专业精神的刻画，真实而克制。</p>
+</div>
+<div class="limitation">
+<h4>它不负责什么</h4>
+<p>不提供真实刑侦方法，不审判任何现实职业，也不讨论更深的社会成因。它是娱乐性极强的智力装置，不是社会调查报告。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li><b>专业，是把警觉藏进礼貌里</b>——尚美“无论发生什么事绝不仓皇失措”的态度，是服务业也是风险岗位的底色。</li>
+<li><b>看穿与善意可以并行</b>——新田负责识破，尚美负责不让对方察觉被审视；好的协作，是两种视角的互补而非互斥。</li>
+<li><b>在封闭系统里，信任需要被核验，但不必被透支</b>——怀疑是职责，尊重是人味，二者都要。</li>
+</ol>
+</div>
+<div class="act"><b>留一句话：</b>你今天要演的角色之下，是否还留着不被角色吞掉的那部分自己？</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">壹</div><div class="q">为了要观察所有来住宿的客人，以及在第一时间掌握饭店里发生的所有事情，光只是让搜查员乔装房客住进来是不够的。</div><div class="a">点出“潜入式观察”的必要性：要读懂一个系统，得进去扮演它的角色，而非隔着玻璃看。这也是全书的方法论。</div></div>
+<div class="jv"><div class="lab">贰</div><div class="q">简单的说就是，让搜查员到饭店来卧底。</div><div class="a">一句话把“刑警变礼宾员”的设定钉死，也把“面具”主题亮了出来——每个人都按角色出演。</div></div>
+<div class="jv"><div class="lab">叁</div><div class="q">说来遗憾，从住宿房客到前来饭店的人，所有人都必须加以怀疑。</div><div class="a">东野圭吾最冷峻的一句：在锁定舞台的案子里，无辜与危险共享同一张房卡，怀疑是纪律而非恶意。</div></div>
+<div class="jv"><div class="lab">肆</div><div class="q">直接转达警方的话就是，近日内这间饭店会发生命案，只知道某人想杀害某人。</div><div class="a">悬念被倒置的瞬间——地点已知、凶手与受害者未知，读者被推到和警方同一起跑线。</div></div>
+<div class="jv"><div class="lab">伍</div><div class="q">「我们饭店，真的会发生这种骇人的事吗？」</div><div class="a">饭店人的本能抗拒，恰恰反衬出“日常空间被选中为剧场”的荒诞与寒意。</div></div>
+<div class="jv"><div class="lab">陆</div><div class="q">因为这个是非常敏感的问题，当然不能跟饭店外面的人说，即便饭店内部的人，现阶段也不能随便吐露风声。</div><div class="a">信息管控的真实逻辑：在危机里，沉默是保护也是压力，专业组织靠边界维系运转。</div></div>
+<div class="jv"><div class="lab">柒</div><div class="q">无论发生甚么事绝对不会仓皇失措，总是能迅速妥当地处理问题，让她深深体会到这就是所谓专业态度。</div><div class="a">尚美的“专业”定义：把情绪摁住，把流程跑完。服务业最被低估的一种体面。</div></div>
+<div class="jv"><div class="lab">捌</div><div class="q">新田先生也会这样，对于办理住房手续的客人的观察超乎必要以上，而且眼神锐利，看起来根本不像饭店人。</div><div class="a">一句旁观者的评价，提前揭穿了新田的伪装——在演技再好的人，也会在“过度观察”上露馅。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 单文件零依赖 · 东野圭吾《假面饭店》精华页 · 本页仅作阅读索引，不替代原著；引用请以实际所据译本为准（中文译本见南海出版公司：中森 2013 年版、宋扬 2016 年新修珍藏版）　·　书中犯罪手法、饭店安防漏洞与警方布控均为戏剧设定，不替代现实公共安全认知与专业刑侦逻辑，遇到可疑情况应以专业部门与法定程序为准　·　杀人预告与作案手法切勿模仿，犯罪行为不可浪漫化为“智力游戏”，也不存在可效仿的“正义私刑”；对警察、服务业从业者与住客的刻画属戏剧化设定，不得迁移为对现实职业群体、单位或个人的评价</footer>
+</div>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>b.classList.toggle('on',b.dataset.target===id));}});},{rootMargin:'-45% 0px'});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});}));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

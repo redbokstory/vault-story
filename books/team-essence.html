@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《给你一个团队，你能怎么管？》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  /* sticky nav */
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway h2{color:#fff}
+  .takeaway h2 .ico{color:#fff}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>给你一个团队，你能怎么管？</h1>
+  <div class="sub">赵玉平团队管理亲历谈 — 自主性 · 思考性 · 协作性</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">方向</button>
+  <button data-target="upwind">前沿</button>
+  <button data-target="friction">摩擦</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">团队不是执行你意图的工具，而是一群共享文化与信念的人。</p>
+    <div class="one-liner">
+      团队的强弱不取决于你多会下命令，而取决于它是否具备<b>自主性、思考性、协作性</b>三要素，并用量身定制的文化信念立魂、公平透明的制度立骨、宽容而坚决的规则立威——把一群人凝成“同一个大脑”。
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      论点一 · 选对方向：先校准“团队坐标系”
+    </h2>
+    <p class="lead">管人之前，先想清楚你要带的是一支什么样的队伍。</p>
+    <div class="card">
+      <h3><span class="num">1</span>用“三要素体检表”给团队打分</h3>
+      <ol class="steps">
+        <li><b>自主性</b>：成员愿不愿意主动扛事、不等指令？</li>
+        <li><b>思考性</b>：会不会动脑提方案，而非只做执行手脚？</li>
+        <li><b>协作性</b>：能不能配合不拆台、信息互通？</li>
+      </ol>
+      <p class="lead" style="margin-top:10px">哪一要素弱，先补哪一要素——而不是盲目加压。三要素齐了，才叫“合格的团队”。</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>每月做两件事：正视现实 + 自问想要什么</h3>
+      <ol class="steps">
+        <li><b>团队现实问题清单</b>：当前在发生什么？瓶颈在哪？被表面繁荣掩盖的隐患是什么？看不清现实的管理者带不了人。</li>
+        <li><b>“我想要什么”自问</b>：我作为管理者/老板/干部，真正想要的是什么？团队需要一个基于共同文化与信念的目标，你也该有一个与团队利益相符的管理目标。</li>
+        <li><b>永远别强扭歪长的瓜秧</b>：用合理的前途与回报循序渐进地引导，而非随便画个苹果就强制实现。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>分清“管理者”与“领导人”，缺哪种补哪种</h3>
+      <p>管理者维持秩序、监控成果；领导人创造方向、赢得追随。书里列出伟大领导者的 10 个特征与致命领导错误清单（拒绝担责、不培育人才、只控成果、附和错误、管理僵硬、忘利润……）。别只做“监工”。</p>
+      <div class="tags">
+        <span class="tag r">三要素体检</span>
+        <span class="tag r">目标即苹果</span>
+        <span class="tag">管理者≠领导人</span>
+        <span class="tag">程序公平</span>
+        <span class="tag">分享利益</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      论点二 · 进入前沿：用文化与执行体系立魂立骨
+    </h2>
+    <p class="lead">方向对了，靠的是把文化、沟通、执行落到可操作的动作上。</p>
+    <div class="card">
+      <h3><span class="num">1</span>量身定制文化与“团队语言”</h3>
+      <ol class="steps">
+        <li><b>文化与信念是灵魂与血液</b>：谷歌靠“平等互敬”而非高薪留住人；品尚公司加薪留不住人，因为“快乐的奴隶”思维注定失魂。</li>
+        <li><b>沟通四原则</b>：团队思维（统一大脑决策）、团队语言（避免情绪化与个人中心）、团队 Logo（共同脸谱/信念符号）、团队协调（先分工作奖惩，再做“马大姐”）。</li>
+        <li><b>统一团队精神</b>：围绕业绩服务，在管理者权威与成员自治之间取得平衡。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>把执行拆成 10 个落地步骤</h3>
+      <ol class="steps">
+        <li>制定战略规划 → 2.设计组织结构 → 3.编制岗位说明</li>
+        <li>4.理清管理流程 → 5.制定目标体系（SMART）→ 6.考核员工绩效</li>
+        <li>7.设计薪酬激励 → 8.建设文化制度 → 9.打造人才梯队 → 10.管控措施到位</li>
+        <li><b>配工具</b>：工作日记（及时总结纠错）、缺陷跟踪（发现不跟踪=零价值）；用“木桶原理”补短木板，不轻易砍人。</li>
+      </ol>
+      <div class="tags">
+        <span class="tag r">SMART 原则</span>
+        <span class="tag r">10 步执行体系</span>
+        <span class="tag">工作日记</span>
+        <span class="tag">缺陷跟踪</span>
+        <span class="tag">集势</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>扮好三角色 + 无为放权</h3>
+      <ol class="steps">
+        <li><b>老师</b>：教方法、育人才，不培育人才是致命错误。</li>
+        <li><b>兄长</b>：护短处、挡驾排忧，做团队的“二号人物”润滑剂。</li>
+        <li><b>朋友</b>：交真心、换位宽容，体现人格魅力（真诚/关切/守信/宽容/善待）。</li>
+        <li><b>无为放权</b>：写清“授权”与“受权”边界，别做碌碌无为的领导人；确立规则、抑恶扬善。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 抵御摩擦：用制度与变革守住质量
+    </h2>
+    <p class="lead">团队最大的风险，是懒人、坏人、例外与错误变革拖垮整体。</p>
+    <div class="card">
+      <h3><span class="num">1</span>建立“阳光下的奖惩”，杜绝例外</h3>
+      <ol class="steps">
+        <li><b>进度量化 + 惩罚制度</b>：对付“懒惰因子”与吃白食者（沃克实验：最懒的人决定团队成败）。</li>
+        <li><b>杜绝例外</b>：卡耐基名言——不惩处迟到者，全员都有了迟到的理由。一次例外，惯例即废。</li>
+        <li><b>末位淘汰保质量</b>：用考核不停向高处迈进；对“酒与污水定律”式的十种坏人零容忍。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>用波特定律管人：权威与恩典共存</h3>
+      <ol class="steps">
+        <li><b>波特定律</b>：总盯着下属失误，是领导者最大的失误。批评对事不对人、私下留面子、先肯定功绩再纠偏。</li>
+        <li><b>权威与法外恩典必须共存</b>：你最终负责（权威），也要能宽容小过（恩典）；不做只控成果或只附和错误的领导。</li>
+        <li><b>善待过失但解决问题</b>：给改正机会、起用犯过错的人，毁掉一个人才往往只需一次不宽容。</li>
+      </ol>
+      <div class="tags">
+        <span class="tag r">波特定律</span>
+        <span class="tag r">末位淘汰</span>
+        <span class="tag">酒与污水定律</span>
+        <span class="tag">阳光奖惩</span>
+        <span class="tag">权威×恩典</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>变革抓 20% 关键 + 建紧急处理系统</h3>
+      <ol class="steps">
+        <li><b>利特尔公式</b>：c=abd>X（不满×概率×起步措施 > 变革成本），否则不变革。</li>
+        <li><b>二八关键成长</b>：聚焦 20% 关键人物/业务/制度，强势领导而非靠员工自发；稳定与效率不是唯一目标，内在文化才是。</li>
+        <li><b>事件紧急处理系统</b>：为突发建立预案，避免“火烧眉毛才救火”。</li>
+        <li><b>规避变革陷阱</b>：老板意志要坚定、准备要充分、软性文化要跟上、对旧阻力快刀斩乱麻（参考 D 公司败局）。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+
+    <div class="trap">
+      <b>① 吃白食者 / 懒惰因子</b>——沃克实验：团队中最懒的人决定整体成败，逆淘汰会腐蚀精神。
+      <div class="counter">反例：只靠骂和眼睛威慑，“除了脾气污染空气，什么都不会发生”——没有制度跟进，懒鬼照拿薪。</div>
+    </div>
+    <div class="trap">
+      <b>② 坏苹果 / 酒与污水定律</b>——一颗烂苹果毁一桶水；书里列了十种“制造气氛的坏人”，必须清。
+      <div class="counter">反例：对坏人容忍，团队氛围迅速恶化，优秀人才作鸟兽散。</div>
+    </div>
+    <div class="trap">
+      <b>③ 平均主义</b>——“平等对待就是抹杀杰出者的贡献”。给所有人同样对待，优秀者寒心离开。
+      <div class="counter">反例：奖励不该奖励的人，等于惩罚该奖励的人。</div>
+    </div>
+    <div class="trap">
+      <b>④ 致命领导错误清单</b>——拒绝担责、不培育人才、只控成果、附和错误、管理僵硬、忘利润、只业务、只伙伴、无标准、不训练、宽恕不胜任、只赞最优、操纵员工。
+      <div class="counter">反例：把员工当“快乐的奴隶”，用金钱搭文化，注定失魂。</div>
+    </div>
+    <div class="trap">
+      <b>⑤ 变革陷阱（D 公司）</b>——老板意志游移、准备不足、软性文化缺失、优柔寡断、空降兵与旧势力内斗，变革沦为利益角逐而非团队利益。
+      <div class="counter">反例：全国铺网一次性烧钱、只追销量不顾利润，回光返照后回到起点。</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <div class="limitation">
+      <div class="label">一、性质边界</div>
+      这是一本<b>通俗管理读物</b>（口述体、案例多为二手或作者亲身经历），不是学术或实证严谨的管理学著作；理论多为经验归纳，缺乏数据支撑与对照实验。
+    </div>
+    <div class="limitation">
+      <div class="label">二、情境边界</div>
+      案例多取自西方企业/民企，部分情境（中美文化差异、国企巡察等公务场景）直接套用需谨慎；书里偏重“人治 + 魅力领导”，对强制度环境的适配有限。
+    </div>
+    <div class="limitation">
+      <div class="label">三、立场边界</div>
+      作者站在<b>老板视角</b>，对劳工权益、组织政治的制度性成因着墨较少；“末位淘汰”“无为放权”在劳动合规与国企语境下，须依法合规、因地制宜地调整。
+    </div>
+    <div class="limitation">
+      <div class="label">四、适用人群</div>
+      适合初创团队、中小企业一把手、新任管理者的<b>常识补课</b>；不适合替代专业的人力资源体系与组织诊断。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li>先立三要素（自主 / 思考 / 协作），再谈管理——方向错了，执行越猛死得越快。</li>
+        <li>文化靠量身定制与公平制度立魂立骨，钱买不来荣誉感，而<b>例外是执行力的坟墓</b>。</li>
+        <li>宽容与规则并存、变革抓 20% 关键、淘汰保质量——带团队是“立人、立信、立威”的长期修行。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：赵玉平《给你一个团队，你能怎么管？》（前言 + 十章 + 附录团队法则100条）<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文，请结合原著与自身组织情境使用。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

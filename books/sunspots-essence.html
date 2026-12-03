@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>太阳黑子 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>太阳最亮的地方，也有黑子</h1>
+<div class="by">《太阳黑子》· 须一瓜 著 · 长篇小说 · 电影《烈日灼心》原著</div>
+</header>
+
+<div class="warn"><b>边界一 · 这是虚构小说，不是真实案件材料</b> · 书中的宿安水库灭门案、人物、警务细节均为文学创作，<b>不得当作真实刑案、侦查卷宗或协警制度史料引用</b>；书中对审讯、取证、执行程序的描写服务于叙事，不是可援引的规范。</div>
+
+<div class="warn"><b>边界二 · 不类比现实中的具体人和事</b> · 小说写的是罪与赎的极端处境，<b>不得据此评价现实中的任何个人、干警、单位或案件</b>；对任何人的评价，须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，不能凭一部小说的叙事框架替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">十一幕骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">三个男人在水库边犯下灭门大案，逃亡十四年，活成了三个人人称道的好人——一个救人的的哥、一个拼命的协警、一个把小弃婴背上鱼排养大的看排人。他们用十四年做同一件事：<b>把“善”过成日常，当作赎罪</b>。可法律最终追上来，他们谁也没有跑。这本书真正问的不是“坏人能不能变好”，而是：<b>善行能不能抵罪？赎罪能不能代替审判？</b>答案是——不能，而这正是它最沉重也最清醒的地方。</div>
+<div class="card">
+<h3><span class="num">▍</span>书名是一句判词</h3>
+<p>“太阳黑子”是太阳光球上的低温区，看着是黑斑，其实是<b>太阳本身的一部分</b>——不是外来的污点，也不是可以把太阳说成黑的理由。用它作书名，等于先说清立场：最亮的东西里也带着暗，最暗的人身上也残着光，两者同体，不能互相取消。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>不是“浪子回头”的感动，而是三个更硬的判断：<b>看见人无人看见时的选择</b>、<b>分清“赎罪”与“被赦”是两件事</b>、<b>警惕用善意去误读善意</b>（书里的房东卓生发，把一切好意都读成了阴谋）。</p>
+</div>
+<div class="act"><b>当天能用：</b>遇到“他做了那么多好事”的辩护，先接一句——好事能说明什么，不能说明什么？</div>
+<div class="tags"><span>须一瓜</span><span>罪与赎</span><span>法律</span><span>长篇</span><span>烈日灼心</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>十一幕骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>雨夜 · 三个乘客与一个的哥</h3>
+<p>全书从一场未遂的抢劫开始：三个男人在暴雨里拦下杨自道的出租车，绳子勒住脖子、匕首扎进小臂，翻出脚垫下的钱与存折。可当警车的手电照进来，杨自道却笑着替他们遮掩：“没事，找不开钱呢。”<b>三个“施暴者”被一个“受害者”放过</b>——这个反着的开场，定下了全书的调子：这里没有纯粹的好人和坏人。</p>
+<div class="act"><b>读点：</b>第一页就让你先恨他们，再让你看见他们被放过。作者要的就是这份不舒服。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>九枝香 · 尾巴的生日</h3>
+<p>弃婴“尾巴”的生日，三个男人带她去麦当劳唱生日歌，再去望鹤亭点香：花白头发的杨自道、高个的辛小丰、灰衣的陈比觉，各点三枝，<b>朝着西北方向</b>，一共九枝。小女孩叫他们“道爸爸”“小爸爸”“老陈”。服务员窃窃议论：到底谁才是她父亲？<b>没有人是，三个人都是。</b></p>
+<div class="act"><b>读点：</b>朝西北的那九枝香，敬的不是神明——那是案发地的方向。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>鱼排星空 · 孤独者的星座</h3>
+<p>比觉在海上鱼排养鱼、带尾巴看星星，教她认长蛇座：九个头的水蛇精许德拉，砍掉一个长出两个，最后被海格力斯与侄儿用火烧住伤口才杀死。<b>“在古代阿拉伯人的传说里，长蛇实际上是个孤独者的星座。”</b>这句话几乎是比觉的自况。</p>
+<div class="act"><b>读点：</b>全书最温柔的段落放在最苦的人身上——这是作者的偏心，也是他的分寸。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>伊谷春 · 一把风吹发断的快刀</h3>
+<p>警长伊谷春从闽北西陇降级调入特区。前任交接时逐个点评协警：“一把锤子”“一颗炸弹”“没有绣花的枕头”，说到辛小丰——<b>“这是一把风吹发断的快刀”</b>。伊谷春一眼听出辛小丰的闽北西陇口音，也一眼看出这个人目光里“忽闪之间”的阴霾。他拒绝承认对辛小丰有好感，却从一开始就记住了他。</p>
+<div class="act"><b>读点：</b>真正的怀疑从来不是证据先到，是“不对劲”先到——然后才去找证据。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>宿安水库 · 师傅的悬案</h3>
+<p>十四年前，宿安水库边一幢小别墅，五人被杀，一个少女被强奸。案子是省里挂牌督办，伊谷春的师傅顶着压力办了很久：抓过一个乡下小混混，那人全认了，还编出一个“在逃同伙”——可现场的精液、指纹、饰品上的指纹，一样都对不上。<b>检察院退回补充侦查，案子成了悬案。</b>师傅说，干这一行有个词叫“天谴”。</p>
+<div class="act"><b>读点：</b>这一段是全书对“程序”最正面的一次书写：宁可破不了，也不能拿一个对不上的人顶罪。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>赎罪的日常 · 三份“好人”的职业</h3>
+<p>杨自道开出租，见义勇为被扎伤，记者找上门他拒绝采访；辛小丰当协警，扑进满地毒蛇的客厅按住逃犯，一人一月抓了十九个偷车贼；比觉戒烟、省下两三百块给尾巴攒手术费，被鱼刺扎得“除了指甲全身都痛”也不肯歇。<b>三个人的善，全都发生在没人看见的地方。</b></p>
+<div class="act"><b>读点：</b>判断一个人的品性，看他“不会被表扬时”做什么——这比任何自述都可靠。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">七</span>尾巴的病 · 一个户口、一台手术</h3>
+<p>尾巴有心脏病，要四五万块做根治手术；她没有户口，是“黑小孩”，上学都成问题。三个人为手术费、为暂住、为保姆反复算计、争吵、低头。房东趁机把房租从四百涨到八百。<b>赎罪的宏大叙事，落地成了钱、户口和一张床位。</b></p>
+<div class="act"><b>读点：</b>所有“精神层面的救赎”，最后都要用最物质的方式付款。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">八</span>卓生发 · 一台望远镜与一本黑皮本</h3>
+<p>独居房东卓生发用望远镜和窃听器，把楼下的一切记进黑皮本子，逐句“破译”：<b>“蜡烛底下不一定最黑”</b>被他读成躲藏，“良心账”被他读成向某个组织报账，“弄死他的鸡”被他读成杀人不眨眼。他越想证明楼下是恶人，就越觉得自己在“对邪恶宣战”。最后是他举报了三人。</p>
+<div class="act"><b>读点：</b>这本书里最可怕的不是罪犯，是一个把善意全部读成阴谋的人——他从不核查，只需要一个更恶的别人来证明自己清白。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">九</span>两件“帮忙” · 指纹与照片</h3>
+<p>伊谷春趁辛小丰看贺卡时，用铝粉取下他留在玻璃案板上的左手指纹（辛小丰常年用左手捻灭烟头，指纹磨得模糊，反而成了标记）。另一边，伊谷春的妹妹伊谷夏爱上了杨自道，为了替三人脱罪，她翻造合影上的日期、暗示三人是同性恋人，还“巧妙”地把线索送到哥哥眼前。<b>她越用力遮掩，越把真相摆到了桌面上。</b></p>
+<div class="act"><b>读点：</b>伊谷春那句“正是你极有创意的努力，恰恰帮我证明了谁是凶手”，是全书写“爱如何帮倒忙”最狠的一刀。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">十</span>伏法 · 谁也不跑</h3>
+<p>火车站抓大盗那天，手铐铐上了辛小丰。杨自道在电话里只要三十分钟——他赶去伊谷夏家的展示厅，当众吻她，把钥匙、存折、车钥匙一件件交代清楚，说了句“嫁个好人家吧”。三人见面时还互相打趣，比觉说“早知道也上诉，也许我们可以拖到看完流星雨再走”。<b>注射执行，他们自己躺上那张铺着白床单的小床。</b></p>
+<div class="act"><b>读点：</b>“这个结果，其实是他们一致的选择”——十四年里他们有无数次机会跑，没跑。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">十一</span>第四个父亲 · 尾巴与星空</h3>
+<p>伊谷春办完收养手续，孩子的户口名叫“伊晨阳新”。结尾，尾巴在阳台上用比觉的望远镜看星星，忽然哭着说：“我爸爸……都不要我了……”伊谷春抱着她说：他们要你，他们托我先陪你。<b>善后不是结案，是替三个死去的人继续当父亲。</b></p>
+<div class="act"><b>读点：</b>全书最后落在一个孩子的眼泪上——所有宏大的罪与罚，最终都由最无辜的人承担余震。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>看“无人看见时”的选择</h3>
+<p>三个人的善行有一个共同点：<b>全都没有观众</b>。杨自道救人被扎，记者找上门他拒绝采访；辛小丰扑蛇抓人，只说一句“这么多人，真咬了也没有关系”；比觉戒烟省钱，谁也不知道。反过来，卓生发的“正义”全都有观众——他要向山下的人、向神证明自己是好人。</p>
+<div class="act"><b>拿走：</b>评价一个人，先问：这件事如果没人知道，他还会做吗？</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>把“赎罪”和“被赦”分开算账</h3>
+<p>伊谷夏替三人辩护：他救了多少人、抓了多少坏蛋、把弃婴养得多好，“这还得不到宽恕吗？”伊谷春的回答是：<b>“我会宽恕他们的，你也会。可是，法律不会。生命无价，五条命啊，你拿什么偿还？”</b>个人可以原谅，制度不能抹账——这是两条不同的账本。</p>
+<div class="act"><b>拿走：</b>再动人的补救，也只能减损后果，不能注销事实。把这两件事混为一谈，对受害者是第二次伤害。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>警惕“以善意之名”的误读</h3>
+<p>卓生发不是坏人：他给尾巴药水、借院子给房客、为一条狗哭到天亮。但他有一个致命习惯——<b>先定罪，再找解释</b>。于是“蜡烛底下不一定最黑”成了躲藏术，“良心账”成了黑帮报账。他从不核对，只需要一个更恶的别人，来证明自己清白。</p>
+<div class="act"><b>拿走：</b>一旦你开始“破译”别人的话，而不是去问、去核，你已经不是在求真，是在求一个能让自己安心的结论。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>虚构不是案例</h3>
+<p>这是一部长篇小说。案件、人物、时间、地点皆为创作，<b>不能当作真实刑案材料、侦查卷宗或协警制度史料</b>；引用书中任何“案情”，都必须先说明它是虚构。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>不类比现实个人与单位</h3>
+<p>小说写的是极端处境下的罪与赎。<b>不得据此评价现实中的任何个人、干警、单位或具体案件</b>；对人的评价须依规依纪、以事实为依据、以客观证据为准，不能拿一部小说的叙事框架替代调查取证与组织程序。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>犯罪与暴力描写不是教学</h3>
+<p>书中对勒颈、持刀、灭门、注射执行的描写，是为了呈现后果之重，<b>不提供任何可操作的“方法”</b>；读到这些段落，正确的收获是“代价”，不是“技巧”。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>“天谴”不是侦查方法</h3>
+<p>书中“天网恢恢，疏而不漏”式的说法，是人物在悬案压力下的自我安慰，<b>不是办案依据</b>。真实的定案只能靠证据链：物证、书证、鉴定、证人证言、程序合法。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 以善行抵罪</h4><p>“他后来做了那么多好事”——好事能说明他此后如何做人，不能说明此前的事没有发生。补救与责任，是两笔账。</p></div>
+<div class="trap"><h4>陷阱二 · 以同情代裁判</h4><p>全书最容易被误读的地方：读者会不自觉地站到三人一边，甚至觉得举报他们的房东“更可恶”。这正是作者设的套——同情不能替代对五条人命的清算。</p></div>
+<div class="trap"><h4>陷阱三 · 把“天谴”当方法</h4><p>悬案破了，靠的是指纹、口音、照片上的日期这些硬线索，不是“老天开眼”。把偶然当必然，就会忽略真正该做的事。</p></div>
+<div class="trap"><h4>陷阱四 · 把赎罪做成表演</h4><p>三人的可贵在于“没人看见也做”；一旦赎罪需要观众、需要被记录、需要被感谢，它就从忏悔变成了自我感动。</p></div>
+<div class="trap"><h4>陷阱五 · 误读善意</h4><p>卓生发式思维：先认定对方是恶人，再把一切行为“翻译”成阴谋的证据。这种思维在现实里比犯罪更常见。</p></div>
+<div class="trap"><h4>陷阱六 · 把“浪子回头”浪漫化</h4><p>书里没有给三人任何浪漫化的赦免：他们照样被铐、被审、被注射。把回头写成“从此幸福”，是对受害者的轻慢。</p></div>
+<div class="trap"><h4>陷阱七 · 忘了受害者</h4><p>全书用大量篇幅写三个人的善，几乎让人忘记那个被强奸后心脏病发的少女、那五个被杀的人。读书时最该做的动作，是每隔一段就把视线移回受害者。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是小说，不是案例集</h4><p>它的价值在提问，不在提供答案；想知道真实的侦查、检察、审判如何运行，须读规范与真实判例。</p></div>
+<div class="limitation"><h4>司法程序为叙事服务</h4><p>书中“伊谷春自己出钱补上被拿走的赌资”一类情节，是人物塑造，不是制度允许的做法；<b>不可当职业规范学习</b>。</p></div>
+<div class="limitation"><h4>心理描写属文学建构</h4><p>辛小丰的沉默、杨自道的笑、比觉的暴躁，都是作者的心理推测，<b>不能当讯问笔录、供述心理或审讯参考</b>。</p></div>
+<div class="limitation"><h4>时代与地域细节须还原语境</h4><p>协警制度、暂住证、鱼排养殖、城中村租住，都是特定时期特定地方的样态；<b>不可直接搬到今天的制度语境里类比</b>。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>赎罪是自己与良心之间的事，定罪是法律与证据之间的事；两者可以同时成立，但绝不能互相顶替。</li>
+<li>最重的惩罚往往不在判决那一刻，而在判决之前的十四年——每一天都活着，每一天都知道自己是谁。</li>
+<li>太阳最亮的地方也有黑子。承认这一点，才谈得上清醒的善；不承认，就容易变成卓生发。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“坏人变好人”的感动，而是一把尺子：<b>用它量善行，也用它量自己那点“替天行道”的正义感</b>——后者往往比前者更需要被量一量。</div>
+<div class="tags"><span>罪与赎</span><span>法律</span><span>证据</span><span>误读</span><span>须一瓜</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下摘取自本书正文（回原文核校），逐句配一句赏析。这本书的句子都不漂亮，但它们有一种“压得住”的分量——因为每一句背后都跟着代价。</div>
+
+<div class="jv">
+<div class="lab">其一 · 全书的法律观</div>
+<div class="q">我很喜欢法律。我觉得法律，是人类发明的最好的东西了。没有它，我们都是野生动物。我们天生比所有动物都坏。</div>
+<div class="a"><b>赏析：</b>说这话的人是个警察，听这话的人是个逃犯。一句话把两人放到同一条线上：法律不是给好人用的，是给“天生就坏”的所有人用的。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 敬畏的位置</div>
+<div class="q">所以，法律应该成为我们敬畏的神。</div>
+<div class="a"><b>赏析：</b>把“神”这个位置让给法律，是全书的价值观底线。它不温情，但它可预期。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 宽恕与赦免的分界</div>
+<div class="q">我会宽恕他们的，你也会。可是，法律不会。</div>
+<div class="a"><b>赏析：</b>一句里三个人称，划出三条线：个人可以原谅，社会可以理解，制度不能抹账。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 无法折算</div>
+<div class="q">生命无价，五条命啊，你拿什么偿还？除非这个社会乱了套。</div>
+<div class="a"><b>赏析：</b>“拿什么偿还”是个真问题，不是修辞。它逼你承认：有些债，做多少好事都还不清。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 躲藏的悖论</div>
+<div class="q">蜡烛底下不一定最黑，因为它身边可能有聪明人。</div>
+<div class="a"><b>赏析：</b>比觉的这句话，是全书最精密的恐惧：最安全的藏身处，恰恰因为“太安全”而被人盯上。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 十四年的重量</div>
+<div class="q">我们都在等这个结果。……太长了……太煎熬了。</div>
+<div class="a"><b>赏析：</b>“等”这个字用得惊心：他们不是在逃，是在等。逃是往外的，等是往内的。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 良心账</div>
+<div class="q">罪错，每个人心里都知道的。</div>
+<div class="a"><b>赏析：</b>不辩论、不辩护、不求饶。这一句是全书对“良心”最简洁的定义：不需要别人告诉。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 什么才算忏悔</div>
+<div class="q">哪怕失足大错，只要知罪错懂懊悔，用一生来赎罪了，就是神会宽恕的人。</div>
+<div class="a"><b>赏析：</b>说这话的卓生发，恰恰是全书最不会忏悔的人。作者把最漂亮的话给了一个做不到的人——这是反讽，也是提醒。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 孤独者的星座</div>
+<div class="q">在古代阿拉伯人的传说里，长蛇实际上是个孤独者的星座。</div>
+<div class="a"><b>赏析：</b>一句天文闲话，落在比觉身上就成了判词。好的小说从不解释自己的比喻。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 恨的镜子</div>
+<div class="q">神也未必宽恕你，因为你心里只有恨，你心里装满了恨，你只想证明每一个人都是比你更恶的人！</div>
+<div class="a"><b>赏析：</b>伊谷夏对卓生发的这段怒斥，是全书对“正义感”最锋利的一次解剖：以揭恶为业的人，可能只是需要别人更恶。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 一致的选择</div>
+<div class="q">他们有足够的时间离开，这个结果，其实是他们一致的选择。</div>
+<div class="a"><b>赏析：</b>伊谷春这句话，把“被抓”改写成“自首”——十四年不跑，本身就是一种供述。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《太阳黑子》（须一瓜 著，长篇小说，电影《烈日灼心》原著）· 本书为虚构文学，非真实案件材料，不得据以评价现实中的任何个人、单位或案件；对任何人的评价须依规依纪、以事实和客观证据为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

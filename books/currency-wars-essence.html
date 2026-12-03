@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《货币战争》三部曲 · 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">宋 鸿 兵　·　金 融 阴 谋 论 系 列（三 部 曲 清 洗 版）</div>
+    <h1>货币战争</h1>
+    <p class="sub">一套把复杂历史简化为“少数国际金融家族幕后操控世界”的连贯叙事——本页不取它的结论，只把它当“识别阴谋论叙事套路”的反面标本，供判断训练</p>
+    <div class="ribbon">识别套路 · 不取结论 · 双 warn 置顶</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="single">归因单一化</button>
+    <button data-target="evidence">证据表演化</button>
+    <button data-target="chain">链条联想化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这套书能留下的，只有一条“认知纪律”；它的“金权操控世界”结论，不能留</p>
+    <div class="one-liner">
+      当一份叙事把<b>所有复杂历史事件</b>——战争、金融危机、总统遇刺、一国兴衰——都归因为“同一小批国际银行家族在幕后操控”，并把<b>特定族群与“统治世界”挂钩</b>时，先停下来问两句话：<b>证据是什么？有没有其他解释？</b>这套书真正可迁移的部分，就是这层“识别阴谋论叙事”的判断力——它恰恰是巡察判断里最该警惕的“单一归因 / 预设框架”陷阱。本书核心主张（滑铁卢神话、美联储私有阴谋论、总统暗杀论、新世界秩序）均被主流史学界与经济学界<b>广泛质疑</b>，<b>不是历史、民族、金融或经济依据</b>。本页立场：留其“识别套路”的方法，不留其结论。
+    </div>
+    <div class="quote">
+      “只要我能控制一个国家的货币发行，我不在乎谁制定法律。”——书中反复引用的“梅耶·罗斯柴尔德名言”，是全书操控叙事的总纲；此句真伪存疑、出处难考，本页只把它当作“叙事口号样本”分析，不视为史实。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这套书的骨架：三部曲 = 一个“金权操控世界”的连贯剧本</h3>
+      <p>三部曲（清洗版共约 2854 行 / 936KB，结构完整、正常换行、无图示残损）主线高度一致：第一本讲“以罗斯柴尔德家族为首的国际银行家操控欧美货币与战争”，第二本讲“金权网络操纵欧洲各国政权、革命与希特勒新政、隐形寡头（基金会体系）”，第三本讲“西方金融资本（伦敦金融城）攻破中国金融高边疆、鸦片战争即金本位对银本位的决战、胡雪岩败亡”。其可迁移内核是<b>一套“如何识破叙事陷阱”的反面教材</b>，而非真历史。</p>
+      <div class="act"><b>可执行：</b>把本书当“阴谋论叙事解剖台”——逐条拆它用了哪些手法（下文三论点），<b>绝不</b>把它的结论当历史、金融或民族依据；涉及对现实组织与干部的判断，一律看红框②。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">识别单一归因</span>
+      <span class="tag r">识别证据表演</span>
+      <span class="tag r">识别链条联想</span>
+      <span class="tag">阴谋论标本</span>
+      <span class="tag">非历史教材</span>
+    </div>
+  </section>
+
+  <section id="single">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+      套路一 · 归因单一化：把一切事件塞进同一个“黑手”模板
+    </h2>
+    <p class="lead">复杂历史被压缩成一句话——“都怪那批银行家”；识别法：永远先问“还有哪些因素”</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>叙事特征：万能归因</h3>
+      <p>全书把滑铁卢、一战二战、历次金融危机、林肯/麦金利/肯尼迪遇刺、中国半殖民化、现代金融海啸，全部解释为<b>同一小批“国际银行家族”的意志与利益</b>。任何事件都能找到“银行家身影”，反例一律忽略。这种“一个原因解释一切”的结构，是阴谋论最典型的招牌。</p>
+      <div class="quote">“从法国大革命到第二次世界大战的几乎所有近代战争背后，几乎都闪动着他们的影子。”——第一本第一章结句，典型万能归因：把战争这种多因结果，全收归于一条线。</div>
+      <div class="act"><b>可执行：</b>每遇到“X 全是 Y 造成的”式断言，立刻在旁列至少三类其他解释（地缘、技术/制度、民意/偶然）；若作者只给一种、且是“某小众群体意志”，优先怀疑单一归因。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>识别法：多因清单 + 反事实</h3>
+      <p>严肃历史/经济事件几乎都是<b>多因叠加</b>。识别单一归因，两招就够：① 列“除了这个解释，还有哪些因素在起作用”；② 用反事实检验——“如果没这批银行家，这事就不会发生吗？”往往照樣发生。第三本把中国半殖民化单一归因于“西方金融资本攻破金融高边疆”，就掩盖了军事失败、制度僵化、工业革命落差等更直接的因素。</p>
+      <div class="act"><b>可执行：</b>写结论前强制“至少三个独立成因”；任意一个成因被说成“唯一原因”时，判定为证据不足或叙事取舍。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>止步点：归因服务于调查，不服务于“找到替罪羊”</h3>
+      <p>做问题定性时，归因的目的是<b>定位可整改的症结</b>，不是找“幕后黑手”图省事。把复杂问题塞进单一归因，会跳过制度、流程、能力、环境等真问题，最后只留下情绪宣泄。</p>
+      <div class="act"><b>可执行：</b>把“谁在操控”的直觉，转成“机制在哪里失灵、证据在哪里、谁有责可依纪依规认定”——前者是阴谋思维，后者是办案思维。</div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      套路二 · 证据表演化：用“像证据”的东西替代真证据
+    </h2>
+    <p class="lead">神话故事、夸张数字、断章取义引用、自证预言——四件套制造“严谨”假象</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>神话化：把传奇当史实</h3>
+      <p>第一本“内森在滑铁卢提前一天知结果、一天狂赚 20 倍”的情节，是全书最吸睛的“证据”，但<b>被史学界证伪</b>——内森当时并未在交易所现场导演抛售，消息经官方信使晚到一天。用戏剧化故事当“铁证”，是制造“原来真相如此”的快感，而非提供可核查事实。</p>
+      <div class="act"><b>可执行：</b>遇到“惊人细节 + 孤证”的故事型证据，先查它是否经独立史料核对；越是戏剧化、越无多源佐证的，越要先打问号。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>数字夸张：用精确感伪装严谨</h3>
+      <p>“家族资产 30 万亿美元”“回报率 200 倍”“17 大银行家族”——这类<b>精确数字</b>制造“算过账”的权威感，实则口径模糊、无法复核。数字越精确、出处越含糊，越像是用来压服读者而非说明问题。</p>
+      <div class="act"><b>可执行：</b>凡关键数字，追问“怎么算的、什么口径、谁核过”；答不上来的大数，当作修辞而非证据。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>引用伪装 + 自证预言</h3>
+      <p>书中把总统/外交官的话<b>断章取义</b>剥离语境（如威尔逊“看不见的权力”被当作“银行家操控”的证词），把“某匿名小说”说成“政策计划书”。更典型的是<b>自证预言</b>：用“本书 2006 年已明确指出危机将至”来回证自己正确——这是循环论证，不是独立证据。</p>
+      <div class="act"><b>可执行：</b>核查引用是否原文原境；警惕“我早预言过”式闭环——真正的预测力要经<b>事前、独立、可证伪</b>检验，不是事后自夸。</div>
+    </div>
+  </section>
+
+  <section id="chain">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="8" x2="10.5" y2="16"/><line x1="15.5" y1="8" x2="13.5" y2="16"/></svg>
+      套路三 · 链条联想化：把不相关事件串成一条“金权主线”
+    </h2>
+    <p class="lead">相关 ≠ 因果；独立事件被强行串成“同一黑手”的连续剧</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>叙事特征：万能连线</h3>
+      <p>全书把相隔百年的节点——拿破仑、原子弹、克格勃、金融海啸、世界单一货币——用“银行家身影”连成一条“金权主线”。只要两件事都沾金融，就被读成“同一个人操控”或“同一计划推进”。这是把<b>相关性当因果、把巧合当策划</b>。</p>
+      <div class="quote">“从拿破仑给予其法兰西银行垄断……到制造 1923 年超级通货膨胀，从纳粹崛起的华尔街输血……到当今的金融海啸、世界中央银行的启动”——第二本“谁是国际银行家”一节，典型大跨度连线，节点之间多为同时代参与，而非同一意志驱动。</div>
+      <div class="act"><b>可执行：</b>两件事都涉及 X，≠ X 导致或操控了它们；串起跨度百年的“主线”前，先问每节之间是因果、协作，还是仅同时代、同领域。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>识别法：因果门槛</h3>
+      <p>把事件 A 归因到 B，至少需要：① A、B 有时序与机制（不只是同时发生）；② 有可核查的“谁、做了什么、怎么影响的”链路；③ 排除更直接的替代解释。<b>线索感</b>（都出现过某类人）远低于<b>证据门槛</b>。</p>
+      <div class="act"><b>可执行：</b>任何“X 背后是 Y”的断言，要求给出“具体动作—传导—结果”三环；只给“身影依稀可见”，判定为联想而非证据。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>反例：被套进框架的真实事件</h3>
+      <p>第三本把胡雪岩败亡（生丝投机 + 现金流断裂 + 官场倾轧）套进“国际银行家围剿中国”框架；把鸦片战争读成“金本位对银本位的货币决战”。真实历史的多因脉络（贸易结构、军事技术、制度衰败、个人经营失误）被压扁成单一剧本，反而遮蔽了可吸取的真教训。</p>
+      <div class="act"><b>可执行：</b>读史读事，先取“多因 + 可操作教训”，再警惕“有没有人把它收编成某个现成剧本”——被收编的，往往丢了真相。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这套书最危险处，是把它当“媒体不敢说的真相”，并给特定族群贴上“操控世界”的标签</p>
+
+    <div class="trap"><b>把阴谋论当“独家真相”，制造信息优越感。</b>书中反复用“中国知之甚少”“媒体刻意沉默”“禁区”等话术，让读者产生“我懂了别人不懂的真相”的快感。这种<b>信息特权感</b>是阴谋论的钩子，不是判断力的来源；真知来自可核查证据，不来自“别人都被蒙蔽”的预设。</div>
+
+    <div class="trap"><b>族群标签化——把特定族群与“统治世界”挂钩，必须拒绝。</b>全书反复强调“犹太银行家”，把“犹太”与“操控世界货币/战争”长期并置，把特定族群塑造成“幕后黑手”的刻板形象。这是<b>危险的族群叙事</b>：① 真实历史人物各有立场与局限，不能归到族群；② 不得因本书把某个族群与“金权操控”挂钩，就对现实中该族群的任何人做预先负面判断；③ 对历史事件的责任认定，须落到具体个人与机构、具体行为，不落到出身与族群。<b>本页明确：拒绝任何基于族群的集体归因。</b></div>
+
+    <div class="trap"><b>把复杂制度简化为“好人 vs 黑手”。</b>美联储的设立、历次危机的成因，严肃学术有大量制度演进、利益博弈、公众选择的分析；书把它们压缩成“银行家密室策划”。读这类叙事，会丧失对真实制度复杂性（分权、制衡、监管演进、公众问责）的理解，只剩情绪。</div>
+
+    <div class="trap"><b>反例：核心主张均有严肃反论。</b>滑铁卢情节被证伪；美联储是公私混合、受国会与法律约束的机构，“私有中央银行阴谋”是扭曲；总统遇刺（肯尼迪等）有独立史料的多元成因，“货币的私有的中央银行”式暗杀论缺乏证据；“新世界秩序”是作者把多个智库/协会的正常政策讨论幻化成“世界政府计划”。这些都不是定论，<b>不可作依据</b>。</div>
+
+    <div class="trap"><b>反例：自我拔高式收尾。</b>第二本结尾大谈“中国最缺乏的是战略思想家”“提不出正确问题的研究如同行尸走肉”，把阴谋论叙事包装成“战略视野”，用收尾的宏大语感替自己背书。识别法：看论证，不看气场；谁把“我比专家看得透”当卖点，谁的主张要先从严核实。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这套书的边界比内容更重要，请务必先看两条红框</p>
+
+    <div class="warn">
+      <b>① 阴谋论叙事 ≠ 史实 / 考据，不构成任何历史、民族、金融、经济依据。</b>本书“金权操控世界”主线属<b>金融阴谋论</b>：滑铁卢神话、美联储私有阴谋论、总统暗杀论、新世界秩序等核心主张，均被主流史学界与经济学界<b>广泛质疑</b>；书中对特定家族（尤涉“犹太银行家”）的单一归因<b>缺乏可靠学术证据</b>，多处引用断章取义、数字夸张、自证预言。本页仅将其作为<b>“识别叙事陷阱”的反面标本</b>，<b>严禁</b>把书中结论当作历史定论、民族叙事、金融或经济判断的依据；不得据本书对真实人物、族群、国家做“操控世界 / 幕后黑手”式定性。
+    </div>
+
+    <div class="warn">
+      <b>② 巡察公务场景的硬界限：严禁把“跨国阴谋组织 / 家族使命 / 境外势力操控 / 西方金融资本侵华”框架迁移到对真实组织、班子、干部的判断。</b>严禁将本书的阴谋论叙事<b>类比、影射或解读现实中的组织、班子或干部</b>；<b>不得</b>用“内部有黑手”“背后有利益集团”“被境外势力操控”等想象框架解释巡察发现的问题；对干部的评价、对问题的定性，必须<b>依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准</b>，<b>不得</b>用本书的“单一归因 / 预设黑手”替代调查取证与组织程序。涉及干部个人信息与身心健康的内容，依相关规定处理，不纳入此类叙事。
+    </div>
+
+    <div class="limitation"><b>核心主张缺学术共识。</b>“少数家族操控世界货币与战争”“美联储是纯私有阴谋”“总统因货币被刺”“鸦片战争即金本位决战”等，均非史学界/经济学界主流结论；可取的是它无意间示范的“阴谋论叙事结构”，供判断训练，而非其结论。</div>
+
+    <div class="limitation"><b>族群叙事风险。</b>全书反复将“犹太”与“银行家操控”并置，形成族群刻板印象。本页立场：拒绝任何基于族群的集体归因；历史责任落到具体个人、机构与行为，不落到出身与族群。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>三部曲清洗版共约 2854 行 / 936KB（第一本 1690 行 / 547KB 十章、第二本 402 行 / 148KB 十章、第三本 762 行 / 240KB 多章），结构完整、正常换行、无图示残损、无遗漏。本页精读：第一本前言、第一、三、六章（罗斯柴尔德神话、美联储私有论、精英俱乐部/新世界秩序）；第二本前言、第一、八章（金权网络、隐形寡头/基金会体系）；第三本第一、二、三章（金融高边疆、明治维新对比、蒋介石“投名状”）。其余章节（含各人物/事件细章）仅取叙事论断，<b>未逐章精读</b>，不得以本页概括全书全貌。</div>
+
+    <div class="limitation"><b>适用边界：用其“识别套路”，不用其“结论”。</b>本模型适用于提升自身的<b>批判性判断（识别单一归因、证据表演、链条联想、族群刻板）</b>；<b>不适用于</b>任何对真实人物、族群、组织、国家做“幕后操控”定性，也不提供任何历史、金融、民族或经济结论。研判现实问题，回到可核查证据与组织程序。</div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这套书，能长出的只有“判断力”——它的结论，请留在书里</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>任何把复杂历史简化为“少数家族操控”、并把特定族群与“统治世界”挂钩的叙事，先问证据和其他解释。</b>这是识别阴谋论的第一道关：万能归因、族群集体归因，几乎总是懒思考或情绪叙事的产物，不是可核查事实。</li>
+        <li><b>识别三种“证据表演”：神话化故事、夸张精确数字、断章取义引用；记住相关 ≠ 因果。</b>戏剧化孤证先查史料、大数先问口径、引用先还原语境；把跨度百年的事件串成“同一黑手连续剧”，多半是联想而非证据。</li>
+        <li><b>这套书是金融阴谋论，不是历史 / 经济教材，其结论不作依据，更严禁迁移到对干部、班子、组织的判断。</b>对现实问题的定性，必须依规依纪、以事实为依据、以客观证据为准——“内部有黑手、背后有利益集团”的想象框架，恰恰是巡察中最该避开的预设。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">识别单一归因</span>
+      <span class="tag r">识别证据表演</span>
+      <span class="tag r">识别链条联想</span>
+      <span class="tag">族群刻板须拒绝</span>
+      <span class="tag">非历史教材</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：宋鸿兵《货币战争》《货币战争2：金权天下》《货币战争3：金融高边疆》（清洗版，共约 2854 行 / 936KB，结构完整、正常换行、无图示残损、无遗漏）<br>
+    精读覆盖：第一本 前言 + 第一、三、六章（罗斯柴尔德神话、美联储私有论、精英俱乐部/新世界秩序）；第二本 前言 + 第一、八章（金权网络、隐形寡头/基金会体系）；第三本 第一、二、三章（金融高边疆、明治维新对比、蒋介石“投名状”）。其余章节仅取叙事论断，未逐章精读。<br>
+    说明：<b>本页为“识别阴谋论叙事套路”的反面标本，已剥离其结论，仅留判断训练价值。</b>书中“金权操控世界、滑铁卢神话、美联储私有阴谋论、总统暗杀论、新世界秩序”等核心主张缺乏主流学术共识；其“犹太银行家”式族群并置属刻板叙事，本页明确拒绝。书中所涉对真实人物、历史、制度的表述，<b>不作历史 / 民族 / 金融 / 经济依据</b>；<b>严禁</b>据本书对干部 / 组织做“幕后黑手”式定性——评价须依规依纪、以事实为依据、以客观证据为准。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为三部曲核心章，本页仅精读核心篇章；结论已剥离，仅作识别叙事陷阱的反面标本。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

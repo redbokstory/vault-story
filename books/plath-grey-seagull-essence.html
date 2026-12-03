@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未来是一只灰色海鸥 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>把私人的痛，写成公共的神话</h1>
+<div class="by">《未来是一只灰色海鸥》（普拉斯诗全集）· 西尔维娅·普拉斯 著 · 冯冬 译 · 上海译文出版社 · 特德·休斯 编订并作序</div>
+</header>
+
+<div class="warn"><b>边界一 · 抒情主体不等于作者本人</b> · 诗中的「我」是<b>诗学构造</b>，不是自传证词。普拉斯的诗有强烈的自白色彩，但把每一行都当作她的病历、日记或遗书来读，是对诗与人的双重误读——她本人对诗句的态度「与工匠类似」，反复修改到能接受的最终形式。</div>
+
+<div class="warn"><b>边界二 · 自杀与精神痛苦绝不可浪漫化</b> · 普拉斯一九六三年自杀身亡是事实，但她笔下的死亡书写是<b>文学</b>，不是方法，更不是出路。本页只作诗艺分析，不作任何美化、示范或暗示；若你或身边人正经历情绪危机，请立即寻求专业帮助（精神科、心理援助热线、可信赖的亲友陪伴），不要独自承受。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">四段诗路</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">她只活了三十年，真正全力写诗不足七年，却在生命最后半年，把英语抒情诗推到一个几乎无法回头的地方。编订者特德·休斯说，她从不废弃任何一首诗——「如果不能就原材料造出一个桌子，能造出一把椅子，甚至一个玩具，她也满足了」。于是这本二百二十四首（一九五六至一九六三）加五十首少作的全集，正好画出那条加速曲线：<b>从格律严整的神话练习，到《爹爹》《拉撒路夫人》的破门而出，再到《词语》《边缘》的冷到极处</b>。她做的其实是一件事：把私人的痛，锻成公共的神话。</div>
+
+<div class="card">
+<h3><span class="num">▍</span>这本书是什么</h3>
+<p>上海译文版普拉斯诗全集，冯冬译。休斯一九八〇年编订并作序：收一九五六年后全部创作二百二十四首，按创作时间排列；另从一九五六年前作品中选五十首，作为附录印在书末。诗集涵盖《巨像》《爱丽儿》《渡湖》《冬天的树》各期，也包括未刊与集外之作。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三样手艺：<b>意象如何承担情绪</b>（不陈述「我很痛苦」，只给一只黑鞋、一颗灰脚趾）、<b>声音如何从「正确」走向「必须」</b>（前期格律工整，后期句子短到像刀）、<b>如何建立并反复使用自己的象征系统</b>（父亲、海、马、蜜蜂、月亮）。</p>
+</div>
+<div class="act"><b>当天能用：</b>想表达一种强烈情绪时，先别写情绪词，找一个能装住它的具体物件。</div>
+<div class="tags"><span>普拉斯</span><span>自白诗</span><span>诗全集</span><span>意象</span><span>声音</span><span>二十世纪诗歌</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>四段诗路</h2>
+
+<div class="card">
+<h3><span class="num">一</span>巨像时期（一九五六—一九六〇）· 格律与神话</h3>
+<p>这一期的诗，声音是「学来的」：严格的格律、密集的神话与考古意象，父亲、海、石像、秃鼻乌鸦反复出现。《废墟间的对话》开篇就是一场浩劫后的清点——「此刻，华丽整齐的墙体倾倒」；《追猎》里那头豹「总在我背后前行」；《冬日风景，秃鼻乌鸦》问「岩石间／能凿出何种安慰，让心的荒原／再度变绿？」</p>
+<p>值得注意的是她对「诗集标题」的反复推翻：从《陶制头像》到《五英寻深》，再到《本迪洛的公牛》《楼梯的魔鬼》，最后定为《巨像》。她自己说，新标题意味着「将从那脆弱而甜蜜的旧风格中解放出来」——<b>她一直在给自己找一个新的容器</b>。</p>
+<div class="act"><b>读点：</b>这一期的好，是「手艺好」；还不是「非她不可」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>转折（一九六一）· 生育与身体</h3>
+<p>《晨歌》是这一期的门。孩子出生，她没有写温情，写的是一个荒诞而精确的比喻：<b>「爱使你走动如一只胖金表。」</b>接着是「助产士拍打你脚掌，你赤裸的叫喊／在世间万物中占了一席之地」；而母亲的位置是可疑的——「我并不比那云／更像你母亲」。</p>
+<p>同一期还有《不孕的女人》：空荡的博物馆、无雕像的柱廊、跃起又坠落的喷泉，「死者却以其关注伤害我，什么也没发生」。生育在这里不是主题，而是<b>一道把女人劈成两半的题</b>：能生的被身体占用，不能生的被空无占用。</p>
+<div class="act"><b>读点：</b>她写母性，写的是「位置」而不是「感情」——所以冷，所以准。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>爆发（一九六二）· 声音的解放</h3>
+<p>一九六二年十月，她进入一种近乎连续书写的状态。《爹爹》里，父亲先是一只「黑鞋」，她「像只脚住在里面／三十年」；然后是「重如大理石，一袋子上帝」；最后是那句把全诗劈开的——<b>「爹爹，我必须杀了你。」</b>结尾更狠：「爹爹，爹爹，你这杂种，我说完了。」</p>
+<p>《拉撒路夫人》用的是另一种腔调：马戏班主式的、当众表演的、带观众口吻的——「女士们，先生们／这是我的双手／我的双膝」。而《美杜莎》把凝视写成石化，「你安置你焦躁的头颅——上帝之球」。</p>
+<p>这一期的技术特征是：<b>句子变短、重复变多、口语与咒语混用</b>。她不再修饰，改为念咒。</p>
+<div class="act"><b>读点：</b>力量不来自「敢写」，来自她把呼吸节奏换成了说话节奏。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>最后（一九六三）· 冷到极处</h3>
+<p>最后十几首，温度骤降。《词语》只有一个动作：斧头砍下，木头鸣响，回声「如群马」远去；多年后她在路上遇见它们——「干枯的词语，没有骑手，／永不疲倦的马蹄声」。诗到此不再喊，只剩回音。</p>
+<p>《边缘》是全集的终章，也是最短的判词：「这女人完美了。／她已死的／躯体穿着完满的笑容，／希腊必然性的幻觉／流淌在她长袍的卷涡中」。月亮「从骸骨的头巾下凝视。／她已习惯这种事」。</p>
+<p>《气球》写在同一天，却是另一个方向：孩子咬破气球，「一块红色／碎片在他的小拳中」。<b>同一天里，一边是终结的完美，一边是孩童的碎裂</b>——全集以这两首收尾，编者没有替她做和解。</p>
+<div class="act"><b>读点：</b>最高强度的写法，最后是减法：删掉形容词，只留名词和动词。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>用具体物象承担抽象情绪</h3>
+<p>她没有写「我被父亲压了三十年」，她写「一只黑鞋／我像只脚住在里面／三十年」。她没有写「我爱这个婴儿爱得发慌」，她写「爱使你走动如一只胖金表」——「胖」和「金表」都极不诗意，正因不诗意，才准。</p>
+<div class="act"><b>拿走：</b>把你想说的那个形容词删掉，换成一个能被看见、被摸到的东西。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>让声音服从材料，不服从体面</h3>
+<p>前期她写得很「正确」：格律、典故、神话框架。真正的转折不是题材变狠，而是<b>她允许自己用不好听的声音说话</b>——口语、重复、骂人的词、儿童式的短句。技术没退步，是「体面」被牺牲了。</p>
+<div class="act"><b>拿走：</b>当一句话怎么改都不对，试试把它改回你真正会说的那个版本。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>建立自己的象征系统，并反复使用</h3>
+<p>父亲、海、马、蜜蜂、月亮、石头——她的意象不是一次性道具，而是一套私人词典，在不同诗里反复出现、互相注释。读到后期，一个「月亮」就带着前面所有诗的重量。</p>
+<div class="act"><b>拿走：</b>给你的表达建一个小词库（五到十个反复可用的意象），比每次重新找比喻更有效。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>抒情主体不等于作者</h3>
+<p>「自白诗」这个标签容易误导。诗中的父亲、母亲、医生、敌人，都是<b>被诗学处理过的角色</b>；诗中的「我」可以杀人、可以复活、可以当众表演死亡，那是语言里的行动，不是生活里的行动。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>死亡不可审美化</h3>
+<p>「死亡／是一种艺术」是<b>诗中的一句话</b>，不是人生态度，更不是行动指南。她的死是真实的悲剧，留下两个年幼的孩子；任何把这句读成「极致之美」的解读，都对她本人不公。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>编订即解释</h3>
+<p>全集由休斯编订。他删去了部分「更具人身攻击性的诗」，也调整过顺序——《爱丽儿》的篇目与她自己夹好的那一叠并不完全一致。他自称是「折中的结果」。<b>读到的顺序，是编者的判断，不是作者的原意</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>翻译即再创作</h3>
+<p>普拉斯的力量很大一部分在声音：头韵、短促的重音、近乎喘息的断行。中文能传达意象与结构，难传达那口气。<b>关键诗作宜对照原文与另一译本</b>，不要只凭一种译文下判断。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把「自白」当日记</h4><p>她的诗有极强的自传底料，但每一首都是反复改到「能接受的最终形式」的成品。把诗行当供词，等于跳过她最用力的那一层。</p></div>
+<div class="trap"><h4>陷阱二 · 只读《爹爹》</h4><p>把她缩成「父女创伤」一个标签，就看不见《晨歌》里的母性、《词语》里的语言观、《气球》里的日常。她的版图远大于一首名作。</p></div>
+<div class="trap"><h4>陷阱三 · 把死亡美学当生命态度</h4><p>「我做得很好」是角色台词。把角色的从容搬到作者身上，是对悲剧的美化，也是对生者的误导。</p></div>
+<div class="trap"><h4>陷阱四 · 忽略她极其用功</h4><p>她拿过奖学金、受过严格的学院训练、每首诗都有打字稿与修改痕。她的「爆发」是长期手艺积累后的决堤，不是纯靠情绪。</p></div>
+<div class="trap"><h4>陷阱五 · 用「女诗人」框住她</h4><p>她当然写女性经验，但她的技术野心是诗本身的：声音、意象系统、神话结构。只按性别标签读，会把她的工程读成倾诉。</p></div>
+<div class="trap"><h4>陷阱六 · 把编者的顺序当作者原意</h4><p>《爱丽儿》的篇目经过调整，部分诗被移出。读全集时须分清：哪是她夹好的那一叠，哪是后来编订的结果。</p></div>
+<div class="trap"><h4>陷阱七 · 只读中译，不问声音</h4><p>她的诗有一半是「怎么念」。中译能给你意象与结构，给不了那口气；不下功夫听原文，就摸不到她真正的武器。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是诗全集，不是传记</h4><p>本书只提供作品与编订说明，不含生平考据。要理解她的处境（婚姻、疾病、时代），须另读传记与书信。</p></div>
+<div class="limitation"><h4>早期作品仅选五十首</h4><p>一九五六年前的二百二十首左右，编者只选了「看上去最好的五十首」。这一期的全貌，本书不给。</p></div>
+<div class="limitation"><h4>编排含编者判断</h4><p>创作时间的确定、组诗内部的先后、篇目的取舍，都有编者的推断。凡涉及「她原本想怎样」，须存疑。</p></div>
+<div class="limitation"><h4>中译难传声音</h4><p>译本可作入门与理解之助，但韵律、头韵、语速的杀伤力，须回原文。以译文的平淡判断她「不过如此」，是错判。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>情绪不是「写出来」的，是找到一个能装住它的东西——一只黑鞋，比一百个「痛苦」都有力。</li>
+<li>一个写作者真正的成熟，是敢用自己真实的声音说话，哪怕那声音不好听。</li>
+<li>把材料用到尽头的人，往往也把自己用到了尽头：这既是成就，也是警示。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是「一个悲剧女诗人的故事」，而是一套<b>把私人经验炼成公共语言的工艺</b>：用物象承担情绪、用声音代替修饰、用一套自造的象征系统让不同的诗互相发电。学会这套工艺，你写任何东西都会更硬。</div>
+<div class="tags"><span>普拉斯</span><span>诗歌技艺</span><span>意象</span><span>声音</span><span>自白诗</span><span>象征系统</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下摘取自冯冬译本正文（回原文核校），逐句配一句赏析。她的句子多半短，杀伤力不在辞藻，在断行的那一口气。</div>
+
+<div class="jv">
+<div class="lab">其一 · 开篇之问</div>
+<div class="q">词语的仪式如何弥补浩劫？</div>
+<div class="a"><b>赏析：</b>全集的第一个大问题，也是她一生的题目：语言到底能不能收拾残局。她后来用两百多首诗回答。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 最不像诗的比喻</div>
+<div class="q">爱使你走动如一只胖金表。</div>
+<div class="a"><b>赏析：</b>「胖」和「金表」都不美，却把新生儿的笨重、贵重与滴答作响一并写下。好比喻常常是丑的。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 夜的听觉</div>
+<div class="q">整夜你飞蛾的呼吸／摇曳于平坦的红玫瑰花丛。</div>
+<div class="a"><b>赏析：</b>「飞蛾的呼吸」写婴儿的轻，「平坦的红玫瑰花丛」写被褥的花色。两个静物，一个母亲彻夜未眠。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 全诗的第一刀</div>
+<div class="q">爹爹，我必须杀了你。</div>
+<div class="a"><b>赏析：</b>七个字，第二人称，动词不留余地。这一句之所以震撼，不是因为它狠，是因为它来得太早——诗才刚开始。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 把私事写成历史</div>
+<div class="q">每个女人都崇拜一个法西斯分子，／靴子踩在脸上，残暴的／残暴的畜生的心，就像你。</div>
+<div class="a"><b>赏析：</b>她把父女关系接上二十世纪的暴政，私人的怨因此有了公共的重量——这是「神话化」的具体做法。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 收束的粗野</div>
+<div class="q">爹爹，爹爹，你这杂种，我说完了。</div>
+<div class="a"><b>赏析：</b>用一句脏话结束一场仪式。前面积累的所有庄严，都在这句里被故意摔碎——她不要和解，只要说完。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 最容易被误读的一句</div>
+<div class="q">死亡／是一种艺术，像其他一切事物。／我做得很好。</div>
+<div class="a"><b>赏析：</b>这是角色在台上说的话，语气越从容，越见其恐怖。请把它当台词读，不要当格言读。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 复活的姿态</div>
+<div class="q">我披着红发／从灰烬中复活／像吃空气一样吃人。</div>
+<div class="a"><b>赏析：</b>她把「复活」写成一场进食：不是重生，是反噬。这句的力量来自于它拒绝被同情。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 语言的本体</div>
+<div class="q">斧头／击打后，木头鸣响，／还有回声！</div>
+<div class="a"><b>赏析：</b>三个短句，把「词—物—回响」的关系讲完。她晚年不再写情绪，只写语言自己怎么工作。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 词的下场</div>
+<div class="q">干枯的词语，没有骑手，／永不疲倦的马蹄声。</div>
+<div class="a"><b>赏析：</b>词离开了人，还在跑。写作者读到这句会发凉：作品比作者活得久，也比作者更无情。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 终章第一句</div>
+<div class="q">这女人完美了。</div>
+<div class="a"><b>赏析：</b>五个字，用「完美」这个词写死亡。冷到极处的写法，是把最重的判断说得最轻。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 月亮的习惯</div>
+<div class="q">月亮没什么好悲哀，／她从骸骨的头巾下凝视。／她已习惯这种事。</div>
+<div class="a"><b>赏析：</b>把宇宙写成见惯不惊的旁观者——最冷的一句不在人，在天。这也是她最后的语调。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《未来是一只灰色海鸥》（西尔维娅·普拉斯 著，冯冬 译，上海译文出版社）· 诗中「我」为诗学构造，不等于作者本人；死亡书写属文学，绝不可浪漫化或模仿；如有情绪危机请立即寻求专业帮助</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谜踪之国（全集） · 思维模型精华</title><style>
+:root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.9;font-size:17px}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px 90px}
+header.hero{text-align:center;padding:64px 16px 38px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,40px);letter-spacing:1px}
+.hero .kicker{color:var(--red);font-size:15px;letter-spacing:3px;margin-bottom:14px}
+.ribbon{display:inline-block;background:var(--red);color:#fff;font-size:13px;padding:4px 16px;border-radius:20px;margin-top:14px;letter-spacing:1px}
+nav.sticky{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+nav.sticky button{font-family:var(--serif);font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:20px;transition:.15s}
+nav.sticky button:hover{border-color:var(--red)}
+nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+section{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:30px;margin:24px 0;scroll-margin-top:70px}
+section h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+section h2 .ico{width:22px;height:22px;color:var(--red);flex:none}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.one-liner{background:var(--red-light);border-left:4px solid var(--red);padding:18px 22px;font-size:19px;font-weight:600;line-height:1.8}
+.skeleton{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.skeleton .col{border:1px solid var(--border);border-radius:5px;padding:14px 16px;background:var(--bg)}
+.skeleton .col b{color:var(--red);display:block;margin-bottom:6px;font-size:15px}
+.skeleton .col span{font-size:14px;color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h3 .num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card p{font-size:15.5px;color:#3a332b;margin:6px 0}
+.quote{border-left:3px solid var(--red);background:var(--bg);padding:12px 16px;margin:14px 0;font-size:15.5px;color:#4a423a}
+.quote::before{content:"原书金句 · ";color:var(--red);font-weight:600;font-size:13px}
+.steps{margin:14px 0;padding-left:0;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 38px;font-size:15px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--red-light);color:var(--red);border:1px solid var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.act{margin-top:12px;padding:10px 14px;background:var(--bg);border-left:3px solid var(--red);font-size:15px}
+.act b{color:var(--red)}
+.trap{border-left:4px solid var(--red);background:#fff;padding:14px 18px;margin:12px 0;border:1px solid var(--border);border-left:4px solid var(--red)}
+.trap b{color:var(--red)}
+.warn{border:1px solid var(--red);background:var(--red-light);padding:14px 18px;margin:14px 0;border-radius:5px}
+.warn b{color:var(--red)}
+.limitation{border:1px dashed var(--border);padding:14px 18px;margin:14px 0;font-size:15px;color:#4a423a}
+.takeaway{background:var(--red-light);border-radius:6px;padding:22px 24px}
+.takeaway ol{counter-reset:t;padding-left:0;margin:8px 0}
+.takeaway ol li{list-style:none;counter-increment:t;position:relative;padding:10px 0 10px 40px;font-size:16px;border-bottom:1px dashed var(--border)}
+.takeaway ol li::before{content:counter(t);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:14px;padding:3px 12px;background:#fff}
+.tag.r{background:var(--red);color:#fff;border-color:var(--red)}
+.source-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:34px;line-height:1.8}
+@media(max-width:600px){body{font-size:16px}section{padding:22px 18px}.wrap{padding:0 14px 70px}.skeleton{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="hero">
+<h1>谜踪之国（全集）</h1>
+<div class="kicker">思维模型精华 · 冒险小说（四部）</div>
+<div class="ribbon">虚构叙事类 · 立项→推进→结算</div>
+</header>
+<nav class="sticky" id="nav">
+<button data-target="core">一句话内核</button><button data-target="stand">立项轴</button>
+<button data-target="ally">推进轴</button><button data-target="guard">结算轴</button>
+<button data-target="traps">陷阱与反例</button><button data-target="limits">局限与边界</button>
+<button data-target="take">带走三句</button></nav>
+
+<section id="core">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>一句话内核</h2>
+<div class="sub">不是考古报告，不是地理教材，是长篇探险史诗的构造法</div>
+<div class="one-liner">三人组（司马灰 / 罗大舌头 / 阿脆）以「憋宝」传统手艺切入国家绝密地下探险，四部连续<b>下潜</b>（从地表秘境到万米地心）。可迁移的叙事方法论：用<span>一门手艺当门票 + 层层下潜结构 + 科学外壳包装</span>撑起超长篇——这是探险史诗的骨架，不是真实地理考据。</div>
+<div class="skeleton">
+<div class="col"><b>立项轴</b><span>手艺（憋宝）+ 绝密委托 + 不可拒的切入点：你已下坑，故事由此展开。</span></div>
+<div class="col"><b>推进轴</b><span>三人互补结盟 + 四部连续下潜（占婆→楼兰→神农→幽潜），层层深入未知。</span></div>
+<div class="col"><b>结算轴</b><span>地心终极秘密 + 代价 + 留白（终点 / 载入历史的一击 / 失落的百分之九十九）。</span></div>
+</div>
+<div class="tags"><span class="tag r">探险叙事</span><span class="tag">层层下潜</span><span class="tag">手艺门票</span><span class="tag">伪考古外壳</span></div>
+</section>
+
+<section id="stand">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>论点一 · 立项轴（手艺即门票）</h2>
+<div class="sub">用「一门稀缺手艺」给主角一个无法被替代的入场资格</div>
+<div class="card">
+<h3><span class="num">1</span>憋宝手艺作专业背书</h3>
+<p>开篇「黑屋憋宝」以传统盗墓 / 寻宝技艺开篇，主角团凭手艺而非运气被需要，专业感立刻立住，区别于普通遇险路人。</p>
+<div class="quote">黑屋憋宝。</div>
+<div class="act"><b>可执行：</b>立项给主角一个「只有他会」的技能，让任务非他不可，天然合理化卷入。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>绝密委托赋予正当性</h3>
+<p>国家 / 组织级绝密任务把私人探险升格为「不得不去」的使命，规避「为啥要去送死」的读者质疑。</p>
+<div class="act"><b>可执行：</b>用一层「更大棋局」包裹个人动机，使冒险有外部推力而非一时冲动。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>不可拒机制：你已经下坑</h3>
+<p>从「野人山」「蚊式运输机」起，主角团步步被环境锁死——出口断、补给绝、退路封，悬念由「去不去」转为「怎么活出来」。</p>
+<ol class="steps"><li>定一门稀缺手艺作为主角专属门票</li><li>叠一层组织级任务提供正当推力</li><li>用环境（塌方/迷雾/绝路）封死退路</li><li>每部开局即把人重新困入新绝境</li></ol>
+<div class="act"><b>可执行：</b>立项 = 手艺稀缺性 × 任务紧迫性 × 物理不可退，三者齐备才稳。</div>
+</div>
+</section>
+
+<section id="ally">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>论点二 · 推进轴（互补结盟与层层下潜）</h2>
+<div class="sub">靠稳定的三人组 + 不断加深的空间结构持续推进</div>
+<div class="card">
+<h3><span class="num">1</span>角色分工固定互补</h3>
+<p>司马灰（决断与经验）、罗大舌头（插科打诨、松弛节奏）、阿脆（技术与冷静）形成铁三角，冲突少而默契足，长线不腻。</p>
+<div class="act"><b>可执行：</b>长系列先钉死角色分工，读者靠「他们怎么配合」而非新人物获得安全感。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>层层下潜的空间结构</h3>
+<p>四部各六卷 × 九话，空间从地表秘境（黑屋 / 野人山）→ 地下城（楼兰 / 神农天匦）→ 万米地心（幽潜重泉），「向下」即递进，结构自明。</p>
+<div class="quote">命运是条神秘的河。</div>
+<div class="act"><b>可执行：</b>用「单一物理维度的持续加深」（下潜 / 登高 / 深入）替读者背住全局进度。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>科学外壳包装氛围</h3>
+<p>费城实验、北纬30度、海森堡不确定原理、磁山、地下肉芝等名词给冒险披上「似乎有据」的外衣，增强沉浸而非真科普。</p>
+<ol class="steps"><li>固定三人组分工，减少新人认知负担</li><li>每部把空间再往下推一层，保持新鲜</li><li>用真实科学名词做「氛围锚」提升可信感</li><li>每卷结尾留钩子衔接下一卷</li></ol>
+<div class="act"><b>可执行：</b>推进 = 稳定班子 + 加深空间 + 科学糖衣，三者循环即超长篇续航。</div>
+</div>
+</section>
+
+<section id="guard">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>论点三 · 结算轴（终极秘密与代价）</h2>
+<div class="sub">给地心秘密标代价、留未解，而非全揭秘</div>
+<div class="card">
+<h3><span class="num">1</span>代价意识：不老不死的反噬</h3>
+<p>「不老不死」「死了又死」揭示地下诱惑的代价——得到永生式秘密的人，往往失去常态与同伴，避免「宝藏即幸福」的俗套。</p>
+<div class="act"><b>可执行：</b>终极秘密旁一定摆清代价，让读者权衡而非艳羡。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>终极秘密：地下文明与肉芝</h3>
+<p>「地下肉芝」「地心掠食者」「禹王古碑」把谜底推向文明级尺度，呼应开篇「憋宝」的小手艺与终局的宏大形成张力。</p>
+<div class="quote">终点。</div>
+<div class="act"><b>可执行：</b>结算的谜底要比立项切口大一个数量级，才有「不虚此行」的满足。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>开放收口：留百分之九十九</h3>
+<p>「载入历史的一击」「失落的百分之九十九」明示地下世界只揭一角，余下留白，给续作与读者想象留口。</p>
+<ol class="steps"><li>核心谜题给文明级答案</li><li>同步交代主角付出的代价</li><li>次要线索主动留白，不强行填坑</li><li>用「未解比例」收束，保持神秘续航</li></ol>
+<div class="act"><b>可执行：</b>结算 = 宏大答案 + 明确代价 + 主动留白，超长篇才能既收口又可持续。</div>
+</div>
+</section>
+
+<section id="traps">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>常见陷阱与反例</h2>
+<div class="sub">把冒险小说当真地理/考古，是最危险的七种误读</div>
+<div class="trap"><b>① 把占婆古国 / 楼兰 / 神农架地下设定当真实考古结论。</b>地下王国、古城地底均为文学架空，对号入座真实文明属过度联想。</div>
+<div class="trap"><b>② 把「费城实验 / 北纬30度 / 海森堡」等当书中设定即事实。</b>科学名词只是氛围糖衣，被文学化放大，非科普结论。</div>
+<div class="trap"><b>③ 把「地下深渊文明」当未解之谜「真相」。</b>传奇色彩服务悬念，当「实锤」援引即伪科学化误读。</div>
+<div class="trap"><b>④ 把三人组冒险当野外勘探方法论。</b>戏剧化遇险与脱困不能替代真实勘探、科考的安全与组织规范。</div>
+<div class="trap"><b>⑤ 忽略虚构性，迁移到对地理 / 地质 / 民族的判断。</b>以小说框架套真实地域与族群，是用叙事替代事实。</div>
+<div class="trap"><b>⑥ 把「憋宝 / 盗墓手艺」浪漫化正当化。</b>属虚构职业设定，现实中盗掘文物违法，不得美化或效仿。</div>
+<div class="trap"><b>⑦ 用小说框架替代对真实探险 / 科考的组织程序判断。</b>违反巡察硬界限——对真实事项须以客观证据与组织程序为准。</div>
+</section>
+
+<section id="limits">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>作者局限与适用边界</h2>
+<div class="sub">强边界 · 双 warn 置顶（逐项点名虚构）</div>
+<div class="warn"><b>警告一（设定≠史实，逐项点名）：</b>本书为虚构冒险小说（全集四部：雾隐占婆 / 楼兰古城 / 神农天匦 / 幽潜重泉）。司马灰、罗大舌头、阿脆、赵老憋等<b>均为虚构人物</b>；占婆地下王国、楼兰古城地底、神农天匦、幽潜重泉、地下肉芝、地心掠食者、费城实验文学化等<b>均为架空冒险设定</b>，<b>非考古 / 地理 / 历史定论</b>。书中科学名词仅为氛围包装，不得当作真实知识引用。</div>
+<div class="warn"><b>警告二（巡察适配硬界限）：</b>干部健康信息属个人隐私，严禁涉及；<b>不得用体质 / 心理 / 冒险框架评价干部</b>；对干部的评价必须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，<b>不得凭小说叙事 / 伪科学外壳替代调查取证与组织程序</b>。本书仅供叙事方法鉴赏，不得作为任何人事、地理或案情判断依据。</div>
+<div class="limitation"><b>来源与局限性：</b>网络探险小说全集，四部结构、每部六卷 × 九话，共 216 话 + 序章 + 作品相关 + 后记。融合军事冒险、伪考古、伪科学设定，科学外壳仅为氛围包装；长篇连载，部分设定前后需读者自行脑补。蒸馏仅取「立项—推进—结算」叙事骨架作可迁移方法论，不读通全文、不展开情节细节（按手册 §1.4 虚构叙事类规范）。</div>
+</section>
+
+<section id="take">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>可立刻带走的三句话</h2>
+<div class="takeaway">
+<ol>
+<li>超长篇探险的立项 = <b>稀缺手艺 × 绝密任务 × 物理不可退</b>，让主角「非去不可」比「想去」更稳。</li>
+<li>推进靠 <b>稳定三人组 + 单一维度持续加深（层层下潜）+ 科学糖衣</b>，这三样循环即超长篇续航。</li>
+<li>结算要给秘密 <b>宏大答案 + 明确代价 + 主动留白</b>；但全书是虚构，<b>任何设定都不得迁移到对真实地域、机构、干部的判断</b>。</li>
+</ol>
+<div class="tags"><span class="tag r">探险史诗</span><span class="tag">下潜结构</span><span class="tag">班子分工</span><span class="tag">虚构边界</span></div>
+</div>
+</section>
+
+<div class="source-note">
+蒸馏来源：《谜踪之国（全集）》（网络探险小说，四部：雾隐占婆 / 楼兰古城 / 神农天匦 / 幽潜重泉，共 216 话 + 序章 + 作品相关 + 后记）。方法：按手册 §1.4 虚构叙事类「不读通」规范，仅抓章节行号与立项—推进—结算骨架锚点（Grep 全 216 话标题 + 读序章 / 各部首卷关键话），未通读全文。处置：三论点改用「立项→推进→结算」三轴（§1.6 确认对虚构叙事类通用）；双 warn 置顶并逐项点名最像考据的虚构内容（司马灰等人物、占婆 / 楼兰 / 神农架地下设定、费城实验文学化等）。本页为本地中间产物，精华页定稿须同步资料库云端 page，回执链接；仅出本地，如需同步云端请回一声。
+</div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script><!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>妈阁是座城 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>妈阁是座城</h1>
+<div class="by">严歌苓 · 长篇小说 · 澳门赌城、叠码仔与横贯百年的“赌咒”</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构与赌博题材</b> · 本书为<b>文学虚构</b>，以澳门赌城、叠码仔与赌徒为题材，是对赌博<b>毁灭性的冷峻书写</b>，<b>不美化赌城、不浪漫化赌博</b>，更不当作博彩指南或消费符号。</div>
+
+<div class="warn"><b>边界二 · 不替代现实求助</b> · 书中对赌徒沉沦、家庭崩坏的描写是<b>艺术化警示</b>，不构成对赌博成瘾的轻描淡写；现实中若涉赌瘾、债务与家庭危机，须寻求专业戒赌与法律、心理援助。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">《妈阁是座城》从梅晓鸥五代家族的“赌咒”写起：祖奶奶梅吴娘因男人出洋赌光一切、愤而溺死三个男婴；祖公梅大榕赌尽聘礼、投海自尽。一百多年后，梅晓鸥成了澳门贵宾厅的“叠码仔”，靠把赌徒引上赌台、替赌场讨债为生，“从不敢细想她到底算干什么的”。天之骄子段凯文、颓唐艺术家史奇澜……一个接一个在赌台上“迷途忘返”、倾家荡产。严歌苓写的不是赌城的香艳，而是一道横贯百年的诅咒：赌，如何把男人变成“咸水泡发的豪杰”，又如何让最清醒的局内人也逃不开。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有与“瘾”擦肩、或靠别人的瘾谋生的人。梅晓鸥是局内最清醒的一个，却靠抽离感情才站稳；书要我们看见的，不是赌桌上的输赢，而是瘾如何把人一代代复制成同一种结局。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看赌——它从不是“搏一把”的浪漫，而是麻醉与逃避，是“不饿不渴不困不解手更不晕船”的沉沦；二是看局内人——最清醒的人，往往最孤独，也最逃不开。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你察觉自己或身边人正滑向某种“越陷越深”的局（不限于赌），记住书里的循环——它从不挑时代与岸，往昔今夕，彼此彼此。</div>
+<div class="tags"><span>严歌苓</span><span>澳门赌城</span><span>赌博题材</span><span>叠码仔</span><span>家族诅咒</span><span>人性幽微</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>梅晓鸥：赌城的“叠码囡”</h3>
+<p>她给贵宾厅拉客、讨债，“从不敢细想她到底算干什么的”；存心忽略客户姓名，因为“有名有姓的人容易让她用意气，动感情”。靠抽离感情，她成了这一行里的成功者——清醒，是她唯一的护身符。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>五代赌咒：溺婴与投海</h3>
+<p>梅吴娘溺死三个男仔、梅大榕赌光聘礼投海；百年后“原来海峡两岸，往昔今夕，彼此彼此”。赌的毁灭性跨时空复制，男人被它变成“咸水泡发的豪杰”，女人则在诅咒里世世代代还债。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>段凯文们：天之骄子的坠落</h3>
+<p>“始于金秋假期的赌场搏杀”最终画出怎样的人生路线图？“是什么魔障让投出诱饵的梅晓鸥反而屡遭段凯文暗算”——赌徒的痴，连诱饵都要反咬一口，越是体面的人，崩塌越惊心。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>赌作为逃生舱</h3>
+<p>“一赌他可以不饿不渴不困不解手更不晕船”：赌博是麻醉，也是逃避，恰如梅大榕用赌治晕船，用更深的沉沦盖住眼前的沉沦。瘾，从来都是拿一种昏迷换另一种昏迷。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“囡好啊，哪点不好？不赌，不嫖，不抽，不喝……囡没哪点不好。”——一百多年前梅吴娘的反问，道尽一个被男人赌垮的女人的绝望；这句话，送给所有看清“瘾”之毁灭、却仍困在局中的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在“靠别人的瘾谋生”</h3>
+<p>梅晓鸥的“不敢细想”，会让所有身处灰色地带、以他人弱点为生的人照见自己的边界——抽离感情是生存术，也是对自己良知的暂时封口。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过一个人被赌 / 瘾拖垮</h3>
+<p>段凯文、史奇澜、还有那些“用一年生命换一笔高薪、只为回到赌台收复筹码”的人，是无数被瘾吞没者的缩影。书不嘲笑崩塌，而是指出它如何一步步发生。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你信“清醒的局内人最孤独”</h3>
+<p>梅晓鸥比谁都懂这行的代价，却比谁都脱不开身。这种“最清醒也最困”的处境，是严歌苓写得最冷也最准的一种孤独。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不美化赌城与赌博</h4>
+<p>澳门、贵宾厅、叠码只是<b>小说的冷峻布景</b>。读它<b>不能把赌城读成奢华奇观、把下注读成刺激的博弈</b>；书的主角是倾家荡产与世代还债，不是赢家的传奇。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代现实求助</h4>
+<p>书中沉沦与崩坏是<b>警示而非娱乐</b>。现实中若遇赌瘾、债务、家庭危机，<b>须寻求专业戒赌机构与法律、心理援助</b>，而非照搬书中“再搏一把翻本”的幻觉。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 当澳门风情 / 奢华奇观来读</h4>
+<p>只看见赌城的灯红酒绿，会错过全书真正的重力——瘾如何把人变成“咸水泡发的豪杰”。把书读成猎奇的都市传奇，恰恰辜负了它的冷笔。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把梅晓鸥的“清醒”读成赢家</h4>
+<p>她确实是局内最清醒的，但清醒不等于赢。她“从不敢细想自己算干什么的”，这份清醒本身就是被困的证明，而非可供羡慕的姿态。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把赌徒的崩塌当成个人道德失败</h4>
+<p>段凯文们不是简单的“没定力”。书要我们看到赌的魔障如何跨阶级、跨世代复制——把崩塌全归为个人道德，会漏掉结构与人性共同的合谋。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>理解“瘾”对人与家庭的系统性毁灭；体认局内人抽离感情的自保与孤独；在自身或身边滑向沉沦时，看见那条百年未变的循环。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作澳门旅游、博彩或奢华生活的想象素材；当作对具体赌徒、地区或行业的定性；替代对赌博成瘾、债务与家庭危机的专业求助。小说是镜子，不是赌场指南，也不是判决书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>赌从不是“搏一把”的浪漫，而是麻醉——“不饿不渴不困不解手更不晕船”的沉沦，用一种昏迷换另一种昏迷。</li>
+<li>最清醒的局内人往往最孤独：梅晓鸥“从不敢细想自己算干什么的”，清醒本身就是被困的证明。</li>
+<li>赌的诅咒跨时代跨岸复制——“往昔今夕，彼此彼此”，看见循环，才可能在自己这一代收住。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">囡好啊，哪点不好？不赌，不嫖，不抽，不喝，荒年来了不上山做土匪，出息了也不会挑唆大家造反推翻朝廷，囡没哪点不好。</div><div class="a">梅吴娘隔着百年的一声反问。被男人赌垮的女人，把希望全押在“不赌”的女儿身上——这句看似强硬的掰扯，里子是几代人的绝望。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">一赌他可以不饿不渴不困不解手更不晕船。</div><div class="a">赌博作为逃避的极致。梅大榕用赌治晕船，用更深的沉沦盖住眼前的沉沦——严歌苓一句话，道尽瘾的本质：拿一种昏迷换另一种昏迷。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她从不敢细想她到底算干什么的。</div><div class="a">梅晓鸥的自我保护。叠码仔这份营生，想深了便不堪——清醒的人用“不去细想”封住良知，恰恰是她被困的最无声的证据。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">晓鸥这一行在妈阁有个头衔，叫“叠码仔”。</div><div class="a">一个头衔，定义了一种靠他人沉沦为生的灰色身份。严歌苓不审判她，却让这个称呼本身带着凉意——靠引别人下注谋生，是种怎样的活法。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她存心忽略客户们的姓名；有名有姓的人容易让她用意气，动感情，而掺了意气和感情，她不会有如今的成功。</div><div class="a">成功的代价是抽离。梅晓鸥把客户还原成“那帮人”“那个人”，用冷漠兑换业绩——这疏离，是她在赌城里活下来的铠甲，也是她的牢。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">就像晓鸥的阿祖梅大榕一样，在美国旧金山和老家东莞之间、在富庶和赤贫之间往返，最终壮烈自尽。</div><div class="a">百年轮回的残酷对照。赌徒们输光后去远洋渔船卖命、只为回到赌台收复筹码，与当年投海的阿祖重叠——诅咒从不在意你是哪一代。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">原来海峡两岸，往昔今夕，彼此彼此。</div><div class="a">全书最轻也最重的一句收束。赌的毁灭性不分地域、不分时代，复制得一丝不差——严歌苓用“彼此彼此”四个字，把百年悲喜剧压成了一个圈。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">是什么魔障让投出诱饵的梅晓鸥反而屡遭段凯文暗算？</div><div class="a">简介里抛出的悬念，也是全书的诘问。瘾中人连救他的人都要反咬——“魔障”二字，道尽赌徒那种不可理喻、也不肯被救的痴。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

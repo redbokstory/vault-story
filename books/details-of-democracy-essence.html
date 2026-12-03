@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《民主的细节》精华 · 仓颉蒸馏</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --ink:#2b2721;
+  --ink-2:#5d564a;
+  --red:#b52d38;
+  --red-soft:#c9585f;
+  --line:#d9cfba;
+  --card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"宋体","SimSun",serif;
+  font-size:17px;line-height:1.9;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+.ribbon{height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 34%,transparent 34%,transparent 66%,var(--red) 66%,var(--red) 100%);margin:0 0 26px}
+header.top{padding:34px 0 18px;border-bottom:2px solid var(--line)}
+.kicker{font-family:"楷体","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:14px;margin:0 0 10px}
+h1.title{font-family:"楷体","KaiTi",serif;font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.meta{color:var(--ink-2);font-size:14px;line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 28px}
+nav.toc .inner{max-width:820px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"楷体","KaiTi",serif;font-size:14px;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:3px;padding:5px 11px;cursor:pointer;transition:.18s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fff}
+section{padding-top:38px}
+h2.sec{font-family:"楷体","KaiTi",serif;font-size:24px;font-weight:700;margin:0 0 6px;padding-left:16px;border-left:5px solid var(--red);line-height:1.4}
+.sec-id{font-size:12px;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.lead{color:var(--ink-2);font-size:15px;margin:0 0 20px}
+.warn{border:1px solid var(--red);border-left:6px solid var(--red);background:#fdf3f1;border-radius:4px;padding:14px 16px;margin:22px 0 6px}
+.warn .wt{font-family:"楷体","KaiTi",serif;font-weight:700;color:var(--red);font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.onecore{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:22px 22px 18px;margin:8px 0 6px}
+.onecore .q{font-family:"楷体","KaiTi",serif;font-size:21px;line-height:1.7;color:var(--ink);margin:0}
+.onecore .by{font-size:13px;color:var(--ink-2);text-align:right;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px 22px;margin:16px 0}
+.card .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;background:var(--red);color:#fff;border-radius:50%;font-size:15px;margin-right:10px}
+.card h3{font-family:"楷体","KaiTi",serif;font-size:19px;margin:0;display:inline-block}
+.quote{border-left:3px solid var(--red-soft);background:#faf6ec;padding:11px 14px;margin:14px 0;font-size:16px;color:var(--ink)}
+.quote span{display:block;text-align:right;font-size:13px;color:var(--ink-2);margin-top:5px}
+.steps{padding-left:0;margin:12px 0 0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:16px}
+.steps li::before{content:"";position:absolute;left:6px;top:12px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.act{margin-top:14px;background:#f3ece0;border:1px dashed var(--red-soft);border-radius:4px;padding:11px 14px;font-size:15px}
+.act b{color:var(--red)}
+.trap{border-left:4px solid var(--line);padding:11px 0 11px 16px;margin:13px 0}
+.trap .t{font-weight:700}
+.trap .t::before{content:"陷阱 · ";color:var(--red);font-weight:400;font-size:14px}
+.trap p{margin:4px 0 0;font-size:16px}
+.tags{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;border:1px solid var(--red-soft);color:var(--red);border-radius:20px;padding:4px 12px}
+.num3{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.num3 div{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:15px 16px}
+.num3 .n{font-family:"楷体","KaiTi",serif;font-size:15px;color:var(--red);font-weight:700;margin-bottom:6px}
+ol.tl{padding-left:20px}
+ol.tl li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:16px;font-size:13px;color:var(--ink-2)}
+@media (max-width:600px){
+  body{font-size:16px}
+  h1.title{font-size:26px}
+  .wrap{padding:0 15px 70px}
+  nav.toc .inner{padding:0 15px}
+  nav.toc button{font-size:13px;padding:4px 9px}
+  .card,.onecore{padding:16px 15px}
+  .onecore .q{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+
+<div class="wrap">
+<header class="top">
+  <p class="kicker">仓 颉 蒸 馏 · 思 维 模 型</p>
+  <h1 class="title">《民主的细节》<br>读一个制度，别读它的宣言，去读它普通人过日子绕不开的那几道弯</h1>
+  <p class="meta">
+    <b>刘瑜</b> 著 · 生活观察随笔集（2008 前后，五篇：权力制衡／公民社会／福利—平等／法治—自由／人物）<br>
+    抽样精读 4 篇 + 全篇骨架 · 本页只取<b>观察方法</b>，不取任何具体结论<br>
+    <b>题材处置：涉外国政治制度比较，按手册 §1.4 置双警示</b>
+  </p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <button data-target="core">内核</button>
+    <button data-target="stand">三大论点</button>
+    <button data-target="ally">可用工具</button>
+    <button data-target="guard">落地守卫</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </div>
+</nav>
+
+<div class="warn">
+  <div class="wt">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b52d38" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    题材硬边界 · 个人随笔，非定论非依据
+  </div>
+  本书是作者 2000 年代旅美期间对美国政治与社会生活的<b>个人观察随笔</b>，属<b>作者个人观点与文学化表达</b>，既非学术研究定论，也非政策依据，更不构成对中国任何单位、制度或干部的判断。所引数据、案例、人名均有具体年份与地域背景（多截至 2008 年前后），<b>不能移用于当下中国国情</b>。阅读只取「观察方法」，具体结论一律回退到官方口径与权威统计。
+</div>
+
+<div class="warn">
+  <div class="wt">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b52d38" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    巡察适配硬界限 · 手册 §5
+  </div>
+  <b>严禁</b>把本书任何表述用于评价、对照、推断中国任何单位或干部；<b>严禁</b>把他国制度比较的结论反向套用于本单位整改、考核或责任划分。干部健康、家庭、心理状态、生活细节<b>属隐私，一律不得涉及</b>。评价须<b>依规依纪、以事实为依据、以客观证据（书证／物证／第三方记录）为准</b>，不得凭文学叙事、外国案例或作者印象替代调查取证与组织程序。
+</div>
+
+<section id="core">
+  <span class="sec-id">SEC 01 · CORE</span>
+  <h2 class="sec">一句话内核</h2>
+  <p class="lead">大词（自由、效率、民主）落到程序上才有意义；程序落到一件日常小事上才看得见。</p>
+  <div class="onecore">
+    <p class="q">读一个制度，不要先读它的宣言，去读它普通人过日子时绕不开的那几道弯。</p>
+    <p class="by">——从「一个美国人生了病怎么办」开始的方法</p>
+  </div>
+  <div class="card">
+    <span class="num">核</span><h3>这套方法拆成三步就能复用</h3>
+    <ul class="steps">
+      <li><b>找一个人人都会遇见的日常场景</b>（生病、投票、报销、投诉、签字）。</li>
+      <li><b>追问这条路上有哪几个角色、钱和责从哪到哪、谁被漏掉了。</b></li>
+      <li><b>把感受翻译成机制，再把机制翻译成一条可执行的程序</b>——落到「谁在几点、按什么顺序、对谁公开」。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="stand">
+  <span class="sec-id">SEC 02 · STAND</span>
+  <h2 class="sec">三大可执行论点</h2>
+
+  <div class="card">
+    <span class="num">1</span><h3>从「生一场病」这种小事，反推制度骨架与它的裂缝</h3>
+    <div class="quote">“运动的脂粉拭去之后，还是要回归制度。这个制度可能是个什么样？也许西方的经验和教训可以作为一个参照。我们不妨从一个简单的问题开始：一个美国人生了病怎么办？”<span>——福利—平等篇 · 有钱人该交多少税</span></div>
+    <ul class="steps">
+      <li>挑一件人人都会遇到、但没人会写进总结的场景（看病／迟到／报销／投诉）。</li>
+      <li>画出支撑它的<b>「四角关系」</b>：谁出钱、谁提供、谁审核、谁兜底（美国医疗＝单位／保险公司／医院／个人，外加政府对老人与残疾人兜底）。</li>
+      <li><b>数空隙</b>：市场和政府都没覆盖到的人有谁、有多少——书中算出 4 千多万人落进空白区。</li>
+      <li><b>两头都走一遍</b>：市场主导会怎样、政府主导会怎样，再判断哪一头的问题更可承受，而不是直接选边。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>把你手上正在盯的一项制度执行，还原成「一个人第一次遇到它要走的三步」，写下第几步开始卡。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">2</span><h3>把「自由」「效率」这类大词，逼到一条具体规则上</h3>
+    <div class="quote">“自由的悖论恰恰在于，自由的保障，来自于对自由的限制。……成熟的自由制度里，权利和责任总是具有对称性。”<span>——法治—自由篇 · 自由社会就是责任社会</span></div>
+    <ul class="steps">
+      <li>遇到大词先找它的<b>对应规则</b>：说「我们有自由」，就写出是哪一条规定限制了它才成立。</li>
+      <li>找<b>成本承担方</b>：这套繁文缛节的代价谁付（书中：企业承担召回成本，换来产品安全伤亡率三十年下降）。</li>
+      <li>找<b>对称项</b>：权利对着的责任落在谁头上——权利和责任不对称时，程序一定在某处空转。</li>
+      <li>找<b>例外与废止机制</b>：有没有退出通道（召回令、违规起诉、责任险），没有的话说明规则是装饰。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>挑你材料里 jargon 最重的三个词（自由／效率／活力／规范），逐个写出它们背后那条可执行、可核验的规则。</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span><h3>把「参与」写成能看见的流程，并且能当场验它是真是假</h3>
+    <div class="quote">“不是花瓶式的听证会，而是要通过辩论去粗取精地提炼民意……我不知道有什么比公开透明理性的参与本身更能训练民众的民主素质，就象我不能想象除了跳到水里学习游泳，还有什么别的学会游泳的方式。”<span>——民主与效率篇</span></div>
+    <ul class="steps">
+      <li><b>提前公示</b>：议题、时间、怎么报名，一样都不能少。</li>
+      <li><b>按立场分组、每人固定时长</b>：不是先到先得，是让不同意见都有位置。</li>
+      <li><b>决策者必须提问</b>：提问本身是「听进去了」的验收动作。</li>
+      <li><b>材料备案、会议公开、可查可回放</b>：事后能不能被third-party 复核，是真伪的分水岭。</li>
+      <li><b>形式化反查</b>：拒绝采访、代表产生方式不透明、名单要「彩排」——占一样，这次程序<b>作废</b>。</li>
+    </ul>
+    <div class="act"><b>本周动作：</b>拿这套五问（公示／分组／限时／提问／备案）去查你单位最近一次「征求意见」或「公示」，逐条打分并写出哪一条没做到。</div>
+  </div>
+</section>
+
+<section id="ally">
+  <span class="sec-id">SEC 03 · ALLY</span>
+  <h2 class="sec">可借用的工具</h2>
+  <div class="card">
+    <ul class="steps">
+      <li><b>蒙特哥莫利县听证会五步法</b>：提前公示 → 按立场分组 → 每人限时三分钟 → 立法委员提问确认理解 → 资料备案公开可查。可直接改造成任何一种「意见征集」流程模板。</li>
+      <li><b>倒 U 形框架</b>：转型期指标先恶化、稳定后回落。用于判断「一项新机制出台后短期变差」到底是阵痛还是失败——先给了忍耐的处方，再谈收口。</li>
+      <li><b>反向举证法</b>：先摆最强反例（陈水扁／卢泰愚／藤森／埃斯特拉达），再引学术框架回收结论。防止论证滑向「因为没反例所以成立」。</li>
+      <li><b>社会成本记账法</b>：「不民主的高效只是把问题后置或外部化……社会成本在那里，迟早都是要还的。」——把「被省掉的那一步」提前计进成本。</li>
+      <li><b>三问收口法</b>：写结论前自问——这条能落到哪个动作？谁付成本？反例是什么？答不出就别下结论。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="guard">
+  <span class="sec-id">SEC 04 · GUARD</span>
+  <h2 class="sec">落地守卫</h2>
+  <div class="card">
+    <ul class="steps">
+      <li><b>只取方法，不取结论</b>：本页所有方法（从小事反推制度、大词落规则、程序五问）都能迁移；凡涉及「哪种制度更好」的判断，一律回退到「以官方口径与权威统计为准」。</li>
+      <li><b>先声明时空边界</b>：写比较研究时带上年份、地域、样本量，不写「美国就是……」这种无边界判断。</li>
+      <li><b>原文过期提醒</b>：本书成于 2008–2009 年前后，书内数据（医疗支出占比、无保险人数、竞选花费）已显著变化，<b>不作当下依据</b>。</li>
+      <li><b>翻转检验</b>：任何从他国制度推来的做法，先问一句「这条在我们这里由谁的钱付、由谁担责」，答不出就停。</li>
+      <li><b>落到本职</b>：可用于整改材料的事实核查（措辞是否落到动作、程序是否可核验、形式化征意见如何识别）；<b>不</b>用于横向比较问责。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="traps">
+  <span class="sec-id">SEC 05 · TRAPS</span>
+  <h2 class="sec">常见陷阱与反例</h2>
+  <div class="trap"><div class="t">把「他国程序」直接搬成「我们该这么干」</div><p>作者自己在同一页就打了这个补丁：「按照一种政治上稳妥的说法，应当视国情而定。」跳过这句直接移植，是最常见的误读。</p></div>
+  <div class="trap"><div class="t">用个案断言制度</div><p>一个县的听证会程序不能代表全国；作者的观察窗口也只到麻省一处。拿单一经验当普遍规律，是随笔体最容易犯的错。</p></div>
+  <div class="trap"><div class="t">把作者的个人好恶包装成判断</div><p>「这小子上战争肯花 750 亿，却不肯用九牛一毛扩医保」是情绪化修辞，不是论证。修辞极强的句子，恰恰要单独标出来。</p></div>
+  <div class="trap"><div class="t">用反例推翻机制，再用框架把它捞回来</div><p>先举陈水扁案再说「倒 U 形」。这个结构本身没问题，但若读者只记住前半段，就会得出作者明确反对的结论——读到一半就下结论是主要风险。</p></div>
+  <div class="trap"><div class="t">把「不民主的高效」直接等同「低效」</div><p>作者其实算过机会成本（信任损失、资源浪费），但结论仍偏文学化。决策速度与决策成本是两件事，混为一谈会让「慢」背所有锅。</p></div>
+  <div class="trap"><div class="t">用「自由＝限制」作修辞替代论证</div><p>这句很漂亮，但不构成论证。真要论证，得拿出规则、成本、对称项三件套——也就是本页第二条那四步。</p></div>
+  <div class="trap"><div class="t">数据硬转</div><p>「4 千万人买不起保险」这类数字来自估计区间，写法上却像确数。引用时应保留口径与误差，不写「有 4000 万……」。</p></div>
+  <div class="trap"><div class="t">拿文学叙事当事实核</div><p>本书大量以情景、对话、印象入文（爱滋行走游行、含铅涂料合同、宠物粮回收）。这些是<b>例证</b>，不是<b>证据</b>，不能当作Field 调查结论引用。</p></div>
+</section>
+
+<section id="limits">
+  <span class="sec-id">SEC 06 · LIMITS</span>
+  <h2 class="sec">作者局限与适用边界</h2>
+  <ul class="steps">
+    <li><b>身份与窗口</b>：作者为旅美学者／专栏作者，观察集中在 2000 年代前半叶的美麻省等地，非系统田野调查。</li>
+    <li><b>体例</b>：专栏随笔体，论证靠举例与修辞，缺少脚注级数据链；本页蒸馏时已把散落的例证归并，不计为论证。</li>
+    <li><b>版本</b>：所用为 EPUB 精编本，有删节与排版错乱（「权力制衡篇」后的换行断裂、下载站残片已清洗），引文以语义为准。</li>
+    <li><b>对中国部分的讨论</b>：作者只写到「应当视国情而定」，本页因此<b>不引出任何可引用的中外优劣判断</b>。</li>
+    <li><b>与本职工作的边界</b>：可迁移的是「细节→机制→程序→形式识别」这条链；不可迁移的是任何以他国制度为参照的责任划分。</li>
+  </ul>
+</section>
+
+<section id="take">
+  <span class="sec-id">SEC 07 · TAKE</span>
+  <h2 class="sec">可立刻带走的三句话</h2>
+  <div class="num3">
+    <div><div class="n">一</div>读制度读它绕不开的那一道弯，不读它的宣言。</div>
+    <div><div class="n">二</div>大词必须落到一条可执行、可核验的规则上，落不下来就是修辞。</div>
+    <div><div class="n">三</div>看见「花瓶式程序」，用五问（公示／分组／限时／提问／备案）当场拆穿。</div>
+  </div>
+  <ul class="tags">
+    <li>观察方法</li>
+    <li>程序正义</li>
+    <li>形式主义识别</li>
+    <li>社会成本</li>
+    <li>非定论非依据</li>
+    <li>§5 硬界限</li>
+  </ul>
+</section>
+
+<footer>
+  仓颉蒸馏 · 单文件零依赖阅读页 · 六项自检：img=0 / base64=0 / 外链=0 / section=7 / warn=2 / nav 一一对应。<br>
+  全文入库节点见资料库；精华页为本地产物，云端同步需另行授权。
+</footer>
+</div>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 140, cur = 0;
+    for (var i=0;i<secs.length;i++){ if (secs[i] && secs[i].offsetTop <= y) cur = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===cur); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if (t) window.scrollTo({top: t.offsetTop - 70, behavior:'smooth'});
+    });
+  });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) sync(); });
+    }, {rootMargin:'-70px 0px -70% 0px', threshold:0});
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

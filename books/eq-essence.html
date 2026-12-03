@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哈佛公开课《情商决定高度》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>哈佛公开课《情商决定高度》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：弓健《情商决定高度》（多年成塔 EPUB 合集，当当出品）</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    情商不是<strong>天赋</strong>，而是<strong>可练的能力</strong>——<br>认识自己、管理情绪、激励自己、识别他人、处理关系。<br>决定人生成败的，往往不是智商那 20%，<br>而是这 80% 里你能不能<strong>不被情绪牵着走</strong>、<br>在低谷里把自己<strong>重新点燃</strong>。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先把 EQ 拆成“5 大可练领域 + 自我认知”
+  </h2>
+  <p class="section-sub">很多人把人际、成就问题全归咎于“智商不够”或“性格天生”。第一步是纠正坐标系：情商是可后天习得的技能，先把它的地图铺开，再从认识自己起步。</p>
+
+  <div class="card">
+    <h3>情商的五个领域（戈尔曼框架）</h3>
+    <p class="lead">心理学家把情商拆成五个可分别训练的领域。你某块弱不代表“情商低”，只说明那一块需要补。</p>
+    <ol class="steps">
+      <li><strong>认识自己（自我意识）：</strong> 情商的基石。能觉察自己身心状态、情绪波动的人，对生活掌控力更强。</li>
+      <li><strong>管理情绪：</strong> 在自我觉察基础上恰当地处理情绪。沉迷积极情绪或受缚于消极情绪，结果都是“自我迷失”。</li>
+      <li><strong>激励自己：</strong> 面对挫折保持热情、持之以恒，是坚韧毅力的源泉。</li>
+      <li><strong>识别他人（同理心）：</strong> 站在对方立场设身处地，从表情、动作等非语言信号读懂他人。</li>
+      <li><strong>处理人际关系：</strong> 掌控他人情感、提高受欢迎度、领导力与交往有效性，是一门艺术。</li>
+    </ol>
+    <div class="tags"><span class="tag">自我意识</span><span class="tag">情绪管理</span><span class="tag">自我激励</span><span class="tag">同理心</span><span class="tag">人际关系</span></div>
+  </div>
+
+  <div class="card">
+    <h3>先看清自己：四种自我认知工具</h3>
+    <p class="lead">认识自己是提高情商的第一步（斯芬克斯之谜的答案）。别只靠主观感受，用工具把盲区照亮。</p>
+    <ol class="steps">
+      <li><strong>约哈里窗：</strong> 把自我认知分四区——开放区、盲目区（别人知/自己不知）、隐秘区、未知区。多与他人互动交流，扩大开放区、缩小盲目区。</li>
+      <li><strong>三个“我”：</strong> 自己眼里的我、别人眼里的我、自己心中的我。跳出惯性思维，做“内心旁观者”（如李旭因消极自评先入为主，看不到自己的细致可靠）。</li>
+      <li><strong>SWOT + 九宫格日记：</strong> 用 SWOT 找优劣势与机会威胁；用九宫格日记每天快速记录情绪与反应，看清行为模式。</li>
+      <li><strong>警惕巴奴姆效应：</strong> 星座、血型、“你很有潜力但偶尔拖延”这类笼统评价几乎适合所有人。摆脱它的关键是充足自信——坚守基于自我认知的内心，不信命、不盲从（小泽征尔顶住权威坚持“乐谱错了”）。</li>
+      <li><strong>留意情绪周期：</strong> 男女都有约 28 天的情绪高低潮。记录自己的周期，高潮期啃硬骨头，低谷期别勉强。</li>
+    </ol>
+    <div class="tags"><span class="tag">约哈里窗</span><span class="tag">内心旁观者</span><span class="tag">SWOT</span><span class="tag">巴奴姆效应</span><span class="tag">情绪周期</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：掌握情绪的“红黄绿”开关
+  </h2>
+  <p class="section-sub">"staying upwind"在这里 = 站在不被情绪吞没的一侧。情绪像河水，靠堤岸辖制；决口就一发不可收拾。核心不是压抑，而是给情绪正当出口、在爆发前按下暂停。</p>
+
+  <div class="card">
+    <h3>给负面情绪一个正当出口（四疗法）</h3>
+    <ol class="steps">
+      <li><strong>先承认、再表达：</strong> 传统教育教人“压抑情绪”是错的。大胆接受负面情绪是处理它的第一步；憋着只会像沼气池越积越爆（马加爵、林黛玉的反例）。毛泽东困山洞也坦承“痛痛快快害怕”。</li>
+      <li><strong>倾诉疗法：</strong> 痛苦分人一半就减半；稳定朋友圈子甚至关联长寿。</li>
+      <li><strong>音乐 + 运动疗法：</strong> 一唱解千愁；运动加速血液循环与排毒。</li>
+      <li><strong>静态疗法：</strong> 赏花、垂钓、研墨练书法——以静制动。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>制伏愤怒：有效制怒四部曲</h3>
+    <ol class="steps">
+      <li><strong>发火前扪心一问：</strong> “这火值不值得发？是不是在迁怒？”（猫抓老鼠的连锁迁怒笑话）。</li>
+      <li><strong>把利害看淡：</strong> 愤怒常是利益受损的激烈反应，默念“这没那么严重”。</li>
+      <li><strong>选对场合合理发泄：</strong> 学林肯——把最毒的话写进信里，写完气消了，把信烧掉。</li>
+      <li><strong>爆发前两条铁律：</strong> 不恶语中伤、不泄露他人秘密（“揭短”）。钉子拔除后伤痕永在。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>战胜恐惧 & 赶走忧虑 & 不抱怨</h3>
+    <ol class="steps">
+      <li><strong>恐惧三疗法：</strong> 脱敏（直面根源，如乳腺癌小组接触墓地正视死亡）、注意力转移、运动消耗肾上腺素。</li>
+      <li><strong>忧虑三步法（牧羊人 / 爱迪生）：</strong> ① 推演最坏结果（发现不过如此）；② 接受它；③ 订计划、投入行动去改善。科学统计：30% 忧虑源于过去、40% 源于未来、仅 4% 真正改变不了——大多多余。</li>
+      <li><strong>不抱怨：</strong> 抱怨是“口臭”——损害形象、拉低自己情绪、污染集体。秘诀：① 不拿短板比人长处；② 给点阳光就灿烂；③ 常怀感恩（刘伟“感谢命运只夺走双臂”）。</li>
+    </ol>
+    <div class="tags"><span class="tag">表达不压抑</span><span class="tag">制怒四部曲</span><span class="tag">脱敏疗法</span><span class="tag">忧虑三步</span><span class="tag">抱怨是口臭</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：点燃自我激励的引擎
+  </h2>
+  <p class="section-sub">最大的摩擦不是外界，而是低谷时把自己说服“我不行”、或空想不动。自我激励是把压力转成燃料的能力——靠暗示、梦想、信念、勇气、珍惜与行动。</p>
+
+  <div class="card">
+    <h3>四种自我激励燃料</h3>
+    <ol class="steps">
+      <li><strong>积极心理暗示：</strong> 暗示分正负。“千万别蹭车”反而是消极暗示；避开“反正/没办法”等忌语。多赞美、把眼光放积极面，自信足则暗示正（威灵顿看蜘蛛结网逆袭滑铁卢）。</li>
+      <li><strong>梦想是灯塔：</strong> 哈佛 25 年追踪——3% 有“清晰且长期梦想”的人成了顶尖成功者，60% 模糊者居社会中下层。梦想越强烈越真实，潜意识暗示越强。但只梦不行，要列计划（乔吉拉德列 127 个目标完成 108 个）。</li>
+      <li><strong>信念激发潜能：</strong> 信念是心理动能。罗琳穷困中写《哈利·波特》、玄奘独行沙漠取经——“自己的信念还站立着，没人能使你倒下”。</li>
+      <li><strong>勇气来自爱：</strong> 斯巴达 300 勇士、愈挫愈勇的林肯、“为了娃一定要活下去”的汶川母亲锯腿求生——大爱无疆，勇气锐不可当。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>珍惜、乐观与行动</h3>
+    <ol class="steps">
+      <li><strong>珍惜当下：</strong> “错过太阳时流泪，也将错过星星。”幸福不复杂（朱自清冬夜煮豆腐、西湖划船）；拥有的多未必幸福，心中有爱即甜。</li>
+      <li><strong>乐观是健康情绪的关键：</strong> 沙漠遇险的罗娜总说“情况没有那么糟”；《美丽人生》里圭多用“游戏”为儿子挡住集中营阴影。困难是暂时的，理智面对就能战胜。</li>
+      <li><strong>行动打败拖延：</strong> 苏格拉底点醒“只想不做只能产生垃圾”。五步骤：克服对未来的恐惧、果断决定、订计划、早起、发现长处。拖延三大害（误事、伤身、萎靡），治法：分主次、断干扰、找同伴监督。<strong>一千个完美的想法不如一个不完美的行动。</strong></li>
+    </ol>
+    <div class="tags"><span class="tag">积极暗示</span><span class="tag">梦想灯塔</span><span class="tag">信念</span><span class="tag">勇气</span><span class="tag">珍惜</span><span class="tag">行动&gt;空想</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把成败全归咎于智商</h4>
+      <p>反例：伊利诺伊州毕业致辞优等生追踪，毕业 10 年后仅 25% 达同龄顶尖；保险公司乐观组第一年业绩高 21%、第二年高 57%。流行说法“成就 80% 归情商”，“智商决定录用，情商决定提升”。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：以为“情商高 = 压抑情绪”</h4>
+      <p>压抑是误区。马加爵把愤怒埋心里，牌桌一句指责引爆，三天杀四室友；林黛玉郁积愁苦早逝。正确做法：承认并接受，给情绪正当出口——毛泽东也会“痛痛快快害怕”。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：被星座 / 笼统评价催眠</h4>
+      <p>巴奴姆效应：模棱两可的评价几乎适合所有人。青青把处女座特征硬套自己；而小泽征尔顶住评委权威坚持“乐谱错了”夺魁。自信是摆脱盲从的关键。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：苛求完美，钻进“怪圈”</h4>
+      <p>完美主义三心态：贪婪（蝴蝶效应尼克回到过去反而丧命）、等待（等“状态好”才动手，白白浪费）、霸道（对人对己吹毛求疵，关系恶化）。打磨黑珍珠想把瑕疵刮掉，最后珍珠也不复存在——接受缺陷才是幸福。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：只会想、不会做（空想 / 拖延）</h4>
+      <p>有人听苏格拉底“多思考”就躺床上一月不动，被笑“只能产生垃圾”。拖延症三大害：耽误学业工作、损害健康、精神萎靡。解法：分主次、断干扰、找同伴监督。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    本书的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 科普 / 自助读物，案例故事化</h4>
+    <p>全书以阿甘、罗斯福、梵高、林肯等故事佐证，属“说服力叙事”而非严格心理学实证。引用的“戈尔曼测试题”“哈佛 25 年追踪”“伊利诺伊优等生追踪”等多为二手转述，数据出处与可复现性存疑。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. “情商测试题”非戈尔曼独创量表</h4>
+    <p>书末 10 题标注“哈佛心理学系博士戴尼尔·高尔曼设计”，表述不严谨。丹尼尔·戈尔曼是情商概念推广者（1995《情感智商》），但该书中的测试题并非其标准化学术量表，得分仅供自省参考，不能当专业测评。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 理论偏通俗版，部分论断有争议</h4>
+    <p>“成就 80% 归情商”“智商决定录用、情商决定提升”是流行说法，学术界对情商的测量边界、与人格特质的区分至今有争论，不宜当作定论。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 年代与文化性</h4>
+    <p>成书约 2010 年前后，所举社交网络“人人网 / 开心网”等已过时；案例偏西方名人，中国案例多为二手。适用：自我提升、情商扫盲、写作素材；不适用：作为心理学专业依据或临床诊断。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">情商不是天赋而是可练的能力——认识自己、管理情绪、激励自己、同理他人、处理关系，这五块都能靠后天补。</div>
+  <div class="takeaway">别压抑情绪，给它正当出口；发火前先问“值不值得”，把怒气留到第二天再发——愤怒的钉子拔出后，伤痕仍在。</div>
+  <div class="takeaway">行动比空想有力量——一千个完美的想法不如一个不完美的行动；拖延是成就的大敌，想到就去做。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自弓健《情商决定高度》（多年成塔 EPUB 合集，当当出品，明文可读）。核心依据全书四部分——Part01 破译 EQ 密码（EQ 五领域、智商情商、情绪失控、软糖实验、情商盲）、Part02 斯芬克斯之谜（认识自己、内心旁观者、自省、巴奴姆效应、情绪周期）、Part03 掌控情绪（负面出口、制怒、战胜恐惧、冲动、摆脱忧虑、不抱怨、不幸、不完美）、Part04 赢在激励（心理暗示、梦想、信念、勇气、珍惜、快乐、乐观、行动）+ 情商测试，逐节精读后提炼。重要提示：本书为科普自助读物，案例多为故事化叙事，“戈尔曼测试题”并非标准化学术量表，“成就 80% 归情商”等论断学术界有争议；如需专业依据请查情商实证研究文献。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

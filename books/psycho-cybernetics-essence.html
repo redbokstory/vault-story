@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心理控制术 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>心理控制术</h1>
+<div class="by">[美] 马克斯威尔·马尔茨 著 · 自我意象心理学通俗读物（剥壳取核版）</div>
+</header>
+
+<div class="warn"><b>边界一 · 非医疗/非心理治疗</b> · 本书作者是<b>整形外科医生（非精神科/临床心理专业）</b>，书中所含放松、想象、信念调整等方法仅为自我管理参考，<b>不构成医学或心理治疗建议</b>。抑郁、焦虑、创伤等真实心理问题须及时就医，接受专业诊断与干预，不得用书中的「换个想法」自行处理。</div>
+
+<div class="warn"><b>边界二 · 巡察适配硬界限</b> · 本书讨论的是个体自我管理与信念调节，<b>不得</b>把「心理控制」「自我意象」等概念迁移、类比到对干部、班子、组织的评价或研判；对干部的评价必须依规依纪、以客观证据（书证/物证/第三方记录）为准，不得凭心理框架替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">把「自我意象」当作内置伺服机制（目标追寻机制）的目标输入端——你喂给它什么目标与信念，它就朝那个方向自动校准。这是一套自我管理骨架，<b>不是「心想事成」的玄学</b>。</div>
+<div class="card">
+<h3><span class="num">▍</span>它到底在讲什么</h3>
+<p>马尔茨从整形病人身上观察到：改了鼻子的人自信回来了，但有些人鼻子没毛病、只是「心里觉得自己丑」，也一样业绩崩盘。结论——决定表现的不是事实，是人对自己的「心像」（self-image）。人脑里有一套「成功机制/失败机制」二选一的目标追寻系统，它不对输入做是非判断，只加工你给的数据。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三个可操作杠杆——<b>重建自我意象</b>、<b>把问题交给机制</b>、<b>把快乐/自信当习惯练</b>；并划清「自我管理」与「玄学/医疗」的边界。书里有真东西，但必须剥掉「信念创造现实」的夸大外壳。</p>
+</div>
+<div class="act"><b>当天能用：</b>把一句「我做不到」改写成「我还没试过」；把一次失败从「我这个人不行」改成「这一步没走通，下次纠偏」——先改喂给机制的输入。</div>
+<div class="tags"><span>自我意象</span><span>伺服机制</span><span>精神影院</span><span>放松</span><span>理性思维</span><span>遗忘失败</span><span>目标导向</span><span>成功机制</span><span>内心批评家</span><span>习惯</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+
+<div class="card">
+<h3><span class="num">一</span>自我意象化 · 重写内在画面</h3>
+<p>① 你有一套「成功/失败机制」二选一的目标追寻系统，它只加工你喂的数据，不判断对错。② 旧信念像催眠——来自权威、反复、强烈体验的信念会被当成事实（阿德勒被说「学不好数学」就真学不好）。③ 每天放松练习＋「精神影院」输入新自我意象，把消极画面替换为积极画面。④ 用 21 天刻意剔除消极想法，打断有害思维回路。</p>
+<div class="quote">「你并不低人一等；你也不高人一等；你不过就是『你』。」</div>
+<div class="act"><b>做法：</b>睡前用 5 分钟做肉体放松（想象四肢像水泥般沉重），再在「心眼」里播一段「做成某事」的短片；白天一冒出「我不行」，立刻换成「我还没试过」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>目标导向化 · 把问题交给机制</h3>
+<p>① 有意识思维只负责三件事：选靶子、搜集信息、做决定；把「怎么解决」交给伺服机制。② 决定之后「锁进箱子」不再反刍——决策前穷尽担忧，决策后放手。③ 一次只做一件事（沙漏隐喻）；把创造性难题留到睡前「孵化」（爱迪生、比彻的做法）。④ 别微观管理你的机制——告诉它做什么，别盯着每个细节。</p>
+<div class="quote">「一旦决定做出……就应该完全放开所有的责任感，只关注结果。」</div>
+<div class="act"><b>做法：</b>重大决定前把担忧写满一张纸；决定后想象把纸锁进箱子、拍拍手走人。遇到卡壳的难题，睡前把问题在脑子里「预习」一遍，第二天交给潜意识隔夜孵化。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>习惯养成化 · 快乐与自信可练</h3>
+<p>① 快乐是心理习惯，不是等来的奖赏——多数不快乐是「把无关的事对号入座」养成的反应。② 记成功、忘失败：人脑像计算机一样强化成功尝试、淡忘失误（高尔夫球员忘掉漏接的球）。③ 自我接纳：你也许犯过错，但不等于「你是个错误」；你身上的缺点不是你的错。④ 对「内心批评家」喊打住——它偷走快乐与自尊。</p>
+<div class="quote">「我们身上的缺点不是你的错。」</div>
+<div class="act"><b>做法：</b>做 30 天「快乐习惯」实验——每天至少笑三次、对别人的过失少批评、把成功片段在脑子里回放；一听到内心的自我贬低，立刻说「打住」。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>先改「喂给机制的数据」，再指望表现改变</h3>
+<p>书的核心隐喻极实用：行为像被一台目标追寻机器驱动，机器只认你输入的目标与信念。想改表现，先改输入，而不是原地责怪自己「不行」。</p>
+<div class="act"><b>拿走：</b>下次自我攻击时，把句式从「我不行」换成「我喂给自己的画面是错的，现在换一张」——把归因从「人格」挪到「输入」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>决策前穷尽担忧，决策后放手</h3>
+<p>「轮子转起来之后再担心结果」纯属内耗。把担忧前置到决策阶段，决定后把责任感锁进箱子——这是降低持续性焦虑的硬技巧。</p>
+<div class="act"><b>拿走：</b>任何已落定的事，给自己一个「锁箱」动作（写下来、合上、走开）；反复反刍时，提醒自己轮子已经在转。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>记成功、忘失败，强化「成功机制」</h3>
+<p>人天然爱记失败、忘成功，等于一直在给失败机制喂数据。刻意回放成功片段，是让自动机制朝「能成」校准的最低成本练习。</p>
+<div class="act"><b>拿走：</b>每天睡前想一件「今天做成的小事」并定格画面；失败就当纠偏信号，不上升成「我不行」的结论。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>作者资质：整形外科医生，非精神科</h3>
+<p>马尔茨是整形外科医生，本书是通俗自我帮助，不是学术心理学或临床治疗手册；其观察来自门诊个案，不是双盲研究。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>机制解释是通俗类比</h3>
+<p>「催眠」「伺服机制」「精神影院」是便于理解的比喻，非神经科学定论；别把比喻当生理事实引用。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>时代局限：成书于 1960 年代</h3>
+<p>案例与用语带当时色彩，部分表述（如性别角色）今天要过滤；读的时候做时代换算。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>个体心理框架不得迁移到对干部/组织的评价，评价须以客观证据为准，不得凭心理滤镜替代调查取证与组织程序。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把书当「信念创造现实/引力法则」玄学照做</h4><p>作者讲的是「自我意象影响行为」，不是「想富就富」。成功有结构性与运气成分，空想不输入真实信息等于零。</p></div>
+<div class="trap"><h4>陷阱二 · 用自我意象理论拒绝就医</h4><p>把抑郁、焦虑当成「换个想法就好」，延误专业治疗——这是最危险的误读，属于边界一明令禁止的行为。</p></div>
+<div class="trap"><h4>陷阱三 · 把「放松」读成「躺平不行动」</h4><p>放松是为了让自动机制转，决定和行动仍需你做；书反对的是「过度操心」，不是「不干事」。</p></div>
+<div class="trap"><h4>陷阱四 · 以为「每天想象」能替代能力与准备</h4><p>机制只加工你喂的数据；空想不输入真实信息与练习，不会产生真本事。</p></div>
+<div class="trap"><h4>陷阱五 · 用「你不如别人」的标尺自我贬低</h4><p>自卑来自拿别人标准对号，不是事实；书明确要求撇开「我该像某某」的虚假前提。</p></div>
+<div class="trap"><h4>陷阱六 · 把「遗忘失败」理解成「不复盘」</h4><p>书里说的是放下情绪包袱、记取成功，不是掩盖错误不改正——错了照样纠偏，只是不上升成人格否定。</p></div>
+<div class="trap"><h4>陷阱七 · 把作者整形病人个案当普适医学证据</h4><p>个案是观察而非研究；把「改了外表人就变了」推广成通用规律，是以偏概全。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>适用</h4><p>想改善自我对话、缓解对失败的过度反刍、建立行动勇气的人——是「自我管理」入门，骨架可借。</p></div>
+<div class="limitation"><h4>不适用</h4><p>临床抑郁、焦虑障碍、创伤后应激等——这些是医学问题，须就医，书不能替代治疗（见边界一）。</p></div>
+<div class="limitation"><h4>成功不全靠心态</h4><p>结构性条件、资源、机遇、运气同样关键；书偏重「内在变量」，读时须主动补上外部变量，避免归因单一化。</p></div>
+<div class="limitation"><h4>边界自评</h4><p>书鼓励「你就是独特的你」，但落到组织与公务，对他人的评价必须抛开心理滤镜、依证据与程序——不可把「自我意象」当评价工具。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>把「我做不到」改成「<b>我还没试过</b>」，把一次失败从「我不行」重写成「这一步没走通」——先改喂给机制的输入。</li>
+<li>重大决定前写满担忧，决定后<b>锁进箱子放手</b>；卡壳的难题睡前预习，交给潜意识隔夜孵化。</li>
+<li>做 30 天「快乐/自信」习惯实验：<b>记成功、忘失败、对内心批评家喊打住</b>——心态是练出来的，不是等来的。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正有用的，不是「想什么来什么」，而是把「自我意象」当成一个<b>可重写的输入端</b>——你喂给自己的画面与信念，决定了内置机制朝哪校准。</div>
+<div class="tags"><span>改输入不责人</span><span>决策前担忧</span><span>锁箱放手</span><span>记成功忘失败</span><span>30天实验</span><span>非医疗</span><span>剥壳取核</span><span>成功有运气</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《心理控制术》（[美]马克斯威尔·马尔茨，自我意象心理学通俗读物，剥壳取核版）· 引文与事实请以原书为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

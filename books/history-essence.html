@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>读史认知框架 · 袁腾飞《历史是个什么玩意儿》精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; padding-bottom:80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:0 22px}
+  header.hero{
+    padding:64px 0 36px; text-align:center; border-bottom:2px solid var(--red);
+    margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); font-size:14px; letter-spacing:4px; margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .hero h1{font-size:clamp(28px,5vw,40px); font-weight:700; line-height:1.25}
+  .hero .sub{color:var(--muted); margin-top:14px; font-size:15px}
+  .one-liner{
+    background:var(--card); border:1px solid var(--border); border-left:5px solid var(--red);
+    border-radius:10px; padding:26px 28px; margin:34px 0; font-size:clamp(19px,3.2vw,23px);
+    line-height:1.7; font-weight:600; color:var(--text);
+  }
+  .one-liner span{color:var(--red)}
+  nav.sticky-nav{
+    position:sticky; top:0; z-index:20; background:rgba(245,241,232,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--border);
+    padding:12px 0; margin-bottom:18px;
+  }
+  .nav-inner{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:780px; margin:0 auto; padding:0 14px}
+  .nav-btn{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    background:var(--card); color:var(--muted); border:1px solid var(--border);
+    border-radius:30px; padding:7px 15px; transition:all .2s; white-space:nowrap;
+  }
+  .nav-btn:hover{border-color:var(--red); color:var(--red)}
+  .nav-btn.active{background:var(--red); color:#fff; border-color:var(--red)}
+  section{padding:30px 0; border-bottom:1px dashed var(--border)}
+  section h2{
+    font-size:clamp(22px,3.6vw,27px); margin-bottom:8px; display:flex; align-items:center; gap:12px;
+  }
+  section h2 .idx{
+    color:var(--red); font-size:15px; border:1.5px solid var(--red); border-radius:50%;
+    width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .sec-lead{color:var(--muted); margin-bottom:22px; font-size:15.5px}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:22px 24px; margin-bottom:18px;
+  }
+  .card h3{display:flex; align-items:center; gap:10px; font-size:19px; margin-bottom:10px}
+  .card h3 svg{width:22px; height:22px; color:var(--red); flex:0 0 auto}
+  .card p{color:#3a342c}
+  .steps{list-style:none; counter-reset:s; margin-top:6px}
+  .steps li{
+    position:relative; padding:10px 0 10px 44px; border-bottom:1px dashed var(--border);
+    color:#3a342c;
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s); position:absolute; left:0; top:10px;
+    width:28px; height:28px; border-radius:50%; background:var(--red-light); color:var(--red);
+    font-weight:700; display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .steps li b{color:var(--text)}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .tags span{
+    background:var(--red-light); color:var(--red); font-size:13px; padding:4px 12px; border-radius:20px;
+  }
+  .trap{
+    background:var(--card); border:1px solid var(--border); border-left:5px solid var(--red);
+    border-radius:10px; padding:18px 22px; margin-bottom:14px;
+  }
+  .trap b{color:var(--red)}
+  .limitation{
+    background:#fbf6ee; border:1px solid var(--border); border-radius:12px; padding:22px 24px;
+  }
+  .limitation h3{color:var(--red); font-size:18px; margin-bottom:12px; display:flex; align-items:center; gap:8px}
+  .limitation ul{margin-left:20px}
+  .limitation li{margin-bottom:10px; color:#3a342c}
+  .takeaway{
+    background:var(--red); color:#fff; border-radius:12px; padding:28px 26px; margin:30px 0;
+  }
+  .takeaway h3{font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:10px}
+  .takeaway ol{margin-left:22px}
+  .takeaway li{margin-bottom:12px; line-height:1.7}
+  .takeaway li b{color:#ffe9ea}
+  .source-note{color:var(--muted); font-size:13.5px; text-align:center; margin-top:30px; line-height:1.7}
+  footer{text-align:center; color:var(--muted); font-size:13px; padding:30px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">读史认知框架</div>
+    <h1>历史是个什么玩意儿</h1>
+    <div class="sub">袁腾飞 · 通史全集（中国古代史 / 近现代史 / 世界史）· 可执行精华蒸馏</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="one-liner">
+    历史不是死记硬背的<span>年表与戏说</span>，而是一台由「<span>制度—地理</span>」双轴驱动、按「<span>论从史出</span>」还原的因果机器；看懂这条主线，比背下所有细节更能以史为鉴。
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn" data-target="core">内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话带走</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="core">
+    <h2><span class="idx">★</span>一句话内核</h2>
+    <p class="sec-lead">袁腾飞这套书真正可提炼的，不是某段史实，而是一套「怎么读历史、怎么看世事」的认知框架。</p>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        史观骨架：论从史出 + 制度地理双轴
+      </h3>
+      <p>作者反复强调的核心立场是<strong>「论从史出」</strong>——任何结论都要有史实（最好有「数目字」）做支撑，不能先拿一个结论，再挑对自己有利的史实、选择性遗忘不利的。在此之上，他用两条主轴贯穿全书：<br>
+      <b>① 制度轴</b>：分封→郡县→科举→三省六部→皇权，制度怎么变，命运就怎么走（商鞅变法让秦国强，分封层层下放让中央集权衰落，皇帝制度让兴衰系于一人）。<br>
+      <b>② 地理轴</b>：长城是农牧分界、骑兵打步兵如「德国队踢中国队」、中原长期「有海无防」——地理硬约束决定了很多看似偶然的结局。<br>
+      民族融合靠的是<b>文化认同而非血缘</b>（汉化、同化），国际博弈看的是<b>综合国力与结盟利害</b>。把这两条轴摆正，历史的漂移就有底盘了。</p>
+      <div class="tags"><span>论从史出</span><span>制度轴</span><span>地理轴</span><span>文化认同</span><span>综合国力</span></div>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2><span class="idx">1</span>选对方向（校准坐标系）</h2>
+    <p class="sec-lead">读史、看事之前，先把三把尺子摆好，方向就不会跑偏。</p>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        三条可执行做法
+      </h3>
+      <ul class="steps">
+        <li><b>结论先问「证据与数目字在哪」。</b> 拿到任何历史判断（或工作判断），先反问：支撑它的史实是什么？军队里伙夫、牵马、弓箭手各多少？不靠「八十万曹军」式的虚数，靠可核对的数字。拒绝先定结论再找证据。</li>
+        <li><b>用「制度—地理」双轴拆解。</b> 凡遇大势，先画两条线：制度怎么演变（集权/分权、激励/束缚）、地理给了什么硬约束（资源、交通、边疆、海防）。双轴交叉处，往往就是拐点。</li>
+        <li><b>对历史保持温情与敬意。</b> 借钱穆《国史大纲》：不妄自菲薄（如书中所批对明清的过度否定），也不站在「历史最高顶点」俯视前人。看事留余地，不把过去当笑话。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2><span class="idx">2</span>进入前沿（staying upwind）</h2>
+    <p class="sec-lead">把框架用起来——五个看历史的「前沿视角」，顺者容易看清脉络。</p>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        五个前沿视角
+      </h3>
+      <ul class="steps">
+        <li><b>看制度演变怎么塑造命运。</b> 商鞅变法（令民为什伍、奖军功、废分封行县制）让秦国由弱转强；分封层层下放（天子→诸侯→大夫→士）让中央被架空；皇帝制度让王朝兴衰系于「一代不如一代」的人选。</li>
+        <li><b>看生产力与地理的硬约束。</b> 铁器牛耕→私田涌现→各国变法；自然经济+闭关锁国让清廷对工业文明毫无准备；工业实力（钢产量、海军、铁路）直接决定战争天平。</li>
+        <li><b>看民族融合的「文化认同」逻辑。</b> 汉文明靠发达的文化同化游牧政权，融合看的是文化而非血缘——这对理解「凝聚力从哪来」极关键。</li>
+        <li><b>看综合国力与国际博弈。</b> 一战「三对矛盾、两大集团」、冷战「雅尔塔两极+均势」、落后反而「不可战胜」（先进者无目标可消灭、弱国靠人民）——格局大于个别战役。</li>
+        <li><b>看改革与守旧的代价。</b> 商鞅成、吴起败、王安石「好心办坏事」；苏联模式僵化→东欧剧变→解体。改与不改都有代价，关键在是否贴合国情、是否发动真正的力量。</li>
+      </ul>
+      <div class="tags"><span>制度塑命</span><span>地理硬约束</span><span>文化认同</span><span>综合国力</span><span>改革代价</span></div>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2><span class="idx">3</span>抵御摩擦（别被叙述带偏）</h2>
+    <p class="sec-lead">读史最易踩的坑，是让「好听的叙述」替代理性。四条自保线。</p>
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        四条抵御线
+      </h3>
+      <ul class="steps">
+        <li><b>警惕「戏剧化叙述」。</b> 别把历史当评书、当帝王将相才子佳人的黑白故事。生动≠真实，段子不能当论据。</li>
+        <li><b>警惕「选择性遗忘」。</b> 作者明言：先拿结论、再挑有利史实、忘掉不利史实，「这样是很可怕的」。对任何「完美印证某观点」的材料都要反向核查。</li>
+        <li><b>用「数目字」还原底稿。</b> 兵力、财政、产值、贸易差额——把这些数字摆出来，很多「必然」会变成「偶然」或「勉强」。</li>
+        <li><b>警惕单一归因与刻板印象。</b> 一事之成败，往往是制度、地理、人力、时机叠加；把复杂因果塞进一句口号或一种标签，必然失真。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2><span class="idx">!</span>常见陷阱与反例</h2>
+    <p class="sec-lead">书中反复点明、也最容易在现实判断里复发的六个坑。</p>
+    <div class="trap"><b>① 把历史当评书/戏说。</b> 袁腾飞自身风格通俗俏皮，但戏说一旦被当成定论，就会把复杂因果压缩成段子。可当兴趣入口，不可当学术依据。</div>
+    <div class="trap"><b>② 先定结论再裁剪史实。</b> 作者称为「很可怕」的做法：只取有利证据、遗忘不利证据。现实中的「按图索骥式汇报」同理危险。</div>
+    <div class="trap"><b>③ 神化或污名化人物。</b> 尧舜=好人代名词、桀纣=坏蛋金交椅，标签化评价遮蔽了具体情境。看人看事忌非黑即白。</div>
+    <div class="trap"><b>④「落后=必败」的定式。</b> 作者反着讲：落后不可战胜、先进者反而受困（无目标可消灭、补给线过长），弱国靠人民韧性。别用强弱单一维度下结论。</div>
+    <div class="trap"><b>⑤ 闭关锁国式盲目自大。</b> 清廷「万国来朝」幻觉下对工业文明毫无准备，最终挨打。封闭+自满，是组织最危险的慢性病。</div>
+    <div class="trap"><b>⑥ 片面路线、不发动真正力量。</b> 国民党「片面抗战路线」不敢武装群众，正面战场再英勇也难挽。任何任务若只靠少数人或只走一条线，根子就虚。</div>
+  </section>
+
+  <section id="limits">
+    <h2><span class="idx">⚠</span>作者局限与适用边界</h2>
+    <div class="limitation">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        务必批判性使用
+      </h3>
+      <ul>
+        <li><b>非专业史著。</b> 作者自承「中学历史老师、才疏学浅、讲课难免有谬误」，书中有多处史实硬伤，读者与专家已挑出不少，他「一一接受」。只取其方法论骨架，不据其细节下结论。</li>
+        <li><b>戏说风、粗口与段子化。</b> 全书大量使用口语乃至粗口、戏谑调侃与情绪化表达，<b>绝不可把这种语气带入巡察、执纪、公务或正式材料</b>——只学其「论从史出、双轴分析」的骨架，不学其表达。</li>
+        <li><b>部分国别/民族表述带刻板印象。</b> 书中对若干国家、民族的描写含标签化与刻板印象，须批判看待，不可照搬到正式场合。</li>
+        <li><b>视角局限。</b> 重政治军事、轻经济社会文化；通鉴式叙事，对长时段结构变化着墨有限；成书于 2009–2010，对改革开放深化与近年国际格局未覆盖。</li>
+        <li><b>价值立场偏个人化。</b> 对明清、若干人物与事件的评价带明显个人好恶，引用前需交叉核验权威史料。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="take">
+    <h2><span class="idx">✓</span>可以立刻带走的三句话</h2>
+    <div class="takeaway">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        三句话
+      </h3>
+      <ol>
+        <li><b>论从史出：</b>任何判断先问「证据和数目字在哪」，别让结论骑在史实头上——这既是读史纪律，也是办案、汇报、核查的基本功。</li>
+        <li><b>制度与地理是两条主轴：</b>看懂制度演变和地理硬约束，就抓住了历史漂移的底盘；看组织、看问题同理，先画这两条线。</li>
+        <li><b>对历史温情与敬意、不戏说轻佻：</b>不妄自菲薄也不盲目自大，读史是为了以史为鉴、看清脉络，而不是图一乐或被段子带偏。</li>
+      </ol>
+    </div>
+    <div class="source-note">
+      来源：袁腾飞《历史是个什么玩意儿》全集（中国古代史·中国近现代史·世界史，实体书精校版，原版约 2009–2010）。<br>
+      本页为「仓颉」蒸馏的可执行方法论精华，非原文复述；书中戏说风、粗口与刻板表述已作批判性隔离，仅保留可迁移的认知框架。
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">读史可以明智 · 但以史为鉴，先得把史实摆正</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = ['core','direction','upwind','friction','traps','limits','take']
+    .map(id => document.getElementById(id));
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', ' ');
+      }
+    });
+  });
+
+  const navMap = {};
+  buttons.forEach(b => navMap[b.dataset.target] = b);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(b => b.classList.remove('active'));
+        const active = navMap[entry.target.id];
+        if (active) active.classList.add('active');
+      }
+    });
+  }, {rootMargin: '-45% 0px -45% 0px', threshold: 0});
+
+  sections.forEach(s => { if (s) observer.observe(s); });
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

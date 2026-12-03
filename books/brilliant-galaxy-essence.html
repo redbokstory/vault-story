@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最璀璨的银河 · 刘慈欣 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>最璀璨的银河</h1>
+<div class="by">刘慈欣 · 科幻短篇集 · 十一篇宇宙尺度的硬核想象与人性悲悯</div>
+</header>
+
+<div class="warn"><b>边界一 · 科幻虚构非科学预言</b> · 本书为刘慈欣的科幻小说结集，文中关于天体演化、未来社会与技术的描写皆为文学想象，<b>非科学预测或技术判断</b>，请勿当作现实趋势、投资或决策依据。</div>
+
+<div class="warn"><b>边界二 · 冷峻笔法不替换现实伦理</b> · 作家常以宏大尺度俯视个体、以理性写残酷，这是美学风格而非价值主张；<b>书中对生命、暴力、贫富的极端设定不可迁移为现实待人接物之道</b>，亦不替代法律与道德判断。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">生命坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">五个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一本收了十一篇短篇的科幻结集：鲸歌里的蓝鲸、带上她眼睛的草原、流浪地球的红巨星、朝闻道的真理祭坛、赡养人类的贫富极端……刘慈欣用硬核的宇宙尺度，写人的渺小与固执，也写冷峻理性之下那一点不肯熄灭的悲悯。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给谁的</h3>
+<p>写给在日常生活里偶尔抬头看星空的人，写给被“人定胜天”叙事惯坏、却仍想知道自己在宇宙中位置的读者。它不提供温暖的答案，只把“人在宏大尺度下究竟算什么”这个问题，郑重地交还给你。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>把书中反复出现的四条精神线索——宇宙与人的尺度差、科学之奇、理性与温情的拉锯、文明兴衰的循环——与人物的极端命运分开收好：前者是可随身携带的视野，后者是小说家特意推到极处的思想实验。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你为眼前得失焦虑到失眠时，想一想“宇宙早就越过那条线了”——不是要你虚无，是给烦恼换个比例，好腾出手处理真该处理的事。</div>
+<div class="tags"><span>刘慈欣</span><span>科幻</span><span>宇宙尺度</span><span>硬核想象</span><span>人性悲悯</span><span>文明</span><span>理性</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>生命坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>宇宙与人：尺度的落差</h3>
+<p>从《流浪地球》里“连灰尘都不如的碳基生命”到《赡养人类》中横跨星海的文明，刘慈欣始终把人放在极远极大的背景上。这种落差不是要贬低人，而是让人看清：我们的悲欢，放在亿万年与光年里，究竟是什么分量。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>科学之奇：惊奇作为底色</h3>
+<p>地球穿过木星、蓝鲸含舱运毒、用行星当炮弹、把知识当作朝闻道的献祭……他不靠魔法，而靠“假如科学推到底”来制造惊奇。惊奇感，是这本集子最朴素的动力源。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>理性与温情：拉锯的两端</h3>
+<p>《朝闻道》里科学家为求知甘赴死，《带上她的眼睛》里陌生人对封闭太空的恐惧——同一支笔，一边是冷到极处的理性，一边是细到极处的柔情。真正的刘慈欣，在两端之间，不在任何一端。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>文明兴衰：循环的旁观</h3>
+<p>《白垩纪往事》写恐龙与蚂蚁的相互依存与毁灭，《诗云》写技术文明对诗的无能为力。文明在他笔下既不是必然进步，也不是注定灭亡，而是一遍遍重演、又一遍遍被重新审视的循环。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣的三处</h2>
+
+<div class="card">
+<h3><span class="num">1</span>宏大与渺小的张力</h3>
+<p>人既渺小又自以为是，这种张力人人都懂——只是他把它推到了恒星与文明的量级。读完会明白：放下“世界围着我转”的幻觉，反而自由。</p>
+<div class="act"><b>拿走：</b>焦虑时主动把问题放进更大的时间或空间尺度里，很多执念会自己缩水。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>对未知的好奇</h3>
+<p>《鲸歌》里“含义太深，深到人类无法理解”的鲸歌，《诗云》里人力算尽也算不出一首好诗的怅惘——都指向同一件事：承认有理解不了的东西，是智识的诚实。</p>
+<div class="act"><b>拿走：</b>把“我暂时不懂”当作起点，而非羞耻；对未知保持敬畏，比急着下结论更可靠。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>冷峻下的那点悲悯</h3>
+<p>《流浪地球》中最后的地球派站成冰海上的雕像，《赡养人类》里杀手滑膛面对拾荒女孩的失神——再冷的故事，总在某一刻为人留一道裂缝。这道裂缝，才是读者该接住的地方。</p>
+<div class="act"><b>拿走：</b>在“事情本就如此”的冷叙事里，仍记得为具体的、脆弱的人停下来。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="card">
+<h3><span class="num">一</span>想象≠预言</h3>
+<p>书中关于未来社会、技术灾难的描摹是思想实验，不是趋势报告。把“流浪地球式”的末日叙事当作现实研判，会滑向无谓的恐慌，也会错失作品真正的文学价值。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>冷峻≠虚无主义式虚无</h3>
+<p>他以宏大尺度写人的微不足道，美学上叫冷峻，若读成“反正一切无意义所以可为所欲为”，则全然颠倒。书中恰恰反复守护着具体生命的可贵——那才是对冷峻的校正。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>五个误区</h2>
+<div class="trap"><h4>误区一 · 把科幻当技术预言</h4><p>据书中“某年会发生某事”对号入座，当作投资建议或末日时间表。科幻的价值在提问与想象，不在预测命中率。</p></div>
+<div class="trap"><h4>误区二 · 把尺度差读成人生虚无</h4><p>因“人如灰尘”而消极颓废。作家写渺小，是为了校准自负，不是劝人放弃；认清分量，反而更易专注当下能握住的。</p></div>
+<div class="trap"><h4>误区三 · 只看见硬核，看不见人文</h4><p>沉迷天体物理设定，忽略《带上她的眼睛》《赡养人类》里对孤独、贫穷、温情的书写，会错过这本集子真正的心。</p></div>
+<div class="trap"><h4>误区四 · 技术崇拜</h4><p>因书中理性与力量被反复赞颂，便以为“算力与技术至上”即真理。《诗云》恰是反例：算尽一切，也算不出一首好诗。</p></div>
+<div class="trap"><h4>误区五 · 把残酷当“酷”</h4><p>书中极端设定（如杀手的慢冷却、文明的碾压）是道德困境的推极，不是用来炫酷的素材；当作爽文消费，便轻薄了它的沉重。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是小说，非科普与研判</h4><p>本书为文学虚构，有关天文、社会、技术的描写不可当作科学结论或现实判断；想了解真实知识，请回正规科普与学术来源。</p></div>
+<div class="limitation"><h4>极端设定非现实伦理</h4><p>书中大量推到极处的道德困境与暴力描写，是为思想实验服务，绝不能迁移为现实待人接物、法律判断或价值主张。</p></div>
+<div class="limitation"><h4>早期结集，非单一长篇</h4><p>本提取稿收十一篇独立短篇，风格与主题各不相同；本页取其共通的精神线索，不以任一篇替代全书。</p></div>
+<div class="limitation"><h4>时代与翻译语境</h4><p>部分篇目创作年代较早，个别表述带有当时语境；阅读时宜取其想象力与人文内核，不宜照搬其中个别设定的价值前提。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>宇宙与人的尺度差不是要你虚无，是给你换个比例看烦恼——“宇宙早就越过那条线了”，而你的事仍在手里。</li>
+<li>承认有理解不了的东西（鲸歌、好诗、人生的目的），是智识的诚实，也比急着下结论更高贵。</li>
+<li>再冷的故事也在某处为人留一道裂缝：守护具体生命的可贵，才是对冷峻尺度最好的校正。</li>
+</ol>
+</div>
+<div class="onecore">这本集子真正给的，不是“宇宙的答案”，而是一面把人放到极大背景里的镜子——看清自己的渺小，却仍愿意为眼前具体的人与事认真。<b>读它，要接住它的惊奇，也接住它冷峻底下那点不肯熄灭的悲悯</b>。</div>
+<div class="tags"><span>刘慈欣</span><span>想象力</span><span>尺度感</span><span>不读成虚无</span><span>人文内核</span><span>科学之奇</span><span>文明循环</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下十二句均回本次提取稿核校，保留原文措辞（简体）。赏析只取其中可讨论的宇宙观与人文含义，科幻设定不作科学或现实判断，极端情境不作伦理倡导。</div>
+
+<div class="jv">
+<div class="lab">其一 · 大海的灵魂</div>
+<div class="q">鲸歌在响着，这是大海的灵魂在歌唱。</div>
+<div class="a"><b>赏析：</b>毒品贩与海洋生物学家沉入蓝鲸之口，却听见“大海的灵魂在歌唱”。在最荒诞残酷处写神圣，是刘慈欣式的温柔——宏大自然从不为人的罪恶停顿。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 时间的穷光蛋</div>
+<div class="q">在时间上，这个时代的人都是穷光蛋。</div>
+<div class="a"><b>赏析：</b>宇航员只能借别人的眼睛“度假”两天。一句把现代人的时间贫困写尽：我们富在物、穷在时，连看一眼草原都要精打细算。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 怕封闭</div>
+<div class="q">我太怕封闭了。</div>
+<div class="a"><b>赏析：</b>被困地心、只能借他人双目看世界的姑娘，最深的恐惧是封闭。极小的个人恐惧，与极远的太空，在此一击即中。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 越过的线</div>
+<div class="q">宇宙早就越过那条线了。</div>
+<div class="a"><b>赏析：</b>女儿仰望银河，说宇宙早越过父亲用生命守的那条“线”。代际之间，对尺度与真理的理解早已不可同日而语。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 宇宙的目的</div>
+<div class="q">妈妈，宇宙的目的是什么？</div>
+<div class="a"><b>赏析：</b>物理学家为求知赴死，少女却把同一个问题轻轻抛给母亲。宏大之问落到最日常的亲情里，反而最戳人。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 人生的目的</div>
+<div class="q">那么，妈妈，人生的目的是什么？</div>
+<div class="a"><b>赏析：</b>宇宙之问之后，紧接着是人生之问。作家把两个尺度并置：想不通天，也想不透人，而人就在这一问里活着。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 永恒的纪念碑</div>
+<div class="q">这颗叫地球的行星，就是我们永恒的纪念碑！</div>
+<div class="a"><b>赏析：</b>被叛军处死的地球派留下这句话。纵使文明险些自毁，这颗星球本身，就是人类坚持到最后的见证。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 太阳死了</div>
+<div class="q">太阳死了。</div>
+<div class="a"><b>赏析：</b>四个字写尽五十亿年壮丽的终结。冷到极处的陈述，反而比任何哭号都重——也才衬出下一句的珍贵。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 还有人活着</div>
+<div class="q">幸运的是，还有人活着。</div>
+<div class="a"><b>赏析：</b>在恒星熄灭之后，这句话是全部希望的落点。宏大叙事再悲凉，只要人还在，故事就没有真正结束。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 我的流浪地球</div>
+<div class="q">啊，地球，我的流浪地球......</div>
+<div class="a"><b>赏析：</b>一声呼唤，把冰冷的行星写成了家。人可以把整颗星球推离轨道，却仍唤它“我的”——渺小与深情，在此合一。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 与枪无关</div>
+<div class="q">瞄准谁，与枪无关。</div>
+<div class="a"><b>赏析：</b>杀手学校的座右铭：枪只管射击的质量，不管瞄准谁。这句越冷，越照出“职业化抽离良知”的可怖——正是作家要你警惕的。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 独立于一切</div>
+<div class="q">除钱以外独立于一切。</div>
+<div class="a"><b>赏析：</b>职业杀手被训成“除钱以外独立于一切”。把人彻底工具化的极致，反衬出书中真正在意的东西——具体的、脆弱的生命。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自本次《最璀璨的银河》源文件提取稿（刘慈欣著，科幻短篇结集）· 书中科幻设定为文学想象，非科学预言或现实判断；极端情境与暴力描写为思想实验，不作伦理倡导或待人接物依据　·　金句均回正文核校、保留原措辞</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

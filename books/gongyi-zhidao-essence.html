@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工艺之道 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .steps{counter-reset:s;list-style:none;margin:10px 0;}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin:9px 0;}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 民艺美学 · 文化思想随笔</div>
+  <h1>工艺之道</h1>
+  <div class="sub" style="margin-top:14px;color:var(--muted);font-size:14px;letter-spacing:.5px;">〔日〕柳宗悦（1889—1961，“日本民艺之父”，1936 年创办日本民艺馆并任首任馆长）著 · 徐艺乙 译 · 广西师范大学出版社 2011 年 1 月版（“工艺文化译丛”，ISBN 9787549502790，32 开平装，344 页，约 17 万字，定价 38 元；另有北京联合出版公司 2018 年陈文佳 译本 ISBN 9787559628985；电子书所据版本未锁定，以版权页为准）· 仓颉蒸馏</div>
+  <div class="ribbon">民艺 · 自然 · 无心 · 日用之美</div>
+  <p class="one-liner">柳宗悦要为“无名、大量、日常的器物”正名——美不在高高在上的孤品，而在日复一日陪伴生活的“亲切感”之中。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是柳宗悦<b>民艺运动的美学思想随笔</b>，其“工艺高于美术”“无名胜于有名”等判断是<b>作者的一家之言与审美立场</b>，<b>非科学结论、非艺术定论</b>。书中对近代机械化、资本主义的批评带有特定时代背景与思想倾向，读者须批判性看待，不作现实制度与行业的对号入座。</div>
+<div class="warn"><b>边界前置（二）：</b>书中大量援引<b>佛教禅宗与净土思想</b>（如“平常心是道”“无念为宗”）来阐释工艺之美，属作者借用的思想资源与类比，<b>非宗教教义宣示、非修行指导</b>。本页只萃取“日用即道—顺任自然—去我执”的可迁移审美态度，不宣扬任何具体宗教主张，价值判断须独立思考。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这本书在讲什么</h3>
+  <p>柳宗悦为“工艺”辩护：工艺不是低人一等的技艺，而是“以自然为中心”的产物，与“以人为中心”的美术同出一源。真正的美存在于无名、大量、平凡的日用器物中，它们因被人长期使用而获得“亲切感”。他批判近代对个性、机械与名款的迷信，主张美在顺任自然、去除自我执着中显现。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>方法论骨架：用—顺—无</div>
+    <ul>
+      <li><b>用（日用即道）：</b>器物因贴近生活、被人使用而有美，越亲近越显亲切。</li>
+      <li><b>顺（顺任自然）：</b>美不在征服自然，而在忠顺自然、将自我融入其中。</li>
+      <li><b>无（去除我执）：</b>无名、无款、平凡的器物更接近工艺之美的大时代。</li>
+    </ul>
+  </div>
+  <p>本页取走的是一种“在平凡日用中见美、在顺任自然中创造、在去我执中成器”的审美态度。</p>
+  <div class="tags"><span class="tag">民艺</span><span class="tag">日用之美</span><span class="tag">顺任自然</span><span class="tag">去我执</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>日用化：美在亲近，不在高悬</div>
+    <ul>
+      <li>美术挂在墙上供远观，工艺却在日复一日的共同生活中显出“优柔之美”。</li>
+      <li>“亲切感”是工艺之美的感情所在——器物与主人在一起才能见其风情。</li>
+      <li>识器者须亲手触摸，离开使用情境，美便消散。</li>
+    </ul>
+    <div class="quote">“越是接近我们就越发显出优柔之美，日复一日的共同生活，产生了不能分离的感情。”<span class="src">——工艺之美：在使用与陪伴中生长。</span></div>
+    <div class="act">可执行：评判一件设计，不看它在展柜里多惊艳，而看它在日常使用中是否越用越顺手、越用越有感情。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>顺自然：人是机械之主</div>
+    <ul>
+      <li>机械应适应需求、做人的忠仆；若无限滥用，人反成机械的奴隶。</li>
+      <li>美不在征服自然时出现，而在忠顺自然时显现——创造是融入自然的结果。</li>
+      <li>手工不是排斥机械，而是统御机械，让劳动与喜悦、器物与美重新相伴。</li>
+    </ul>
+    <div class="quote">“美不会在征服自然时出现，相反是在忠顺自然时才会出现。”<span class="src">——顺任自然：创造是融入之后的结果，不是对抗的产物。</span></div>
+    <div class="act">可执行：做一件事前先问“我是在顺着事物的本性，还是在强行扭曲它”，把蛮力换成顺势。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>去我执：无名与平凡之美</div>
+    <ul>
+      <li>有名的作品美，无名的作品更美——当美无须署名，工艺的大时代才会到来。</li>
+      <li>大量、平凡的器物达到普遍水准，才是一个时代的最高标准，而非少数孤品。</li>
+      <li>工艺与美术是同出一源的两条河流，只是各自流向日用与个性。</li>
+    </ul>
+    <div class="quote">“如果有名款的作品是美的，那么无名款的作品则更美。”<span class="src">——去我执：美一旦不再依赖署名，便进入更广阔的时代。</span></div>
+    <div class="act">可执行：把“这是我做的、署名归我”的执念放下，先问“它是否真的好用、真的美”。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <h3>与什么共鸣</h3>
+  <p>与民艺运动、设计伦理、日常美学、技术哲学中的“和使用者共处”思想同频；与一切“重视日用、尊重材料、反对炫技”的造物立场共振。</p>
+  <h3>适合谁读</h3>
+  <p>设计、手工艺与美学研究者；对“器物与人关系”感兴趣的读者；在效率时代反思“何为好物”的人。</p>
+  <div class="steps">
+    <div class="li">先读“日用”：把美从展柜请回生活。</div>
+    <div class="li">再读“顺自然”：从征服转向顺势，做物的主人而非奴隶。</div>
+    <div class="li">最后读“去我执”：让美脱离署名与身份，回归平凡。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <h3>读了再蒸馏的纪律</h3>
+  <p>本书是<b>美学思想随笔</b>，其判断是作者基于特定审美与时代的论述。本页金句均为原书的摘取，<b>不可当作艺术定论或科学结论</b>；金句逐字回源核校，但不代表本页认同作者对机械、制度或宗教的全部立场。</p>
+  <h3>价值判断的硬界限</h3>
+  <p>“工艺高于美术”“无名胜于有名”等是<b>审美立场而非事实判断</b>，不同文化与传统可有不同答案。书中对资本主义与机械化的批评须置于历史语境理解，不作现实行业对号。读者须结合当代实际独立思考。</p>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <h3>误读此书的最危险方式</h3>
+  <div class="trap"><b>一、把审美立场当定论。</b>“工艺高于美术”是一家之言，不是艺术界的共识。</div>
+  <div class="trap"><b>二、把反机械化读成反技术。</b>作者主张统御机械，而非一味排斥技术。</div>
+  <div class="trap"><b>三、把禅宗引文当修行指导。</b>书中佛学是阐释资源，不是教义宣示或修行方法。</div>
+  <div class="trap"><b>四、把“无名”读成否定作者。</b>作者强调的是美不依赖署名，而非抹去创造者。</div>
+  <div class="trap"><b>五、以时代批评对号现实。</b>对近代制度的批判有特定语境，不可移植为现实评判。</div>
+  <div class="trap"><b>六、只取怀旧情调。</b>本书骨架是造物伦理与审美态度，不是复古装饰的提倡。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>体裁局限：</b>随笔与论文集重在观点抒发，论证不求严密，不宜当作美学体系来读。</div>
+  <div class="limitation"><b>时代局限：</b>成书于特定年代，对机械化与制度的判断带历史印记，须批判性看待。</div>
+  <div class="limitation"><b>译本局限：</b>本页依据徐艺乙中译本，文中大量注释编号与外国人名经清理，金句为可核的中文原句。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <h3>如果只带三句话走</h3>
+  <div class="takeaway"><ol>
+    <li>美在亲近——器物因日用与陪伴而生情，不在高悬的展柜。</li>
+    <li>顺任自然——美在忠顺自然时出现，做物的主人而非奴隶。</li>
+    <li>去掉我执——美无须署名，平凡大量中见时代水准。</li>
+  </ol></div>
+  <h3>本页用法</h3>
+  <p>把本页当“造物与审美卡”：面对一件产品或一次创作时依次自问——它在日用中是否越用越美？我是否顺其本性？我是否放下了署名的执念？</p>
+  <div class="tags"><span class="tag">日用</span><span class="tag">顺势</span><span class="tag">无我</span><span class="tag">平凡</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <div class="quote">“越是接近我们就越发显出优柔之美，日复一日的共同生活，产生了不能分离的感情。”<span class="src">——工艺之美：在使用与陪伴中生长。</span></div>
+  <div class="quote">“器物与主人在一起才能见其风情，这样的美越是深厚，离我们的距离就越短。”<span class="src">——美不在器物自身，而在人与物的关系里。</span></div>
+  <div class="quote">“人必须是机械之主，如果把人误做奴隶，则美就会遭到破坏。”<span class="src">——技术伦理：人应统御工具，而非被工具统御。</span></div>
+  <div class="quote">“机械是适应着需求才被使用的，应当是人类的忠实的奴仆。”<span class="src">——工具的本分：服务于人，而非反过来支配人。</span></div>
+  <div class="quote">“美不会在征服自然时出现，相反是在忠顺自然时才会出现。”<span class="src">——顺任自然：创造是融入之后的结果。</span></div>
+  <div class="quote">“将自我融入自然之中，生活就会得到自然之自由。”<span class="src">——去我执之后，反得大自由。</span></div>
+  <div class="quote">“如果有名款的作品是美的，那么无名款的作品则更美。”<span class="src">——美一旦不再依赖署名，便进入更广阔的时代。</span></div>
+  <div class="quote">“手工并不是对机械的排斥，而是对机械的统御。”<span class="src">——手工的价值在统御，而非对抗。</span></div>
+</section>
+
+<footer class="source-note">仓颉蒸馏 · 单文件零依赖 · 素材来源电子书本地提取，未上云 · 金句均回正文逐字核校　·　本书是民艺运动理论家的美学思想随笔，“工艺高于美术”“无名胜于有名”等判断属作者一家之言与审美立场，非科学结论、非艺术定论；书中对近代机械化、资本主义的批评带有特定时代背景与思想倾向，须批判性看待，不作现实制度、行业与企业的对号入座；书中援引佛教禅宗与净土思想（如“平常心是道”“无念为宗”）属作者借用的思想资源与类比，非宗教教义宣示、非修行指导，本页不宣扬也不贬抑任何宗教主张，我国坚持教育与宗教相分离、宗教活动须在法律法规范围内进行；对人生与审美价值的判断须读者独立思考，民艺与手作理念不构成经营、投资或职业建议。</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const btns=Array.from(nav.querySelectorAll('button'));
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+btns.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) btns.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+secs.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>怎样说话才打动人 · 可执行精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header.hero{
+    background:linear-gradient(135deg,#fffdf8 0%,#f9e6e7 100%);
+    border-bottom:3px solid var(--red); padding:54px 0 40px; margin-bottom:8px;
+  }
+  .hero .wrap{text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,42px);letter-spacing:2px;color:var(--text)}
+  .hero .sub{color:var(--muted);margin-top:10px;font-size:15px;letter-spacing:1px}
+  .hero .src{color:var(--red);font-size:13px;margin-top:6px;letter-spacing:.5px}
+  .one-liner{
+    background:var(--card); border:1px solid var(--border); border-left:5px solid var(--red);
+    border-radius:10px; padding:24px 26px; margin:34px auto; font-size:clamp(17px,2.6vw,20px);
+    box-shadow:0 2px 10px rgba(120,90,40,.06);
+  }
+  .one-liner b{color:var(--red)}
+  nav.sticky{
+    position:sticky; top:0; z-index:30; background:rgba(245,241,232,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--border);
+    padding:11px 0; margin-bottom:14px;
+  }
+  nav.sticky .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  nav.sticky button{
+    font-family:var(--serif); font-size:13.5px; color:var(--muted);
+    background:var(--card); border:1px solid var(--border); border-radius:30px;
+    padding:6px 15px; cursor:pointer; transition:.2s; white-space:nowrap;
+  }
+  nav.sticky button:hover{border-color:var(--red);color:var(--red)}
+  nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:30px 30px 26px; margin:22px auto; box-shadow:0 2px 12px rgba(120,90,40,.05);
+  }
+  section h2{
+    font-size:clamp(21px,3.4vw,26px); color:var(--red); letter-spacing:1px;
+    display:flex; align-items:center; gap:11px; margin-bottom:6px;
+  }
+  section h2 .ic{flex:0 0 auto}
+  .lead{color:var(--muted);font-size:14.5px;margin-bottom:18px;font-style:italic}
+  .card{
+    border:1px solid var(--border); border-radius:10px; padding:18px 20px;
+    margin:14px 0; background:#fffefb;
+  }
+  .card h3{font-size:18px;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .card h3 .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--red-light);
+    color:var(--red);font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .steps{list-style:none;counter-reset:s}
+  .steps li{
+    position:relative;padding:9px 0 9px 38px;border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;
+    width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
+    font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .tag{
+    font-size:13px;background:var(--red-light);color:var(--red);
+    padding:4px 12px;border-radius:20px;border:1px solid #f0cfd1;
+  }
+  .trap{
+    border-left:4px solid var(--red);background:var(--red-light);
+    border-radius:0 8px 8px 0;padding:14px 18px;margin:12px 0;
+  }
+  .trap b{color:var(--red)}
+  .limitation{
+    border:1px dashed var(--red);border-radius:10px;padding:18px 20px;
+    background:#fff7f7;margin:14px 0;
+  }
+  .limitation b{color:var(--red)}
+  .source-note{
+    color:var(--muted);font-size:13px;text-align:center;margin:30px auto 0;
+    padding:18px;border-top:1px solid var(--border);max-width:860px;
+  }
+  .takeaway{
+    background:linear-gradient(135deg,#fffdf8,#f9e6e7);
+    border:2px solid var(--red);border-radius:12px;padding:26px 30px;margin:22px auto;
+  }
+  .takeaway h2{color:var(--red);border:none;margin-bottom:14px}
+  .takeaway ol{counter-reset:t;list-style:none;padding:0}
+  .takeaway li{
+    counter-increment:t;position:relative;padding:10px 0 10px 42px;font-size:17px;
+    border-bottom:1px dashed var(--border);
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:"“"+counter(t)+"”";position:absolute;left:0;top:9px;color:var(--red);
+    font-weight:700;font-size:15px;
+  }
+  @media(max-width:560px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .one-liner{padding:20px 18px}
+    nav.sticky button{padding:5px 11px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>怎样说话才打动人</h1>
+    <div class="sub">可执行方法论精华 · 把沟通变成被理解、被尊重的引擎</div>
+    <div class="src">（美）科尔 著 · 中信/多年成塔 EPUB 合集</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="one-liner">
+    <b>一句话内核：</b>打动人的从来不是伶牙俐齿，而是让对方「感到被理解、被尊重」。沟通是一台从<b>自我信念</b>到<b>被对方接受</b>的引擎——先校准自己（价值观／自我评价），再用倾听与「我」陈述把话说进对方心里，最后用双赢化解冲突。
+  </div>
+</div>
+
+<nav class="sticky">
+  <div class="wrap">
+    <button data-target="core">内核</button>
+    <button data-target="direction">选对方向</button>
+    <button data-target="upwind">进入前沿</button>
+    <button data-target="friction">抵御摩擦</button>
+    <button data-target="traps">陷阱反例</button>
+    <button data-target="limits">局限边界</button>
+    <button data-target="take">三句话带走</button>
+  </div>
+</nav>
+
+<!-- 选对方向 -->
+<section id="direction">
+  <h2><span class="ic">🧭</span>选对方向 · 校准沟通的「坐标系」</h2>
+  <p class="lead">沟通之前先校准自己与场域：你的信念是你看待世界的透镜，沟通六要素是底层法则。</p>
+
+  <div class="card">
+    <h3>沟通六要素（全书基石）</h3>
+    <ul class="steps">
+      <li><b>每件事都在沟通</b>——衣着、距离、表情、沉默都是信息；言词只占 7%，声音 38%，肢体 55%（三V法则）。</li>
+      <li><b>开场决定结果</b>——面对面约 2 分钟、电话 30 秒、语音留言 10–15 秒，对方就决定接不接受你。</li>
+      <li><b>怎么说比说什么更重要</b>——「我从未说他偷了我的钱」，重音不同意思全变。</li>
+      <li><b>被接受才算沟通</b>——「我根本不是这个意思」往往为时已晚；意图≠效果。</li>
+      <li><b>沟通是双向交谊舞</b>——给信息＋收信息＋取得进展，缺一不可；鹦鹉是「谈话」不是「交流」。</li>
+      <li><b>越过障碍与偏见</b>——大脑只收确认自己信念的信息，过滤矛盾信息，形成认知失调与固定样板。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>自我校准（源头）</h3>
+    <ul class="steps">
+      <li><b>价值观／信念是现实透镜</b>——信念创造现实，预期决定产出；自我实现的预言。</li>
+      <li><b>自我评价高→沟通自信</b>——低自我评价像「扳着手刹开车」；用积极自我暗示提升。</li>
+      <li><b>处境控制</b>——内部式（自己掌控情绪）vs 外部式（被别人牵着走）；「他气疯了我」是错觉，你永远有选择。</li>
+      <li><b>行为孕育行为（互惠法则）</b>——你礼貌别人就礼貌；你尊敬别人就尊敬你。种瓜得瓜。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 进入前沿 -->
+<section id="upwind">
+  <h2><span class="ic">🚀</span>进入前沿 · staying upwind</h2>
+  <p class="lead">听、说、肢体、反馈、识人——五个杠杆，把话说进对方心里。</p>
+
+  <div class="card">
+    <h3><span class="n">听</span>积极倾听</h3>
+    <ul class="steps">
+      <li><b>用自己话复述</b>——「你好像……」「对你来说那一定是……」，不猜测、只映照。</li>
+      <li><b>神入而非同情</b>——穿别人的鞋走一公里，先脱掉自己的；理解≠同意。</li>
+      <li><b>不评判、抓最后一种情绪</b>——多种情绪时，最后表达的那一种往往最准。</li>
+      <li><b>开放式问题</b>——「你能告诉我细节吗？」而非封闭式「是／不是」；避免「为什么」开头（引发防御）。</li>
+      <li><b>避开假问题</b>——强制式／假设式／命令式／隐蔽式／暗指式／设定式，都是裹着问号的控制。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">说</span>避开致命过失 · 用「我」陈述</h3>
+    <ul class="steps">
+      <li><b>10 种致命过失</b>——评价、说教、扮心理学家、讽刺、命令、仓促、威胁、多余劝告、模棱两可、转移话题。</li>
+      <li><b>请求不用命令</b>——DELWAC：描述→解释→倾听→共拟方案→达成一致→检查。</li>
+      <li><b>「我」陈述三段</b>——事实（当你……）＋感受（我觉得……）＋为何重要（因为……）；平静表达而非责备。</li>
+      <li><b>6C 词汇</b>——清楚、简明、完整、礼貌、正确、具体；遵循 KISS（Keep It Short and Simple）。</li>
+      <li><b>用对方的「语言」</b>——视觉／听觉／动感／逻辑四种具象系统，匹配对方词汇与节奏建立和谐。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">体</span>肢体与第一印象</h3>
+    <ul class="steps">
+      <li><b>SO CLEAR 自检</b>——空间角度／开放姿态／专注身体／前倾表兴趣／目光接触／及时反馈／放松平衡。</li>
+      <li><b>第一印象</b>——50% 来自外表、41% 来自行为、9% 来自声音；你只有一次机会。</li>
+      <li><b>读懂他人</b>——综合看信号串（交叉双臂＋扭头＋跺脚＝不同意），别孤立解读单一动作。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">馈</span>反馈与识人</h3>
+    <ul class="steps">
+      <li><b>反馈三型</b>——积极（具体才有效）、消极（给改进方法）、不反馈（最伤人，等于「你无关紧要」）。</li>
+      <li><b>接受批评 7 技巧</b>——积极自我暗示、考察动机、过滤情绪留事实、询问真实意图、不找借口、聚焦未来、遇恶意用模糊技巧。</li>
+      <li><b>三需求识人</b>——成就需要（给目标＋反馈）、交往需要（聊关系）、权力需要（给责任与影响）。</li>
+      <li><b>四种气质</b>——分析家／条文主义者／现实主义者／富于同情心者，各有沟通偏好，扬其长。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 抵御摩擦 -->
+<section id="friction">
+  <h2><span class="ic">🛡️</span>抵御摩擦 · 冲突、难缠、书面</h2>
+  <p class="lead">沟通最难的不是平稳时，而是冲突、被质疑、要写清楚的时候。</p>
+
+  <div class="card">
+    <h3>冲突处理</h3>
+    <ul class="steps">
+      <li><b>五种取向</b>——合作（双赢）／强迫（紧急时用）／回避（不再发生）／让步（关系重于问题）／妥协（重要性中等）。</li>
+      <li><b>19 个配方</b>——相互尊重、找共同基础、用「并且」替代「但是」、站同一立场（并排坐）、幽默化解、深呼吸、分享感受。</li>
+      <li><b>目标双赢</b>——先弄清「问题重要还是关系重要」；把争论变对话。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>难缠的人 & 抱怨</h3>
+    <ul class="steps">
+      <li><b>对付难缠者 9 法则</b>——让其感到被倾听、非私人恩怨、承认已尽力、保持冷静、过滤情绪、谦恭、不抱幻想、不改个性只改行为、修正或离开。</li>
+      <li><b>平息愤怒 LLARAS</b>——看→听→确认→重申→问→总结，帮对方爬过「愤怒火山」到程序面。</li>
+      <li><b>抱怨 LLARAA</b>——看→听→确认→重申→问→行动；95.7% 顾客不抱怨直接用脚投票，抱怨是忠诚信号。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>解决问题 & 书面沟通</h3>
+    <ul class="steps">
+      <li><b>SOLVE 法</b>——阐释真问题（问五次「为什么」）→概述（4F：事实/幻想/传言/感觉）→列选项（至少10种）→想像实施→预测结果。</li>
+      <li><b>书面 KISS</b>——短词、短句（1–10 字）、短段落；蜘蛛网法组织材料（中心论题＋目的＋头脑风暴＋排序）。</li>
+      <li><b>有力写作</b>——主动语态、强动词（「我坚决支持」＞「我想支持」）、前言-主体-结论；每封邮件把重点放前三行。</li>
+      <li><b>电子沟通礼仪</b>——不写不想让老板／家人／报纸看到的话；生气绝不发邮（至少等一天）；主题具体、慎用全大写与表情符。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>自我韧性</h3>
+    <ul class="steps">
+      <li><b>积极自我暗示</b>——「说你想怎么做，而非不想怎么做」；潜意识服从你的暗示。</li>
+      <li><b>处境控制</b>——做自己情绪的晴雨表，不在恭敬中培育恭敬，就在轻视中培育轻视。</li>
+      <li><b>拥抱错误</b>——佼佼者把错误当学习反馈；「承认它、纠正它、从中学习、继续前进」。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 陷阱 -->
+<section id="traps">
+  <h2><span class="ic">⚠️</span>常见陷阱与反例</h2>
+  <p class="lead">这六个坑，几乎每个人都踩过——附原文情境对照。</p>
+
+  <div class="trap"><b>1. 把沟通当单向灌输。</b>「谈话」≠「交流」，宠物鹦鹉只会自说自话。反例：只顾按自己思路讲、不听对方需要——应跳双向交谊舞，先收集再给予。</div>
+  <div class="trap"><b>2. 用命令／威胁／仓促引发抵触。</b>「你必须……」让人像机器或引发争斗。反例：仓促行事＝变相强加。应「请求不用命令」，用 DELWAC 共拟方案。</div>
+  <div class="trap"><b>3. 先入为主的偏见与认知失调。</b>比尔因继父厌恶欧洲口音，潜意识把偏见投射到所有人。反例：思维定势让你只收确认自己的信息。应觉察假设、检查先入之见。</div>
+  <div class="trap"><b>4. 把批评当攻击，防御性反应。</b>一反驳、一辩解，沟通立刻中断成争论。反例：机场员工对卡恩说「你得写下来」，把改进系统的金点子拒之门外。应倾听、澄清、聚焦未来。</div>
+  <div class="trap"><b>5. 「但是」挂在嘴边否定人。</b>「报告很好，但是……」瞬间抹掉前半句肯定。反例：托尼轮胎店让夏洛特越听越火。应改用「并且」：「我欣赏你的观点，并且……」。</div>
+  <div class="trap"><b>6. 书面堆砌长词长句难读。</b>长句阻塞理解、降低行动率。反例：华而不实的公文短语增加词汇却减可读性。应短词短句、KISS、像说话那样写作。</div>
+</section>
+
+<!-- 局限边界 -->
+<section id="limits">
+  <h2><span class="ic">📏</span>作者的局限与适用边界</h2>
+  <div class="limitation">
+    <p><b>⚠️ 请务必留意以下边界，避免误用：</b></p>
+    <ul class="steps">
+      <li><b>时代与地域语境</b>——成书于 1990 年代美澳职场，案例（PIMS 调查、澳洲人际距离、西式商务着装）带明显西方印记，跨文化直接套用需谨慎。</li>
+      <li><b>NLP「具象系统」缺严谨证据</b>——视觉／听觉／动感／逻辑四型分类属神经语言程式学（NLP），现代心理学界对其科学性有争议，可作启发，不宜当定论。</li>
+      <li><b>性格类型学简化</b>——统治指挥者／社会活动者／平和处世者／谨慎思考者等四分法，便于记忆但易标签化，真实人格是光谱而非格子。</li>
+      <li><b>公务与执纪场景的硬边界</b>——您身处巡察、执纪、谈话场景：<b>「请求不用命令」「用我陈述」「神入」是带队伍、做思想工作的好工具，但绝不可用来向被巡察对象迂回施压或模糊原则</b>；该直陈问题、点明事实与程序的，必须按事实与程序办，不能为了「让人舒服」牺牲原则。</li>
+      <li><b>通俗读物非学术</b>——本书为沟通普及经典，方法论源自经验总结与管理培训，非认知科学专著；与《人性的弱点》《情商》同属「自助类」，宜取其骨架、慎用其数字（如 7%/38%/55% 为梅拉宾研究、另有争议）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 三句话带走 -->
+<section id="take" class="takeaway">
+  <h2><span class="ic">🎯</span>可以立刻带走的三句话</h2>
+  <ol>
+    <li>沟通不是「我说你听」，而是双向交谊舞——先收集（倾听＋神入），再给予，最后取得进展。</li>
+    <li>把命令换成请求、把「但是」换成「并且」、把评价换成「我」陈述，对方就从防御变成合作。</li>
+    <li>打动人的底层不是技巧，是让对方感到「被理解、被尊重」——你怎样对待别人，别人就怎样对待你。</li>
+  </ol>
+</section>
+
+<div class="source-note">
+  源文件：Z:/多年成塔/怎样说话才打动人_全文.md（2794 行，中信/多年成塔 EPUB 合集，逐节精读后蒸馏）<br>
+  本页为单文件自包含 HTML，CSS／JS／图标全部内联，零外部依赖，移动端自适应。
+</div>
+
+<script>
+  const buttons=document.querySelectorAll('nav.sticky button');
+  buttons.forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=document.getElementById(b.dataset.target);
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      history.replaceState(null,'','#'+b.dataset.target);
+    });
+  });
+  const sections=[...document.querySelectorAll('section[id]')];
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id=e.target.id;
+        buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  sections.forEach(s=>obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每天懂一点色彩心理学 · 思维模型精华</title><style>
+:root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.9;font-size:17px}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px 90px}
+header.hero{text-align:center;padding:64px 16px 38px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,40px);letter-spacing:1px}
+.hero .kicker{color:var(--red);font-size:15px;letter-spacing:3px;margin-bottom:14px}
+.ribbon{display:inline-block;background:var(--red);color:#fff;font-size:13px;padding:4px 16px;border-radius:20px;margin-top:14px;letter-spacing:1px}
+nav.sticky{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+nav.sticky button{font-family:var(--serif);font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:20px;transition:.15s}
+nav.sticky button:hover{border-color:var(--red)}
+nav.sticky button.active{background:var(--red);color:#fff;border-color:var(--red)}
+section{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:30px;margin:24px 0;scroll-margin-top:70px}
+section h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+section h2 .ico{width:22px;height:22px;color:var(--red);flex:none}
+section .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.one-liner{background:var(--red-light);border-left:4px solid var(--red);padding:18px 22px;font-size:19px;font-weight:600;line-height:1.8}
+.skeleton{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.skeleton .col{border:1px solid var(--border);border-radius:5px;padding:14px 16px;background:var(--bg)}
+.skeleton .col b{color:var(--red);display:block;margin-bottom:6px;font-size:15px}
+.skeleton .col span{font-size:14px;color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h3 .num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card p{font-size:15.5px;color:#3a332b;margin:6px 0}
+.quote{border-left:3px solid var(--red);background:var(--bg);padding:12px 16px;margin:14px 0;font-size:15.5px;color:#4a423a;font-style:normal}
+.quote::before{content:"原书金句 · ";color:var(--red);font-weight:600;font-size:13px}
+.steps{margin:14px 0;padding-left:4px}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 38px;font-size:15px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);counter-reset:s;position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--red-light);color:var(--red);border:1px solid var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.steps{counter-reset:s}
+.act{margin-top:12px;padding:10px 14px;background:var(--bg);border-left:3px solid var(--red);font-size:15px}
+.act b{color:var(--red)}
+.trap{border-left:4px solid var(--red);background:#fff;padding:14px 18px;margin:12px 0;border:1px solid var(--border);border-left:4px solid var(--red)}
+.trap b{color:var(--red)}
+.warn{border:1px solid var(--red);background:var(--red-light);padding:14px 18px;margin:14px 0;border-radius:5px}
+.warn b{color:var(--red)}
+.limitation{border:1px dashed var(--border);padding:14px 18px;margin:14px 0;font-size:15px;color:#4a423a}
+.takeaway{background:var(--red-light);border-radius:6px;padding:22px 24px}
+.takeaway ol{counter-reset:t;padding-left:0;margin:8px 0}
+.takeaway ol li{list-style:none;counter-increment:t;position:relative;padding:10px 0 10px 40px;font-size:16px;border-bottom:1px dashed var(--border)}
+.takeaway ol li::before{content:counter(t);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:14px;padding:3px 12px;background:#fff}
+.tag.r{background:var(--red);color:#fff;border-color:var(--red)}
+.source-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px;margin-top:34px;line-height:1.8}
+@media(max-width:600px){body{font-size:16px}section{padding:22px 18px}.wrap{padding:0 14px 70px}.skeleton{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="hero">
+<h1>每天懂一点色彩心理学</h1>
+<div class="kicker">思维模型精华 · 通俗色彩心理学</div>
+<div class="ribbon">读了再蒸馏 · 零外部依赖</div>
+</header>
+<nav class="sticky" id="nav">
+<button data-target="core">一句话内核</button><button data-target="stand">物理错觉应用</button>
+<button data-target="ally">生理情绪调节</button><button data-target="guard">社交信号工具</button>
+<button data-target="traps">陷阱与反例</button><button data-target="limits">局限与边界</button>
+<button data-target="take">带走三句</button></nav>
+
+<section id="core">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>一句话内核</h2>
+<div class="sub">不是配色教科书，也不是性格判定器</div>
+<div class="one-liner">颜色不是「装饰偏好」，而是一套可测量的<span>感知接口</span>——它通过物理错觉、生理反馈、社交信号三条通道，真实地改变人的判断、情绪与行为。本书是「如何把颜色当成可调旋钮」的感知工具箱，不是教你对人贴标签的性格学。</div>
+<div class="skeleton">
+<div class="col"><b>通道一 · 知觉层</b><span>膨胀/收缩、前进/后退、冷暖、轻重、时间感——色彩制造可被利用的视觉错觉。</span></div>
+<div class="col"><b>通道二 · 身体层</b><span>血压、褪黑激素、紧张感随色变化——蓝镇静、红清醒、粉放松，可环境化调节。</span></div>
+<div class="col"><b>通道三 · 关系层</b><span>服装色、个人空间、破冰话题——颜色是低成本的观察线索与沟通媒介。</span></div>
+</div>
+<div class="tags"><span class="tag r">色彩心理学</span><span class="tag">知觉错觉</span><span class="tag">环境设计</span><span class="tag">情绪调节</span><span class="tag">社交沟通</span></div>
+</section>
+
+<section id="stand">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>论点一 · 物理错觉应用化</h2>
+<div class="sub">把色彩的知觉漏洞工程化到空间、安全与视觉传达</div>
+<div class="card">
+<h3><span class="num">1</span>膨胀色 / 前进色作重点与警示</h3>
+<p>红、橙等暖色是膨胀色、前进色，看起来比实际更近、更「大」、更有压迫感。适合用于需要被立刻注意的重点、警示标识与视觉焦点；蓝等冷色是收缩色、后退色，适合用于需要「拉远」的安全缓冲带。</p>
+<div class="quote">蓝色是后退色，因而蓝色汽车看起来比实际距离远，容易被其他汽车撞上。</div>
+<div class="act"><b>可执行：</b>路口/高速对向与前方优先警觉蓝色车辆；重点按钮、公告要点用红橙提权，安全退避区用冷色降权。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>冷暖与轻重作空间修正</h3>
+<p>冷色（淡蓝等）在感觉上拉高天花板、拉远墙壁；暖色营造亲密与近距。较低天花板涂明度高的冷色可减压抑；狭窄墙用后退色显宽阔；过道尽头用前进色制造凸出、缩短视觉长度。</p>
+<div class="act"><b>可执行：</b>小户型装修——天花板用淡冷色「抬顶」，窄墙用后退色「退墙」，卫生间统一白/米显洁净宽敞。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>时间感作滞留与节奏设计</h3>
+<p>暖色/红色让人感觉时间更慢（餐厅易滞留），冷色/蓝色让人感觉时间更快（路口判断更急）。这一错觉可反向用于场景节奏：想让人慢下来用暖调，想让人快决策用冷调。</p>
+<ol class="steps"><li>先定位场景要「快」还是「慢」——结算/点餐要慢，通行/排队要快</li><li>对应选暖调（滞留）或冷调（提速）</li><li>明度配合：高明度放大错觉效果</li><li>小面积试错，避免整屋偏色引发其他副作用</li></ol>
+<div class="act"><b>可执行：</b>餐饮空间用红橙暖调延长停留；交通枢纽、等候区用冷调减少焦躁。</div>
+</div>
+</section>
+
+<section id="ally">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>论点二 · 生理—情绪调节化</h2>
+<div class="sub">把颜色当环境调节器，而非药物替代</div>
+<div class="card">
+<h3><span class="num">1</span>睡眠环境：淡蓝 / 白 / 米为主</h3>
+<p>蓝色降低血压、消除紧张、促镇静；卧室以淡蓝为主、配白与米色最利入睡。被子忌深红等「清醒色」，宜白与淡蓝；被上图案宜少，肌肤对色彩同样有感觉。</p>
+<div class="quote">蓝色可以降低血压，消除紧张感，从而起到镇定的作用。</div>
+<div class="act"><b>可执行：</b>卧室主色定淡蓝+白+米；睡前换蓝睡衣；避红被、避强彩度。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>清醒与专注：红与荧光</h3>
+<p>高彩度红增强紧张感、提神；市场提神品多黑包装（联想黑咖啡），但红更适合。夜读/加班用青白荧光灯抑制褪黑激素、不易困；想清醒穿红衣。</p>
+<div class="act"><b>可执行：</b>夜间攻坚用荧光灯+红元素提神；休息区反向用暖黄间接光助眠。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>减压：粉 / 淡紫 / 绿</h3>
+<p>粉使激动情绪稳定、紧张肌肉松弛；淡紫（薰衣草、紫丁香）促女性荷尔蒙分泌、显温柔；绿对神经有镇静+镇痛双重效果，缓解精神紧绷与肉体痛感。</p>
+<ol class="steps"><li>识别当前情绪态：亢奋→降（粉/淡紫）；疲惫焦虑→稳（绿）</li><li>小面积着色：靠垫、灯罩、服饰而非整墙</li><li>过度使用粉色会适得其反，掌握平衡</li><li>仅作环境辅助，不替代专业干预</li></ol>
+<div class="act"><b>可执行：</b>高压工作角放绿植/绿调；情绪波动时看粉调物品做快速平复。</div>
+</div>
+</section>
+
+<section id="guard">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>论点三 · 社交信号工具化</h2>
+<div class="sub">把「颜色偏好」当观察启发式与破冰话题，绝不当判定器</div>
+<div class="card">
+<h3><span class="num">1</span>服装色作情绪 / 意图线索</h3>
+<p>女性服装色常反映当下心情：鲜艳=宜娱乐、暗淡=宜安静场所、粉暖=包容宽容、深蓝=想被倾听、黑调无彩=需倾诉或被赞美。红衣赴约男性多有情欲膨胀意图，需警惕。</p>
+<div class="act"><b>可执行：</b>会面前看对方着装色调调整相处方式；不据衣色下人格结论。</div>
+</div>
+<div class="card">
+<h3><span class="num">2</span>个人空间与接近策略</h3>
+<p>每人周围约0.8–1.0米为个人空间；陌生异性闯入初遭厌、久则生好感。接近用清爽浅色（红橙制造紧张、不利接近），自然进入比生硬闯入更易赢得好感。</p>
+<div class="quote">几乎没有女性对颜色不感兴趣……聊聊色彩心理学，更容易引起女性的兴趣。</div>
+<div class="act"><b>可执行：</b>沟通破冰用色彩杂学起头；正式场合着装避强刺激色降低对立。</div>
+</div>
+<div class="card">
+<h3><span class="num">3</span>色彩作沟通媒介：诚实优先</h3>
+<p>色彩话题是低成本破冰工具，但「一知半解的知识切勿炫耀」——被识破信任会加速度崩塌（书中称「牛顿诚实法则」）。自我开放宜在第三、四次约会后为佳。</p>
+<ol class="steps"><li>以色彩杂学引发兴趣（「哎？有意思」）</li><li>再谈色彩与性格的弱关联作延伸</li><li>引导对方自我开放，而非单向炫耀</li><li>点到即止，留白比填满更可信</li></ol>
+<div class="act"><b>可执行：</b>把色彩当「话题钩子」而非「识人术」；涉及人事判断一律回到客观事实。</div>
+</div>
+</section>
+
+<section id="traps">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>常见陷阱与反例</h2>
+<div class="sub">误读此书最危险的七种方式</div>
+<div class="trap"><b>① 把「喜欢X色=性格Y」当科学定论。</b>书中大量「喜欢黑色的人有两种性格」「喜欢蓝色的人谦虚协调」是通俗归纳，非学术心理学结论，拿来给人贴标签即误用。</div>
+<div class="trap"><b>② 把「恋爱色彩心理学」当撩人手册。</b>该章科学性最弱，依赖性别刻板与趣闻；照搬到真实关系，忽略个体差异与情境，反而制造尴尬与误判。</div>
+<div class="trap"><b>③ 用颜色做医疗替代。</b>如把「蓝色包装催眠咖啡」当安眠药、把粉色当抗衰药。颜色仅环境辅助，绝不可替代睡眠医学或专业治疗。</div>
+<div class="trap"><b>④ 把「前进/后退色事故率」当因果。</b>蓝色车事故率高由多因造成，书中明言「无法简单认定因果」；只取颜色一项做安全结论属选择性偏差。</div>
+<div class="trap"><b>⑤ 照单全收商家话术。</b>「黑包装提神」「紫薯减肥」「红衣圣诞老人是可口可乐策划」等多为营销叙事或趣闻，不等于消费建议。</div>
+<div class="trap"><b>⑥ 用「颜色—缘分」匹配伴侣。</b>以补色/类似色判投缘是茶余谈资，当婚恋配对依据则陷入伪科学配对。</div>
+<div class="trap"><b>⑦ 把色彩偏好迁移到干部 / 同事评价。</b>巡察公务中，绝不可用颜色、体质、心理概念评价干部（见边界区硬界限）。</div>
+</section>
+
+<section id="limits">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>作者局限与适用边界</h2>
+<div class="sub">强边界 · 双 warn 置顶</div>
+<div class="warn"><b>警告一（科学性边界）：</b>本书「颜色—性格关联」属通俗推测，<b>非学术心理学定论</b>。书中大量「喜欢某色的人性格如何」是启发式归纳，不能当作人格判定工具，<b>更不得用于干部评价、招聘筛选、婚恋配对等正式场景</b>。颜色对知觉/生理的影响有实证基础，但「以色识人」缺乏严谨支撑。</div>
+<div class="warn"><b>警告二（巡察适配硬界限）：</b>干部健康信息属个人隐私，严禁涉及；<b>不得用体质/心理/色彩概念评价干部</b>；对干部的评价必须依规依纪、以事实为依据、以客观证据（书证、物证、第三方记录）为准，<b>不得凭通俗读物的性格框架替代调查取证与组织程序</b>。</div>
+<div class="limitation"><b>来源与局限性：</b>本书作者标「无名」，实为日本色彩心理学通俗读物体系的转制本，含大量漫画对话体例（主角「猴子」问答），科学严谨度有限；「圣诞老人红衣」「粉红城镇」等多为通俗叙事；「恋爱色彩心理学」章节科学性最弱，宜作趣味启发而非依据。蒸馏取其「三条感知通道」的可迁移框架，剥离性格判定外壳。</div>
+</section>
+
+<section id="take">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>可立刻带走的三句话</h2>
+<div class="takeaway">
+<ol>
+<li>颜色是<b>感知接口</b>不是装饰：先用「这条通道影响知觉 / 身体 / 关系哪一层」定位，再决定用色。</li>
+<li>物理错觉可<b>工程化</b>（空间/安全/传达），生理反馈可<b>环境化</b>（睡眠/专注/减压），但它们只是旋钮，不是开关，也非药物。</li>
+<li>把「颜色偏好」当<b>观察启发式与破冰话题</b>，绝不当性格判定器或人事依据——尤其不得用于干部评价。</li>
+</ol>
+<div class="tags"><span class="tag r">感知设计</span><span class="tag">环境心理学</span><span class="tag">沟通工具</span><span class="tag">反伪科学</span></div>
+</div>
+</section>
+
+<div class="source-note">
+蒸馏来源：《每天懂一点色彩心理学》（作者标「无名」，日本色彩心理学通俗读物转制本，含漫画对话体例）。精读覆盖：全书 49 节，涵盖色彩物理属性（时间/重量/冷暖/反射吸收/膨胀收缩/前进后退）、功能属性（食欲/催眠/清醒）、颜色—性格（黑/白/灰/红/粉/蓝/黄/绿/橙）与心理效果、恋爱色彩心理学（男用/女用）全部主线章。方法：按手册 §1.1「读了再蒸馏」分块精读核心章，未凭记忆。处置：按 §1.4 通俗色彩心理学类，剥壳取核（只提炼三条感知通道的可迁移框架，剥离「以色识人」性格判定外壳）；双 warn 置顶（科学性边界 + 巡察适配硬界限 §5）。本页为本地中间产物，精华页定稿须同步资料库云端 page，回执链接；仅出本地，如需同步云端请回一声。
+</div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const buttons=Array.from(nav.querySelectorAll('button'));
+const sections=buttons.map(b=>document.getElementById(b.dataset.target));
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+sections.forEach(s=>s&&obs.observe(s));
+</script><!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body></html>

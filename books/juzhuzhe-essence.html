@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寄居者 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>寄居者</h1>
+<div class="by">严歌苓 · 长篇小说 · 抗战上海·犹太难民·“中国辛德勒”与一场以毁掉信念成全的爱情</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构与历史叙事</b> · 本书是严歌苓的虚构长篇小说，书中“何总领事”等形象虽有真实历史原型（二战中向犹太难民发放签证的中华民国外交官），但人物与情节均为<b>文学虚构与艺术调度</b>，不替代对二战犹太难民史、上海避难史的史实考证，亦不替代对具体历史人物的盖棺定论。</div>
+
+<div class="warn"><b>边界二 · 不浪漫化乱世与“寄居”</b> · 书里写乱世中小人物的连环救助与爱情，是<b>文学化的命运书写</b>；它不替代对真实历史迫害、难民处境的认知，也不该把“寄居”“离散”读成某种轻盈的美学。读它当取对苦难的悲悯与对互救的敬意。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">1939 年的上海，一名生于美国、长在上海的年轻钢琴女郎，爱上了刚从集中营逃上岸的犹太青年彼得·寇恩。纳粹“终极解决方案”将至，为送爱人去美国，她临时抓了另一名美国青年做“丈夫”——于是，用爱人的钱赎丈夫、用丈夫的护照送爱人脱险，一场连环套式的互救，以毁掉对爱情的原始信念为代价，成全了爱情。与此同时，一位中国总领事在领事馆被查封后自租公寓、继续给犹太难民发签证。严歌苓借此写透一句话：血淋淋的战争年代里，没有人能逃脱“寄居”的命运。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在“身份、归属、离散”之间漂着的人。小说把宏大战争压成具体的一枚签证、一次让座、一句“我可以当你的教练”——它要我们看的是：当世界把一群人定义为“多余的”，仍有人愿意把别人的脱险排在自家前面。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是看“寄居”——亚洲人欧洲人美洲人、上海人苏北人客家人，乱世里人人都是寄居者，能逃过炮火，却未必逃得过“在何处都安分不下来”的乡愁；二是看“互救”——小人物没有改写历史的力量，却能在彼此身上完成最微小的、也是最重要的救援。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你觉得自己是“局外人”、在异乡或夹缝里安顿不下来时，记住书里那句——真正让人站住的，从来不是护照或地址，而是有人愿意为你递出一张船票。</div>
+<div class="tags"><span>严歌苓</span><span>历史小说</span><span>抗战上海</span><span>犹太难民</span><span>中国辛德勒</span><span>寄居与归属</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>何总领事：上海滩的“辛德勒”</h3>
+<p>纳粹封了中国领事馆，何先生自己花钱租了间私人公寓，挂出领事馆牌子，继续给犹太难民发放赴上海的签证。等候签证的人围得里三层外三层，有人告发他“一张签证卖多少钱”，人群中却齐声作证：“何先生一分钱的贿赂也没收过”。一枚枚签证，是黑暗年代里中国人递给世界的一张张船票。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>彼得·寇恩：脱胎换骨的寄居客</h3>
+<p>二十五岁的他，浓黑卷曲头发上落着消毒白药粉，走下逃难船，绝望地面对 1939 年八月的腥臭上海。这个“任何时候都在等你现成主意”的忧郁文艺青年，靠崭新难民身份在上海求生，音乐与爱情是他仅有的领地——也是他脱胎换骨、长出主意的来处。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>“我”的连环救助：以毁掉信念成全爱</h3>
+<p>女主人公用“爱人”的钱赎救了“丈夫”，用“丈夫”的护照让“爱人”脱险，同时以毁掉对爱情的原始理解和信念的方式，去实现了爱情。乱世中的小人物，把彼此当作棋子，又用棋子完成了互救——爱情的部分出人意料，令人叹惋。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>“寄居”的命运：没有人能逃脱</h3>
+<p>书中有亚洲人欧洲人美洲人，上海人苏北人客家人，血淋淋的战争年代里，没有人能逃脱“寄居”的命运。大上海，小世界——爱情与信仰，忠义与背叛，自我追寻与自我迷失，都在其中。“上海在二三十年代是最不古板的地方，全世界的人想在道德上给自己放放假就来上海。”</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“我是个永远的、彻底的寄居者。因此，我在哪里都住不定，到了美国想中国，到了中国也安分不下来。”——在何处都融化不了的孤单，是乱世与离散留给人的永恒乡愁；这句话，送给所有在身份与归属之间漂着的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是离散与异乡里长大的人</h3>
+<p>“我”出生在美国、成长在中国，最后到哪里都安分不下来——许多在两地、两族、两代之间长大的读者，会认出那种“在何处都融化不了”的漂流感。书不美化乡愁，也不替它找归宿。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过低谷中互相搭救的人</h3>
+<p>何领事的一枚签证、女主人公的一次让座、彼得那句“我可以做你的教练”——小人物在彼此身上完成的微小救援，会让在困局中被别人拉过一把、也拉过别人一把的读者，心头一热。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是那个“替别人扛下”的小人物</h3>
+<p>书里每个人都在用自己的方式替旁人扛：何领事扛下告发的风险，女主人公扛下爱情信念的崩塌。这种“把别人的脱险排在自己前面”的笨拙与壮烈，正是严歌苓写给平凡人的赞歌。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不把历史苦难读成浪漫传奇</h4>
+<p>书中爱情与互救发生在集中营、消毒药粉、难民长队的真实背景之上。读它<b>不能把战争苦难轻盈化、把迫害读成“成全爱情”的布景</b>；对真实历史中的歧视与屠杀，仍须保持清醒的悲悯与认知。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把“寄居”命运美学化</h4>
+<p>“寄居”“离散”在书里是沉重的命运，不是可供把玩的漂泊情调。它<b>不替代对现实移民、难民处境的理解与关切</b>；借它照见自己的漂流感可以，把它读成某种潇洒的“世界公民”美学则偏了。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 当成“上海滩谍战言情”</h4>
+<p>只看见乱世恋爱的猎奇与跨国纠葛，会错过严歌苓真正冷峻的命题：当人被打上“多余者”的烙印，尊严与互救如何艰难地发生。把书读成通俗传奇，恰恰辜负了它的重量。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把何领事写成“救世主符号”</h4>
+<p>何总领事是黑暗中的微光，但小说的重心不在造神，而在“普通人也能递出一张船票”。把他简化成高高在上的拯救者，会遮蔽书中真正想写的、人与人之间的平等互救。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把“连环救助”读成精巧算计</h4>
+<p>女主人公用钱赎人、用护照送人，看似一环扣一环的“操作”，实则处处是被乱世逼出的无奈与牺牲。把互救读成冷静的谋略，会漏掉它在信念崩塌处的悲凉。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>理解战争年代普通人之间的互救与尊严；体认“寄居”“离散”中身份与归属的张力；在自身漂泊感里，找到与历史中同类人的呼应。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作对二战犹太难民史、上海避难史的完整史实或定论；当作浪漫化的乱世爱情范本；替代对真实歧视、难民与移民议题的现实认知与行动。小说是镜子，不是史书，也不是判决书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>乱世里最贵重的不是护照，是有人愿意把你的脱险排在自己前面——何领事那一枚枚签证，就是这样的船票。</li>
+<li>人人都是寄居者：能逃过炮火，却未必逃得过“到了美国想中国，到了中国也安分不下来”的乡愁。</li>
+<li>小人物没有改写历史的力量，却能在彼此身上完成最微小的、也是最重要的救援——爱情与互救，都在这一递一接之间。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">我们可以做证啊，何先生一分钱的贿赂也没收过。</div><div class="a">人群中替何领事齐声作证的这句话，是全书的暖意中心。当有人告发他“卖签证”，难民们自发护他——一枚枚免费签证，是黑暗年代里中国人递给世界的最干净的船票。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">歧视和迫害也有好的地方，那就是它把犹太人逼得个个十八般武艺，个个都有投机天赋。</div><div class="a">一句带刺的反话。彼得的母亲在亡国流离中悟出：逼迫逼出了生存的本事，却也逼出了“留好几手”的悲凉。严歌苓用冷静到残忍的口吻，道尽被迫害者的悖论。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">对于我们那个年纪的男女，可以没有面包但不能没有恋爱。</div><div class="a">二十岁的“我”把恋爱看得比面包重。这句话是全书情感的中轴——在饥饿与前途渺茫的乱世里，年轻人仍固执地要以一场恋爱去破译荷马与贝多芬，而那把钥匙，正是一场真正的恋爱。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">什么都挡不住恋爱，饥饿、前途渺茫都挡不住。</div><div class="a">与上一句呼应。彼得对现实的短暂疏忽令女主人公感动——正是这份“不现实”，让恋爱在消毒药粉与难民长队中倔强地发了芽。乱世爱情的可贵，正在于它的不合时宜。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">再坚强再洒脱，在别人的国家成活下来，都是创伤累累。</div><div class="a">“我”与父亲形影相吊地站在异国的风里，一句话说尽寄居者的隐伤。坚强与洒脱是表层，创伤累累才是底色——严歌苓从不让漂泊看上去轻松。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">就像现在一样，你去上海的几家名餐馆名酒吧，常常看见的就是那几帮人。</div><div class="a">这句看似闲笔，却把历史的循环轻轻钩住：当年靠岸的犹太难民，与今日名流场的常客，是同一些命运的身影。严歌苓用“就像现在一样”把过去与当下缝在了一起。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我是个永远的、彻底的寄居者。因此，我在哪里都住不定，到了美国想中国，到了中国也安分不下来。</div><div class="a">全书最私人也最普遍的一叹。出生在美国、长在中国的“我”，在何处都融化不了——这份永恒的漂流感，是离散一代共同的乡愁，也是“寄居者”书名的真正注脚。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">上海在二三十年代是最不古板的地方，全世界的人想在道德上给自己放放假就来上海。</div><div class="a">小说借这句点出上海的暧昧与包容：租界的死角与夹缝，既容留了逃难者，也纵容了放纵。大上海，小世界——正是这种“不古板”，让各色寄居者得以暂泊。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

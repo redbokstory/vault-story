@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>偷影子的人 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>替人把没说出口的话，说出来</h1>
+<div class="by">《偷影子的人》（马克·李维作品五册合集）· 马克·李维 著 · 中南博集天卷授权发行</div>
+</header>
+
+<div class="warn"><b>边界一 · 五部作品都是虚构小说，不是纪实</b> · 书中人物、情节、机构与历史细节均为文学创作，<b>不得当作医疗、警务、司法、外交或企业管理的真实材料引用</b>；涉及他国历史与事件的段落，只作小说背景，不作史实。</div>
+
+<div class="warn"><b>边界二 · 超能力设定不构成任何事实陈述，敏感情节须以专业帮助为准</b> · “偷影子听到秘密”“算命师预言”“人生可以重来”都是<b>文学设定</b>，现实中不存在，不可据此做任何决定；书中涉及重病、亲人离世、绝望与自我伤害的段落，<b>须以现代医学与心理援助为准</b>，不得把小说里的“撑着”“自己扛”当作应对方式，也不得把书中亲情、婚姻模式套到现实具体个人身上。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">五部骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个瘦弱的小男孩发现自己能“偷”别人的影子，影子会开口，把主人从不敢说的秘密告诉他。他于是替人保守秘密、替人转达心意、替人把说不出口的话说出来。<b>但他一生都在学同一个功课：共情不是替人做主，陪伴不是替人活。</b>等到母亲去世、他终于读懂那些被隐瞒的信，他才回到自己的影子里，与它和解。</div>
+<div class="card">
+<h3><span class="num">▍</span>书名的意思</h3>
+<p>“偷影子”不是本事，是<b>负担</b>：你一旦听见了别人的秘密，就再也不能假装不知道。全书最动人的地方，是主角一次次选择“不揭穿”——他知道吕克想当医生，却没有替吕克去说；他知道母亲隐瞒病情，也没有当面拆穿。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>三个关于“关系”的判断：<b>听见对方没说出口的</b>、<b>把决定权还给对方</b>、<b>别用“为你好”的谎话延长告别</b>。这三件事，比任何煽情都难做到。</p>
+</div>
+<div class="act"><b>当天能用：</b>对一个人说“我听见了”，而不是“我替你决定”——只差这一个动作，关系就变了性质。</div>
+<div class="tags"><span>马克·李维</span><span>成长</span><span>亲情</span><span>共情</span><span>法国小说</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>五部骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>《偷影子的人》 · 影子、母亲与风筝</h3>
+<p>主线是六段：<b>影子的秘密</b>（他发现自己能听见影子说话）→<b>海滩上的克蕾儿</b>（一个聋哑女孩，用风筝在空中写字）→<b>吕克的梦想</b>（面包店之子想当医生）→<b>苏菲的伤</b>（爱而不得的体面退场）→<b>被唤回的记忆</b>（母亲之死、阁楼里的信盒）→<b>用风筝写下的思念</b>（回到海边，把“我想你”写给她）。</p>
+<p>最疼的一段是母亲的死：她瞒着心脏的毛病，谎称去南部度假，其实是住院检查；儿子是医生，<b>“我学医的目的，原是为了照顾妈妈所有的病痛，却竟然没察觉出她已经生病了。”</b>葬礼上他一滴泪没掉，回到家打开冰箱，看见她准备好的晚餐，才崩溃。</p>
+<div class="act"><b>读点：</b>全书最锋利的一刀，砍在“专业能力”上：能看穿陌生人的病，看不见母亲的。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>影子们 · 每个人都在替别人活一段</h3>
+<p>吕克的影子说他想当医生，主角帮他去争取，结果吕克真的去了医学院，最后又回到面包店——<b>因为那是他自己选的回法</b>。伊凡（学校警卫）的影子藏着一封母亲的信，主角替他“补”了出来。克蕾儿的影子说出了她说不出的话。<b>每一个影子，都是一个被现实压住的人。</b></p>
+<div class="act"><b>读点：</b>主角做的从来不是“改变别人”，而是“让别人听见自己”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>《比恐惧更强烈的情感》 · 一场坠机与一份不能见光的材料</h3>
+<p>1966 年，印度航空一架客机在勃朗峰撞山，百余人无一生还；十六年后，同一地点又坠一架。半个世纪后，苏茜与登山教练沙米尔在暴风雪里挣扎，一条线牵出一份被藏了几十年的材料，和两个老特工一生的对峙。<b>书名就是题眼：在恐惧之上，还有一种更强的东西——不甘心让真相被埋掉。</b></p>
+<div class="act"><b>读点：</b>这部最“类型化”，但内核仍是李维的主题：一个人愿意为另一个人，去承担本不属于自己的危险。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>《如果一切重来》 · 所谓重来，是临终的一次回溯</h3>
+<p>记者安德鲁在晨跑时被一根长针刺入后腰，凶手精心准备了七次。他“回到”几个月前，重新经历、重新调查、重新爱自己的妻子，最后查出一桩跨国黑幕，报道如期见报。<b>直到最后才揭晓：这一切都发生在他濒死的那段意识里——他不是重生了，他是在死前把整件事想明白了。</b></p>
+<div class="act"><b>读点：</b>这本书最狠的地方不是悬疑，是它偷偷换掉了“重来”的定义：人没有第二次机会，只有最后一次清醒。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>《伊斯坦布尔假期》 · 预言指向的人，一直站在身后</h3>
+<p>1950 年的伦敦，调香师阿丽斯被算命师告知：“你生命中最重要的那个男子，不久前刚从你身后经过。”她带着一句预言去伊斯坦布尔，一路寻找，最后发现那个人是她的邻居戴德利——一个她起初嫌烦、后来才看懂的男人。<b>预言没有错，错的是她一直往前找。</b></p>
+<div class="act"><b>读点：</b>李维最擅长这种“回头才发现”的结构：答案不在远方，在你一直没转身的地方。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>《第一日》 · “黎明，是从哪里开始的？”</h3>
+<p>天体物理学家阿德里安六岁时在课堂上问出这个问题，被老师当成不存在。长大后他成了研究系外行星的科学家，为一个童年的问题跑遍天涯。他与考古学家凯拉在非洲奥莫山谷相遇，一路追一份公元前五六世纪的古文献，被一个神秘组织追踪、警告、追杀。<b>全书是一场关于“起源”的追问：宇宙的起源、人类的起源，以及一个人自己信念的起源。</b></p>
+<div class="act"><b>读点：</b>阿德里安那句“承认一切皆有可能，是科学家最真挚的谦逊”——这是全书最像箴言的一句。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>先听见“没说出口的”</h3>
+<p>主角的全部本事，不是超能力，是<b>愿意听那句被咽回去的话</b>。吕克的影子说“我想当医生”，克蕾儿的影子说“我怕你走”，母亲的影子说“我不想让你担心”。现实里没有影子，但有不说话时的停顿、笑得太快的地方、突然转开的话题。</p>
+<div class="act"><b>拿走：</b>下次对话，留意对方“绕开”的那个点——那通常就是他真正想说的地方。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>把决定权还给对方</h3>
+<p>主角最容易犯的错，是“我知道你要什么，我来帮你”。他替吕克争取医学院，结果吕克绕一圈回到面包店；他想替克蕾儿安排，克蕾儿要的只是他自己来。<b>真正的尊重，是把选项摆出来，然后退后一步。</b></p>
+<div class="act"><b>拿走：</b>把“我替你想好了”换成“你想要哪一种，我都陪你”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>别用“为你好”的谎，延长告别</h3>
+<p>母亲隐瞒病情，是怕儿子担心；儿子隐瞒自己的难过，是怕母亲担心；两个人都在替对方省心，结果谁都没赶上最后一面。<b>这本书里几乎所有的遗憾，都来自“善意的隐瞒”。</b></p>
+<div class="act"><b>拿走：</b>该说的坏消息，早说一天，就多一天可以一起面对。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>虚构不是纪实</h3>
+<p>五部都是小说。坠机、医院、警局、外交机构、大学，都是<b>叙事背景</b>，不是可引用的资料；书中任何“事实”，引用前都要说明它是虚构。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>不类比现实中的具体个人</h3>
+<p>书中的母子、夫妻、恋人关系都经过文学强化。<b>不得把小说里的亲情模式、婚姻模式、牺牲方式套到现实具体人身上</b>，更不得据以评价他人家庭与私人生活。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>超能力设定不是事实</h3>
+<p>“偷影子”“预言”“人生重来”是文学装置。<b>现实中不存在，不可据此做任何判断或决定</b>；尤其不要把“命中注定”“他一定在某个地方等我”当成行动依据。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>疾病与死亡须交给专业</h3>
+<p>书中大量涉及心脏病、失亲、绝望情绪。<b>这些是文学描写，不是应对指南</b>；现实中出现相关症状或情绪危机，须及时就医、寻求专业心理援助，不能靠“自己扛过去”。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把共情做成替人决定</h4><p>“我知道你想要什么”是最温柔的控制。主角替吕克争来的路，吕克走了一圈又退回去——因为那不是他自己选的。</p></div>
+<div class="trap"><h4>陷阱二 · 把善意的谎言当无害</h4><p>母亲的隐瞒、儿子的隐瞒、克蕾儿的沉默，每一样都是“为对方好”。可正是这些“好”，把最后一面变成了遗憾。</p></div>
+<div class="trap"><h4>陷阱三 · 把“重来”当解法</h4><p>《如果一切重来》的真相是：没有重来，只有濒死时的回溯。把“要是能重来”当安慰，就会一直不肯在当下动手。</p></div>
+<div class="trap"><h4>陷阱四 · 把预言当导航</h4><p>“最重要的人刚从你身后经过”——这句话没有骗人，但它让阿丽斯跑了半个欧洲才回头。<b>预言的危险不是不准，是它让你忽略眼前。</b></p></div>
+<div class="trap"><h4>陷阱五 · 把爱情当拯救</h4><p>苏菲的伤、伊谷夏式的单向付出，书里写得体面，但本质是同一件事：<b>用自己的全部去换对方的一点点回应。</b>这不是爱，是抵押。</p></div>
+<div class="trap"><h4>陷阱六 · 把忙碌当尽责</h4><p>主角是医生，忙着救别人的命，却没发现母亲病了几个月。<b>“我很忙”从来不是尽责的证明，只是缺席的借口。</b></p></div>
+<div class="trap"><h4>陷阱七 · 把影子浪漫化</h4><p>影子说的是被压抑的真话，<b>但真话不等于真理</b>。一个人此刻最想说的，未必是他真正该做的。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>是五部作品的合集，不是一本书</h4><p>五部主题相通（记忆、亲情、遗憾、第二次机会），但人物与世界观各自独立。<b>不能把五部的情节串成一条时间线</b>。</p></div>
+<div class="limitation"><h4>法式浪漫叙事，情感逻辑大于现实逻辑</h4><p>巧合密集、误会精致、结局温柔，这是类型特征。<b>用它理解人心可以，用它指导现实决策不行。</b></p></div>
+<div class="limitation"><h4>版本信息以正文为准</h4><p>本电子件为五册合集，<b>未含各单册的独立版权页</b>，故不逐一标注单册出版社与版次，避免臆造。</p></div>
+<div class="limitation"><h4>涉他国历史与机构的段落不作史实</h4><p>《比恐惧更强烈的情感》涉及坠机与情报机构，《第一日》涉及科研与国际组织，<b>均为小说设定</b>，不可作为历史或制度资料引用。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>真正的陪伴，是让对方自己说出那句话，而不是替他说。</li>
+<li>最深的遗憾往往不是“做错了”，而是“没看见”。</li>
+<li>每个人都有一个影子；和解不是让它消失，是让它被看见。</li>
+</ol>
+</div>
+<div class="onecore">这套书真正教的不是“如何被爱”，而是<b>如何不辜负那些把秘密交给你的人</b>：听见、守住、然后退后一步，让他们自己走。</div>
+<div class="tags"><span>成长</span><span>亲情</span><span>共情</span><span>遗憾</span><span>和解</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下摘取自五部作品正文与题记（回原文核校），逐句配一句赏析。李维的句子大多很短，像随口说的，但放在情节里就压得人喘不过气。</div>
+
+<div class="jv">
+<div class="lab">其一 · 全书的委托</div>
+<div class="q">为每一个你所偷来的影子找到点亮生命的小小光芒，为它们找回隐匿的记忆拼图，这便是我们对你的全部请托。</div>
+<div class="a"><b>赏析：</b>“请托”二字定下全书伦理：不是权力，是受托。听见秘密的人，从此欠对方一件事。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 卷首引语</div>
+<div class="q">有些人只拥吻影子，于是只拥有幸福的幻影。</div>
+<div class="a"><b>赏析：</b>书前引莎士比亚。一句话预告了全书所有错过：爱上影子，就爱不到人。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 谎言的惯性</div>
+<div class="q">人们一旦开始说谎，就再也不知如何停止。</div>
+<div class="a"><b>赏析：</b>这是主角在母亲死后才懂的一句。第一句谎往往出于体贴，后面的每一句都是为了圆它。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 成长的换位</div>
+<div class="q">青少年时期，我们总梦想着离开父母的一天，而改天，却换成父母离开我们了。</div>
+<div class="a"><b>赏析：</b>“改天”两个字轻得可怕：它不指某一天，它指必然的那一天。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 悲伤的入口</div>
+<div class="q">只有碰到毫不起眼的小细节时，我们才会突然意识到，深爱的人已经不在的事实。</div>
+<div class="a"><b>赏析：</b>葬礼上没哭，冰箱前崩溃。这本书最懂悲伤的地方，是它知道悲伤从不走正门。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 一句顶一整本书</div>
+<div class="q">一个会用风筝向你写出“我想你”的女孩啊，真让人永远都忘不了她。</div>
+<div class="a"><b>赏析：</b>全书首尾用同一句。第一次是失去，第二次是找回——同一句话，两种重量。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 天赋的真相</div>
+<div class="q">你从小与别的孩子的不同之处，就是你有能力感受不幸，不仅仅止于你自身涉及的，也包含其他人遭遇到的。而你现在只是长大了。</div>
+<div class="a"><b>赏析：</b>伊凡这句“你只是长大了”，既是夸奖也是惋惜：共情没有消失，只是被成年人的忙碌压住了。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 不信命的人</div>
+<div class="q">我从不信命运，不信所谓的可以指引我们的生命征兆。我不相信算命师讲的故事，不相信可以预知未来的扑克牌。我只相信简单的巧合，还有偶然的真相。</div>
+<div class="a"><b>赏析：</b>《伊斯坦布尔假期》开篇就让主角否掉全书的前提，然后让她用一整趟旅行证明：巧合也是真的。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 微尘</div>
+<div class="q">我们每个人都是浩瀚星空中的一粒微尘。</div>
+<div class="a"><b>赏析：</b>《第一日》的题记。放在一本讲“寻找宇宙起源”的书前面，是先把人的位置摆正，再谈追问。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 科学家的谦逊</div>
+<div class="q">对于一个科学家来说，承认一切皆有可能，这是一种难能可贵的、最真挚的谦逊态度。</div>
+<div class="a"><b>赏析：</b>这句是全书最好的一句“方法论”：真正的严谨不是把可能性关掉，是承认自己还没看完。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 重来的真相</div>
+<div class="q">一切其实都不过是你想象的产物。</div>
+<div class="a"><b>赏析：</b>《如果一切重来》最后一页的揭底。前面几百页的“第二次机会”，被这一句轻轻收走——残忍，但诚实。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《偷影子的人》（马克·李维作品五册合集：偷影子的人／比恐惧更强烈的情感／如果一切重来／伊斯坦布尔假期／第一日，中南博集天卷授权发行）· 五部均为虚构小说，超能力与“重来”设定不构成任何事实陈述；涉疾病、失亲与情绪危机的情节须以现代医学与心理援助为准，不得据以评价现实中的具体个人</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

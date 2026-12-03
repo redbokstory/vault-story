@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>别为小事抓狂 · 精华页</title>
+<style>
+:root{
+  --bg:#f5f1e8;
+  --card:#fffdf8;
+  --text:#2c2620;
+  --muted:#6b6155;
+  --red:#b52d38;
+  --red-light:#f9e6e7;
+  --border:#e2dcd0;
+  --serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:860px;
+  margin:0 auto;
+  padding:0 clamp(16px,4vw,32px) 80px;
+}
+
+/* ---------- header ---------- */
+header{
+  padding:clamp(40px,8vw,72px) 0 28px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:8px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;letter-spacing:.18em;
+  color:var(--red);
+  border:1px solid var(--red);
+  border-radius:2px;
+  padding:4px 10px;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(28px,6vw,42px);
+  line-height:1.3;
+  margin:0 0 10px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:15px;
+  margin:0 0 18px;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.meta span{
+  font-size:12px;color:var(--muted);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:3px 9px;
+}
+
+/* ---------- sticky nav ---------- */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,241,232,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  margin:0 calc(-1 * clamp(16px,4vw,32px));
+  padding:0 clamp(16px,4vw,32px);
+}
+.nav-inner{
+  display:flex;gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:8px 0;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner button{
+  flex:0 0 auto;
+  font-family:var(--serif);
+  font-size:13.5px;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:2px;
+  padding:5px 12px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .18s ease;
+}
+.nav-inner button:hover{color:var(--text);border-color:var(--border);}
+.nav-inner button.active{
+  color:#fff;background:var(--red);border-color:var(--red);
+}
+
+/* ---------- section ---------- */
+section{
+  padding-top:clamp(40px,7vw,64px);
+  scroll-margin-top:70px;
+}
+h2{
+  font-size:clamp(21px,4.4vw,27px);
+  margin:0 0 6px;
+  font-weight:700;
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:.02em;
+}
+h2 .num{
+  font-size:12px;color:#fff;background:var(--red);
+  border-radius:2px;padding:2px 7px;font-weight:400;
+  letter-spacing:.05em;
+}
+.lede{
+  color:var(--muted);
+  font-size:14.5px;
+  margin:0 0 22px;
+  padding-left:2px;
+}
+
+/* ---------- one-liner ---------- */
+.one-liner{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--red);
+  border-radius:3px;
+  padding:clamp(20px,4vw,30px);
+  font-size:clamp(16.5px,3.4vw,19px);
+  line-height:1.95;
+}
+.one-liner strong{color:var(--red);font-weight:700;}
+.one-liner .sig{
+  display:block;margin-top:14px;
+  font-size:13px;color:var(--muted);
+}
+
+/* ---------- card ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:clamp(18px,3.6vw,26px);
+  margin-bottom:16px;
+}
+.card h3{
+  font-size:17px;margin:0 0 4px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.card h3 svg{color:var(--red);flex:0 0 auto;}
+.card .note{
+  color:var(--muted);font-size:13.5px;
+  margin:0 0 14px;
+}
+.card p{margin:0 0 12px;}
+.card p:last-child{margin-bottom:0;}
+.card em{color:var(--red);font-style:normal;font-weight:700;}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;margin:0;padding:0;}
+.steps li{
+  position:relative;
+  padding-left:30px;
+  margin-bottom:13px;
+}
+.steps li:last-child{margin-bottom:0;}
+.steps li::before{
+  content:attr(data-n);
+  position:absolute;left:0;top:5px;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:var(--red-light);
+  color:var(--red);
+  font-size:11.5px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+}
+.steps li b{font-weight:700;}
+.steps li span{color:var(--muted);}
+
+/* ---------- quote ---------- */
+.quote{
+  background:var(--red-light);
+  border-radius:3px;
+  padding:14px 18px;
+  margin:16px 0;
+  font-size:15px;
+  line-height:1.8;
+}
+.quote .src{
+  display:block;margin-top:8px;
+  font-size:12.5px;color:var(--muted);
+}
+
+/* ---------- tags ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.tags span{
+  font-size:12px;color:var(--muted);
+  background:var(--card);
+  border:1px dashed var(--border);
+  border-radius:2px;
+  padding:3px 9px;
+}
+
+/* ---------- trap ---------- */
+.trap{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:clamp(16px,3.4vw,22px);
+  margin-bottom:12px;
+}
+.trap h4{
+  margin:0 0 6px;font-size:15.5px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.trap h4 svg{color:var(--red);flex:0 0 auto;}
+.trap p{margin:0;font-size:14.5px;color:var(--muted);}
+.trap p b{color:var(--text);font-weight:700;}
+
+/* ---------- warn ---------- */
+.warn{
+  background:#fff4f4;
+  border:1px solid #e8bcbf;
+  border-left:4px solid var(--red);
+  border-radius:3px;
+  padding:16px 20px;
+  margin-bottom:18px;
+}
+.warn h4{
+  margin:0 0 8px;font-size:15px;color:var(--red);font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.warn p{margin:0;font-size:14.5px;line-height:1.8;}
+
+/* ---------- limitation ---------- */
+.limitation{
+  border-left:3px solid var(--border);
+  padding:2px 0 2px 16px;
+  margin-bottom:18px;
+}
+.limitation h4{
+  margin:0 0 5px;font-size:15.5px;font-weight:700;
+}
+.limitation p{margin:0;font-size:14.5px;color:var(--muted);}
+
+/* ---------- takeaway ---------- */
+.takeaway{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:clamp(20px,4vw,30px);
+}
+.takeaway ol{
+  margin:0;padding-left:0;list-style:none;
+  counter-reset:tk;
+}
+.takeaway li{
+  counter-increment:tk;
+  position:relative;
+  padding-left:38px;
+  margin-bottom:18px;
+  font-size:clamp(15px,3.2vw,16.5px);
+  line-height:1.9;
+}
+.takeaway li:last-child{margin-bottom:0;}
+.takeaway li::before{
+  content:counter(tk);
+  position:absolute;left:0;top:2px;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:var(--red);color:#fff;
+  font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+}
+
+/* ---------- source ---------- */
+.source-note{
+  margin-top:52px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.source-note b{color:var(--text);}
+
+@media (max-width:600px){
+  body{font-size:15.5px;line-height:1.82;}
+  .steps li{padding-left:28px;}
+  h2{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4z"/></svg>
+    仓颉蒸馏 · 精华单页
+  </div>
+  <h1>别为小事抓狂</h1>
+  <p class="subtitle">理查德·卡尔森（Richard Carlson）· 压力与情绪的三套日常操作系统</p>
+  <div class="meta">
+    <span>源：别为小事抓狂_全文.md</span>
+    <span>1605 行 / 约 527K</span>
+    <span>66 条人生法则 + 55 条爱情巧思 + 54 条工作招</span>
+    <span>2026-09-02 蒸馏</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav">
+    <button data-target="core" class="active">一句话内核</button>
+    <button data-target="direction">一 · 看清压力由内而生</button>
+    <button data-target="upwind">二 · 建立日常减压动作</button>
+    <button data-target="friction">三 · 把摩擦降到最小</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="takeaway">带走三句话</button>
+  </div>
+</nav>
+
+<!-- ==================== CORE ==================== -->
+<section id="core">
+  <h2><span class="num">内核</span>一句话内核</h2>
+  <p class="lede">全书 175 条建议，其实只讲一件事。</p>
+
+  <div class="one-liner">
+    事情本身不产生压力，<strong>压力来自你对它的想法</strong>；绝大多数“紧急事故”是我们自己制造的。把注意力从“事情该怎样、我还缺什么”转回“<strong>此刻我能做什么、我已拥有什么</strong>”，小事就自动缩回它本来的尺寸。
+    <span class="sig">—— 卡尔森全书 175 条的执行总纲</span>
+  </div>
+
+  <div class="quote">
+    “我见过许多内在安宁的人，没有一位不是每天都安排出一小段安静的时光。”
+    <span class="src">—— 第 8 条 · 每天安排一段安静的时光</span>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      这本书的结构真相
+    </h3>
+    <p class="note">175 条是清单体，不是论证体。它的价值不在每条都对，而在可即刻取用。</p>
+    <ul class="steps">
+      <li data-n="1"><b>第一部分 66 条：对内的认知与情绪。</b><span>——核心是“人生不是一桩紧急事故”。</span></li>
+      <li data-n="2"><b>第二部分 55 条：对亲密关系的经营。</b><span>——核心是“加温，而不是修补裂缝”。</span></li>
+      <li data-n="3"><b>第三部分 54 条：对工作场域的适配。</b><span>——核心是“沉着回应、接纳雅言、合情合理”的 3R。</span></li>
+    </ul>
+    <div class="tags">
+      <span>认知重估</span><span>注意力管理</span><span>关系加温</span><span>工作 3R</span><span>清单体</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIRECTION ==================== -->
+<section id="direction">
+  <h2><span class="num">论点一</span>看清压力由内而生</h2>
+  <p class="lede">在动手减压之前，先校准一个坐标系：压力不是事件的属性，是你思想的产物。</p>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      注意你的“思想成因”
+    </h3>
+    <p class="note">全书最硬的一条原理：生活体验是由内而外创造的，不是由外而内。</p>
+    <ul class="steps">
+      <li data-n="1"><b>堵车实验。</b><span>乔贝利在高峰高速上采访驾驶人：同一个车阵、同样的延误，有人面红耳赤大吼，有人说“这是我一整天唯一能独处的时光”。<em>如果堵车真是压力的成因，每个人感受应当相同——事实并非如此。</em></span></li>
+      <li data-n="2"><b>区分两类因果。</b><span>从五十楼跳下必死、手放火炉必伤——这是自然律；而堵车、被批评、截止日期，<em>并不必然导出压力</em>。我们错把第二类当成了第一类。</span></li>
+      <li data-n="3"><b>可操作的转念句式。</b><span>“我现在的反应来自我的内心，而不是这件事。”——说出来，压力等级立刻下降一档。</span></li>
+      <li data-n="4"><b>守住可控项。</b><span>“我们无法改变实质的世界，但永远有能力改变自己的思想与态度。”</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      人生不是一桩紧急事故
+    </h3>
+    <p class="note">作者称这是“全书根本讯息的缩影”。</p>
+    <ul class="steps">
+      <li data-n="1"><b>紧急感是自造的。</b><span>那位三个孩子的家庭主妇，为早上没把家打扫到满意而需要服抗焦虑药——“就好像有人拿枪指着她的头”。<em>事实上，拿枪的人正是她自己。</em></span></li>
+      <li data-n="2"><b>复诵句式。</b><span>“人生不是一桩紧急事故。”在赶不上自己订的截止日期、想惩罚自己时反复念。</span></li>
+      <li data-n="3"><b>时间歪曲游戏。</b><span>把眼前冲突假想成“一年后的事”再问：还那么严重吗？——它不解决问题，但<em>把眼光放远</em>，而放远正是你需要的。</span></li>
+      <li data-n="4"><b>把悲剧改成喜剧。</b><span>一绷紧就对自己说“我的肥皂剧又开始了”，然后自嘲——频道立刻切换。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      情绪低潮会骗人
+    </h3>
+    <p class="note">这是全书最实用、也最容易被忽略的一条纪律。</p>
+    <ul class="steps">
+      <li data-n="1"><b>同一个人，两种心情，两种人生。</b><span>早上心情好：爱妻子、爱工作、前途乐观；下午情绪低落：恨工作、嫌太太、觉得事业没救，连童年都变成“悲惨的童年”。<em>环境一模一样，变的只有心情。</em></span></li>
+      <li data-n="2"><b>低潮时不做重大判断。</b><span>“心情沮丧的时候不适合分析你的生活，这么做只是情绪自杀。”如果真有问题，先改善心情，它还在那里。</span></li>
+      <li data-n="3"><b>感觉是仪表盘警示灯，不是待分析的案件。</b><span>负面感觉“并不需要研究和分析，结果只会愈分析愈多”——看见红灯，做的是放松，不是开会。</span></li>
+      <li data-n="4"><b>关系中的升级版。</b><span>“不要为坏心情找理由”：先有沮丧，之后你才习惯性地去<em>创造</em>关系里的问题来解释它。心情恢复后，那些“明显的问题”往往神奇消失。</span></li>
+      <li data-n="5"><b>一句兜底。</b><span>“这也会过去的。”——它真的会过去。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      无常视角：把杯子想成已经碎了
+    </h3>
+    <p class="note">二十年前学到的佛教哲理，作者称它“一再提供我所需的视野”。</p>
+    <ul class="steps">
+      <li data-n="1"><b>预演破损。</b><span>拿出最爱的茶杯，想象它已碎在地上。真碎时你想的不是“我的天啊”，而是“啊，它终于去了”。<em>预支损失，是为了不预支痛苦。</em></span></li>
+      <li data-n="2"><b>塞翁寓言：或许是，或许不是。</b><span>牛死了→得马→儿子摔断腿→免于征兵战死。<em>我们并不晓得将来会发生什么，只是以为自己知道。</em></span></li>
+      <li data-n="3"><b>向前跳，往后看。</b><span>想象站在生命终点回望今天：那些争吵、证明自己对、为体重和存款焦虑——全会显出原貌，<em>只是悲哀地浪费时间</em>。既然已知它到时候毫无意义，何不现在就让它变成这样。</span></li>
+      <li data-n="4"><b>凡事都会过去。</b><span>愉悦时想永远留住、痛苦时要它立刻走——两者都是对抗经验的自然流露，也都是不快乐的来源。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== UPWIND ==================== -->
+<section id="upwind">
+  <h2><span class="num">论点二</span>建立日常减压动作</h2>
+  <p class="lede">认知之外，必须有可以每天执行的物理动作。这一层才是这本书真正的价值。</p>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      安静时段：给大脑留白，答案才会浮上来
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>每天一段固定安静时光。</b><span>打坐十分钟、泡澡、锁上浴室门都行。作者写作时是清晨四点半——“至少还有一个半小时，才会有任何人要求我做任何事”。</span></li>
+      <li data-n="2"><b>每天十分钟，什么也不做。</b><span>“就因为你是这么忙，一天花十分钟无所事事才会是绝佳的点子。”——是重新整理观点的机会，不是浪费。</span></li>
+      <li data-n="3"><b>容许自己无聊。</b><span>导师在小镇上的训练要求：“我要你让自己感到无聊，什么也不要做，这是训练的一部分。”心灵像身体，需要不做事的休息。</span></li>
+      <li data-n="4"><b>三八快乐处方。</b><span>3×8：一天三次、一次八分钟，专门做让自己高兴的事——音乐、笑话、冥想、“动脑散步”。</span></li>
+      <li data-n="5"><b>回家前的“变脸”仪式。</b><span>作者每次快到家时靠边停车一两分钟看风景或闭目养神；进门前先望望社区、深呼吸、想想家人今天的安排——<em>身体下了班，心情也得下班。</em></span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.2l7.7-7.8 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      身体先于头脑：从生理端撬动情绪
+    </h3>
+    <p class="note">“要矫正头脑之前，请先矫正身体。”——这是最快见效的一层。</p>
+    <ul class="steps">
+      <li data-n="1"><b>深呼吸是秘密武器。</b><span>朋友问赶稿焦虑的作者：“理察，你在呼吸吗？”他发现自己呼吸浅到几乎没在呼吸。<em>一次深呼吸，身体松弛、头脑清醒。</em>专业球员罚球前也这么做。</span></li>
+      <li data-n="2"><b>数到十 + 呼吸。</b><span>吸气时大声数一，吐气时放松全身，数到十（很生气就到二十五）。等于一次迷你打坐。</span></li>
+      <li data-n="3"><b>抬头挺胸。</b><span>姿势→呼吸顺畅→肌肉讯息回传大脑→大脑判定“状态轻松”→心情真的变好。</span></li>
+      <li data-n="4"><b>把身体当乐器。</b><span>大声唱歌：音振等于体内按摩，同时把负面情绪累积的能量宣泄出去。浴室和车窗紧闭的车内是好场地。</span></li>
+      <li data-n="5"><b>幽默深呼吸。</b><span>准备一个“趣味百宝箱”（笑话、漫画、自己出过的丑照），早中晚各打开一次——幽默要“昨天有来、今天有来、天天都会来”。</span></li>
+      <li data-n="6"><b>常念口诀。</b><span>作者私房口诀：“心情最重要，别的死不了。”重复念头可让意念集中、减少焦虑。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      给注意力换方向：从“缺什么”到“有什么”
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>想你拥有什么，而非想要什么。</b><span>朋友上周刚签约买房，下次见面已在说要换更大的。欲望清单是无限的，<em>感恩清单才是可结算的</em>。</span></li>
+      <li data-n="2"><b>先找优点，再看缺陷。</b><span>八个字，顺序就是全部。乐观者不是盲目，他们一样看得清，只是<em>先看优点并多花精力经营它</em>。</span></li>
+      <li data-n="3"><b>每天记“丰功伟业”。</b><span>睡前记当天完成的事，不论多琐碎。研究发现：愈能肯定小成就的人愈容易快乐（对抗选择性知觉的“记忧不记喜”）。</span></li>
+      <li data-n="4"><b>放弃“多就是好”。</b><span>幸福的最佳测量法：<em>看你所拥有的与你想要的之间的差距</em>。可以一生追更多，也可以决定要少一点。</span></li>
+      <li data-n="5"><b>记住工作的全貌。</b><span>被问“今天怎么样”，你会自动只说糟的部分。反问自己：买到咖啡了吗、午休了吗、有人称赞你吗、听到笑话了吗、待办少了吗？</span></li>
+      <li data-n="6"><b>写感恩表。</b><span>每年感恩节前后列一遍，从食衣住行开始，<em>连困难与挑战也列进去</em>——征服它们的过程让你茁壮。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.2l7.7-7.8 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      关系：加温，而不是补裂缝
+    </h3>
+    <p class="note">这是第二部分 55 条里最重要的一条策略，也是全书最反直觉的建议。</p>
+    <ul class="steps">
+      <li data-n="1"><b>打开电热器，别去补裂缝。</b><span>屋子冷，你可以四处补缝，也可以直接开暖气。<em>婚姻同理：想等对方改了你才变温柔，是本末倒置——没有足够的热力，改变根本不会发生。</em>凯特琳停止“打他麻烦”、靠近他坐下、像朋友一样关心，被裁员的丈夫反而重新振作。</span></li>
+      <li data-n="2"><b>三三亲密大补贴。</b><span>3×3：一天三次、一次三分钟主动表达爱意——早上起床前、白天一通电话、睡前。</span></li>
+      <li data-n="3"><b>身体接触是硬道理。</b><span>握手问诊的病人复原快三倍；不常被抱的婴儿猝死率显著更高。<em>身体的距离反映心理的距离。</em></span></li>
+      <li data-n="4"><b>用他的方式谈话。</b><span>琼安是直觉型、雷是逻辑型；她改用列清单的方式沟通后，雷才开始真正倾听。<em>“用伴侣的沟通方式跟他沟通，是保证有效的方法。”</em></span></li>
+      <li data-n="5"><b>绝不说“我爱你，但是……”。</b><span>那两个字把纯洁尊重的话变成控制。<em>爱意和议题分开表达</em>，两者都会更受重视。</span></li>
+      <li data-n="6"><b>让伴侣自在地做个凡人。</b><span>多少人只对陌生人宽容，对伴侣却要求超人？“做一个凡人有什么不对？”</span></li>
+      <li data-n="7"><b>停止过度分析缺点。</b><span>作者见过太多本来相爱的夫妻，被鼓励去分析彼此“问题”，结果大多以离婚收场。<em>分析得越细，越能成功说服自己对方问题很大。</em></span></li>
+      <li data-n="8"><b>做对方的好朋友。</b><span>一有疑惑就问：“如果这个人是我最要好的朋友，我会怎么回应？”</span></li>
+      <li data-n="9"><b>问问伴侣最新的梦想。</b><span>婚外情者最常给出的理由是“这个人肯听我说话”。<em>“被倾听”的需求未被满足，是一种灾难。</em></span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      工作：3R 原则与四道防线
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>3R：沉着回应、接纳雅言、合情合理。</b><span>沉着回应＝看全貌再选行动，必要时愿意道歉；接纳雅言＝那位退休总裁的原话：“我可以让几千几万个聪明的头脑一起工作，而不是只靠我这个小小的脑袋”；合情合理＝看得见别人的观点。</span></li>
+      <li data-n="2"><b>设立“无电话时间”。</b><span>不被干扰的时间里，作者能完成两到三倍的工作量。可用“我只有两分钟，稍后回你”控制时长。</span></li>
+      <li data-n="3"><b>坦然说“不”。</b><span>永远说“是”有两个代价：被责任打败，以及——<em>该说不却说好，本身就是一种不诚实</em>。先自问：“所有事都考虑过了吗？”</span></li>
+      <li data-n="4"><b>不知道怎么办时，就退一步。</b><span>放松的头脑比紧张的头脑更有创意。拼命撞墙时“拿手绝活”通常使不出来；去做不相干的事，答案会自己冒出来——这不是运气。</span></li>
+      <li data-n="5"><b>用心竞争。</b><span>“胜利不是一切，却是唯一”是无稽之谈。你可以全力竞争、赢很多次，同时不以赢为唯一目的——<em>竞争的本身就是酬赏</em>。</span></li>
+      <li data-n="6"><b>与其诅咒黑暗，不如点燃蜡烛。</b><span>监理处的莎拉，从“这不是我们部门的事”改成尽量帮人解决——“所有的事情都改变了”。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== FRICTION ==================== -->
+<section id="friction">
+  <h2><span class="num">论点三</span>把摩擦降到最小</h2>
+  <p class="lede">有些摩擦无法消除，只能改变你与它的关系——这一层的功夫叫“不接球”。</p>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>
+      放下完美欲与控制欲
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>跟不完美和解。</b><span>“我还没见过哪一个绝对完美主义者的生活充满内在的安宁。”——完美的需求与内在安宁的渴望<em>相互冲突</em>。不是不全力以赴，而是不过度专注差错。</span></li>
+      <li data-n="2"><b>停止在鸡蛋里挑骨头。</b><span>辅导几百对夫妻后作者观察：偶尔的建设性批评会不知不觉<em>变成观看人生的一种方式</em>。“当你批评别人时，并不表示对方有毛病，反而泄露出你需要批评别人。”</span></li>
+      <li data-n="3"><b>回纹针之王的反面教材。</b><span>那律师坚持只用铜色回纹针、特定瓷杯，有人用银色回纹针夹文件就暴跳如雷——<em>工作永远落后，客户被吓跑，最后被请走路。</em></span></li>
+      <li data-n="4"><b>先问“这到底是谁的怪癖”。</b><span>克瑞丝每天早上挑好毛巾，丈夫总是先用掉，她几近崩溃——直到自问：“如果我拿一条，为什么不能拿两条？”<em>至少有些时候，答案是：是我的。</em></span></li>
+      <li data-n="5"><b>破除窠臼模式。</b><span>有人为卫生纸卷方向郁闷半天、为“幸运停车位”被占认定今天是倒霉日。<em>解脱之道是找出你的模式，然后故意破一次——结果发现什么坏事也没发生。</em></span></li>
+      <li data-n="6"><b>练习自动投降。</b><span>摔破盘子时，平静接受“地上就是一个破了的盘子，现在你要做什么”。<em>投降不是放弃，是中止无谓挣扎——你越心平气和，生活越顺利。</em></span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      别人投来的球，你不一定要接
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>不接球原则。</b><span>朋友慌张来电问“我妈快把我逼疯了，我该怎么办”，你没有义务给出答案。<em>接下它的那一刻，你才真正开始落后。</em>连接电话本身也是一种接球——不接，是为自己的平静负责。</span></li>
+      <li data-n="2"><b>不交换悲惨故事。</b><span>晚上重述白天的糟心事，等于<em>把悲惨重新经历一遍</em>，还把它固化成“我的生活就是这样”。开场前先问：分享这个，会让今晚更好还是更困顿？</span></li>
+      <li data-n="3"><b>伴侣不是出气筒。</b><span>偶尔发泄无妨，但“发泄”一旦成为日常沟通的主话题，另一方就成了受气包。<em>发泄者第二天往往换个角度看事情了，代价却是倾听者付的。</em></span></li>
+      <li data-n="4"><b>戒掉“吹牛症候群”。</b><span>以“我有多忙多累”为中心的对话，几乎没人真在听——他们只是在等你讲完，好轮到自己吹嘘。</span></li>
+      <li data-n="5"><b>停止预想疲劳。</b><span>机舱里两人花三十分钟互证“明天我会累死了”——结果正如所料。<em>预报疲劳本身会送出讯号，提醒身体做疲倦的反应。</em>作者一天只睡三四小时，秘诀是“完全不去想自己睡了几小时”。</span></li>
+      <li data-n="6"><b>别说“忙死了”。</b><span>一周的实验：朋友问近况，想点别的说。你不再强调忙碌，就会开始真的不那么忙，也把对方从压力里解放出来。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+      与不可改变之事和解
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>与官僚体制和平共处。</b><span>乔的公司被税务机关注销了六个月，他没乱阵脚：“在统计学上，这样的事迟早会发生一次两次。”<em>沮丧只会让官僚更恶形恶状，搬出更多条文。</em>保持冷静，你才找得到体制里那些愿意帮忙的人。</span></li>
+      <li data-n="2"><b>预知的事，别再生气。</b><span>会计师每年三四月都为加不到五点下班而跳脚——<em>报税季加班是他入行时就知道的规则。</em>警察为有人超速而暴怒，忘了抓超速正是他的工作。</span></li>
+      <li data-n="3"><b>“个性不合”是个伪命题。</b><span>if 真有合不来的个性，早该有通则了。作者把“与不同的人合作”当成工作特性主动承担，反而视野更开阔。</span></li>
+      <li data-n="4"><b>苛刻的上司是把你推出舒适区的人。</b><span>先认清<em>苛刻不是冲你来的，那是他的模式</em>；再问一句：“一个苛刻的人，或许正好能把你的能力提升到更高的境界？”作者回望职业生涯，写作、电脑、演讲能力全是被苛刻的人逼出来的。</span></li>
+      <li data-n="5"><b>原谅你自己，因为你是人。</b><span>投资经纪人杰克因建议客户别买英特尔而自责到转行；心理专家一句话点醒他：<em>我们很容易看清过去犯的错，但谁也没有预知未来的水晶球。</em>出错了，说“这不过证明我是个人罢了”。</span></li>
+      <li data-n="6"><b>别自讨苦吃。</b><span>明知继续问下去对方会炸、继续想下去你会崩，那就停——这句话救过工作、婚姻和一顿平静的午餐。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 8h14M5 16h14"/></svg>
+      最后一道底线：小事会持续发生
+    </h3>
+    <p class="note">这是作者放在全书倒数几条的位置，也是整套方法最诚实的一句交待。</p>
+    <ul class="steps">
+      <li data-n="1"><b>练习不会让小事消失，只会让它们变小。</b><span>“即使在今天，我还是会为一些小事而觉得沮丧。”<em>关键不在要不要处理纷乱，而在用什么样的态度面对。</em></span></li>
+      <li data-n="2"><b>父亲的话。</b><span>“生活就是源源不断的事件。”——刚平息一个冲突，下一个已出现；刚解决一个问题，另一个像变魔术一样登场。</span></li>
+      <li data-n="3"><b>停止要求生活不同。</b><span>“一旦你停止要求生活不同时，这场游戏就改变了。”不再浪费精力与不可改变之事争斗。</span></li>
+      <li data-n="4"><b>岂能尽如人意，但求无愧于心。</b><span>总会有人对你失望——这是<em>没法解决的问题</em>，不是你的失败。你已经尽力而为，然后放手，你就获得平静了。</span></li>
+    </ul>
+    <div class="tags">
+      <span>自动投降</span><span>不接球</span><span>原谅自己</span><span>别自讨苦吃</span><span>无愧于心</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRAPS ==================== -->
+<section id="traps">
+  <h2><span class="num">陷阱</span>常见陷阱与反例</h2>
+  <p class="lede">这本书的好处是它自己也提供了大量失败样本。</p>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>把忙碌当成荣誉勋章</h4>
+    <p>“吹牛症候群”的实质是<b>把注意力钉死在自己工作的负面效果上</b>，是一种自我实现的宣言。更糟的是没人真在听——他们只是在排队等轮到自己吹嘘。同理的还有那句社交暗号“忙死了”，说多了你会真的更忙。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>为坏心情找理由，然后审判关系</h4>
+    <p>顺序其实是<b>先沮丧，后找问题</b>。心情一差，你像侦探一样审视伴侣的缺点，并给出一整套自洽的解释。判断标准很简单：如果真是大问题，<b>心情变好之后它还在</b>；大多数时候它会神奇消失。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>过度分析对方的缺点</h4>
+    <p>作者见过许多原本相爱的夫妻，被鼓励去“分析彼此的问题”，<b>结果大部分以离婚收场</b>。你投入多少精力去找，就能多成功地证明对方问题很大——这不是洞察，是精神分析瘫痪。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>重施故技，却期待不同结果</h4>
+    <p>水族馆里那只海龟，每次经过同一处都用鳍撞玻璃，眼中满是天真的惊讶。玛丽嫉妒心一起就反应过度，<b>十几年里用同样的方式吓跑了十几个男友</b>——她一直以为问题出在那些男人身上。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>预支担忧与疲劳</h4>
+    <p>餐厅经理盖瑞自称“世界级忧虑大王”，每晚预演最坏情况，结果对一点点小错都无法忍受，<b>把女侍骂到更常出错——压力全是他自找的</b>。机舱里那两位互证“明天会累死”的乘客同理。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>活在想象中的未来：“如果……就好了”</h4>
+    <p>买了新车，一两天后那股高兴就消失了；找到“完美的另一半”，照样会争执；赚得更多，安全感还是没来。<b>这个句式的本质是：我要让幸福再等一等。</b></p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>太快下结论</h4>
+    <p>那位女士只想回家泡澡看书，路过同事的争论时脱口一句“你们知道该怎么做吗”，<b>结果赔掉一个半小时</b>，带着一脑袋问题回家。作者自己也常在电话结尾多问一句而多耗二十分钟。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>用侵略性处理对立</h4>
+    <p>一上来就是“你完全弄错了，我们得谈谈”，对方必然进入防御。<b>换一句“我有点搞不懂，你能帮我弄清楚吗”，并且绝不在生气时谈</b>——沉着且尊重，反而更快达到目的。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>用“别处的青草更绿”消耗当下</h4>
+    <p>把这套“更新换代”的消费逻辑套到伴侣身上，会同时毁掉两件事：<b>既无法珍惜已有，也无法让关系长进</b>。幻想永远比现实好看，而新关系会带来新问题——“谁也逃避不了这个事实”。</p>
+  </div>
+
+  <div class="trap">
+    <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>只诅咒黑暗，不点蜡烛</h4>
+    <p>抱怨环境恶劣、人性贪婪、制度僵化，<b>几乎不费吹灰之力就能证明世界充满问题</b>，但代价是丧失勇气与被打败感。点蜡烛只需一步：从“我能为这个问题做点什么”开始。</p>
+  </div>
+</section>
+
+<!-- ==================== LIMITS ==================== -->
+<section id="limits">
+  <h2><span class="num">边界</span>局限与适用边界</h2>
+  <p class="lede">这本书好用，但也有明确的失效区。</p>
+
+  <div class="warn">
+    <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>最需要警惕的一条：别把一切都归因为心态</h4>
+    <p>全书默认压力是认知问题，这个前提在多数日常摩擦中成立，但<b>它回避了结构性成因</b>——超量工作负荷、制度性不公、劳动权益受损、职场霸凌，不是换个想法就能解决的。被掏空时只检查自己的心态，可能正好掩盖了真正该被改变的东西。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>一、文体决定它是断言，不是论证</h4>
+    <p>175 条短章几乎不给证据链。书中提到的“研究”多为转述式结论——握手问诊的病人复原快三倍、不常被抱的婴儿猝死率更高、大笑等同“体内慢跑”、IQ 与 EQ 对成功影响 1:2 甚至 1:4——均未提供出处与样本。<b>可作为生活建议采信，不宜作为事实或数据引用。</b></p>
+  </div>
+
+  <div class="limitation">
+    <h4>二、美式个人心理自助的视角偏差</h4>
+    <p>解决方案几乎全部指向个人内在调整（换想法、深呼吸、开暖气），对社会支持、组织责任、制度救济着墨极少。这本书对“能自主安排生活的人”最有效；对处境本身需要被改变的人，帮助有限。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>三、1990 年代的技术语境已过时</h4>
+    <p>“无电话时间”、答录机、传真机、商务旅行的应对方式，都带着明显的年代印记——今天要防的是即时消息与全天候在线。<b>工具需要替换，原理（守住不被打扰的专注时段）依然成立。</b></p>
+  </div>
+
+  <div class="limitation">
+    <h4>四、部分建议有适用范围，不宜无差别套用</h4>
+    <p>“自动投降”适用于无法改变的琐事，不适用于被侵害的权益；“停止过度分析缺点”适用于日常摩擦，不适用于原则性、持续性的伤害；“让伴侣自在做个凡人”更不是为不忠或暴力开脱——作者自己也明确划了这条线。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>五、对巡察公务场景的适配提醒</h4>
+    <p>可直接取用的部分：深呼吸与安静十分钟（谈话前/材料攻坚期）、记录当日完成事项（对抗“记忧不记喜”）、3R 原则（沉着回应、接纳雅言、合情合理）、预设可预期状况而不反复动怒、坦然说“不”以守住工作量边界。<b>但务必分清边界</b>：涉及违纪违法线索与对人的评价时，程序合规、实事求是、依规依纪处置优先于个人心境调适；“接纳雅言”值得用，“放下期待”绝不能变成降低标准，“自动投降”更不能用在原则问题上。</p>
+  </div>
+</section>
+
+<!-- ==================== TAKEAWAY ==================== -->
+<section id="takeaway">
+  <h2><span class="num">带走</span>可以立刻带走的三句话</h2>
+  <p class="lede">如果只记三句，记这三句。</p>
+
+  <div class="takeaway">
+    <ol>
+      <li><b>事情不产生压力，想法才产生压力。</b>堵车、被批评、截止日期都不必然导出愤怒——同一条路上有人暴怒、有人当成一天中最好的独处时光。情绪低潮时不做重大判断，先改善心情，问题还在；先问“这反应来自事情还是来自我的内心”。</li>
+      <li><b>安静与深呼吸是最便宜、见效最快的两个杠杆。</b>每天一段安静时光、每天十分钟什么也不做、压力上来就深呼吸。它们不解决任何外部问题，但它们决定你用什么样的状态去解决外部问题。</li>
+      <li><b>关系里要加温，不要只补裂缝；生活里要放手，不要只求完美。</b>对伴侣：打开电热器，而不是等对方变好。对自己：原谅自己，因为你是人。对世界：小事会源源不断地发生——停止要求生活不同，你就已经赢了一半。</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      本周就能做的五件事
+    </h3>
+    <ul class="steps">
+      <li data-n="1"><b>设一个“无打扰时段”。</b><span>每天固定 30–60 分钟，关闭通知，只做最要紧的一件事。</span></li>
+      <li data-n="2"><b>睡前记三件“丰功伟业”。</b><span>不论多琐碎，连续记七天，对抗选择性知觉。</span></li>
+      <li data-n="3"><b>练一句口诀。</b><span>“心情最重要，别的死不了”——烦躁将沸时复诵。</span></li>
+      <li data-n="4"><b>对最亲近的人做 3×3。</b><span>一天三次、一次三分钟主动表达，坚持一周看变化。</span></li>
+      <li data-n="5"><b>遇到卡住就退一步。</b><span>去散步、去洗澡、去做不相干的事——让头脑清静，答案会自己冒出来。</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="source-note">
+  <b>来源说明</b>：本页基于源文件 <code>别为小事抓狂_全文.md</code>（1605 行，约 527K）分八次精读蒸馏而成，覆盖第一部分 66 条（第 1–66 条）、第二部分 55 条（第 1–10、31–40 条重点）、第三部分 54 条（第 1–11、31–54 条重点）。<br>
+  <b>方法</b>：先 Grep 定位全部章节行号，再按方法论密度分块精读，不做凭记忆的二次转述。<br>
+  <b>制作</b>：单文件 HTML，CSS / JS / 图标全部内联，零外部依赖，可离线打开；响应式适配手机，导航按钮 + scrollIntoView + IntersectionObserver 滚动高亮。<br>
+  <b>系列</b>：仓颉蒸馏精华单页 · 第 29 本。
+</div>
+
+</div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var buttons = Array.prototype.slice.call(nav.querySelectorAll('button'));
+  var sections = buttons.map(function(b){ return document.getElementById(b.dataset.target); });
+
+  function setActive(id){
+    buttons.forEach(function(b){
+      b.classList.toggle('active', b.dataset.target === id);
+    });
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.dataset.target);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      setActive(b.dataset.target);
+      if(history.replaceState){
+        history.replaceState(null, '', '#' + b.dataset.target);
+      }
+      // keep the active chip visible in the scrollable nav
+      b.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        setActive(entry.target.id);
+        var btn = buttons.filter(function(b){ return b.dataset.target === entry.target.id; })[0];
+        if(btn){ btn.scrollIntoView({block:'nearest', inline:'center'}); }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(function(s){ if(s) observer.observe(s); });
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

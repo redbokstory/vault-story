@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>营销管理 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>营销管理</h1>
+<div class="by">菲利浦·科特勒 等 著 · 营销学教材（非虚构 · 企业经营与市场战略）</div>
+</header>
+
+<div class="warn"><b>边界一 · 教材≠企业定案</b> · 本书为营销学体系化教材，提供的是概念框架与分析工具，<b>并非针对任何具体企业的诊断或方案</b>；书中所举百事可乐、美国钟表公司等案例均为教学示例，落地必须结合本企业资源、行业与合规要求重做。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 书中关于“市场需求、顾客满意、竞争优势”的方法论是经营分析工具，<b>不得迁移为对干部、班子、组织的主观评价</b>；对单位与干部的评价须依规依纪、以客观证据（书证／物证／第三方记录）为准，不得凭营销叙事替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">营销的本质，是“以市场为导向、以满足顾客需要为中心”去实现潜在交换；其可操作骨架是 STP 定位（细分—目标—定位）加上 4P 组合（产品·价格·渠道·促销），并以关系与价值维系长期市场。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：需要→价值→交换→关系</h3>
+<p><b>需要是起点</b>：人买的是对某种“需要”的满足，而非产品本身（要打洞，不一定要钻头）。<b>价值决定交换</b>：人们只买“效用大于代价”的东西，满意才会成为忠实顾客。<b>交换聚合成关系网络</b>：从一次性交易转向长期关系（关系营销），才是现代营销的落脚。<b>框架落地</b>：先 STP 选准战场，再 4P 系统组合，最后用关系把市场网络稳住。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套“从顾客视角倒推经营”的思考顺序——先问“对方到底要满足什么需要”，再决定产品、价格、渠道、推广怎么配，而不是先有产品再硬推。对做产品、做服务、做内部协同都有借力处。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次要推一件事（产品／方案／倡议），先写清“它满足谁的什么需要、对方感知的效用与代价各是什么”，再决定怎么讲、怎么配资源。</div>
+<div class="tags"><span>以市场为导向</span><span>需要/欲望/需求</span><span>STP</span><span>4P 组合</span><span>关系营销</span><span>顾客视角</span><span>价值交换</span><span>科特勒</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>需求三层：需要、欲望、需求 · 卖的是“洞”不是“钻头”</h3>
+<p>① <b>需要</b>无明确指向（饿了找“食物”）；一旦指向明确物，变成<b>欲望</b>；有购买能力的欲望，才成为对企业有意义的<b>需求</b>。② 顾客“找钻头”，营销者要看穿他真正要的是“打一个洞”——只围着钻头改进，会陷入经营可悲的“营销近视症”。③ 产品不止物质，服务、创意都是“提供物”；价值＝效用与代价的比较，满意才换来忠实顾客。</p>
+<div class="quote">消费者购买的是对某种“需要”的“满足”，而不仅仅是产品。</div>
+<div class="act"><b>做法：</b>把“我们卖什么”改写为“我们帮顾客满足什么需要”；每加一项功能，先算它提升的效用是否大于顾客付出的代价。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>STP 战略：细分—目标—定位（营销的“第二次革命”）</h3>
+<p>① 市场细分：按地理／人口／心理／行为等变量把异质市场切成需求类同的子市场——绝对差异造成必要性，相对同质造成可行性。② 目标市场选择：在细分中挑出与企业资源最匹配、潜力最大的群体，“有所为有所不为”。③ 市场定位：为目标群体建立并传播产品关键的差异化特征与利益。三步环环相扣，是现代营销的核心战略。</p>
+<div class="quote">取悦每一个人是不现实的，成功的营销者一定比对手更清楚自己为谁服务。</div>
+<div class="act"><b>做法：</b>别再“广撒网”式广泛营销；先用一个变量切出子市场，挑一个你最能服务好的，把资源压上去做出相对优势。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>4P 营销组合：产品·价格·渠道·促销的系统整合</h3>
+<p>① 麦卡锡把可控因素归为四类——产品、价格、地点（渠道）、促销，即"4P"，简明易记成为教科书基本模式。② 4P 不是四张孤立清单，而是围绕统一目标有机组合的“整体性、复合性、灵活性、主动性”系统；任何单点策略都会牵动其余（新品加成本会压价，降价促销可能伤品牌）。③ 90 年代舒尔茨提出"4C"（顾客／成本／便利／沟通）深化前提，但操作层仍靠 4P 落地——4C 是深化，不是取代。</p>
+<div class="act"><b>做法：</b>出方案时强制四格自检——产品、价格、渠道、促销是否互相打架；凡有冲突，先回到“统一目标”再调，不为单点最优牺牲整体。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>顾客视角：从对方需要倒推，而非从自有资源正推</h3>
+<p>“要洞不要钻头”的思维，可迁移到任何说服场景——汇报、提案、内部协同，先想清楚“对方到底要被满足的是什么”，再决定自己拿出什么。</p>
+<div class="act"><b>拿走：</b>凡要让人接受一件事，先写“他的需要/代价”两栏，再设计你的“提供物”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>资源聚焦：有限资源只对最匹配的市场“下注”</h3>
+<p>企业资源有限、市场差异客观存在，所以“选目标市场”本质是战略取舍。这同样适用于个人精力与团队投入——把有限资源压到最能发挥优势处，胜过处处平均用力。</p>
+<div class="act"><b>拿走：</b>用“我最能服务好谁/什么”替代“谁能给我带来最多”，做减法比做加法更需要勇气。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>价值比较：满意＝效用大于代价</h3>
+<p>人只买“值”的东西。无论对外定价还是对内推动改革，对方感知到的效用与付出的代价之间的差，决定了接不接受、忠不忠实。把“让对方觉得值”当作设计目标。</p>
+<div class="act"><b>拿走：</b>推动一件事时，主动降低对方的“代价感”（时间/风险/精力），比一味强调“好处”更有效。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>教材是框架，不是具体药方</h3>
+<p>STP/4P 是分析骨架，书内案例（百事、七喜、天美时等）是教学示例；落到本企业须结合资源、行业、合规与数据重做，不可照搬结论。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>概念有年代与语境</h3>
+<p>本书成于特定年代，4P、关系营销、网络营销等表述带有彼时技术与市场条件；今日平台、算法、私域等新变量需自行补入，勿当普适定论。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>4P/4C 是工具，不是万能钥匙</h3>
+<p>组合理论解决“可控因素怎么配”，但宏观环境、政策、竞争等非可控因素是前提；脱离环境与战略，单谈 4P 会沦为技巧堆砌。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>营销方法论是经营分析工具，不得迁移为对干部、班子、组织的主观评价；对单位与干部的评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把“营销”等同于“销售”</h4><p>书首即点明：营销不止把已生产的产品卖出去，更强调以需求为导向、从产品设计就规划全部经营活动；只设“营销部卖货”会丢掉市场导向。</p></div>
+<div class="trap"><h4>陷阱二 · 把营销凌驾于其他职能</h4><p>营销不高于财务、研发、生产；它介于企业与市场之间提供洞察，决策仍服从企业总体战略。抬高营销、贬低他部门，只会引发组织摩擦、方案难落地。</p></div>
+<div class="trap"><h4>陷阱三 · 广泛营销忽视需求差异</h4><p>福特 T 型车只卖黑色、可口可乐一度只供一种可乐，在供给不足时成立；买方市场下“所有人都适用一种规格”会被个性化需求反噬。</p></div>
+<div class="trap"><h4>陷阱四 · 营销近视症（只卖钻头不看洞）</h4><p>把消费者需要当成“钻头”而非“打洞”，只在更多更好钻头上动脑筋，会错失更优的满足方式，丧失竞争位势。</p></div>
+<div class="trap"><h4>陷阱五 · 把 4C 当成对 4P 的取代</h4><p>4C 深化了“以顾客为中心”的前提，但操作仍须通过 4P 落地；用 4C 否定 4P，会落到“理念很对、不知怎么干”。</p></div>
+<div class="trap"><h4>陷阱六 · 忽视非可控因素</h4><p>需求、竞争、政策、社会观念等外部变量企业难以直接左右；只盯可控的 4P 而漏判环境，组合再漂亮也会被风向打翻。</p></div>
+<div class="trap"><h4>陷阱七 · 把“顾客满意”当唯一指标</h4><p>满意重要，但企业还要讲成本、效益与战略；为满意无底线让利、无限加功能，会侵蚀价值本身，背离“效用大于代价”的平衡。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是教材，不是定制诊断</h4><p>可取的是“顾客视角、STP、4P 组合、价值交换”的思考顺序，不是任何具体行业的答案；读它是为了长出一套分析习惯。</p></div>
+<div class="limitation"><h4>框架的普适与局限</h4><p>STP/4P 对经营、产品、服务设计可迁移，但落到组织、公务、巡察须换用制度与证据语言，营销词汇不够用也不适用。</p></div>
+<div class="limitation"><h4>不提供“一定卖得好”的承诺</h4><p>书给的是提高交换实现概率的方法论，不保证结果；市场成败还取决于执行、时机与不可控环境。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对干部与单位的评价必须抛开营销滤镜，以书证／物证／第三方记录为准，不得凭营销叙事替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>从“需要”倒推：人买的是<b>对某种需要的满足</b>，不是产品本身——多问一句“他到底要打什么洞”。</li>
+<li>选准战场再开火：<b>STP（细分—目标—定位）先于 4P</b>；资源有限，必须“有所为有所不为”。</li>
+<li>用组合换整体效应：<b>产品·价格·渠道·促销</b>要当成一个互相牵制的系统来配，并靠关系把市场网络稳住。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“怎么把东西卖出去”，而是一套<b>从顾客视角倒推经营</b>的思考顺序——先看清对方要被满足的是什么，再决定你拿出什么、怎么配。</div>
+<div class="tags"><span>市场导向</span><span>STP</span><span>4P 系统组合</span><span>需要/欲望/需求</span><span>关系营销</span><span>价值交换</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《营销管理》（菲利浦·科特勒等，营销学教材，非虚构 · 企业经营与市场战略）· 书中案例均为教学示例，落地须结合本企业资源、行业与合规要求重做，请勿当具体定案</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

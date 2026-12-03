@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《藏地密码》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>藏地密码</h1>
+  <div class="sub">一张照片起 · 一张照片止 · 长程远征的立项、推进与结算 — 何马十卷本的方法骨架</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">立项</button>
+  <button data-target="upwind">推进</button>
+  <button data-target="friction">结算</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">后记里作者说：“从一张照片说起，以一张照片结束，这个圈，我画圆了。”</p>
+    <div class="one-liner">
+      长程事业真正依赖的从来不是运气与勇猛，而是三样东西：<b>一条可验证的起点线索（而不是传说）</b>、<b>一支能力互补且先训练后出发的队伍</b>、<b>一套扛得住牺牲与背叛的纪律</b>。而全书最锋利的一句不在路上，在抵达之后——<b>“你认为，我们能活着离开这里吗？”</b>
+    </div>
+    <div class="quote">
+      “西藏到底向我们隐瞒了什么？那是一个西藏已经沦为全世界的旅游胜地却依旧守口如瓶的秘密。”——序
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这是一部小说，不是纪实——先把它读成“工程”</h3>
+      <p>十卷、八十一章，从世界獒犬大赛上的一张照片，走到帕巴拉神庙的金殿。若只当探险小说读，读到的是奇观；若当“一个长程目标如何被立项、组织、推进、结算”来读，它是一份罕见的完整工程样本——因为它把每一步都写透了：<b>起点如何取证、队伍如何补齐能力、路线为何不依赖单一线索、代价如何发生、以及抵达终点后最容易被忘掉的那一问。</b></p>
+      <div class="act"><b>可执行：</b>读任何长篇叙事（小说、史书、项目复盘）时，都按“立项—推进—结算”三段拆，把情节翻译成决策，把人物翻译成职能。奇观归奇观，决策归决策。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">可验证的起点</span>
+      <span class="tag r">能力先于出发</span>
+      <span class="tag r">抵达 ≠ 兑现</span>
+      <span class="tag">十卷八十一章</span>
+      <span class="tag">从照片到照片</span>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      论点一 · 立项：把传说当假设，而不是当结论
+    </h2>
+    <p class="lead">卓木强巴靠信仰出发，方新靠证据出发——这本书的引擎正是这两个人的持续摩擦</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>起点必须可证伪：照片胜过传说</h3>
+      <p>紫麒麟的传说在卓木强巴的村子里代代相传，“每隔数百年，总有一两位智者会见到紫麒麟显灵”。方新的态度是全书最硬的一条标准：<b>“除非他亲眼看到，否则他是不会相信的。”</b>所以他第一眼看到照片，认定是假的；卓木强巴第一眼看到照片，激动得丢下八千人的开幕式追出门去。真正改变一切的，不是传说被讲得更动听，而是<b>传说第一次撞上了实物证据</b>——“方新教授，首次对自己的专业领域知识，产生了怀疑。”</p>
+      <div class="act"><b>可执行：</b>立项时把“我们相信”改成“我们见到了什么”。一个能让你改主意的证据，胜过一百个支持你的说法。方新六十五岁、即将获颁动物学界最高奖，却肯在学生面前低头说“看来我对这方面确实一无所知”——这才是证据该有的分量。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>用已知机理给未知留出口，而不是用神秘填空白</h3>
+      <p>卓木强巴没有停在“神物降临”，他拿方新的<b>隔代大遗传</b>理论逐项拆解紫麒麟的体态：高原低氧 → 血行加速而皮下氧含量不足 → 呈紫绀色；高原地形 → 腿必须粗壮；颈项坠皮 → 被咬住脖子时还能回头反咬；眼裂增大 → 拓宽进光、在潮气中看得更远；鼻头稍短、鼻孔增大 → 嗅觉细胞分布更均匀。<b>传说由此从“信不信”变成了“有没有这种可能”。</b></p>
+      <div class="act"><b>可执行：</b>遇到无法解释的现象，先问“已知机理中哪一条能容纳它”，把不可检验的主张翻译成可检验的假设。翻译不了的部分，老老实实标记为“尚未验证”，不要用形容词填进去。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>三层证据，逐层加厚：口传 → 文献 → 实物</h3>
+      <p>第一层口传：村民代代相传的目击。第二层文献：卓木强巴祖上是“四守人”之一，家族保存了一部完整藏经，其中记载藏王朗达姆南坪之猎遇“紫金豹眼兽”；另一侧是比格萨尔王更古老的阿里王史诗，1844 年英国探险家福马·特尼德正是听它而发狂。第三层实物：那张照片。<b>三层各不重叠，才构成一条能支撑十卷旅程的线索。</b></p>
+      <div class="act"><b>可执行：</b>给自己的核心判断列一张来源表，标注每一条的层级与独立程度。三条同源的说法，只等于一条。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>走合法路径，别走“谁先拿到算谁的”</h3>
+      <p>方新给了三条路：与对手合作、以国家名义科考、或者放弃。卓木强巴拒绝了第一条——“我是不会和拿着火箭筒邀请我的人谈合作的”，于是选了第二条：<b>以保护文化遗迹和抢救国家文物立项，接受国家指派的负责人，文物收归国有</b>。卓木强巴的回答很干脆：“如果真有那么一座神庙，那么里面的东西，本就该属于国家的。”这条选择后来在金殿里救了他——当莫金主张“当归发现者所有”时，他守得住立场。</p>
+      <div class="act"><b>可执行：</b>立项时先定“成果归属与合规路径”，再谈路线。路径不合法，跑得越快，代价越大；而在终点分配收益时，先立规矩的人才有资格说话。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>反派是同一套逻辑的镜像：把“使命”误当成“所有权”</h3>
+      <p>莫金的论证听起来很有力——“为什么钥匙会在我手里？为什么只有我的血才能让钥匙发挥作用？这是我的家族先祖留给我们的财富！”卓木强巴的回答是全书对“出发点”最清醒的一次界定：<b>“我们拥有钥匙，并不代表我们是这批珍宝的拥有者，而只是这批珍宝的看护者。”</b>起点定错一格，终点就会差出一整座金殿。</p>
+      <div class="act"><b>可执行：</b>动手前问一句：我是这件事的<b>看护者</b>还是<b>拥有者</b>？看护者对过程负责、对结果交代；拥有者只对收益负责。多数失控都发生在把前者当成了后者。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">除非亲眼看到</span>
+      <span class="tag r">已知机理容纳未知</span>
+      <span class="tag">口传·文献·实物</span>
+      <span class="tag">路径先于路线</span>
+      <span class="tag">看护者而非拥有者</span>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点二 · 推进：能力先于出发，路线不依赖单一线索
+    </h2>
+    <p class="lead">所有拿到地图的人都没回来——而这一队人手里根本没有地图</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>队伍按“独门技能”配置，不按人数配置</h3>
+      <p>方新（学术与犬科权威）、卓木强巴（藏区地缘与家族传承）、巴桑（“西藏活地图”，从海拔七千米一路降到五千米的亲历者）、吕竞男（特种训练）、决班亚拉（藏教与密修，“德尼大喇嘛交给我，最为神圣的使命”）、张立（军事）、唐敏（医疗）。<b>每个人一门别人替不了的本事，且彼此的技能带不重叠</b>——这是十卷里反复救场的结构性原因。</p>
+      <div class="act"><b>可执行：</b>组建任何长期队伍，先画技能矩阵，找出“只有一个人会”的格子。那些格子既是战斗力，也是单点故障——必须要么备份，要么明确承认风险。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>魔鬼教官三步走：先补能力，再谈出发</h3>
+      <p>吕竞男的训练计划清楚到近乎冷酷——第一步，各种气候地形下的野外生存与适应性训练；第二步，工具、武器与防身竞技格斗；第三步，辨别简单陷阱、规避未知危险。她的判断是：<b>“仅高原雪山攀登一项，就已经属于探险科考的范畴了，而对你们来说，那还只是开始。”</b>方新早把这条想在前面了：“以我们目前经验和能力，恐怕专家组是不能让我们同行的……我们必须接受十分严格的特训。”</p>
+      <div class="act"><b>可执行：</b>出发前把“要做的事”和“能做的事”分两栏列出来，缺口就是训练科目。能力补齐之前不启程——这不是保守，这是唯一能让你抵达的路线。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>风险排序要请最有经验的人来做，不靠直觉</h3>
+      <p>吕竞男分析完毕，判断最大威胁是“拥有非常规武器的现代人”。亚拉法师当场纠正：<b>“这次行动，最危险的敌人，不是那些拿着枪炮的现代人，而应该是你们认为处于蛮荒状态的戈巴族。”</b>并附上一句可作为总纲的话——<b>“明心一丝的不查，将带来蒙尘一世的黑暗。”</b>真正致命的，往往不是你防着的那一个，而是你根本没列入清单的那一个。</p>
+      <div class="act"><b>可执行：</b>风险清单做完之后，务必拿给“最不像会出事”的那一类人过一遍。同时对“我已判定的弱者”保持最高度的警戒——误判强度是长程任务里最常见的死因。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>“我们没有地图，这或许也正是我们的优势”</h3>
+      <p>全书最反直觉的一句判断。方新的理由极硬：<b>“那份地图现在还不知道是否真实存在，就算有，有多少张？哪张是原图？那张图到底会把方向指向哪里？也都不清楚……我们没有图，就不会过分的依赖图纸所标注的线索。”</b>而对照组的下场早已写死——“那些获得地图的人们无一例外的，走进西藏的无人区后，就再也没有回来，只是在新的探险者们进入后，不断发现更多的尸体而已。”</p>
+      <div class="act"><b>可执行：</b>任何单一权威材料（一份报告、一个口径、一张图）都要配至少一条独立路径。别人都在抢的那份“地图”，往往正是把他们带进无人区的东西。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>线索追到一手材料，别停在第二手转述</h3>
+      <p>方新做的是：<b>托朋友从大英博物馆发传真</b>，拿到 1844 年的英国每周新闻报原件影印；八方打听特尼德三次入藏、一战遗失、二战被党卫军发现、1938 与 1943 两次希特勒下令、1950 年英美联合珠峰探险、苏联专家团五次入藏的整条链条；再核到最近一次——1991 年三名外籍探险者在绒布寺请向导进入西夏邦马峰后永久消失。<b>八卦止于转述，调查止于原件。</b></p>
+      <div class="act"><b>可执行：</b>给每条关键线索标注“我是在第几手看到的”。二手以下的一律降级为线索方向，不能作为结论依据——这条对任何需要定性的工作都适用。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span>路线分段：每一段的产出，是下一段的入口</h3>
+      <p>可可西里 → 亚马逊丛林 → 玛雅圣城 → 回到西藏墨脱 → 倒悬空寺 → 香巴拉 → 帕巴拉。全书十卷的骨架不是“关卡堆叠”，而是<b>链式解锁</b>：上一段给出的线索，恰好是下一段缺的那把钥匙。这也解释了为什么中途折返、装备全失时队伍没有崩溃——他们带回来的不是战利品，是下一段的入口条件。</p>
+      <div class="act"><b>可执行：</b>把长程目标切成段，每段明确“交付什么才能进入下一段”，而不是“走完多远”。进度按解锁计，不按里程计。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">技能矩阵不重叠</span>
+      <span class="tag r">先训练后出发</span>
+      <span class="tag r">不依赖单一线索</span>
+      <span class="tag">追到一手材料</span>
+      <span class="tag">链式解锁</span>
+      <span class="tag">明心一丝的不查</span>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      论点三 · 结算：代价、背叛，以及抵达之后那一问
+    </h2>
+    <p class="lead">最难的一段不在路上，在金殿里——因为那时他们已经赢了一半</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>代价要记账，不能只在心里难过</h3>
+      <p>胡杨队长、巴桑……名单一路加长。巴桑临死那句回响是全书最冷的一句：<b>“强巴少爷，人活着，一定要靠自己！”</b>卓木强巴的反应也极克制——“拾来一堆碎岩，将巴桑立葬在岩石旁，没有太多的时间去追忆和哀思，他不能停下”。而同一时间，吕竞男为了赶来救援，把背包、武器全部丢弃——“在这种环境下，放弃背包几乎就等同于放弃了对求生最有利的武器”。</p>
+      <div class="act"><b>可执行：</b>长程任务必须留一份“代价账”：谁承担了什么、装备损耗在哪、哪些是不可逆的。哀悼要快，记账要准——因为下一步的决策要用它。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>拿到工具 ≠ 掌握工具</h3>
+      <p>巴桑死后，卓木强巴反复吹那支狼哨，狼群“并没有因为听到呼唤而奔涌来助，反而再也没有一头狼肯露面”。他这才明白：<b>“这根看起来造型简单、吹奏方法单一的狼哨，还需要独特的吹奏技巧，早知道当时就该问问冈日。”</b>——工具在手里，方法在人身上。</p>
+      <div class="act"><b>可执行：</b>拿到任何新工具（软件、制度、模板、数据系统）时，同步确认三件事：谁来教、有没有完整的用法、失效时的兜底是什么。只交接物件不交接方法，等于没交接。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>最强的对手，是“事先知道你每个动作”的那一个</h3>
+      <p>唐涛单手把比自己高出一头的卓木强巴举过头顶。卓木强巴在半空中冷静下来，因为他发现“当自己面对唐涛时，就好像刚加入训练营第一次面对吕竞男那样，有一种无力感，<b>自己的每一个动作，每一个想法，仿佛对方都事先知道</b>”。亚拉法师的应对是全书最漂亮的一次危机处理——他看出唐涛“迫不及待地要向所有人解释整件事的来龙去脉，以此展示他的智慧和不可抗拒的强大”，于是<b>故意以一个晚辈求教的姿态提问，用对方的虚荣心换回喘息的时间</b>；同时吕竞男与莫金用特种兵手语对上了“这个时候，我们应该联合抗敌”。</p>
+      <div class="act"><b>可执行：</b>面对压倒性对手，先做两件事——把昨天还是对手的人拉成今天的临时同盟；以及观察对方最想炫耀什么，那通常就是你可以借力的支点。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>抵达之后最该问的一句：“我们能活着离开这里吗？”</h3>
+      <p>金殿之中，莫金为归属权面红耳赤。卓木强巴忽然觉得好笑，问了他一句：<b>“你认为，我们能活着离开这里吗？”</b>莫金一下呆住——此前他满脑子只有家族使命与珍宝，根本没想过退路已断、四面是沸腾的岩浆。卓木强巴随即讲了一个故事：三个青年在街上讨论其中一人捡到一百万该怎么分，最后大打出手，警察来问，三人讷讷道——<b>“我们假设的，还没捡到钱呢。”</b></p>
+      <div class="quote">
+        “他们最多可以宣称，他们来过了，他们见到了……而面对这些重则数吨的金佛，他们能带走多少？在这个机关林立、危机重重的神庙中，他们又能否活着离开？若不能活着离开，讨论这些还有什么意义？”
+      </div>
+      <div class="act"><b>可执行：</b>成果谈分配之前，先过三关——<b>能不能落地、能不能带走、能不能交代</b>。发现不等于兑现，抵达不等于完成。庆功会开在撤离之前，是最常见的翻车姿势。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span>信念的定义：明知是火坑也跳，但不是因为看不见</h3>
+      <p>尾声里，莫金警告卓木强巴：你要对抗的组织“或许已超越政党，他们手里说不定拽着几个小王国，甚至，可能连美国这种超级大国也被他们控制着呢”，而且“这说不定是唐涛的另一个圈套”。卓木强巴摸出那张照片，答道：<b>“我从未想过当什么救世主，但是作为人，这一辈子，总有些事需要坚持，我们称之为信念的东西。唐涛的确看穿了我的弱点，就算前面是火坑，我也会毫不犹豫地跳下去。”</b>——注意这里的次序：<b>他先承认对方看穿了自己，然后才选择跳。</b>看清代价之后的坚持叫信念，没看清的叫执念。</p>
+      <div class="act"><b>可执行：</b>做重大投入前，把“对方已经看穿我什么”写下来。写得出，说明你看清了；写不出，说明你还在被执念推着走。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span>结尾处不收束，才是长程事业的常态</h3>
+      <p>后记只有一百来字，作者写得极老实：<b>“其实也不算写完，只是个半成品……从一张照片说起，以一张照片结束，这个圈，我画圆了。”</b>而正文的收束方式是——紫麒麟颈圈里藏着一块磨平后又歪歪扭扭刻上拉丁字母的铭牌，卓木强巴读出它的发音：<b>“骨头？”</b>整部书写完，最重要的问题仍然只是被重新提出：生命因何而存在？人类因何而存在？<b>作为一个人的你，又是为什么活着？</b></p>
+      <div class="act"><b>可执行：</b>给长程任务设一个“画圆”的标准：不是解决所有问题，而是把最初提出的那一个问题重新回答一遍。能回答到什么程度，就是这个阶段的真实进度。</div>
+    </div>
+
+    <div class="tags">
+      <span class="tag r">代价记账</span>
+      <span class="tag r">工具 ≠ 方法</span>
+      <span class="tag r">抵达 ≠ 兑现</span>
+      <span class="tag">临时同盟</span>
+      <span class="tag">看清代价后的坚持</span>
+      <span class="tag">画圆而不收束</span>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">以下十条，多半是书中人亲自踩过的</p>
+
+    <div class="trap">
+      <b>1. 把传说当事实。</b>紫麒麟“每隔数百年总有一两位智者会见到显灵”——听起来证据充分，其实无法检验。方新的标准始终没松过：<b>除非亲眼看到，否则不信</b>。
+      <div class="counter">反例校正：传说可以用来确定搜索方向，不能用来充当结论。方向错了代价是绕路；结论错了代价是坠崖。</div>
+    </div>
+
+    <div class="trap">
+      <b>2. 依赖单一权威线索。</b>从特尼德的地图，到一战遗失、二战党卫军、希特勒两次下令，再到 1950 年英美联合探险——人人都抢那张图，结果是“不断发现更多的尸体而已”。
+      <div class="counter">反例校正：方新主动放弃地图——“我们没有地图，这或许也正是我们的优势”。别人争夺的那份材料，往往正是把他们带进无人区的东西。</div>
+    </div>
+
+    <div class="trap">
+      <b>3. 把“没回来的人”当作路线正确的证明。</b>所有持图者都消失在无人区，这条信息被解读为“路线是对的，只是他们能力不够”。
+      <div class="counter">反例校正：同一个事实有两种读法——“他们走对了但没走通”与“这条路线本身有致命缺陷”。不做区分就跟进，等于替前人补完死亡名单。</div>
+    </div>
+
+    <div class="trap">
+      <b>4. 能力与野心不匹配。</b>第一次可可西里，唐敏的冒进“差点让三个人死在可可西里”，被方新重罚。而卓木强巴的转变恰恰在于——同一句“必须接受严格特训”，若在可可西里之前告诉他，“他一定考都不会考虑就拒绝了”。
+      <div class="counter">反例校正：吃过一次亏才肯训练，是本能与纪律之间最常见的时间差。缩短它的办法是事先请最严厉的人评估你。</div>
+    </div>
+
+    <div class="trap">
+      <b>5. 风险排序靠直觉。</b>吕竞男把“拿着枪炮的现代人”列为最大威胁，亚拉当场纠正为“你们认为处于蛮荒状态的戈巴族”。
+      <div class="counter">反例校正：真正致命的通常不在清单上，而在“这不可能出问题”的那一格里。清单要给最不熟悉该领域的人过一遍。</div>
+    </div>
+
+    <div class="trap">
+      <b>6. 把工具当能力。</b>狼哨在手，吹不响就召不来狼——“还需要独特的吹奏技巧，早知道当时就该问问冈日”。
+      <div class="counter">反例校正：交接工具必须同时交接方法与人。只给物件不给用法，等于把风险伪装成保障。</div>
+    </div>
+
+    <div class="trap">
+      <b>7. 在“还没活着离开”时就分配收益。</b>金殿里两人面红耳赤地争归属，直到卓木强巴问出那句“我们能活着离开这里吗”——然后是三个青年假设捡到一百万的故事。
+      <div class="counter">反例校正：分配之前先过三关——能不能落地、能不能带走、能不能交代。顺序颠倒，收益越大越危险。</div>
+    </div>
+
+    <div class="trap">
+      <b>8. 把信念变成执念。</b>莫金在宝库中“智商下降到婴儿水平”，为了“属于我家族的那一份”寸步不让；唐涛自认超越人类价值体系，“你们人类”挂在嘴边。
+      <div class="counter">反例校正：卓木强巴的界线很清楚——“我们拥有钥匙，并不代表我们是这批珍宝的拥有者，而只是这批珍宝的看护者。”看护者与拥有者，一字之差，结局相反。</div>
+    </div>
+
+    <div class="trap">
+      <b>9. 用解释代替观察，把结论说在证据前面。</b>唐涛用疯牛病、朊病毒推演“人吃人”的致病机理；卓木强巴用隔代大遗传推演紫麒麟的体态。两者的区别不在聪明程度，而在<b>有没有留下“我还没看到”的位置</b>。
+      <div class="counter">反例校正：推论越强，越要标明它是推论。把推论当事实的那一刻，你就失去了被纠正的机会。</div>
+    </div>
+
+    <div class="trap">
+      <b>10. 轻视被你判定为“蛮荒”的一方。</b>亚拉的警告：“明心一丝的不查，将带来蒙尘一世的黑暗。”
+      <div class="counter">反例校正：对“弱者”的误判是长程任务里最常见的死因。能力评估要基于观察，不能基于身份。</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者局限与适用边界
+    </h2>
+    <p class="lead">这本是小说——“有什么”和“能学什么”必须分开</p>
+
+    <div class="warn">
+      <div class="label">必须首先知道：小说设定 ≠ 史实，不得作为事实引用</div>
+      <p>书中大量“看起来像考据”的内容——希特勒 1938 年与 1943 年两次下令、希姆莱组建探险队入藏；新中国成立之初苏联专家团五次深入西藏；1950 年英美联合珠峰探险；“玛雅：华夏文明的美洲变种”；香巴拉地下三层世界；帕巴拉地宫中“足以让中国黄金储量翻上一两倍”的万吨黄金——<b>全部是为情节服务的虚构设定</b>。作者在序中以“西藏到底向我们隐瞒了什么”的设问体铺陈，读来极具说服力，但这是叙事手法，不是考据结论。<b>不得以本书内容充作历史、地理、民族、宗教或考古方面的依据。</b></p>
+    </div>
+
+    <div class="limitation">
+      <div class="label">一 · 宗教与民族文化内容为文学化再创作</div>
+      书中涉及藏传佛教各教派、苯教、密修、活佛转世、戈巴族与古格王朝等内容，均服务于小说世界观建构，属文学想象与民间素材的再编排。<b>相关内容不作宗教研究或民族文化研究的参考材料</b>；如需了解，应查阅正规学术与官方出版物。本页只提炼其叙事与决策骨架，不复述具体教义与仪轨细节。
+    </div>
+
+    <div class="limitation">
+      <div class="label">二 · 作者自述“半成品”，多条主线未收束</div>
+      后记写得很坦白：<b>“其实也不算写完，只是个半成品。”</b>（2010.2.11 夜）唐涛与十三圆桌骑士线、妹妹线、紫麒麟铭牌“骨头”的主人线，全部悬而未决。结尾处卓木强巴面对的是“翻过这个风口，前方还有几座山峰，翻过那些山峰，还有更高的山，这一切也不过刚刚开始”。<b>把它当作一个完整的方法论范本会有偏差——它示范的是“如何推进”，而不是“如何收官”。</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">三 · 人物扁平，正反派高度概念化</div>
+      卓木强巴近似“信念”的化身，唐涛近似“虚无”，莫金近似“贪执”。作者自己在后记里说明了这个设计意图：<b>“我信奉太极理念，黑中有白，阴中有阳，正义与邪恶是相互对比才能发现的。”</b>这意味着人物行为服从概念对立，而非真实心理逻辑——<b>不宜把书中人物当作现实人性的样本来套用。</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">四 · 科学解释为情节服务，不可作科学引用</div>
+      隔代大遗传、朊病毒与疯牛病、操兽师与狼群行为、蛊毒设定等，均为推进情节而设，经过了大幅简化与戏剧化改写。<b>本页保留其“用已知机理容纳未知现象”的思路，不采纳其具体结论。</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">五 · 超长篇的节奏代价</div>
+      十卷三百万字级别，中段（亚马逊、玛雅数卷）与主线关联松散，机关与生物奇观反复堆叠，信息密度显著下降。本页提炼的论点主要取自<b>第一卷（立项与组队）、第七十九至八十一章与尾声后记（结算与收束）</b>，中段只为验证“链式解锁”的结构，未作方法提炼。
+    </div>
+
+    <div class="warn">
+      <div class="label">巡察公务场景适配 · 可用与硬界限</div>
+      <p><b>可直接迁移的六条：</b>① 线索追到一手材料（原始单据、原件、现场），二手以下只作方向不作结论；② 不依赖单一材料，关键判断配至少一条独立路径交叉验证；③ 能力先于出发——进点前先把“要做的事”与“能做的事”两栏列出，缺口就是准备科目；④ 风险排序请最有经验的人复核，特别警惕“这不可能出问题”的那一格；⑤ 工具不等于方法——拿到新系统新模板时同步确认谁教、完整用法、失效兜底；⑥ 结论谈定性之前先过三关：<b>能不能落地、能不能带走、能不能交代。</b></p>
+      <p><b>硬界限（不可逾越）：</b>① 本书“十三圆桌骑士”式的跨国阴谋组织、家族千年使命、境外势力操控等均为小说设定，<b>严禁</b>将其叙事框架迁移到对国内组织、班子或干部的判断上；② 不得以“内部有黑手”“背后有利益集团”的想象解读现实问题，一切判断必须以事实为依据；③ 涉及民族、宗教、历史文化的内容，一律按中央口径与官方表述，本书仅作文学阅读，不作参考；④ 对干部的评价必须依规依纪、以事实为依据，不得引用书中任何人物原型或情节类比；⑤ 不得因追求“画圆”的完整性而扩大核查范围、超出授权边界。</p>
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M12 2v7"/><path d="M6.5 6.5 12 2l5.5 4.5"/><path d="M5 13a7 7 0 0 1 14 0v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li><b>起点要可验证：照片胜过传说。</b>方新的标准只有一条——除非亲眼看到，否则不信。立项时把“我们相信”改成“我们见到了什么”；用已知机理去容纳未知现象（卓木强巴拆解紫麒麟的每一处体态），把不可检验的主张翻译成可检验的假设。</li>
+        <li><b>能力先于出发，路线不依赖单一线索。</b>先补齐能力再启程（吕竞男三步走），风险排序请最有经验的人复核（亚拉纠正“最危险的敌人不是拿枪的”），并且敢于放弃人人都在抢的那张地图——“我们没有地图，这或许也正是我们的优势”。</li>
+        <li><b>抵达不等于兑现。</b>金殿之中最该问的是“我们能活着离开这里吗”。成果谈分配之前，先过三关——<b>能不能落地、能不能带走、能不能交代</b>。发现不等于兑现，看清代价之后的坚持才叫信念。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">做</span>下一次长程任务，出发前就能做的五件事</h3>
+      <ol class="steps">
+        <li><b>给起点做一次取证。</b>把“我们相信”改成“我们见到了什么”，列明每一条证据的层级与独立程度；三条同源的说法只等于一条。</li>
+        <li><b>画一张技能矩阵。</b>标出“只有一个人会”的格子——那是战斗力，也是单点故障，要么备份，要么明确承认风险。</li>
+        <li><b>两栏对照补能力。</b>左栏“要做的事”，右栏“能做的事”，缺口即训练科目；补齐之前不启程。</li>
+        <li><b>给关键线索标“第几手”。</b>二手以下一律降级为方向，另配至少一条独立路径交叉验证。</li>
+        <li><b>先定归属与合规路径，再定路线。</b>同时写下“对方已经看穿我什么”——写得出说明看清了，写不出说明还在被执念推着走。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：何马《藏地密码》全十卷（22132 行 / 6.3MB，八十一章 + 尾声 + 后记，全本完整无缺章）<br>
+    精读覆盖：序（八问）、第一章从一张照片说起、方新的课（九狗一獒 / 战獒多吉 / 隔代大遗传）、第七章帕巴拉神庙（三层线索链 · 三条路 · 我们没地图）、魔鬼教官与特训三步走（吕竞男 / 亚拉的风险纠正）、第六十六章硬汉巴桑之死、第七十九章太可怕的真相（金殿归属之争 · 三个青年一百万）、第八十章千年前的故事（唐涛的价值论）、第八十一章与尾声（铭牌“骨头”）、后记<br>
+    说明：本书为长篇虚构作品，希特勒遣队入藏、苏联专家团、玛雅—华夏同源、香巴拉与帕巴拉地宫等<b>均为小说设定，不得作为史实或科普依据引用</b>；本页只提炼叙事中的立项、推进与结算骨架，不复述宗教仪轨与文化细节；作者后记自述“只是个半成品”，多条主线未收束<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。小说设定不等于史实，推论不等于结论。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

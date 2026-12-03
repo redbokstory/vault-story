@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪来的天才？ · 杰夫·科尔文 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>哪来的天才？</h1>
+<div class="by">杰夫·科尔文 · 中信出版社 · 2009 · 成功心理学 / 职场励志（通俗读物）</div>
+</header>
+
+<div class="warn"><b>边界一 · 通俗读物非学术定论</b> · 本书为面向大众的励志读物，核心主张（刻意练习、天赋被高估）源自数十年心理学研究，但“<b>刻意练习万能</b>”与“天赋无用”在学界仍有争论，书中结论已被过度简化为流行口号；<b>取其方法框架即可，勿当绝对真理或科学定律</b>。</div>
+
+<div class="warn"><b>边界二 · 能力评价硬界限</b> · 书中讨论的是“成就来源”的心理学解释，<b>不得迁移为对具体干部、班子、组织能力水平的评价</b>；对干部与队伍的能力判断，必须依规依纪、以客观业绩、书证／物证／第三方记录为准，不得凭“天赋”“经验”等直觉标签替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">伟大成就不靠“天生的天才”，而靠“有目的的刻意练习”——天赋被高估，大量专注、有反馈、走出舒适区的艰苦练习，才是把普通人推上顶尖的真正引擎。</div>
+<div class="card">
+<h3><span class="num">▍</span>本书的颠覆性命题</h3>
+<p>我们习惯把顶尖成就者归功于“天赋”或“基因”，但作者用数以百计的跨领域研究指出：成就最高者拥有的内在天赋，远不如大众想象；即使天赋存在，也不足以解释其成就。真正能预测成就高低的，是<b>刻意练习的质与量</b>。这意味着伟大成就并非被“上天选中”的少数人的专利，而更多在个人可控的范围之内。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套关于“如何变得卓越”的朴素方法论：先破除天赋迷信，再区分“假练习”与“真练习”，最后把练习原则落到个人精进与组织育才。它适用于任何需要长期积累才能出成果的领域——公务能力、专业技艺、管理修炼皆然。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次羡慕某人的“天才”时，先问“他到底在哪些环节做了多少有反馈的苦练”，把归因从天赋转向方法。</div>
+<div class="tags"><span>刻意练习</span><span>天赋被高估</span><span>心理表征</span><span>走出舒适区</span><span>经验困境</span><span>能力可塑</span><span>组织育才</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>经验困境：经验多 ≠ 技能高</h3>
+<p>大量研究表明，在许多核心技能上，经验丰富者并不比新手做得更好，相关甚至接近零：资深审计员未必更会识破欺诈，老医生的心音诊断与读片反而可能退步，有经验的管理者整体未必创造更高效成果。书将此称为“<b>经验困境</b>”——单纯“做过很多年“，并不自动转化为”做得更好“。这对”论资排辈”是一种温和的提醒。</p>
+<div class="act"><b>做法：</b>评估一项能力，看的是可验证的成果与持续进步，而不是工龄长短。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>被高估的天才：练习时间预测成就</h3>
+<p>对二百余名音乐学生的研究给出关键证据：各组早期能力的差异微乎其微，唯独能预测最终音乐成就高低的，是<b>他们练习的程度</b>。达到同一等级（如国家五级），精英组与娱乐组所需练习时长并无显著差异，精英组只是每天练得更久。研究者直言“绝无证据表明成功有快车道可走”。天赋作为“更易获得成就的能力”的假设，在此近乎落空。</p>
+<div class="quote">没有任何因素能让人不花时间就达到相应等级——成功没有快车道。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>刻意练习是什么、不是什么</h3>
+<p>刻意练习不是“每天上班八小时”，也不是“把会做的事重复很多遍”。它特指：① <b>有目的</b>，目标具体可测；② <b>极度专注</b>，高强度注意令人疲惫；③ <b>即时反馈</b>，知道错在哪、如何改；④ <b>持续走出舒适区</b>，做刚好超出当前能力的事。缺其一，便退化为“耗时”而非“练习”。</p>
+<div class="act"><b>做法：</b>把“我在练习”换成“我这一小时的具体目标、反馈来源、要突破的哪一点”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>如何起作用：心理表征与脑可塑</h3>
+<p>刻意练习改变大脑的，是构建更精细的“<b>心理表征</b>”——高手在脑中形成的高密度、结构化的领域图式，使其能瞬间识别模式、预判走向、调度动作。大脑具有可观的可塑性，长期刻意练习会重塑相关神经回路。这解释了为何同场竞技中，今人比百年前的冠军犯更少的错、水平高出一截，而人本身并未改变。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>应用于个人与组织、青年期优势、激情来源</h3>
+<p>个人应尽早以新方法看待工作；组织普遍做得糟糕，其机制常无意中阻止了成员练习。早早开始并长期坚持有巨大复利（青年期杰出成绩者多受益于早起步）。而最深刻的一问是：刻意练习如此痛苦，为何仍有人数十年坚持？答案指向<b>激情来源</b>——它往往来自对领域本身的深层认同，而非外部奖赏。</p>
+<div class="act"><b>做法：</b>育才别只靠“多干几年”，要设计有目标、有反馈、有挑战的任务，并保护早期兴趣。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把“耗时”升级为“刻意”</h3>
+<p>任何需要长期积累的本领，先看四要素是否齐备：目的、专注、反馈、走出舒适区。公务能力、专业技艺皆可如此拆解。</p>
+<div class="act"><b>拿走：</b>遇到停滞，先怀疑“我是又重复了一遍，还是真突破了一点”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>经验警觉，破除资历幻觉</h3>
+<p>把“我干了多少年”当假设而非证据；越是老手，越要主动寻找能推翻自己的反例。组织的“经验困境”提醒我们：晋升与授权要看可验证成果。</p>
+<div class="act"><b>拿走：</b>下次想说“凭经验”，补一句“但这次的样本和情境可能不同”。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>早起步 + 护兴趣</h3>
+<p>长期主义的复利来自“早开始、不中断”；而能让人熬过痛苦期的，是内在认同。带队伍时，既给挑战也护住其最初的热情。</p>
+<div class="act"><b>拿走：</b>对年轻同志，少说“多熬几年就懂了”，多帮他找到具体可感的进步。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>别把“练习万能”当借口</h3>
+<p>刻意练习解释力强，但天赋、机遇、资源与领域生理上限仍是现实变量。把一切成败归于“练得不够”，会掩盖结构性问题。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>刻意练习须有反馈与修正</h3>
+<p>无反馈的苦练是无效重复，甚至固化错误。没有复盘、没有纠正环路的“勤奋”，不叫刻意练习。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>避免用“训练”贬低或施压他人</h3>
+<p>尤其对干部与队伍，评价须客观、依规依纪；不得借“你只是练得不够”否定其客观业绩或正当权益，也不得用此书论点替代组织程序。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>通俗结论须回研究语境</h3>
+<p>书中命题已被简化为流行口号（如“一万小时”）。落地时须回原始研究，注意其适用条件与学界争论，勿把简化版当金科玉律。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 天赋决定论迷信</h4><p>把顶尖成就归功于“天生我才”，忽视可习得的练习路径；结果要么自认无天赋而放弃，要么把他人成功神秘化、不学其方法。</p></div>
+<div class="trap"><h4>陷阱二 · 经验 = 能力幻觉</h4><p>以为“干得久”自然“干得好”，落进经验困境；用工龄替代理性评估，组织里表现为论资排辈、该换岗不换岗。</p></div>
+<div class="trap"><h4>陷阱三 · 单纯耗时练习</h4><p>把“重复很多遍”当练习，在早已熟练的部分空转，不到舒适区外，进步趋近于零却自我感动。</p></div>
+<div class="trap"><h4>陷阱四 · 舒适区重复</h4><p>只做有把握的事，回避刚好超出能力的挑战；一年经验重复二十年，而非二十年持续成长。</p></div>
+<div class="trap"><h4>陷阱五 · 无反馈闭门造车</h4><p>缺乏即时反馈与复盘，错误被反复强化；“我很努力”掩盖“我一直在错的方向上加力”。</p></div>
+<div class="trap"><h4>陷阱六 · 起步太晚或中途断档</h4><p>低估早起步的复利，或因挫折长期中断；青年期杰出成绩者多受益于持续不辍，断档会大幅抬高后续成本。</p></div>
+<div class="trap"><h4>陷阱七 · 把通俗结论当定论</h4><p>把“刻意练习”“一万小时”当成无条件的公式，忽略领域差异、生理上限与学界争论；方法框架当入口，深化须读原始研究与专著。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是通俗读物，非学术专著</h4><p>可取的是方法框架与研究线索，真正深化须读原始心理学文献与行为科学专著，勿止步于本书的励志化叙述。</p></div>
+<div class="limitation"><h4>刻意练习研究本身仍有争论</h4><p>“天赋是否被高估”“练习的边际效应”在学界并未一锤定音；本书立场鲜明但属一方观点，须兼听。</p></div>
+<div class="limitation"><h4>并非所有领域都同样适用</h4><p>某些领域存在生理上限与窗口期（如竞技体育的早期选材），纯靠练习无法突破；方法须结合领域实际。</p></div>
+<div class="limitation"><h4>与能力评价硬界限同前</h4><p>对干部、班子、组织的能力判断，必须抛开此书滤镜，以书证／物证／第三方记录为准，不得凭“天赋”“经验”标签替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>伟大成就来自刻意练习，天赋被高估；大量有目的、专注、有反馈、走出舒适区的练习，才是把普通人推上顶尖的引擎。</li>
+<li>有效练习四要素缺一不可——无目的、不专注、没反馈、不走出舒适区的“苦练”，只是耗时而非进步。</li>
+<li>对能力与成长的判断，须以可验证的事实与长期结果为准，不凭“天赋”“经验”等直觉标签，更不替代组织程序与客观证据。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是“人人都能成天才”的鸡汤，而是一张“<b>把卓越从玄学拉回方法</b>”的朴素地图——前提是你愿意承受它的枯燥与痛苦。</div>
+<div class="tags"><span>刻意练习</span><span>天赋被高估</span><span>走出舒适区</span><span>心理表征</span><span>经验困境</span><span>脑可塑</span><span>能力评价不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自杰夫·科尔文《哪来的天才？——练习中的平凡与伟大》（中信出版社，2009）· 本书为通俗励志读物，结论源自心理学研究但仍有学界争论，须回研究语境；对干部与组织的能力评价，须以客观业绩与书证为准，不得凭直觉标签替代调查取证与组织程序</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

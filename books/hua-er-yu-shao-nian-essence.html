@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花儿与少年 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>花儿与少年</h1>
+<div class="by">严歌苓 · 长篇小说 · 跨国重组家庭里的代际、婚恋与错位</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构与情感叙事</b> · 本书是严歌苓的虚构长篇小说，人物、婚姻与家庭关系均为<b>文学虚构</b>，并非真实事件或婚恋范本，请勿把其中的代际矛盾、年龄差婚姻直接代入现实判断。</div>
+
+<div class="warn"><b>边界二 · 不替代现实求助</b> · 书中对移民家庭、亲子关系、夫妻年龄落差的书写，是艺术化的心理观察，<b>不构成婚姻咨询、家庭治疗或移民决策建议</b>；现实中的关系困局仍需专业与具体协商。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">一个比丈夫小三十岁的中国妻子、一个从国内投奔来的青春期儿子、一个两国混血的女儿——严歌苓把一段跨国重组家庭放进旧金山的海湾与豪宅里，写的不是“幸福一家”，而是爱、占有、亏欠与错位如何在同一屋檐下彼此撕扯。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在“重组家庭”“跨国婚恋”“代际夹缝”中生活过的人。严歌苓不写童话，她写的是：当爱以不同的方式计算、当每个人都在用自己的方式“对你好”，屋檐下反而最难彼此懂得。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走一种清醒：关系里最难的不是没有爱，而是爱的语言不通——老丈夫把“同进同出”当相守，妻子把“半小时的长跑”当自由，儿子把“沉默”当认命。看透这些错位，比评判谁对谁错更有用。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你觉得“我已经为你付出这么多”却换不来理解时，先问一句——你给的，是对方要的吗？</div>
+<div class="tags"><span>严歌苓</span><span>家庭小说</span><span>跨国婚恋</span><span>代际关系</span><span>移民家庭</span><span>年龄差</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>瀚夫瑞的爱：把时间当财富储藏</h3>
+<p>他一生恶狠狠工作、恶狠狠存钱，只为把大把时间“储下”，花在晚江身上。退休后他跟着妻子上成人学校，她学什么他修什么，“只要能同进同出”。这份爱笨拙而铺张，像点数钞票的守财奴，要一再证实自己的幸运。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>晚江的自由：半小时的独自奔跑</h3>
+<p>她每天沿海湾长跑，为的不是健身，是“投奔她半小时的自由独立”。在丈夫全职的看守式关爱里，那半小时是她仅有的不被凝视的空隙——爱若密不透风，自由便成了奢侈品。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>九华的沉默：出逃的野孩子</h3>
+<p>从国内来的儿子，黑棉袜还长过脚尖，英语一个字也挤不出。他不是不肯说，是“不是读书的命”——一个被时代和家庭推到异国、又被要求立刻“上好大学”的少年，只能用沉默承接所有期待与错位。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>伪血缘的开头：开明下的暗涌</h3>
+<p>瀚夫瑞庆幸“老幼双方从开头就摆脱了伪血缘的负担”，可这个开明的开头，恰恰压着九华的局促、晚江的周旋与仁仁天然的主人姿态。重组家庭的和气，往往靠最弱的人隐忍维持。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“爱若以占有来计量，被爱的人便只剩被看护的资格。”——晚江在丈夫目光里看见的，是幸运，也是牢笼；这句话，送给所有把'为你好'当作绑定理由的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你在重组家庭里</h3>
+<p>九华的沉默、晚江的周旋、仁仁的“我家美国都我的”，会让许多在再婚、继亲、跨国收养中长大的读者，认出那种“努力融却总差一层”的微妙。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你被爱得喘不过气</h3>
+<p>晚江瞒着丈夫长跑、瀚夫瑞的全职陪伴，是许多亲密关系里“以爱为名”的张力原型。看见它，是松一口气的第一步。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你是那个“被期待”的少年</h3>
+<p>九华“不是读书的命”却要背负全家上升的渴望，会让在异乡或重压下被推着往前跑的年轻人，照见自己的影子。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不把年龄差婚姻当范本</h4>
+<p>瀚夫瑞与晚江三十岁的落差，是小说设置的特殊张力，<b>不是对“老夫少妻”的肯定或推崇</b>。读它当看亲密关系中的权力与自由，而非把悬殊年龄差当作可被模仿的模式。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把文学冲突当现实指南</h4>
+<p>书里的代际、跨国、夫妻矛盾均为艺术调度，<b>不构成婚姻咨询或家庭决策建议</b>；现实关系中的真实困局，需要沟通、专业帮助与具体情境，而非照搬小说里的悲欢。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“豪门艳遇”</h4>
+<p>只看见跨国婚姻的猎奇与阶层反差，会错过严歌苓真正冷峻的提问：当爱变成看护与占有，被爱者的主体性去了哪里。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把九华的沉默读成“不懂事”</h4>
+<p>少年的不开口，是移民少年在语言、身份与期待三重夹缝里的自我保护。把沉默当叛逆或愚笨，恰恰重复了书里成人对他的误读。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把重组家庭理想化或妖魔化</h4>
+<p>书里“开明开头”下有暗涌，但这不意味着重组家庭注定失败，也非必然圆满。把它当成某类家庭的判决书，都窄化了作者的观察。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>察觉亲密关系里“爱的语言不通”；理解重组家庭、移民家庭、代际之间的隐性张力；反思“为你好”与“占有”之间的边界。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作婚恋或移民决策的模板；当作对具体家庭、年龄差婚姻的定性结论；替代婚姻咨询、家庭治疗或法律/签证等现实问题的专业处理。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>同一屋檐下，最难的常不是没有爱，而是每个人都在用对方听不懂的语言说“我爱你”。</li>
+<li>被爱得太密，自由就成了偷来的——晚江那半小时的长跑，是一个妻子最后的领地。</li>
+<li>重组家庭的和气，往往靠最弱的人隐忍维持；看见这份隐忍，才算真的懂事。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">他一生恶狠狠工作，恶狠狠投资存钱，同时将大把时间储下，多少钟点，多少分秒花销在晚江身上，都花得起。</div><div class="a">一个美国老丈夫的“恶狠狠”，是被爱点燃的笨拙——他把金钱与时间都折算成对妻子的供奉。越铺张，越显出这份爱的不计代价，也越埋下“爱成牢笼”的伏笔。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">晚江就这样沿着海湾跑，投奔她半小时的自由独立。</div><div class="a">全书最轻的一句，藏着最重的窒息。在丈夫全职的凝视与看护里，那半小时的海风，是她作为“自己”而非“妻子”仅剩的喘息。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">九华是没有办法的，他不是读书的命。</div><div class="a">一句听来武断的话，道尽移民少年的宿命感——被推着“上好大学”的孩子，连不擅长都被说成命中注定。沉默，是他的全部反抗。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">十年前，他把晚江娶过太平洋，娶进他那所大屋，他与她便从此形影不离。</div><div class="a">“娶过太平洋”五个字，把跨国婚恋的浪漫与不容拒绝，一并收进轻描淡写里。从此形影不离，是蜜，也是缚。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">瀚夫瑞果真说话算话：跟着晚江上成人学校，她学英文，他修西班牙文、修音乐史、美术欣赏、瑜伽，有什么他修什么，只要他能和晚江同进同出。</div><div class="a">退休老人把“同进同出”修成一门学问。这份痴，动人，也吓人——爱到要把对方的每一步都踩在自己的脚印里。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">晚江年少他三十岁，有时她半夜让台灯的光亮弄醒，见老瀚夫瑞正多愁善感地端详她。如同不时点数钞票的守财奴，他得一再证实自己的幸运。</div><div class="a">把丈夫比作点数钞票的守财奴，严歌苓的冷笔一转，把浪漫写成执念。他反复确认自己的幸运，恰恰暴露这份爱里的不安。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">九华比六年前壮实多了，那种苦力形的身板。</div><div class="a">一句白描，把少年在异国被生存塑形的过程说尽。所谓“出逃”，逃不过被生活重新锻打。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">瀚夫瑞认为那个头开得好极了，老幼双方都从开头就摆脱了伪血缘的负担。</div><div class="a">开明的自我感动之下，是九华的局促与晚江的周旋。重组家庭最体面的开场，往往是最弱的人替所有人扛住了尴尬。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《好妈妈胜过好老师》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Y I N　J I A N L I　·　家 庭 教 育 方 法 论</div>
+    <h1>好妈妈胜过好老师</h1>
+    <p class="sub">最好的“管”，是把管理权交还孩子自己——自觉、自省、自我修正，从内部长出</p>
+    <div class="ribbon">自觉培养化 · 错误资源化 · 守护兴趣化</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="self">自觉培养化</button>
+    <button data-target="error">错误资源化</button>
+    <button data-target="interest">守护兴趣化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是育儿技巧清单，是一套“把管教转化为自驱”的引导哲学：少操纵，多成全</p>
+    <div class="one-liner">
+      教育的对立面是<b>操纵</b>。本书全部方法论，落在弗洛姆那句话上：真正有效的教育，是相信儿童“自爱且上进”的天性，把成长的责任与空间<b>交还给他自己</b>；凡是<b>命令、唠叨、指责、惩罚、监视</b>，都是在替孩子做主，长期看只会瓦解他的自觉与自尊。可迁移的，是一套<b>引导纪律</b>：<b>用“不陪 / 不管”培养自觉，用“试误 + 良性暗示”把错误变养分，用保护兴趣代替外部奖惩。</b>它只对“如何让人从内部长出驱动力”有效，<b>永远不是一套可用于上级对下级的管控模板</b>。
+    </div>
+    <div class="quote">
+      “一个人，首先是个自由的人，才可能成为一个自觉的人。”——陪孩子写作业，不是培养好习惯，是在瓦解好习惯，是对儿童自制力的日渐磨损。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个哲学，三条纪律</h3>
+      <p>全书为尹建莉 16 年教子手记（源文件 848 行 / 280KB，结构完整、无残损），分两部分：第一部分讲理念（“不陪”“不管”“像牛顿一样”“考好了不奖励”），第二部分讲具体方法（保护想象力、古诗滋养、课外阅读魔杖、不写暴力作业、只设记功簿、不做穿西装的野人）。核心就一件事：<b>教育是成全，不是雕刻</b>——儿童不是一块没有弹性的石头，“雕刻者看不见互动性，就谈不上尊重儿童”。本书可迁移的是<b>激发内在驱动</b>的方法论，不用于对人的管控与定性。</p>
+      <div class="act"><b>可执行：</b>读这类“引导”书，先把书名里的家长视角放一边，抓住作者反复强调的那句哲学——“我是在教育孩子，还是在操纵孩子”。这一问，是正确使用这本书的前提。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">自觉意识</span>
+      <span class="tag r">试误成长</span>
+      <span class="tag r">良性暗示</span>
+      <span class="tag">内在动机</span>
+      <span class="tag">弗洛姆·操纵</span>
+      <span class="tag">引导纪律</span>
+    </div>
+  </section>
+
+  <section id="self">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点一 · 自觉培养化：把管理权交还孩子
+    </h2>
+    <p class="lead">“不陪”与“不管”不是放任，是给孩子留出“习惯在内心生长”的空间</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>“不陪”才能培养好习惯</h3>
+      <p>家长陪写作业，角色越接近“监工”。孩子从骨子里不喜欢监工，最多表面屈从、内心不听。破坏好习惯的“最有效方法”就是：<b>命令、唠叨、指责</b>。正确做法是只在最初几天给规则提醒，之后连“该写作业了”的提醒都省掉，让孩子自己搞乱、自己承担不便，从而生出主动调整的需求。</p>
+      <div class="quote">“家长应该记住这一条：在培养习惯的过程中，如果总是制造孩子的主动性和成就感，他就会在这方面形成一个好的习惯；如果经常让孩子有不自由感和内疚感，他就会在这方面形成坏习惯。”</div>
+      <p>心法：<b>孩子每有一种失误，感受到不便或损失，才会产生调整需求</b>，像渴了自然想喝水。家长不生气、不过分指导，孩子才有机会主动调整。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“不管”是最好的“管”</h3>
+      <p>管得细、管得严的家长，多是把对自己的管理套到孩子身上。儿童不是石头，刻刀所到之处“并不完全是雕刻者单方面的想法”——看不到互动性，就谈不上尊重。<b>一个被管制太多的孩子，会从权威手下的“听差”，变成自身坏习惯的“奴隶”</b>，不是不想摆脱，是没有能力摆脱。</p>
+      <div class="act"><b>可执行（初次放手）：</b>“不管”是思维方式不是放任。抽身原则——① 有耐心，不求速成；② 全程制造愉悦感与成就感，绝不让其有内疚感或失败感；③ 先让他学会自己站立，再撤去外部支撑。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>自由，是自觉的前提</h3>
+      <p>人的天性是追求自由的。任何被热爱的事，一旦变成被监督的活计、让人感到不自由，兴趣就荡然无存。“不陪 / 不管”与其说是行为方式，不如说是一种教育理念——<b>防止孩子养成依赖家长、没有自觉性的坏习惯</b>。那种“整天喝酒打麻将、啥都不管”的放任，与本书说的“不陪”完全是两个概念。</p>
+      <ol class="steps">
+        <li><b>制造主动性。</b>把决定权交还本人——哪怕相同决定，出自自己意愿比出自指令更愿执行。</li>
+        <li><b>制造成就感。</b>做得好时淡淡满意，不夸张表扬、不附加条件，让“做好”本身的便利成为奖赏。</li>
+        <li><b>保留不自由感为零。</b>失误只让其感受不便，绝不批评、不制造内疚，否则坏习惯被固化。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="error">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      论点二 · 错误资源化：把过失变成养分
+    </h2>
+    <p class="lead">儿童的“过失”与“成就”有同样的正面教育功能；批评的方式，决定自尊的去留</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>从内心认“试误”</h3>
+      <p>孩子从生活汲取的经验教训，比你讲一百遍道理都深。“犯错误”是成长必修课，只有修够一定“课时”，他才真正获得举一反三、自我反思、自我完善的能力。偶发的过错带来的时间 / 经济损失，算作“培养成长的学费”。</p>
+      <div class="quote">“家长一定要从内心认识到儿童成长需要‘试误’……他的‘过失’与‘成就’具有同样的正面教育功能。”——建立正确儿童观，用期许看“闯祸”，它们是良机不是坏事。</div>
+      <p>心法：<b>凡出于经验或心不在焉的过错，只要不涉及道德问题，都不必指责</b>——孩子自己会在过程中感受不便与损失，知道以后怎么改。家长反复提醒，反而降低他的能力、增加自卑。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“像牛顿一样”的批评方式</h3>
+      <p>孩子犯低级错误（丢东西、搞错蛋液），作者只无奈说一句“像牛顿一样”——把一件该生气的事化解为玩笑，既让孩子知道错哪，又不损自尊，还暗含对其某种才能的褒奖。这样的批评话，孩子比较爱听。</p>
+      <div class="act"><b>可执行（换说法）：</b>把“我早就提醒过你了”换成“像牛顿一样，难免犯些小错”；把板起面孔的教训，换成保护自尊、树立自信的善意调侃。凡损害自尊、自信、能力的批评方式，都要彻底戒除。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>只设“记功簿”，不设“记过簿”</h3>
+      <p>从孩子 4 岁起记“好事小红花”，从不用钱奖励，且<b>从不在本上记考试成绩</b>。更重要的是：把孩子所有的“过”变成“功”来说——练琴只四十分钟也记下“很有进步”，从消极表现里找值得表扬的地方。反复批评如同贴墙的“记过簿”，会把缺点固化下来；良性暗示才能把偶然的好行为，催化成稳定品质。</p>
+      <div class="quote">“儿童没有过错，只有不成熟；而不成熟才意味着有生长空间和成长可能。家长应真正从内心欣赏孩子的不成熟。”</div>
+    </div>
+  </section>
+
+  <section id="interest">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      论点三 · 守护兴趣化：保护内在动机胜过外部奖惩
+    </h2>
+    <p class="lead">物质奖励、暴力作业、标准答案、体罚，都会从内部瓦解一个人的学习热情与想象力</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>课外阅读是“魔杖”，考好了不奖励</h3>
+      <p>小学甚至初中“没有真正的学业落后”——使情况逆转的神奇力量是<b>课外阅读</b>。它点中的孩子更聪明、更有潜力。与之相对：<b>把奖励当学习的诱饵，是成人要求儿童以成绩回报自己的行贿手段</b>，会让孩子心思悬浮在“如何换奖品”上，败坏实事求是的学习精神，对学习产生对立情绪。考好了不奖励，配套“考坏了不批评”，把成绩册上淡淡一句“很好”当作足够激励。</p>
+      <div class="act"><b>可执行：</b>不在孩子的正常需求上附加任何与学习有关的条件；想给什么，就因为“他喜欢”，不因为“他考了第几名”。把外部动机降到最低，内在动机才留得住。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>“河流可以是粉色的”——保护想象力</h3>
+      <p>圆圆把小河画成粉色没被选上，作者领她看一碗水“没有颜色”，再讲：没有谁规定小河必须画成蓝的，<b>一张画只有好不好看，没有对或者错</b>。每当大人用“标准答案”否定孩子的表达，灌输“你画错了”，就在一点点扼杀想象力。保护天真的无所羁绊，比一次展览入选重要得多。</p>
+      <div class="quote">“为了还原她河流的色彩，我不得不先消灭河流的颜色。”——教育的难，常在既要呵护想象，又无力独力对抗环境中的种种不妥。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>不写“暴力作业”，不做穿西装的野人</h3>
+      <p>被罚抄写十遍定理，作者让圆圆只写一遍——“学习是为了学会，已达到目的就不浪费时间”；并用“每天吃十块饼干”的比喻，让孩子明白<b>不合理的作业本身就是不好的</b>。暴力作业的本质是奴役，会全面破坏人格与意志。更底线的是：<b>打孩子是陋习</b>——在弱者面前施暴，是智慧不足、恃强凌弱，“不过是个穿西装的野人”。弗洛姆说，人能适应奴役，但靠降低智力与道德素质来适应。</p>
+      <ol class="steps">
+        <li><b>对奴役性任务说不。</b>分清“为学会”与“为老师 / 为惩罚”，把实事求是的态度培植起来。</li>
+        <li><b>遇粗暴环境先护人。</b>家长可找老师谈、向学校反映，自己想办法保护孩子，绝不袖手旁观。</li>
+        <li><b>绝不用体力解决问题。</b>暴力只能得表面顺从，代价是儿童整体的堕落与消沉。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书最易被误用的地方，恰恰在它最像“管教秘籍”的那一刻</p>
+
+    <div class="trap"><b>把“不陪 / 不管”读成“放任不管”。</b>最大误读。作者明确区分：整天喝酒打麻将、啥都不管的“不陪”，与本书“培养自觉、防止依赖”的“不陪”完全两回事。“不管”是尊重儿童的思维方式，不是放弃责任——抽身的前提是先让他学会自己站立。</div>
+
+    <div class="trap"><b>用物质奖励驱动学习。</b>反例：许诺“考前十名买旱冰鞋”，孩子考了十二名，家长说“下次再买”——每次考试都成坎，久而反感学习。另一家长用“考 85 分奖 2 小时上网”，起初有效，越往后成绩越差、冲突越多。物质奖励制造的是对立的购买关系，不是内在动机。</div>
+
+    <div class="trap"><b>把“记过簿”贴墙上。</b>反例：朋友把优点缺点分栏写墙上，以为提醒能改正。事实是缺点被白纸黑字反复提示，会让孩子给自己定性、稳定成“必然行为”。教育全在细节，“失之毫厘，谬以千里”。</div>
+
+    <div class="trap"><b>用惩罚逼写作业。</b>反例：以惩罚方式让孩子写作业，天长日久伤害兴趣与自尊，养出厌学且厚脸皮的“病症”。被操纵的孩子把心思用于反操纵，渐渐毫不在乎大人的话、丧失理性与自爱。</div>
+
+    <div class="trap"><b>用“标准答案”扼杀表达。</b>反例：老师说“小河是蓝的，不能画粉色”，让孩子认定“我画错了”。当孩子被反复告知“你错了”，想象力被一点点扼杀，还学会去迎合权威。</div>
+
+    <div class="trap"><b>用暴力“解决”眼前问题。</b>反例：夫妻轻率打骂“商场躺地哭”的儿子，“不知打过多少次”问题始终没解决——孩子始终没得到正确观念，在屈服与反抗间找不到出路。暴力教育得到暂时表面效果，代价是儿童整体堕落。</div>
+
+    <div class="trap"><b>急躁发火当“脾气不好”开脱。</b>“我脾气不好”在家长身上只是小毛病，给孩子带来的却是大恶果——让孩子的“小毛病”变痼疾，或脾气暴躁、自卑固执、屡教不改。一遇突发就条件反射发火，事后后悔，下次还先发火。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比技巧更重要，请务必先看红框</p>
+
+    <div class="warn">
+      <b>巡察公务场景的硬界限：本书是亲子引导方法论，严禁作为对组织、班子、干部的管控或定性模板。</b>严禁将“不陪 / 不管 / 试误 / 记功簿”等育儿框架，迁移成对下属、班子或干部“是否自觉、是否有问题、该严管还是该放手”的<b>判定依据或定性结论</b>；对干部的评价必须<b>依规依纪、以事实为依据、以客观证据为准</b>。本书能迁移的，只有“激发内在驱动、少用命令指责、用良性反馈替代负面记录”的<b>沟通心法</b>，<b>不得</b>替代调查取证、组织程序与纪律判断。
+    </div>
+
+    <div class="limitation"><b>样本是“一个女儿”的个案，非统计研究。</b>全书以作者教育女儿圆圆的亲身经历为全部论据，未做对照实验、无大样本验证。其方法论极具启发性，但“对圆圆有效”不等于“对所有人有效”，个体差异极大，不可当作普适定律。</div>
+
+    <div class="limitation"><b>时代与语境偏城市、偏中产家庭。</b>案例多发生在有条件陪伴、有资源选书选班的家庭；对留守、多孩、高压谋生家庭，许多“从容引导”的前提并不具备。迁移时需考量现实约束，不拿理想模板苛责现实。</div>
+
+    <div class="limitation"><b>“自由”不等于“无规则”。</b>作者反对的是管制与操纵，并非主张无边界。书中仍强调诚实、责任、对他人尊重（如圆圆对老师不敬会纠正）。误读为“什么都由着孩子”，是走向另一极端。</div>
+
+    <div class="limitation"><b>本页精读范围有限。</b>源文件 848 行 / 280KB，结构完整、无残损；本页精读：前言 → 第一部分核心理念（“不陪”三节、“不管”两节、“像牛顿一样”两节、“考好了不奖励”两节、打针有些疼、暴力作业案例）→ 第二部分（河流可粉色、古诗滋养、课外阅读魔杖、不写暴力作业两节、只设记功簿两节、不做穿西装的野人）。部分延伸章节（如具体阅读书单、高考作文细节）仅取论断，<b>未逐章穷尽</b>，不得以本页概括全书。</div>
+
+    <div class="limitation"><b>适用边界：用其“激发驱动”，不用其“给人定性”。</b>本模型适用于提升<b>引导力与沟通质量</b>——减少命令指责、把失误当成长契机、用良性反馈固化优点；<b>不适用于执纪执法中的事实认定，也不适用于把育儿逻辑套到上下级关系上做管控判断</b>。它只帮你“让人更愿意从内部做好”，不替你下任何关于人的结论。</div>
+
+    <div class="limitation"><b>给巡察公务的适配（可用与不可用）。</b><br>
+      <b>可借鉴三条：</b>① <b>少用命令指责、多用事实反馈</b>——谈话与督导中，把“你早该……”换成“这里有什么不便 / 怎么改进”；② <b>把问题当整改契机</b>——对被巡察单位，关注其“主动调整的需求”而非单纯追责，利于真改；③ <b>良性记录代替负面定性</b>——肯定已做到的、具体可核查的改进，比反复点名问题更有效。<br>
+      <b>硬界限三条：</b>① <b>严禁</b>把“孩子需要试误”套到对干部履职的评判上，放松该有的监督与问责；② 任何“自觉 / 不自觉”的判断必须导入<b>客观证据、制度与程序</b>，<b>不得</b>以育儿式直觉替代组织结论；③ 对干部评价必须依规依纪、以事实为依据，<b>不得</b>用“引导哲学”消解纪律刚性。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这本书，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>教育的对立面是操纵——先问“我是在教育，还是在操纵孩子”。</b>命令、唠叨、指责、监视都是在替人做主，长期只瓦解自觉与自尊；把管理权交还本人，自由才是自觉的前提。</li>
+        <li><b>过失与成就有同等教育价值，把错误当养分而非罪证。</b>“试误”是必修课，“像牛顿一样”把批评化玩笑保自尊，只设记功簿不设记过簿——良性暗示固化优点，负面记录固化缺点。</li>
+        <li><b>守护内在动机，胜过一切外部奖惩与标准答案。</b>课外阅读是魔杖，物质奖励是行贿，河流可以是粉色的，暴力作业与体罚都是对人格的奴役；它只帮你让人从内部长出驱动力，永远不是给人定性的模板。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">自觉意识</span>
+      <span class="tag r">试误成长</span>
+      <span class="tag r">良性暗示</span>
+      <span class="tag">内在动机</span>
+      <span class="tag">弗洛姆·操纵</span>
+      <span class="tag">信号非结论</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：[中]尹建莉《好妈妈胜过好老师：一个教育专家 16 年的教子手记》（源文件多年成塔 EPUB 合集转制，全书两部分 / 848 行 / 280KB，正文完整，无配图缺失说明、无残损）<br>
+    精读覆盖：前言（核心主张“不陪才能培养好习惯”“一个人首先是自由的人，才可能是自觉的人”）→ 第一部分（“不陪”三节、“不管”是最好的“管”两节、“像牛顿一样”批评法两节、“考好了不奖励”两节、打针有些疼两节、暴力作业案例）→ 第二部分（河流可以是粉色的、古诗滋养的孩子、被魔杖点中的孩子学习能力强、不写“暴力作业”两节、只设“记功簿”不设“记过簿”两节、不做穿西装的野人）→ 弗洛姆“教育的对立面是操纵”贯穿全书<br>
+    说明：<b>本页为方法论精华，提炼“把管教转化为自驱”的引导方法论（自觉培养化 / 错误资源化 / 守护兴趣化），非育儿操作手册、非组织管控模板、非执纪定性工具。</b>本书以作者教育女儿的个案为论据，非统计研究；对干部的评价必须依规依纪、以事实为依据、以客观证据为准，<b>不得</b>将育儿框架迁移为对组织、班子、干部的管控或定性依据。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为全书两部分，本页仅精读核心篇章；育儿框架仅为引导心法，非结论、非管控模板。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>送你一颗子弹 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>送你一颗子弹</h1>
+<div class="by">刘瑜 著 · 上海三联书店 2010 · 32 篇随笔</div>
+</header>
+
+<div class="warn"><b>边界一</b> · 这是 2005—2009 年的美留学子私人随笔，不是研究著作也不是方法论文集。全书由 32 篇独立短文组成，作者自己说「我写两类文章：一类是政论时评……另一类是生活随笔」，<b>两类混装且比例随兴</b>。本页只提炼她反复使用的思维工具，不把随笔当论据引用。</div>
+<div class="warn"><b>边界二</b> · 书中的时代判断有明确时效：书里出现「剩女」一词、并有大量关于 2005 年前后美中贸易、格林斯潘干预、油价与次贷的判断，都属于 2010 年前后的中文语汇。<b>凡涉及事实判断，请以今天的资料为准</b>；她本人也提醒过「我的一些观点是不对的」。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移的四件事</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">她反复做的是同一件事：<b>把一个被普遍接受的说法拆开，看它靠什么才成立</b>。拆开之后大部分说法站不住——「年轻人天然反抗」「套现限制等于保护消费者」「思想改造能解决公共秩序」「跳槽五次才算人才」——剩下的那一点，往往才是真正值得坚持的东西。</div>
+<div class="quote">「我相信那些刚从森林里跑出来的类人猿，为一块没撒盐的烤肉而掐作一团时，也都发愁过这些个问题。」</div>
+<p>全书的锋利之处不在于她给了什么答案，而在于她示范了一种动作：<b>遇到一个让你舒服的句子，先问它的前提是什么、前提能不能被检验、如果不成立会怎样。</b>这套动作在体制内同样好用——巡察整改通报、汇报材料里那些「已进一步」「已加强」「持续提升」的表述，本质都是未经拆解的断言。</p>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+<div class="card">
+<h3><span class="num">一</span>公共秩序的成败，不在人心，在制度成本</h3>
+<p>那个谈公共厨房的长篇（电子版中此处篇名标注为「红唇（暂缺）」，正文完整）是全书最彻底的一次「条件解剖」。她以宿舍楼长兼「居委会大妈」的身份处理共用厨房的卫生问题，<b>用两年时间把这套方法跑了一遍：先讲理，再声讨，最后出离愤怒。</b>三个阶段全败，她由此推出一个反直觉的结论——<b>她所信奉的「沟通理性」和「制度主义」都失效了，剩下能解释结果的只有文化与自觉。</b></p><div class="steps">
+<li>第一步：把问题定义为<b>公共品供给</b>，不是个人素质问题。灶台是共用的，收益归所有人，成本只归做饭的人——<b>成本与收益不对称，供给必然崩塌。</b></li>
+<li>第二步：算清制度的三种可能。她把话说明白了：「每打扫一次发奖金 100 块，估计大家都抢着打扫」；「凡是打扫的都要挨一个黑人大个的暴打，估计大家也硬着头皮打扫」——<b>只要执行成本可承受，规则就能成立。</b></li>
+<li>第三步：核算<b>执行成本</b>。她手里其实有制度（租约明文写「做饭后须清理」），却用不起：<b>要立案就得先定位到具体哪几个人，就得从早八点到凌晨两点守在厨房，还要面对串供、倒打一耙、跟房管办周旋。</b>执行成本高于收益，制度就成了空文。</li>
+<li>第四步：她随即给出最诚实的一问——<b>「如果没有奖罚制度、又没有思想改造，剩下的还有什么？」</b>她的答案是「自觉」，并补一句「说到底是一个文化的问题」。</li>
+</div>
+<div class="act"><b>可立刻用的一步：</b>对任何一项「反复强调仍未见效」的要求，先算三笔账：<b>① 收益归谁（往往不归执行人）；② 违规成本多少（往往为零）；③ 检查成本多少（往往高于收益）。</b>三笔算完你就知道，问题在哪一环——通常不在态度。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>判断一个人，先看他付出了什么代价</h3>
+<p>《论婚姻制度的演进趋势》里，她把「维持婚姻的四个理由」逐条拆开：孩子抚养（法律与社保发展后，不再依赖稳定家庭）、亲情（<b>「除非你爸教唆，你不能因为爱你爸就不爱别人」——亲情不具有排他性</b>）、经济互助（女性收入与保险制度成熟后，「实在看不出婚姻在经济上还有什么不可或缺的功能」）、生活互助（「妻子需要丈夫抬煤球、丈夫需要妻子打毛衣的时代已经一去不返」）。<b>结论不是「婚姻不该存在」，而是：能维持婚姻的理由，正在被制度一项项抽走。</b></p>
+<div class="steps">
+<li>识别：任何让你感动的「坚持」，先问<b>他为此付了什么代价</b>。无代价的坚持通常是叙事，不是事实。</li>
+<li>检验：她对「看透本质」的怀疑也用在这里——<b>「你懒，你懦弱，所以你才好离不如赖婚着」</b>。本质的结论若永远站在说话者一边，它就不是分析，是修辞。</li>
+<li>反向使用：《请别让我消失》里她拆解霍尔顿，说得很准——<b>「这个社会最糟糕的地方，也许恰恰是它甚至不那么糟糕」</b>；正是这群「不好不坏」的人，以他们的不好不坏，剥夺了主角愤怒的资格，而愤怒至少是一个人感知自我最快捷的方式。</li>
+<li>落到识人：<b>看一个人是否在为他宣称的东西付代价，比听他怎么表述更可靠。</b>不付代价的立场，通常不需要被认真对待。</li>
+</div>
+<div class="act"><b>可立刻用的一步：</b>在评价一个人的担当时，把问题从「他说了什么」换成「他为这句话承担了什么、损失了什么」。若答案是「什么都没承担」，那么这句话的权重应当归零。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>对「完美方案」保持警惕：它往往依赖反人性的前提</h3>
+<p>她评安·兰德《源泉》写得极狠：霍尔顿·洛克的完美<b>不来自品德，而来自兰德塞给他的两个秉性——「绝对的才华」和「对他人意见绝对的绝缘」</b>。她直接点破：「如果说霍尔顿惊人的才华可以为其对自我意志辩护的话，那么，一个不那么有才华的人可不可以那么『坚信自我』呢？如果那个『自我』并不可信呢？」而且她顺手拆了兰德的自我辩护——「浪漫现实主义」<b>「世上真的有『浪漫现实主义』这种东西吗？」</b></p>
+<div class="steps">
+<li>看到一个无懈可击的方案，先找它的<b>隐含前提</b>：它假设了什么样的人？假设了什么样的条件？</li>
+<li>她给的替代标准很清楚：<b>「我并不认为这样的『完美的人』是可以学习的。」</b>现实中只有缺陷与代价，没有霍尔顿。</li>
+<li>她的关键一问是关于「可能性的边界」：<b>「一个对他人意见完全绝缘的人是可能的吗？」</b>兰德笔下的霍尔顿无亲无故、十岁就确定自己要当建筑师——<b>而人的自我是在与他人的互动中形成的，群居动物的的社会性正如个体性一样是人的本质维度。</b></li>
+<li>她还有一句更狠的：<b>「如果对个体意志的赞叹并不依赖于它是否引向『成功』，那么兰德分配给霍尔顿的最后成功命运就是个多余的情节……它给人造成『功夫不负有心人』的错觉——不，功夫常常是会负有心人的。」</b>由此她提出一个比兰德更激进的要求：<b>「功夫负不负有心人本该没有那么重要的。」</b></li>
+</div>
+<div class="act"><b>可立刻用的一步：</b>选整改方案时，不选「理论上最优」的，选<b>「在人不完美、且会被各种现实约束的前提下仍能跑起来」的</b>。凡是靠「假定大家都能配合」才成立的方案，都应当作废重排。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可以立刻迁移的四件事</h2>
+<div class="card">
+<h3><span class="num">1</span>把「文化」当成降低制度成本的手段，而不是道德装饰</h3>
+<p>厨房故事的最后，她放弃了「制度万能」也放弃了「思想改造万能」，落到的判断极克制：<b>「制度固然重要，而文化是降低制度实施成本最有效的因素。」</b>并且她补了一句要紧的修正：<b>「我比以前任何时候都更相信制度的力量，以及制度改造文化的力量。」</b>——文化不是软弱的补丁，它是让硬制度跑得起来的润滑。</p>
+<p style="font-size:15.5px;color:var(--ink-2);margin-top:8px">在单位场景里，这条对应的是：同一项要求，反复强调仍不动，通常不是执行力问题，而是这项要求<b>还没有内化为对方的成本考量</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">2</span>把「底线」写成一次真实的讨价还价</h3>
+<p>《色》那篇里她把自己的底线摊开算过：审美标准<b>「从精忠报国退到了为国争光，从为国争光退到了韬光养晦……再退，就成了卖国主义者了。做人还是要有底线的。」</b>关键在于她把这句宣言<b>和退让过程写在一起</b>——底线不是一句誓言，是一连串现实挤压之后仍然不肯再让的那一条线。</p>
+<p style="font-size:15.5px;color:var(--ink-2);margin-top:8px">所以定底线必须同时写出：<b>已经让步到哪一步、以及哪一步再也不能让。</b>只有宣言没有让步记录的底线，等于没有底线。</p>
+</div>
+<div class="card">
+<h3><span class="num">3</span>用「可检验的痕迹」代替「我尽力了」</h3>
+<p>她两年里做得最实在的一件事，不是贴条也不是开会，而是<b>自费买了 8 卷擦台纸，免费提供给那些愿意打扫的人</b>——不惩罚违规者，只降低愿意守规矩者的成本。这一手比任何号召都有效，因为它改变了行为的性价比。</p>
+<p style="font-size:15.5px;color:var(--ink-2);margin-top:8px"><b>可迁移的动作：想让一件事更容易发生，就去降低做它的成本，而不是反复要求。</b></p>
+</div>
+<div class="card">
+<h3><span class="num">4</span>对「完美方案」保持警惕：它往往依赖反人性的前提</h3>
+<p>她评安·兰德《源泉》说得极狠：霍尔顿·洛克的完美<b>不来自品德，而来自兰德塞给他的两个秉性——「绝对的才华」和「对他人意见绝对的绝缘」</b>，而<b>「这两个秉性几乎是反人性的」</b>。她的结论是：<b>「如果说霍尔顿惊人的才华可以为其对自我意志辩护的话，那么，一个不那么有才华的人可不可以那么『坚信自我』呢？」</b>所以宁可要「有漏洞但能用」的方案，也不要「完美但依赖非人性前提」的方案。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条不可跨越的边界</h2>
+<div class="trap">
+<h4>边界一 · 不要把「成本核算」当作免责</h4>
+<p>她对厨房的解剖是一套<b>分析方法</b>：先找成本收益的不对称、再算执行成本、最后才谈个人品质。但<b>分析顺序不等于结论宽免</b>。顺序是：先查条件缺口 → 再看个人在缺口内是否有过错 → 该追责的照追。缺了第三步，成本核算就成了和稀泥。</p>
+</div>
+<div class="trap">
+<h4>边界二 · 不要把她的随笔判断当调研结论引用</h4>
+<p>书里对格林斯潘、对美联储、对油价涨落的判断，都是 2007—2009 年一个青年学者在几篇文章里的观察。<b>可以引用她的观察方式，不可以引用她的判断。</b>任何涉及数据与政策的场合，须以现行权威资料复核。</p>
+</div>
+<div class="trap">
+<h4>边界三 · 不要把「对人性失望」当作不再判断的理由</h4>
+<p>她承认两年厨房经历动摇了她的信心，但她明确写下自己为什么还要开最后一次会：「<b>我不甘心自己带着这个失败的烙印『卸任』……我想说服自己，人的自私、狭隘、不负责任是有限度的，我想修复自己对人性的信心。</b>」可见「对人性失望」在她那里是<b>需要被处理的问题</b>，不是停手的理由。</p>
+</div>
+<div class="trap">
+<h4>边界四 · 她的自嘲与粗口语气不可搬到正式文书</h4>
+<p>全书大量使用自嘲、调侃与情绪化表达（厨房那篇里就有）。<b>这些是私人写作的特权</b>，一旦进入汇报、简报、公文，会立刻改变文种属性并损害发文机关的严肃性。<b>语言风格必须按文种切换，观点可以迁移，语气不能。</b></p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个具体陷阱</h2>
+<div class="trap">
+<h4>陷阱一 · 把「人性自私」当自由主义的前提</h4>
+<p>她引秦晖的说法澄清过：自由主义假定的是「人性<b>可能</b>非常自私」，不是「人性<b>就是</b>自私」；共产主义的前提则是「十个人里面必须十个都无私」。<b>哪个前提更苛刻，显而易见。</b>引用时把这两句话混为一谈，就是把论证方向搞反了。</p>
+</div>
+<div class="trap">
+<h4>陷阱二 · 把「透过现象看到本质」当成洞见</h4>
+<p>她自己给出了最锋利的反驳：所谓看透本质，可能只是「<b>你懒，你懦弱，所以你才好离不如赖婚着</b>」。当「本质」的结论永远站在说话者一边时，它已经不是分析，是修辞。</p>
+</div>
+<div class="trap">
+<h4>陷阱三 · 把「制度已经规定」当作「问题已解决」</h4>
+<p>她的厨房是最硬的证据：租约<b>明文规定</b>「做饭后须清理」，制度齐备、条款清楚，她甚至贴过条、写过信、末尾还加一个甜甜的感谢和一个胖胖的感叹号——<b>结果两年零改善</b>。原因不是规则不清，是执行成本太高。所以凡是「已明确责任、已建立制度」就宣告问题解决的，一律不成立。</p>
+</div>
+<div class="trap">
+<h4>陷阱四 · 把「讲过了」当作「做到过」</h4>
+<p>厨房三阶段里，第一阶段就是「贴条、写信、请求」，还带一个胖胖的感叹号；<b>结果是对方每次都说好好好会打扫，第二天厨房照旧</b>。任何以「已宣传、已提醒、已培训」为成果的整改，都应当先追问一句：<b>行为改变了吗？用什么可核查的痕迹证明？</b></p>
+</div>
+<div class="trap">
+<h4>陷阱五 · 把「底线」当成不需要测试的东西</h4>
+<p>她在《色》里把底线写成一次真实的讨价还价：审美标准「从精忠报国退到了为国争光，从为国争光退到了韬光养晦……再退，就成了卖国主义者了。做人还是要有底线的」——<b>但她同时写明这条底线是被自己的现实条件一路逼退的</b>。可见未经具体情境测试的底线宣言，几乎总是空洞的。</p>
+</div>
+<div class="trap">
+<h4>陷阱六 · 把「反煽情」当成新的正确姿势</h4>
+<p>她写《煽情的艺术》时说得很清楚：聪明的电影早就不煽情了，反煽情才是时代潮流，套路有两个——无厘头式撞假正经、冷煽情式绷着脸不说话。但紧接着她自我拆台：「<b>其实『反煽情』这东西，到一定程度也很无聊。生活中的确没有那么多『倪萍时刻』，但是有时被感动，也是人之常情。什么感情都给解构了，下一步就是去解构『解构主义』了。</b>」任何姿态一旦固化，就成了新的表演。</p>
+</div>
+<div class="trap">
+<h4>陷阱七 · 把她的语气当成文种标准</h4>
+<p>前面已述：自嘲、调侃、情绪化是私人写作的特权。请把这本书当作「思维训练」，不是「写作范本」。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>作者局限与适用边界</h2>
+<div class="limitation">
+<h4>局限一 · 她自己反复声明「我只是一个「我」，不是「我们」</h4>
+<p>这本书通篇是第一人称的私人观察：星巴克的马克思先生、百老汇的传教士、她自己的厨房、她自己的恋爱。她从不冒充「我们这一代」的发言人。<b>所以这本书的可信度集中在「观察方法」层面，不在结论层面。</b>当方法论读，价值最高；当史料读，风险很大。</p>
+</div>
+<div class="limitation">
+<h4>局限二 · 材料是「我身边」，不是「社会样本」</h4>
+<p>她的样本主要是自己所在的几个小环境：哥大东亚学生、纽约曼哈顿、伦敦金融城、留学生公寓。结论在这几个环境里是可观察的，<b>推广到其他行业或其他单位需要重新取证</b>。任何来自这本书的判断，都必须先确认「你的样本和她的样本是不是同一个」。</p>
+</div>
+<div class="limitation">
+<h4>局限三 · 她的样本量只有 1，而且她知道</h4>
+<p>厨房那个案例的样本她自己就标得很清楚：<b>时间 2 年，室友以字母 A 到 E 编号（期间 A 搬走、C/D/E 搬进来），她称其为「6 平方米的厨房」</b>。她主动交代了自己的心路：<b>「我早就不在乎了……我开这个会，更主要的，是出于科学上的好奇心和政治上的实验感。」</b>她甚至说「这个厨房斗争经历，是继在网上时政论坛的辩论之后、第二个沉重打击我对人类理性信心的亲身经历」。<b>能自我标注样本量与立场的人，可信度才值得信。</b></p>
+</div>
+<div class="limitation">
+<h4>局限四 · 时代已变</h4>
+<p>书中的「剩女」话语、2007 年前后油价与次贷的具体判断、以及她关于格林斯潘权限的讨论，都属于 2010 年前后的语境。<b>这些内容今天读，价值在思维方法，不在结论。</b>凡涉及具体事实，须重新查证。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>对任何「反复强调仍未见效」的要求，先算三笔账：<b>收益归谁、违规成本多少、检查成本多少</b>；三笔算完就知道问题在哪一环——通常不在态度。</li>
+<li>评价一个人的立场，先问他<b>为这句话付了什么代价</b>。什么都没承担的主张，权重应当归零。</li>
+<li>选方案不选「理论上最优」的，选<b>「在人不完美、且会被现实约束的前提下仍能跑起来」的</b>；凡是靠「假定大家都能配合」才成立的方案，都应当作废重排。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正教的东西只有一件：<b>不要让「我认为」变成「所以」。</b></div>
+<div class="tags"><span>公共品的成本收益</span><span>执行成本</span><span>文化降低制度成本</span><span>代价而非对错</span><span>非人性前提的方案</span><span>样本量自标</span><span>姿态即陷阱</span><span>语气不入门</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自刘瑜《送你一颗子弹》（上海三联书店 2010）· 引用与事实请以原书及现行资料为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

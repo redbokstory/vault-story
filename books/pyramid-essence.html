@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="rTbysjo5jewC1RJzqOsZyP">
+<head data-page-node-id="3etnTfZ7SmrbybC6xJk62a">
+<meta charset="UTF-8" data-page-node-id="xFb9Ua9AjhpvJBMtVNkl8P">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="Ij0wn4IrDEpbvdogeOouIf">
+<title>《金字塔原理》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body data-page-node-id="XR6gRMMrA21BxE5AIhiOBb">
+<div class="wrap" data-page-node-id="dNF86VOw4KMFS9qRLHiFb8">
+
+  <header class="hero" data-page-node-id="LCR0RbZPKDEApbPq6v8KA9">
+    <div class="kicker" data-page-node-id="U6EzqmCmBhrIs1cAnfpY6B">B A R B A R A　M I N T O</div>
+    <h1 data-page-node-id="CL2dC7DgRVjKsNh4c052SB">金字塔原理</h1>
+    <p class="sub" data-page-node-id="huzfRoT11MthC85l5AWSgv">读者不是被说服的，是被“带着走”的——先给结论，再回答他必然要问的下一个问题</p>
+    <div class="ribbon" data-page-node-id="kZeviqPC0jWUhQznevLWtx">结论先行 · 疑问/回答式对话 · MECE · S-C-Q-A</div>
+  </header>
+
+  <nav class="sticky" id="nav" data-page-node-id="xGjRZyZK5XlT5L5GnBEVDa">
+    <button data-target="core" data-page-node-id="e6SFQsCbjycAUg3bdxCZqZ">一句话内核</button>
+    <button data-target="top" data-page-node-id="kWGEaBvHKFmXLKyf7jghkK">自上而下</button>
+    <button data-target="side" data-page-node-id="CxnPmjEmmpTGNNiL9SPrC4">横向逻辑</button>
+    <button data-target="sum" data-page-node-id="qTcMeDLgETn8IXM64muzpy">概括与序言</button>
+    <button data-target="traps" data-page-node-id="dmRfAGxaKilvaZVqdiogfH">陷阱与反例</button>
+    <button data-target="limits" data-page-node-id="onz27Sla20HL05AeY1kf4V">局限与边界</button>
+    <button data-target="take" data-page-node-id="bOaBLYISVA0isqL5zjVWdm">带走三句</button>
+  </nav>
+
+  <section id="core" data-page-node-id="CwzAp8ibhZDIhat2ybh25Q">
+    <h2 data-page-node-id="kN97fSqzAv4lqyC9V6UA9R">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="UQxDIHXnBgDuh3IoRFuJMG"><circle cx="12" cy="12" r="10" data-page-node-id="zdXL1rrZlGSHJTCDpGRqRg"/><circle cx="12" cy="12" r="6" data-page-node-id="TrVkaKlHVSuZ2UOxC6LWOP"/><circle cx="12" cy="12" r="2" data-page-node-id="w5AnNp3ohS9aInGzPhXIeX"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead" data-page-node-id="SdZNEhC1VI6J7vT8n16rZ5">条理清晰的文章一眼就能看出来，因为它们都有同一个形状</p>
+    <div class="one-liner" data-page-node-id="d5xq1i3d44VUV4jplF5EnR">
+      条理清晰的关键，<b data-page-node-id="W2Evjd5UQ6K1SvdjD8rcbJ">不是句子写得多漂亮，而是在动笔之前先把思想组织成金字塔</b>：任何一层思想都必须是下一层的概括；每一组思想必须属于同一逻辑范畴、且顺序明确；<b data-page-node-id="48jAdIDQDIWJp7c2q5PAJ9">每一句都应当引起读者的疑问，而你在下一层立刻回答它。</b>写作的本质，是一场由你设计节奏的疑问—回答式对话。
+    </div>
+    <div class="quote" data-page-node-id="szFUeCsmedjSHYFcPSoXuv">
+      “明托金字塔原理已经成为麦肯锡公司的公司标准……实际应用它需要相当的毅力。但是，如果你有意地以书中介绍的方法强迫自己'先想后写'，你的写作能力肯定能够得到惊人的改善。”
+    </div>
+    <div class="card" data-page-node-id="p6uBEFRyeGJh42umnzwp4O">
+      <h3 data-page-node-id="WdzOvHVUyxlDaMjfySRItz"><span class="num" data-page-node-id="rkqnQD6dbdyKldgW42HArt">读</span>这本书真正的骨架：一个形状 + 三条规则</h3>
+      <p data-page-node-id="Gil5EGUP9GonuHDZUU7Kkr">作者芭芭拉·明托 1963 年成为麦肯锡第一位女性咨询顾问，被派往伦敦专门帮助“需要用英语写报告的欧洲人”。她发现：世界上关于如何写句子和段落的书无数，<b data-page-node-id="eGrDnlu9W2CIDT9JUgHBwQ">却几乎没有关于如何组织思想的书</b>——而思想才是句子和段落要表达的内容。于是她自己去找方法，找到了金字塔原理。</p>
+      <p data-page-node-id="O2kBFQuar9E21q6rEcHvFA">全书四篇十二章，其实只回答三个问题：<b data-page-node-id="7KCJ2ztMxP9MYoOPCA42LN">怎么搭（写作的逻辑）→ 怎么想（思考的逻辑）→ 怎么找问题（解决问题的逻辑）→ 怎么呈现（演示的逻辑）。</b>前两条是骨架，后两条是应用。</p>
+      <div class="act" data-page-node-id="RuB4FzaNPl9rUQAI0dMMTw"><b data-page-node-id="pn7hg0UYN12Mz3CwlhzO8x">可执行：</b>把这本书当成<b data-page-node-id="97rMFuWtfiba14KPood8xS">检查清单</b>用，而不是当成写作模板背。它的价值不在“照着写”，而在“写完之后逐条比对”。</div>
+    </div>
+    <div class="tags" data-page-node-id="NJmjdXxSwlHNp4d6SOxmuN">
+      <span class="tag r" data-page-node-id="k9fRCpIflA0c6T6YsbHJ7K">结论先行</span>
+      <span class="tag r" data-page-node-id="HtjcI2t60p77IaMcasHn8I">以上统下</span>
+      <span class="tag r" data-page-node-id="tDTDf62c1Ut8OHg3qkTqBS">MECE</span>
+      <span class="tag" data-page-node-id="65M72QwLS4sEIIHNzg4KjR">神奇的数字 7</span>
+      <span class="tag" data-page-node-id="PzDJCyD6FuLwKLmFyKlXOX">S-C-Q-A</span>
+      <span class="tag" data-page-node-id="U0D8oIFxcaE7zg8sBV078g">缺乏思想的句子</span>
+    </div>
+  </section>
+
+  <section id="top" data-page-node-id="8uD5KHLj8nVW3JBovwxTYJ">
+    <h2 data-page-node-id="JmllUS8xBBHtsn60e4cdCY">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="TmCYFCten2DWVqTd7Ch1ZP"><path d="M12 19V5" data-page-node-id="2YZwCOR46OQ5RMmVkK5hC4"/><path d="M5 12l7-7 7 7" data-page-node-id="2ijwzEDg66CoowHqt4Ax3i"/></svg>
+      论点一 · 自上而下：先给结论，再回答疑问
+    </h2>
+    <p class="lead" data-page-node-id="MAJCJ2R9qf9KUHs7ZCX5Cj">文章的思路自金字塔顶部开始，自上而下地沿每一个分支逐渐展开</p>
+
+    <div class="card" data-page-node-id="AlHqZKs0jsCeSp9UVT9aOA">
+      <h3 data-page-node-id="Hz7Jhi5G2HWNwdGYyxTO2t"><span class="num" data-page-node-id="s5GVQLpsPUBpxaWvETMYLa">1</span>为什么必须是金字塔：神奇的数字 7</h3>
+      <p data-page-node-id="W1MIMcUidJxG1UlL0vKtVz">人的短期记忆无法一次容纳约 7 个以上的项目（乔治·米勒《神奇的数字 7±2》）。大脑最容易记住 3 个，最容易的是 1 个。<b data-page-node-id="2C5Uz6LGmygAPnBzdRckCO">当项目增加到 4、5 个以上，大脑就会自动归类到不同逻辑范畴。</b>妻子让你顺路买 9 样东西，你多半只带回报纸和葡萄——除非你把 9 样按超市区域分成几组。</p>
+      <p data-page-node-id="G5nF2UiFjmASeppA8uTlam">所以：<b data-page-node-id="5c8qr5N03PXGlEROdW5HZx">读者能记住的不是你的 100 个句子，而是你替他分好的那几组。</b>你不分，他就自己乱分。</p>
+    </div>
+
+    <div class="card" data-page-node-id="ARmhbkuAzeJiOpG6UHZMhS">
+      <h3 data-page-node-id="aP5HBCyAqQODKLSLxjfVLN"><span class="num" data-page-node-id="OqJaoypCGOUy4mZ5QsWjoh">2</span>纵向关系：疑问／回答式对话</h3>
+      <p data-page-node-id="Y0BoO7HSq2u3GPpSrW5S1p">你放在金字塔每个方框里的，都是一个“思想”——定义为<b data-page-node-id="MXj04BGK8Csy2tJDcdZEGe">向读者发出新信息并引起读者疑问的语句</b>。而每一个新信息，必然使读者产生“为什么？”“怎样才能？”“为什么你这样说？”</p>
+      <ul class="steps" data-page-node-id="J5RA8q5GCMwLLESBhFJ9XN">
+        <li data-page-node-id="D4yBB5z7ijmk4ACoAnoZzh"><b data-page-node-id="EWQ4Qp9EZJspCLCeGfWqRO">上一层的表述引起疑问</b>——这是你主动制造的。</li>
+        <li data-page-node-id="tEumm0vxLQw1oO414sRXi1"><b data-page-node-id="gyQbFCqXdnWSedV47lP7wj">下一层横向地回答这个疑问</b>——而回答本身又是新信息，又引出新的疑问。</li>
+        <li data-page-node-id="3w5fppaTRLVSc5qQDhg6Rx"><b data-page-node-id="RV6Pa8E2mZvVlRLsLcNrtC">如此往复，直到读者不再有疑问</b>，才返回上一层，回答由顶端思想引起的下一个初始疑问。</li>
+      </ul>
+      <div class="act" data-page-node-id="bVGup9ehGp7XKtLhCv8v2g"><b data-page-node-id="2JnPcCYrc3T5VBjLBLapqP">可执行：</b>写每一段之前，先在本子上写下“读者看到这一句，会问的那句话是什么”。写不出这句话，说明这一层没有存在的理由；写出来的问题若与这一段无关，说明顺序错了。</div>
+    </div>
+
+    <div class="card" data-page-node-id="Lqlh5hUzGHzaNm8SxbA0xO">
+      <h3 data-page-node-id="kC3pohkn7Iayw3Y1N1vxYL"><span class="num" data-page-node-id="XoiDKZGNOnSG7MJSUGnjic">3</span>最容易犯的时序错误：答案说在问题之前</h3>
+      <p data-page-node-id="ksT7FYTRmkdEsARcXi2wpT">书里有句极锋利的话：<b data-page-node-id="Wuk7YUQwXGs3YhRCv0l8fs">“必须在读者需要的时候才提供相应的信息”</b>——既不能先引起疑问却不回答，也不能在引起疑问之前就先给出答案。</p>
+      <div class="quote" data-page-node-id="Ni8WbBpeZov9YevFkspumn">
+        “只要你发现某篇文章在提出主要观点之前先写出了题为'我们的假设'的章节，你就可以肯定，文章的作者根本没有给读者提出疑问的机会，就先给出了问题的答案。”
+      </div>
+      <p data-page-node-id="JkZ1IBAGaBqeK7fjxGALHa">结果是：在对话的相应阶段，读者不得不重复阅读同一信息。<b data-page-node-id="IRgPTbqA8GHZobXjxHeJoc">顺序错了，再准确的内容也会被读成废话。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="nV1luwcimZlvpH0NcZLo6Y">
+      <h3 data-page-node-id="dsN9baSUm8zYBkjsUvDOpt"><span class="num" data-page-node-id="HUydUovfU8KcOaNul5WdOW">4</span>最直观的对照：改一个会议通知</h3>
+      <p data-page-node-id="doeaNsBo3C2bgu7lMbmxRW">明托用了一个极小的例子。未经组织的思想是这样的：科林斯三点不能来；约翰逊说不介意晚点，但十点半以前不行；唐克利福德的秘书说明天他很晚才从法兰克福回来；会议室明天有人订了、星期四没有……</p>
+      <p data-page-node-id="J2BTD8ipJjoN9qcu51dBNm">组织成金字塔之后只有一句：<b data-page-node-id="gn4Gae26dndfROBvwWCTM9">“我们可以将今天的会议改在星期四 11 点开吗？”</b>——因为这样对科林斯和约翰逊更方便，唐克利福德也能参加，且本周只有这天会议室还没被预订。</p>
+      <div class="act" data-page-node-id="7OcrvvSIzxSMJqujDOktex"><b data-page-node-id="BMw0MHD374SLGoAAlcb2NH">可执行：</b>把“材料已经收齐、但结论还没想清楚”的稿子，先逼自己写出<b data-page-node-id="JBEKlOJI6BpHWAD6xnMFHh">那一句顶端的话</b>，再往下排支持它的三到五条。写不出顶端那句，就说明还没想清楚，继续想，不要继续写。</div>
+    </div>
+  </section>
+
+  <section id="side" data-page-node-id="tMkEKr7NAq51fcuyx4RFj2">
+    <h2 data-page-node-id="dCk9ZFWowo4b5UtBY6r0ll">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="p340pcOrQ45CEvJNmytA8C"><path d="M3 12h18" data-page-node-id="SvFn9gRwqBVlr2Cm8DGVUo"/><path d="M3 6h18" data-page-node-id="O6B9vYJ0KRqRG9TYnMnG4f"/><path d="M3 18h12" data-page-node-id="V3GO4APCPBGCpGRQcTFpn4"/></svg>
+      论点二 · 横向：演绎或归纳二选一，顺序三选一
+    </h2>
+    <p class="lead" data-page-node-id="Tq4jqyedpKk3slsxrFdT1x">同一组里的思想，必须能用同一个复数名词概括</p>
+
+    <div class="card" data-page-node-id="xCBFo81EX3XgHln7jm2oRR">
+      <h3 data-page-node-id="9rZHsOc6mC7YeHrRgfEiRD"><span class="num" data-page-node-id="6ciimaxZFmIBZjIgJC80ft">1</span>两种逻辑关系，不能混用</h3>
+      <p data-page-node-id="JnSZ7jfUw4rcVSKkUr2Duc">组织思想时，归纳和演绎是仅有的两种逻辑关系，<b data-page-node-id="8xJ04XGAGn9iAfiyVjnjwF">但不可同时既归纳又演绎</b>。</p>
+      <ul class="steps" data-page-node-id="oQY3lQLFBAZOGLeMHqqHpL">
+        <li data-page-node-id="zGoTQoN4LUJTGf2djk5tfs"><b data-page-node-id="rJtYD6iwCfEkKnNwPhuE9Q">演绎</b>：几项承前启后的论述。所有人都会死 / 苏格拉底是人 / 因此苏格拉底会死。概括时基于最后一句——“因为苏格拉底是一个人，所以他会死”。</li>
+        <li data-page-node-id="QAAomJfWrFMbNlOSixzice"><b data-page-node-id="KNyHwHo7blyb6CSzf49uPy">归纳</b>：思想之间仅因为你能用同一个复数名词（支持的原因、步骤、问题）表示而关联。法国坦克已抵达波兰边境 / 德国坦克已抵达 / 俄国坦克已抵达 → 推论“波兰将受到坦克入侵”。</li>
+      </ul>
+    </div>
+
+    <div class="card" data-page-node-id="BsuWCtvGM5fTCgO6QUS7NX">
+      <h3 data-page-node-id="uabYKOESYQKZhWNfIgJhM6"><span class="num" data-page-node-id="hJs8fxIDh9n4FQStBArJyA">2</span>三种逻辑顺序：时间、结构、重要性</h3>
+      <p data-page-node-id="Q6HB4A4a14gp2sB7YrCa67">大脑能进行的分组分析只有三种，你选的顺序必须反映大脑实际做的分析。</p>
+      <ul class="steps" data-page-node-id="2rOd1cPaywFkgpBnkkpBgE">
+        <li data-page-node-id="AD1nL6tDp7IFsyJGYUaFBV"><b data-page-node-id="JMHdVpwG3BQZK7AfFhqMFg">时间顺序（确定前因后果）</b>：一组行动构成过程或系统，只能按时间依次完成。代表过程的概括，必是这些行动<b data-page-node-id="7OZoE0VcLrDtzaVD9QUb0Z">所要达到的效果</b>。</li>
+        <li data-page-node-id="PpF32SWDyDnsWRyAp1pb7M"><b data-page-node-id="iXWCDEdfkSLj23vUn8WmWB">结构顺序（整体分割为部分）</b>：组织结构图、行业结构图、地理位置。分割后的各部分之间的关系，须与原结构吻合。</li>
+        <li data-page-node-id="yV3trWASOCd5AJ4ACCjAKu"><b data-page-node-id="yJgpDptCwFxa4m1JAegnvH">重要性顺序（将类似事物归组）</b>：又称程度顺序。“公司存在三个问题”其实是说这三个比其他更值得重视——按共性的<b data-page-node-id="JnppeHeDybazuzX6cquePU">程度</b>从大到小排列。</li>
+      </ul>
+      <p data-page-node-id="vUF8SGzx4sNVWnk8LFYAxx">三种可以单独用也可以结合用，<b data-page-node-id="nreWZkKzjFplzISZJ5TA23">但每一组思想中必须至少存在一种。如果找出任何一种顺序都做不到，说明这个分组本身有问题。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="RXUvDWhw2d1GH6tD2R3xtU">
+      <h3 data-page-node-id="HhjCZEORFVL2iGoPhEOvuZ"><span class="num" data-page-node-id="i1loGHyjOtHpY8VAB2sQsp">3</span>检查法：假设自己真的做了，再想象结果</h3>
+      <p data-page-node-id="8FuQ8MRAZ3Hx5w0PeBTNZT">书里给了一个典型的“因果混淆”病例——有人写“制定战略规划时必须了解循环周期”，列了七条：了解需求 / 制定战略 / 实施战略 / 市场接受期、快速成长期 / 成长放缓期、进入成熟期 / 高现金增值期 / 衰退期。</p>
+      <p data-page-node-id="gIzCL6tABEF06B78jYsIkq">检查方法极朴素：<b data-page-node-id="rOvHbdU1Mm6b5I8st7M3Fy">假设你自己就是行动者，从头做一遍。</b>“首先我了解需求，然后制定战略，然后实施战略，再然后我……”——做到第四步就卡住了，因为后面四条不是行动，是行动产生的<b data-page-node-id="DjqB60gOO5wRuZV5C7isCn">结果</b>。改写后只剩五步：了解需求 / 制定战略 / 实施 / <b data-page-node-id="NA7chUTkKNVAlmDzvJqiED">评估市场反应</b> / 据反应改变战略。</p>
+      <div class="act" data-page-node-id="cRCgpOE3iK52yoEo4vMP6u"><b data-page-node-id="fT4zBhC8YSdfusTbF2vVpr">可执行（这套检查法最值钱）：</b>把你的每一组“措施”逐条默念一遍——“我做了这件事之后，会发生什么？”如果某一条之后想不出任何结果，它多半不是措施，是姿态。</div>
+    </div>
+
+    <div class="card" data-page-node-id="k6Fje3LQ2CHiZCNJKmqun5">
+      <h3 data-page-node-id="umhP5LGcQaXNp5kNUwTZsa"><span class="num" data-page-node-id="cmXVmKU6TLG7HI5sWMA40Q">4</span>每组不要超过五点</h3>
+      <p data-page-node-id="np6P2IbVBzQBxnP3efqP9v">明托的建议比"7"更严格：<b data-page-node-id="rnC45RQw2aasd6SZW6yDaw">每组最好不要超过四点或五点</b>。超过五点，思想之间的联系就可能失去紧密性；如果不指明逻辑关系，部分思想就会变得模糊不清。她举的例子是“十诫”——如果说明其中一部分是“对上帝之罪”、一部分是“对人之罪”，比逐条列出十诫更好理解。</p>
+    </div>
+
+    <div class="card" data-page-node-id="27MRNcQGVQLvJwbXAUCLs7">
+      <h3 data-page-node-id="6p7bnJKTD9djtEz7UY1eGY"><span class="num" data-page-node-id="hrhKUSXTb9ERaSPDu1UKYk">5</span>MECE：相互独立，完全穷尽</h3>
+      <p data-page-node-id="fADQqDHwcTlNG55B40442s">检查分组是否合格，最终标准是 <b data-page-node-id="SOb5ZOtvKGcjARIekgCYNn">Mutually Exclusive, Collectively Exhaustive</b>——相互独立（不重叠）、完全穷尽（不遗漏）。判断穷尽的前提是：<b data-page-node-id="SHjg11mCHjKGLmt74ql4wu">你能否非常明确地指出这组行动要达到的结果</b>，明确到像手里拿着成品一样。</p>
+      <div class="act" data-page-node-id="mJnKbXxVj7NoSJzig42y2t"><b data-page-node-id="o1R6mQ2Vu7CCDYJvMJw6Ho">可执行：</b>列完一组要点后追问一句——“这几个能用同一个复数名词概括吗？”概括不出来，说明它们本就不该在一组。</div>
+    </div>
+  </section>
+
+  <section id="sum" data-page-node-id="G5M68BQyH8fBTkDfW9i3QH">
+    <h2 data-page-node-id="yiX8FWCqQGdaj67q8NNqgg">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="iNE8ahEV3xx3WDVkyY7kkc"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-page-node-id="xGyOUfFfYDofoox0qDm2AR"/><path d="M14 2v6h6" data-page-node-id="goF2FYLXWf9zqEXjhMiTcw"/><line x1="8" y1="13" x2="16" y2="13" data-page-node-id="bGJTFMXi4UDTdshGgJqe1Z"/><line x1="8" y1="17" x2="13" y2="17" data-page-node-id="RvWtgd87JUssvPMv6ZEkqJ"/></svg>
+      论点三 · 概括与序言：消灭“缺乏思想的句子”
+    </h2>
+    <p class="lead" data-page-node-id="Z8yS7LPxHKbYuQbHv8RXJE">概括分组思想的行为，实际上就是完成思考的行为</p>
+
+    <div class="card" data-page-node-id="xfY2t1TEmW93gBfnH5AihC">
+      <h3 data-page-node-id="U0xy0POfLQvHAUA70EiJia"><span class="num" data-page-node-id="CGtehg5lB3INEc9HcGQxVo">1</span>什么是“缺乏思想的句子”</h3>
+      <p data-page-node-id="vHOD9TQ6actKqwo0ohhNqn">明托把它单独拎出来批了一整节。典型的三种：<b data-page-node-id="gj5j9OqEx1ZbxUq9egcmna">“该公司应当确立三个目标”“该公司存在两个问题”“我们建议进行五项改革”。</b></p>
+      <p data-page-node-id="KJAprm6qQbwx7t4TjPoNW2">这类句子的问题在于：<b data-page-node-id="swBzNieLUAMC8YnpEQAgoC">它没有概括下一层思想的精华，只说明了“下面要讲几个”。</b>后果有两层——读者无法锁定注意力，听到第一点就以为那是重点，后面几点全被略过；更严重的是，<b data-page-node-id="qG76iUb69ZwtbNGzQ7vH3n">它掩盖了你思考不完整的事实</b>。</p>
+      <div class="quote" data-page-node-id="eP5tADfQH7xLYZNeoGeSjJ">
+        一位同事写“该公司存在两个组织问题”。当他被迫重写这句话时才发现：他其实不是在泛泛谈“组织问题”，而是在谈“公司中需要更大授权的领域”；看清这一点后，他很快发现不是两个问题领域，而是四个——此前他只看到了其中一个。
+      </div>
+      <div class="act" data-page-node-id="5Q73bvHX0EJ1YDZBwcBh2L"><b data-page-node-id="KENXQb4f1FwhoMXkWtFSme">可执行：</b>通读自己的稿子，把所有“存在 X 个问题”“提出 Y 条建议”“有三个原因”这样的句子圈出来，逐个替换成<b data-page-node-id="2NjB82fttFWhDiNW4FgRAt">一句有内容的判断</b>。替换不出来的，就是还没想清楚的地方。</div>
+    </div>
+
+    <div class="card" data-page-node-id="p5FmJgWASMhhLOBCWRNVmp">
+      <h3 data-page-node-id="LGRwdYHkBgtErUoHQTVlhQ"><span class="num" data-page-node-id="JWhHTvwwGgCENtYHsH4vde">2</span>概括的两条规则</h3>
+      <ul class="steps" data-page-node-id="rF3stehN64B9HHPzByPkht">
+        <li data-page-node-id="8CsCB2tjus6bUSMQgdbeUD"><b data-page-node-id="Wex7JWSHE5sRvZ93cYXAvD">概括行动性思想</b>（步骤、建议、目标、改革）→ 应说明<b data-page-node-id="rxYp8kJzUYXDUsmARjvRD5">实施行动后的结果</b>。</li>
+        <li data-page-node-id="hAtipfeM0E8ZOaRFjpx5Ij"><b data-page-node-id="ao3a8PfE78fEstItD02Bnu">概括描述性思想</b>（情况、问题、背景）→ 应说明这些思想<b data-page-node-id="5WzdjbLVPyRv3WGNOS0mXe">具有的共同点的含义</b>。</li>
+      </ul>
+      <p data-page-node-id="sKgVFc13cIUCcpdToGUQaD">而行动性思想的措辞必须明确到<b data-page-node-id="EDt0hDkq5335EZWHhs0zx0">能够判断是否完成</b>。书里那句被判为“没有任何思想价值”的例句是：“我们必须培养一种世界意识，使每一个人都认识到自己是世界社会中的一员。”——<b data-page-node-id="kIqab8LyoBGCHHZqV4KIuh">你能把一个已经培养了世界意识的人，与一个还没有做到的人区分开吗？</b></p>
+      <p data-page-node-id="Bxto4QQnfXuDh3eEKw8JWV">表 7-1 给了一批修改范例：“加强地区作用”→“赋予各地区编制计划的权力”；“减少应收账款”→“建立追讨逾期账款的机制”；“改善财务报告”→“建立能够预报变化的系统”。同样地，“提高利润”要写成“在明年 1 月 15 日以前将利润提高 10 个百分点”——<b data-page-node-id="flD1XPaCS5P4Ul1DsS5O4K">提高 10 个点和提高 2 个点，措施根本不同。</b></p>
+    </div>
+
+    <div class="card" data-page-node-id="Kb2DHAgfAwR1b7JzQZVVkn">
+      <h3 data-page-node-id="s1YtbpngEsLtZcABDMUUov"><span class="num" data-page-node-id="OZiVpBXlmsBQBiHiHEcHaE">3</span>S-C-Q-A：用讲故事的方式开场</h3>
+      <p data-page-node-id="omaM7mSn8zBDgEoetnFSAQ">序言必须写成讲故事的形式，且讲的必须是<b data-page-node-id="cjipTXUQaPLvOFWxfX4fMO">读者已知的信息</b>。四个要素：<b data-page-node-id="TyLuDUedSpjsnjOUYWBRsP">情境（S）</b>——关于主题的公认事实，读者会点头；<b data-page-node-id="nulzUfwsVcap96Ui3tKBWO">冲突（C）</b>——推动情节发展、引发疑问的因素；<b data-page-node-id="LcLZKyHoJedGiCzbETbcOB">疑问（Q）</b>——读者由此提出的问题；<b data-page-node-id="2DMdjvGXTICMDJxgmpn3rG">回答（A）</b>——你的文章。</p>
+      <p data-page-node-id="holro7F0smcGdukoFVFg0U">为什么要“读者已知的”？因为读者头脑里塞满了他自己关心的事。想让他抛开杂念、专注你的信息，最省力的办法就是<b data-page-node-id="RBEqAH9fJfnZ8oikFfaATb">利用未讲完的故事产生的悬念</b>。而“世界上最好的故事实际上就是孩子们已经听过的故事”。</p>
+      <div class="quote" data-page-node-id="sxguaflDh3drcu34BitLLY">
+        问：序言部分应当写多长？<br data-page-node-id="fUuqfGCQg9IQd47KfAtJe2">答：“人腿的长度又应当是多少？（答案是足以站在地面上。）”
+      </div>
+      <p data-page-node-id="Uq3QpP5CLz5GnTGe2iOm5A">判断标准只有一句：<b data-page-node-id="Wb9rsAuid1qDyIqrhCJn1G">长度要确保在你引导读者按你的思路思考之前，你和读者“站在同一位置”。</b>再短也必须能完成这件事；与读者关系越近，序言就可以越短。</p>
+    </div>
+
+    <div class="card" data-page-node-id="T9GngTtO3yt6O5K0oB9i6V">
+      <h3 data-page-node-id="xJE2Vj4magBq2hcibKGRZi"><span class="num" data-page-node-id="3kFwx1AhkU6CnYoCzEOHsj">4</span>界定问题：先界定，再分析</h3>
+      <p data-page-node-id="auj5npRn39YN9rHAyy2rRu">第三篇给出的方法叫<b data-page-node-id="LFIrtOmm0PYz2TIvvCIFVH">序列分析</b>。判定问题是否存在，看的是“经过努力得到的结果”与“希望得到的结果”之间有无差距：<b data-page-node-id="Nta9JDXjAXWTmMO9GLRoEQ">R1（非期望结果）→ R2（期望结果）</b>。</p>
+      <ul class="steps" data-page-node-id="XkkAt7gGOE2s52RUCm9VWk">
+        <li data-page-node-id="qFxnyph40ZDxUDSh86AWAH"><b data-page-node-id="bQjuM89Lzv6XokCHeLmOgU">切入点／序幕</b>——现有结构和流程（“某公司三十年来一直用同一套销售方法，年增长 10%”）。</li>
+        <li data-page-node-id="OERpsqjZAIGRYJjEscv8EO"><b data-page-node-id="EDJlrojEYiBRiamkzwCQuy">困扰事件</b>——打破平衡的那件事（“第四季度预测显示销售将减少 10%，而非增长”）。</li>
+        <li data-page-node-id="f8AP3hwtTS8NtFe0eSmDys"><b data-page-node-id="kyB7Lh89TnOlXDiPahJIBL">R1 / R2</b>——非期望结果与期望结果，二者的差距就是问题。</li>
+        <li data-page-node-id="0qszixpZSmhuFnDb6NuaGk">再往下才是“为什么存在”（结构性分析）与“能做什么／应该做什么”（寻找解决方案）。</li>
+      </ul>
+      <p data-page-node-id="FZp2heOoUzvSRzitSAO8w0">最大的好处是：<b data-page-node-id="QWXVTXHh5hB0l3SgJGco17">问题 1、2 的答案就是文章的序言，问题 3、4、5 的答案就是金字塔的思想。</b>界定清楚了，文章结构自动生成。</p>
+      <div class="act" data-page-node-id="4yCQ1Q7KrqLeuqYJf2OG5Z"><b data-page-node-id="HHkS6tRpB3yg7xrQtOXu4U">可执行：</b>动笔前先填空——“现状是（R1）____，应该是（R2）____，差距出在 ____ 这一步”。三格填不满，就别急着开写。</div>
+    </div>
+  </section>
+
+  <section id="traps" data-page-node-id="RepUDtH0sowIEM6D9O63ra">
+    <h2 data-page-node-id="SfA4ZobS4nx6HqPfRPK8Ka">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="vO3XDybAvVt8QKXqvqEpK9"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" data-page-node-id="vr8wICTGXECABqROxLmQeb"/><line x1="12" y1="9" x2="12" y2="13" data-page-node-id="nXUWPo3d5oA2ifMi3pgpLJ"/><line x1="12" y1="17" x2="12.01" y2="17" data-page-node-id="N2jRtLx7Wt0yPt4l8VKG4v"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead" data-page-node-id="NEeSsa3UeLP17QmE4A7U7B">这套方法最容易被用成“看起来很有条理”</p>
+
+    <div class="trap" data-page-node-id="gbDwi6DlWuFA39zDYgANnr"><b data-page-node-id="uEhHAHuxxm1WjV4zIlj1JH">自下而上地写。</b>先把材料堆全再想结论，等于把归类工作扔给读者。明托的原话是“强迫自己先想后写”——<b data-page-node-id="ZJlc8c0jjG7neWU2HFH3gl">顺序反了，金字塔就搭不起来。</b></div>
+
+    <div class="trap" data-page-node-id="z9vSh97DJ72QC3JqLdrCJO"><b data-page-node-id="zdWTsWxnHYGc21g89B34bA">用“缺乏思想的句子”充数。</b>“存在两个方面的问题”“提出五条建议”——这类句子对读者和作者都索然无味，更糟的是它让你以为自己已经想完了。</div>
+
+    <div class="trap" data-page-node-id="n1Z1ok4ve6qoaLI05d0YuA"><b data-page-node-id="1DiXHj3GnQhDXSzre7Ml3z">把行动和结果混在一组。</b>那个“战略规划七步”的病例就是典型：三条企业行动 + 四条市场结果并列。检验方法很简单，从头做一遍，看在哪里卡住。</div>
+
+    <div class="trap" data-page-node-id="H3TH1mOxRbqGjJASxBt44r"><b data-page-node-id="sUokrPXdnHgvRfXwsADRmh">措辞含糊到无法判断完成。</b>“加强”“改善”“重视”“推进”“培养意识”——这类词无法生成一个可检验的结果，也就无法倒推出配套措施。书里那句“培养一种世界意识”被直接判为<b data-page-node-id="b30SrUToiKL7ZWKpkAUSaL">没有任何思想价值</b>。</div>
+
+    <div class="trap" data-page-node-id="NXVwU6MmZib4A6F2qkxILH"><b data-page-node-id="oSeB2P26hp5LmGSkA0DHBB">一组超过五点还不分层。</b>明托的标准比“神奇的数字 7”更严，建议每组不超过四点或五点。超了就要往上再抽象一层。</div>
+
+    <div class="trap" data-page-node-id="1E4WMAhKPcc6aWB94iapyN"><b data-page-node-id="ABt50syIF9MzczNu7qsYYB">归纳与演绎混用。</b>同一组思想里，一部分靠“三段论”推进、一部分靠“同类并列”推进，读者会本能地寻找一个不存在的统一关系。</div>
+
+    <div class="trap" data-page-node-id="JFqmKE0aYlFCVEu7H9ZyJd"><b data-page-node-id="EDG7t19dAYhR3sgpEkQoeK">把序言写成摘要。</b>序言的任务是让读者和你“站在同一位置”，不是把结论复述一遍。<b data-page-node-id="jU5MFfbP3iFmJDye7dh9sM">它讲的是读者已经知道的事</b>，这是它唯一该做的事。</div>
+
+    <div class="trap" data-page-node-id="Qpj3ZBimJHJnqCnCSBD5vc"><b data-page-node-id="JEa3RADU5ADMTDYgAU6vSY">在结论之前先摆“我们的假设”。</b>答案给在问题之前，读者只能在对话的相应阶段重复阅读同一信息。</div>
+
+    <div class="trap" data-page-node-id="eYuhFYbB1o8hFXjd1dk0L6"><b data-page-node-id="NPkZGF4ZV8cB1lkjCe0Qc4">以为方法只属于商业文书。</b>明托明确说它适用于“任何需要条理清晰的文章”，但她也承认在写作前人们往往只有一个模糊想法。<b data-page-node-id="G0A6n687mYz1aSyruTfegN">金字塔是检查与修改的工具，不是自动生成结论的机器。</b></div>
+
+    <div class="trap" data-page-node-id="m0F9cxd3PUrnRVoCB2lCUs"><b data-page-node-id="DsNm4IaYtFs1cmUC3Z9Cyw">用结构掩盖证据不足。</b>这一点书中未写，需要读者自己补上：<b data-page-node-id="s11cuhnRBPDtojsLTtgdqm">MECE 只保证分类不重不漏，不保证每一项都有证据支撑。</b>结构再漂亮，缺了事实仍是空的——甚至因为看起来严整，反而更容易骗过自己。</div>
+  </section>
+
+  <section id="limits" data-page-node-id="WGm3CFhp59AjzpjQb450fO">
+    <h2 data-page-node-id="pi6WeJMnSURKc1jxwH2bIR">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="iFVW2UB8PCVEkAJDv9wR5w"><circle cx="12" cy="12" r="10" data-page-node-id="BbN3fqAqVwEvHvf7BG1Ogt"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" data-page-node-id="R52lB8za65CJejlnGPbALw"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead" data-page-node-id="FLcIhn3jHM9zFtMGZp2BhD">先说两条必须先知道的，再谈怎么用</p>
+
+    <div class="warn" data-page-node-id="AH5W1x9Y6VfP22KtZreHtc">
+      <b data-page-node-id="qfiqnOed80R9v211nMb1dU">① 这是咨询报告的方法，不是通用写作法。</b>金字塔原理诞生于麦肯锡——服务于“需要在最短时间内让读者看懂并作出决策”的商务文书。它的目标是<b data-page-node-id="DM4S1rrukcmSiPH9CkRsJd">减少歧义、加快决策</b>。在需要悬念、抒情、多义与留白的写作中（文学、随笔、叙事），结论先行恰好是最差的选择。本书不讨论这类写作。
+    </div>
+
+    <div class="warn" data-page-node-id="LUYNZSRUiAxYjHrTL04p8L">
+      <b data-page-node-id="Yi1OnwGWynjbMSJDjka122">② 中译本为扫描/OCR 转制，图表全部丢失。</b>源文件存在大量缺字（如“真 ”缺“实”、" "缺“际”、“采 ”缺“取”等），且<b data-page-node-id="QweeLgZtEmWaMgNNegBGGM">全部图示（金字塔结构图、逻辑树、诊断框架）均不可见</b>。本页仅据可辨认文字提炼；涉及图形的部分（尤其是第四篇“在页面上／屏幕上反映金字塔”）未能覆盖，需要看图的部分请以纸质原著为准。
+    </div>
+
+    <div class="limitation" data-page-node-id="9OfbgSowijocoJefKh42ZG"><b data-page-node-id="8cj8JxNl3sNcfFFBYmsR5p">“神奇的数字 7”需要谨慎引用。</b>明托引用的是米勒 1956 年的经典研究，后续认知心理学对工作记忆容量的估计有重要修正（实际可用容量通常小于 7，且受组块、领域知识影响）。<b data-page-node-id="z4q8oXeFFTch6PEVd9aMAS">“每组不超过五点”这个经验规则仍好用，但把它当成精确的认知科学依据则不必。</b></div>
+
+    <div class="limitation" data-page-node-id="gkTcu1gPcDtFFDBQd0cWwo"><b data-page-node-id="A0mt5gyvKm5MsqNHNDLlzc">方法的适用前提：你已掌握材料。</b>明托自己承认，大多数人刚坐下时“可能对他们想要表达的思想还只有一个模糊的想法”。金字塔能帮你<b data-page-node-id="BlTqWv6v0lPkzmfjPuvJXi">组织、检查、修改</b>已有思想，但不能代替调查研究本身。材料不足时硬搭金字塔，搭出来的是一座空架子。</div>
+
+    <div class="limitation" data-page-node-id="zOAB52V4zdpfQdKqw74fz4"><b data-page-node-id="glAoWsE0E7EnXTF2OCDaYx">时代与载体。</b>本版为 1996 年版（明托自序写于伦敦），第四篇的演示技巧围绕幻灯片与纸质页面展开，部分具体做法已随工具更替过时；<b data-page-node-id="QkX3ks3og3ngUcWjuQwdfy">但“结构上分层、每页只表达一个思想组”的原理仍成立。</b></div>
+
+    <div class="limitation" data-page-node-id="NjHBIWBfal9i0db6NRtKDI"><b data-page-node-id="z5Md6ByzulEv7j5Qvz5kmV">给巡察公务场景的适配（可用与不可用）。</b><br data-page-node-id="C8CouRNvAgUrntL0WnUa15">
+      <b data-page-node-id="ntfcHzr3hwNT7PSqWeojtb">可用六条：</b>① <b data-page-node-id="m7AiWfSWDfuZ2VFPDQw7sD">结论先行</b>——汇报与报告先给判断，再给支撑；② <b data-page-node-id="yUpkudHbIygiH19WyAcJxr">S-C-Q-A 作开篇</b>：S＝制度要求与现状（公认事实），C＝发现的偏差（困扰事件），Q＝如何整改，A＝你的意见；③ <b data-page-node-id="WBfYqLoJFWBubQuKyq7Osq">界定问题框架</b>——先写清 R1 与 R2 的差距，再找原因，避免“先找问题再凑定性”；④ <b data-page-node-id="b1wOjKervwn8cLitHg9EP9">消灭“缺乏思想的句子”</b>——把“存在三个方面问题”改写成一句有内容的判断；⑤ <b data-page-node-id="kSJ8whTXkGxtA9KIR6KI7S">MECE 用于问题分类</b>，防止同类问题重复计数或遗漏；⑥ <b data-page-node-id="3PEd8qngxw8BgcHNAwvrAR">“假设自己真的做了”的检查法</b>——每条整改措施都要能说出做完之后会发生什么变化。<br data-page-node-id="KVwdlg3u4mDC7Ud00kVkat">
+      <b data-page-node-id="WJUHWJ0hDCYWVuBoudUwNY">硬界限五条：</b>① <b data-page-node-id="DEBmQ6UwwVz4IWV7HUjbIM">结论先行不得变成先定性后找证据</b>——顺序上先呈现判断，逻辑上判断必须由事实支撑；② <b data-page-node-id="Hj9kbKt77nnFKGejtzWA8H">MECE 完整不等于证据充分</b>，每一项判断仍需可核验的事实材料；③ <b data-page-node-id="oC7fKWh6HJuSvxwXt3pSfr">不得用严整的结构掩盖材料不足</b>；④ 对问题的定性、对干部的评价必须依规依纪、以事实为依据，<b data-page-node-id="mkZ9mIWXeQCCUdV9tR3Quy">不得因表述工整而降低取证标准</b>；⑤ 涉密与敏感材料的组织方式另有规定，<b data-page-node-id="82o1AHeVsb23HYlrMPr9Dt">不得为追求“条理清晰”而突破保密与程序要求</b>。
+    </div>
+  </section>
+
+  <section id="take" data-page-node-id="p83MMvnsI95Cp2tZzEOHBx">
+    <h2 data-page-node-id="AA6SM3C58vCuhD8ia1HzFx">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="mY8ZzboL0B24xwdI3uZmqL"><path d="M9 11l3 3L22 4" data-page-node-id="3HrnyqL1US6pPAjHZslY0o"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" data-page-node-id="9oR0ErTayE5FuneAnGhZdD"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead" data-page-node-id="6aFqEHpyBfp7nDDtCumhgZ">下次动笔前，只记住这三件</p>
+    <div class="takeaway" data-page-node-id="RWVCY0igvHPH90kzvptyuJ">
+      <ol data-page-node-id="7Kuyvxr7kJ1vBjOJqjJQtA">
+        <li data-page-node-id="qnJUjyil0s7OD1no2Iy0o8"><b data-page-node-id="lYOvE6Qrwg6bFvILP118hS">先逼自己写出顶端那一句，写不出就继续想。</b>不是先收集完材料再总结，而是先立住结论，再用三到五条撑住它——顺序反了，读者就得替你归类。</li>
+        <li data-page-node-id="H88M3FLpS2qwEO6ZnyNEPw"><b data-page-node-id="pODZlZSNvFwCmx4odNDtNA">每一层都要能回答上一层必然引出的那个疑问。</b>写每段前先问：“读者看到这句会问什么？”问不出来，这一段就没有存在的理由；答案与问题无关，就是顺序错了。</li>
+        <li data-page-node-id="sehI2iKsDWbjPCPkvXAVH3"><b data-page-node-id="91UdpuPpkSWkNwRCxneEQI">把“存在三个问题”改写成一句有内容的判断。</b>这类“缺乏思想的句子”掩盖的从来不是文字问题，而是思考没完成——它一旦被替换掉，你往往会发现真正的问题不是三个，而是四个。</li>
+      </ol>
+    </div>
+    <div class="tags" data-page-node-id="mtE6kbkKZFQrM0CRsoe36I">
+      <span class="tag r" data-page-node-id="SFffNMKGRE6OGBjlDF97Cv">先想后写</span>
+      <span class="tag r" data-page-node-id="QzAm1iGLdAJzzSic0oJRjY">以上统下</span>
+      <span class="tag r" data-page-node-id="U8yUBECnERbfPy0rJKgSIx">每组不超五点</span>
+      <span class="tag" data-page-node-id="U0Qk3QHggytASj1Ba9C9PK">S-C-Q-A</span>
+      <span class="tag" data-page-node-id="HeKZrcFYBs0XBhzC02ZU4l">R1 / R2</span>
+      <span class="tag" data-page-node-id="rYWbqgnqzav0Cn0BoCXIbk">不重不漏</span>
+    </div>
+  </section>
+
+  <div class="source-note" data-page-node-id="AqnPgoYbGNuD9LL2HKho2i">
+    <span class="mark" data-page-node-id="vDtYSdPtZF4H5WRqDYI8uh">蒸馏来源</span>：芭芭拉·明托《金字塔原理——思考、写作与制作图表的逻辑》（源文件 3162 行 / 337K，<b data-page-node-id="efF7oIB2FdxjHZ8ADabTjC">中译本为扫描/OCR 转制，缺字较多、图示全部缺失</b>）<br data-page-node-id="0B6G0CoMSKhbA1dT9UUEzn">
+    精读覆盖：代序与前言（麦肯锡第一位女性咨询顾问 / 会议通知的金字塔改造对照）→ 第一章为什么选择金字塔结构（大脑自动归类 / 神奇的数字 7 / 米勒 7±2）→ 第二章子结构（纵向的疑问—回答式对话 / 切斯特顿“猪应当被当作宠物” / 横向的演绎与归纳 / 序言的讲故事式结构）→ 第四章序言的具体写法（S-C-Q-A / 序言长度“人腿的长度” / 四种常见问答类型）→ 第六章确定逻辑顺序（时间、结构、重要性三种 / 战略规划七步的因果混淆病例）→ 第七章概括分组思想（“缺乏思想的句子” / 行动性思想须说明结果 / 措辞含糊病例与修改表）→ 第八章界定问题（序列分析 / 切入点—困扰事件—R1—R2 / 转换成序言）<br data-page-node-id="NuIRbkSI0rK6oaXPecrLq3">
+    说明：本页只提炼可迁移的表达与思考骨架；涉及图示的第四篇（在页面上、屏幕上反映金字塔）因源文件无图未能覆盖，需以原著为准<br data-page-node-id="rotd4JzQl2roO3E0C09mCH">
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer data-page-node-id="CiEXtmLrcb58mawbwGt1MG">本页为方法论精华，非原著全文。源为扫描转制本，图示缺失，部分内容据可辨认文字提炼。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

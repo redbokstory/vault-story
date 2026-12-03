@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>呼吸的科学 · 威廉·沃克·阿特金森 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>呼吸的科学</h1>
+<div class="by">威廉·沃克·阿特金森 · 瑜伽呼吸与放松养生经典 · 上篇呼吸、下篇放松</div>
+</header>
+
+<div class="warn"><b>边界一 · 健康信息非医疗替代</b> · 书中呼吸与放松练习属健身养生参考，<b>不能替代正规医疗诊断与治疗</b>；如有疾病、呼吸或心肺不适，应及时就医，勿以练习自行处置。</div>
+
+<div class="warn"><b>边界二 · 部分理论属瑜伽身心体系</b> · “生命能量（梵语称普拉纳）”“脉轮”“业力轮回”等属特定身心与哲学体系，<b>非现代医学实证定论</b>；宜作健身与放松的体验参考，不宜当作科学结论。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">“呼吸就是生命”——书的核心不在神秘，而在<b>把被文明钝化的天生呼吸重新练回来</b>：用鼻、用深、用节奏，让身体回到更省力的供氧与放松状态。</div>
+<div class="card">
+<h3><span class="num">▍</span>这是一本什么书</h3>
+<p>美国作家阿特金森系统介绍瑜伽的“呼吸科学”：上半部讲呼吸的生理（肺、横膈膜、血液循环）与瑜伽呼吸法（完全呼吸、精神呼吸、韵律呼吸等），下半部讲放松的艺术与调息，并延伸至哈达、业力、奉爱、胜王、智慧诸瑜伽次第。它把西方生理知识与东方瑜伽传统揉在一起。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>剥离神秘外衣，可提取三件切实有用的东西：一是“鼻呼吸优于嘴呼吸”的卫生常识；二是“完全呼吸”这一可操作的深呼吸法；三是“放松与呼吸联动”的身心调节思路。其余属特定体系信念，供有兴趣者延展。</p>
+</div>
+<div class="act"><b>当天能用：</b>把嘴呼吸改成鼻呼吸，并每天做几组“吸满—停顿—缓呼”的深呼吸，当作给神经系统的重启。</div>
+<div class="tags"><span>呼吸养生</span><span>鼻呼吸</span><span>完全呼吸</span><span>放松</span><span>瑜伽传统</span><span>健身参考</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>鼻呼吸优于嘴呼吸</h3>
+<p>书中强调鼻腔是天然的空气过滤与加温通道：鼻毛滤尘、黏膜暖化冷空气，嘴呼吸则让脏冷空气直入气道，易致感染与呼吸道炎症。结论很朴素——<b>闭嘴用鼻，是文明人最该捡回的本能</b>。</p>
+<div class="quote">大自然赋予人类防止病菌袭击的一个杰作，就是鼻孔与鼻道。</div>
+<div class="act"><b>做法：</b>白天刻意闭嘴鼻吸，夜间若张口睡，可借侧卧与枕头高度调整，逐步纠正。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>瑜伽完全呼吸法</h3>
+<p>书中核心练法：先排空肺，再用腹、胸、锁骨三区依次吸满（腹式打底、肋廓展开、上胸补满），停顿后缓而长地呼出。要点是<b>横膈膜充分下降、全程用鼻、节奏均匀</b>。它对应的是现代所说的“腹式深呼吸”，能改善通气与放松。</p>
+<div class="act"><b>做法：</b>坐姿端正，一手放腹一手放胸；吸气时先鼓腹再扩胸，呼气时先收胸再收腹，每日三五组即可。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>呼吸与神经、放松的联动</h3>
+<p>书把呼吸连到神经系统与“腹腔神经丛（太阳丛）”，主张有节奏的呼吸能调和身心、释放紧张。现代说法即：深慢呼吸激活副交感神经，降低应激。下半部“放松的艺术”正是把这套思路落到日常松紧调节。</p>
+<div class="act"><b>做法：</b>紧张时用“延长呼气”对抗慌乱——呼气比吸气长一倍，数次即可平复。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>瑜伽修行次第（作为体系背景）</h3>
+<p>书中铺开哈达（强身）、业力（净心）、奉爱（爱心）、胜王（冥想）、智慧（觉醒）五条瑜伽之路，把呼吸定位为“强身之道”的底座。这部分是<b>特定哲学体系</b>，当作文化图谱了解即可，不必全信其宇宙论。</p>
+<div class="act"><b>做法：</b>只取“身体—呼吸—放松”这一层务实链条，其余当作知识背景，不强行套入科学认知。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>把鼻呼吸变默认习惯</h3>
+<p>最便宜的“健康习惯”之一：过滤、加温、保湿都在鼻子里完成。把它设成无意识默认，长期对呼吸道友好。</p>
+<div class="act"><b>拿走：</b>设一个每日提醒——“嘴唇闭合，用鼻子”，两周后它会自动发生。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>完全呼吸作为随身减压阀</h3>
+<p>腹式深长呼吸不依赖场地，开会前、睡前、焦躁时都能做。它是少数“立刻可用、零成本”的自主调节工具。</p>
+<div class="act"><b>拿走：</b>建一个小仪式：每次要紧事前，先做三次“吸满—长呼”，当作给身体的开机键。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>用“延长呼气”管住应激</h3>
+<p>慌乱时人本能浅快吸、短促呼；反过来人为拉长呼气，能骗过神经系统回到放松档。这是书里“呼吸控神经”最可证的一点。</p>
+<div class="act"><b>拿走：</b>记住比例“吸一、呼二”，任何时候心慌就按这个节奏数几轮。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>练习不能替代就医</h3>
+<p>呼吸训练是保健辅助，<b>不是疗法</b>；哮喘、慢阻肺、心肺疾病等须遵医嘱，勿以练习拖延正规治疗。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>极端呼吸法有风险</h3>
+<p>书中某些“屏息、快速换气、特殊韵律”练法若过度，可致头晕、呛咳甚至晕厥；<b>初学从平缓腹式呼吸起步，不憋气、不炫技</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>神秘体系宜作背景，不作定论</h3>
+<p>“生命能量、脉轮、业力轮回”属特定身心哲学，<b>非现代医学实证</b>；取其放松体验，不把玄学断言当科学事实传播。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>勿神化“呼吸治百病”</h3>
+<p>书中有“治愈自己与他人疾病”一类表述，属瑜伽传统信念，<b>不可当作医学疗效承诺</b>；健康问题是多因素，呼吸只是其中一环。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 以练代医</h4><p>把呼吸练习当万能药，有病不就医；小病拖大，正是养生书最危险的误用。</p></div>
+<div class="trap"><h4>陷阱二 · 过度屏息炫技</h4><p>模仿高难屏息与快速换气，追求“境界”；缺氧晕眩而不自知，反伤身体。</p></div>
+<div class="trap"><h4>陷阱三 · 把玄学当科学</h4><p>把“生命能量、脉轮”等当已证实的生理机制四处宣讲；混淆信念与证据。</p></div>
+<div class="trap"><h4>陷阱四 · 神化呼吸疗效</h4><p>相信“呼吸能治好慢病”，放弃规范治疗；把体验式放松夸大为治愈。</p></div>
+<div class="trap"><h4>陷阱五 · 姿势与呼吸脱节</h4><p>只练吸法不顾坐姿与体态，含胸驼背下深呼吸事倍功半；书强调姿态是前提。</p></div>
+<div class="trap"><h4>陷阱六 · 忽略个体差异</h4><p>照搬书中节奏与次数，不顾自身心肺基础；老人、孕者、病者须更保守。</p></div>
+<div class="trap"><h4>陷阱七 · 把文化图谱当真理</h4><p>把五路瑜伽的宇宙论当成客观世界图景；忘了它首先是特定传统的修行框架。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是养生与瑜伽传统读物，非医学教材</h4><p>取其“鼻呼吸、深慢呼吸、放松联动”的务实部分；医学机制与疗效须以现代医学为准。</p></div>
+<div class="limitation"><h4>部分内容缺乏现代实证</h4><p>“生命能量、脉轮、以呼吸治病”等属传统信念，未被主流医学证实；当作体验与背景，不升级为定论。</p></div>
+<div class="limitation"><h4>练习须量力、渐进、避风险</h4><p>不憋气、不快速换气炫技，特殊人群（心肺病、孕者、高龄）更须保守或遵医嘱。</p></div>
+<div class="limitation"><h4>文化语境须分清</h4><p>瑜伽次第与宇宙论是特定哲学体系；可了解其图谱，不必把其世界观当客观事实全盘接受。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>呼吸就是生命——把嘴呼吸改回鼻呼吸，是最便宜也最被文明人遗忘的本能。</li>
+<li>完全呼吸（腹—胸—锁骨依次吸满、长缓呼出）是零成本的随身减压阀，配“延长呼气”可平复应激。</li>
+<li>练习只作保健参考，不替代就医；“生命能量、脉轮”属瑜伽传统信念，非现代科学定论，勿神化疗效。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是神秘能量，而是一句朴素提醒：<b>把天生就会、却被文明钝化的呼吸，重新认真练回来</b>。</div>
+<div class="tags"><span>鼻呼吸</span><span>完全呼吸</span><span>腹式呼吸</span><span>放松</span><span>健身参考</span><span>非医疗</span><span>瑜伽传统</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自威廉·沃克·阿特金森《呼吸的科学》（瑜伽呼吸与放松养生经典）· 书中呼吸与放松练习属健身养生参考，不能替代正规医疗诊断与治疗；“生命能量、脉轮、业力轮回”等属特定身心哲学体系，非现代医学实证定论，宜作体验参考</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

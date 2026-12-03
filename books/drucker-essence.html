@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>德鲁克《卓有成效的管理者》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>德鲁克《卓有成效的管理者》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：彼得·德鲁克 / 机械工业出版社（珍藏版）</span>
+    <span>原作：The Effective Executive, 1966</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    有效性<strong>不是天赋，而是一组可以训练的习惯</strong>。<br>管理者的价值不在于“忙”或“职位”，而在于能否产出成果——<br>这取决于你能否守住时间、聚焦贡献、用人所长、要事优先、做出有效决策。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：从“管理他人”转向“自我管理”
+  </h2>
+  <p class="section-sub">德鲁克的核心前提：在知识社会里，组织的命运系于每个知识工作者的自我管理有效性。先把坐标系校准，否则后面全是用错公式。</p>
+
+  <div class="card">
+    <h3>重新定义“管理者”，再谈有效性</h3>
+    <p class="lead">凡负行动与决策之责、能影响组织成效的人，都是管理者——哪怕没有下属、没有头衔。“卓有成效”不是高管专利，而是每位知识工作者的必修课。它“人人可学，却无人可教”：靠自我训练，不靠天赋或职称。</p>
+    <ol class="steps">
+      <li><strong>识别四种现实压力：</strong> 时间不属于自己、被迫按老方法工作、有效性取决于别人是否使用你的贡献、身处组织内却必须了解组织之外。这四条正是把人推向无效的拉力。</li>
+      <li><strong>把“成果在外部”刻进脑子：</strong> 组织内部只有努力和成本，一切成果都发生在组织外部（客户、市场、患者）。别用“内部忙碌”替代“外部成果”。</li>
+      <li><strong>拒绝三种错觉：</strong> 以为有效性靠地位、靠任劳任怨、靠提供精专知识。德鲁克说，价值在于“依靠知识、才干和贡献意识，促进组织产生成果”。</li>
+      <li><strong>确认起点是自我：</strong> 管理有效性首先是管理自己，不是管理别人。把“我该如何让自己有效”放在“我该如何管人”之前。</li>
+    </ol>
+    <div class="tags"><span class="tag">自我管理</span><span class="tag">成果在外部</span><span class="tag">人人可学无人可教</span><span class="tag">知识工作者</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：德鲁克给出的五件该做的事
+  </h2>
+  <p class="section-sub">“staying upwind”在德鲁克这里 = 逆着“忙而无果”的惯性，站到能产生成果的一端。下面是五个可操作的习惯，每个都给步骤。</p>
+
+  <div class="card">
+    <h3>① 掌握自己的时间</h3>
+    <p class="lead">时间是最稀缺资源，感觉不可靠。有效管理者先记录、再诊断、最后统一安排。</p>
+    <ol class="steps">
+      <li><strong>记录时间：</strong> 连续记录自己时间花在哪，别凭记忆（某公司董事长以为 1/3 做业务，实际几乎没有）。</li>
+      <li><strong>诊断浪费：</strong> 追问“这件事非我做不可吗”，砍掉次要、无关贡献的事。</li>
+      <li><strong>统一安排自由时间：</strong> 地位越高自由时间越少，需腾出整块时间处理要务；普通人专注极限约 90 分钟，用足它。</li>
+      <li><strong>不切碎时间：</strong> 零星时间等于没有时间，重要的事需要“最低的整块时间”。</li>
+    </ol>
+    <div class="tags"><span class="tag">记录时间</span><span class="tag">诊断浪费</span><span class="tag">整块时间</span></div>
+  </div>
+
+  <div class="card">
+    <h3>② 重视贡献</h3>
+    <p class="lead">贡献意识帮你突破专长、职务、部门界限，看见外部的机会与成果。</p>
+    <ol class="steps">
+      <li><strong>对准三个贡献：</strong> 扩大组织直接成果、强化组织存在价值、培养明天需要的人才。</li>
+      <li><strong>向上贡献：</strong> 主动想清楚“该让上司知道什么、报告什么”，使上司决策能支持你。</li>
+      <li><strong>横向贡献：</strong> 问“我能为其他部门贡献什么”，让专业化分工真正协同。</li>
+      <li><strong>正确的人际关系：</strong> 关系不是“和睦”，而是围绕贡献自然产生——互相沟通、团队合作、自我发展、培养他人。</li>
+    </ol>
+    <div class="tags"><span class="tag">贡献意识</span><span class="tag">向上/横向</span><span class="tag">人际关系</span></div>
+  </div>
+
+  <div class="card">
+    <h3>③ 发挥人的长处</h3>
+    <p class="lead">有效管理者用人之长，而非盯人之短。组织起来的力量在于让人“短处不发挥作用”。</p>
+    <ol class="steps">
+      <li><strong>设计常人能胜任的职务：</strong> 职务不能超出常人能力或太刻板，否则谁都干不好，必须重设计。</li>
+      <li><strong>择人任事看长处：</strong> 把人放到能发挥长处的位置，而不是去补他的短板。</li>
+      <li><strong>管理上司：</strong> 弄清上司的长处与风格，用他能接受的方式贡献。</li>
+      <li><strong>发挥自己之长：</strong> 问“我擅长什么、怎么用”，把自己也当“资源”经营。</li>
+    </ol>
+    <div class="tags"><span class="tag">用人所长</span><span class="tag">设计职务</span><span class="tag">管理上司</span></div>
+  </div>
+
+  <div class="card">
+    <h3>④ 要事优先</h3>
+    <p class="lead">卓有成效的秘诀就是集中精力：first things first，一次只做好一件事。</p>
+    <ol class="steps">
+      <li><strong>摆脱昨天：</strong> 常问“如果还没做这件事，现在该不该开始？”否就立即停手，把资源抽去投向未来。</li>
+      <li><strong>出新先推陈：</strong> 打算做一项新业务，先删掉一项旧业务，控制组织膨胀（杜邦在走下坡前就放弃旧产品）。</li>
+      <li><strong>优先四原则：</strong> 重将来不重过去；重视机会而非只看见困难；选择自己的方向不盲从；目标要高、有新意，不图安全方便。</li>
+      <li><strong>拿出勇气缓办：</strong> 难点不在“哪些先做”，而在“哪些坚决缓办”并坚持到底——“暂行缓办”往往就是“永远不办”。</li>
+    </ol>
+    <div class="tags"><span class="tag">first things first</span><span class="tag">摆脱昨天</span><span class="tag">重机会轻困难</span></div>
+  </div>
+
+  <div class="card">
+    <h3>⑤ 有效决策</h3>
+    <p class="lead">决策是“判断”而非“事实→结论”。五要素 + 反面意见，是德鲁克给决策者的硬骨架。</p>
+    <ol class="steps">
+      <li><strong>辨明问题性质：</strong> 是经常性问题（建规则/原则根治）还是真正偶发（个别处置）？类别错了决策必错。</li>
+      <li><strong>找出边界条件：</strong> 决策必须满足的最低规范是什么？边界不清，决策再漂亮也无效。</li>
+      <li><strong>先求“正确”再谈折中：</strong> 不知正确的决策是什么，就分不清“对的折中”与“错的折中”（半片面包 vs 半个死婴儿）。</li>
+      <li><strong>化决策为行动：</strong> 谁该知道？谁采取什么行动？行动如何执行？没有行动承诺就不算决策。</li>
+      <li><strong>建立反馈：</strong> 最可靠的反馈是亲自察看，而非坐在办公室批报告（营长到食堂亲尝菜肴）。</li>
+    </ol>
+    <div class="tags"><span class="tag">边界条件</span><span class="tag">反面意见</span><span class="tag">反馈亲察</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：对抗四种现实压力
+  </h2>
+  <p class="section-sub">德鲁克说管理者面对四种自己基本无法控制的压力，会把工作推向无效。下面是针对性的防御动作。</p>
+
+  <div class="card">
+    <h3>把摩擦力翻译成具体操作</h3>
+    <ol class="steps">
+      <li><strong>时间被掠夺 → 记账 + 保卫整块时间：</strong> 不被“想象中的时间安排”骗，用记录暴露真相；敢于推掉、规避、周旋来自他人的压力。</li>
+      <li><strong>被迫按老方法 → 先假定传统衡量错了：</strong> 新决策意味着旧衡量已不适用（如麦克纳马拉改军需库存的衡量法，只看 5% 关键物资）。</li>
+      <li><strong>按压力决定优先 → 坚持“优先”而非“优后”：</strong> 按压力走会牺牲重大要务、与组织外部脱节；用“重将来、重机会、不盲从”的四条原则对抗。</li>
+      <li><strong>身处组织内而忽略外部 → 用贡献意识牵引：</strong> 只有外部才产生成果；定期问“谁是我的客户、我为他贡献什么”。</li>
+      <li><strong>盲从共识 / 折中 → 先问“正确的决策是什么”：</strong> 没有反面意见就没有决策；敢在多种冲突意见中做判断，而不是为“被人接受”而提前打折。</li>
+    </ol>
+    <div class="tags"><span class="tag">时间主权</span><span class="tag">反压力优先</span><span class="tag">外部视角</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：按压力决定优先</h4>
+      <p>压力偏爱内部、偏爱昨天、偏爱危机而忽视机遇。反例：高层若总让压力定优先，便会疏于注意组织之“外”，与成果绝缘。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：把时间切碎、同时做几件事</h4>
+      <p>德鲁克说零星时间等于没有时间。反例：杂技演员双手抛七八个球也只撑 10 分钟；一般管理者想同时做好几件要事，结果全受阻。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：专注别人的短处</h4>
+      <p>传统考评专找毛病、流于形式。反例：平庸管理者“专门跟别人短处过不去”；林肯也换了三位总司令才学会用人之长。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：误把经常问题当偶发问题</h4>
+      <p>头痛医头、没有建立原则，必然失败。反例：肯尼迪政府标榜“实用主义”、不立原则，除古巴导弹事件外几近一事无成；纽约停电起初用“正常负荷”旧原则处理，越滚越大。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：只有一种方案就拍板</h4>
+      <p>别无选择等于赌博。反例：德军参谋本部 25 年只研究舒利芬计划、无第二方案，一旦走不通便只能随机应变；沙皇下了动员令却“没有解除的计划”。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：折中而不知“正确的折中”</h4>
+      <p>不先确定正确方案，就分不清两种折中。反例：所罗门王“保全婴儿送对方”符合边界条件（生命）；“要回半个死孩子”则完全不符合（半条命只是尸体）。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 7：只做一半行动</h4>
+      <p>行动或不行动，切忌只做一半。反例：外科医师切一半扁桃体同样冒险；某厂商决定停产设备却没通知采购，结果积压了 8–10 年零件库存。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 8：边界条件模糊</h4>
+      <p>不符合边界条件的决策比“错误边界”更误事。反例：舒利芬继任者抛弃“军力应集中”的基本原则；纽约时报因一个单词如何分节争论 48 分钟，耽误一半印刷时间。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    德鲁克的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 1966 年的知识工作者假设</h4>
+    <p>书以“知识工作者日趋重要”为核心前提。今天远程协作、AI 辅助、零工经济的形态，对“自我管理”提出了德鲁克当时未预见的新约束，需再验证。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 偏西方大型组织 / 企业语境</h4>
+    <p>案例多为美国大公司与政府机构。小企业、初创团队、亲密协作圈、家庭与个人事务，不能直接照搬“分权、层级、贡献”的框架。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 重自我管理，轻系统结构</h4>
+    <p>对组织政治、资源硬约束、制度性失效着墨较少。若你的无效来自“上司/制度本身荒谬”，本书给的是“自我守住”而非“改造系统”。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. “无人可教”= 偏实践自省</h4>
+    <p>它是一本“自我训练手册”，不是管理学理论全集。想要系统性的组织设计、战略工具，需要配合其他著作（如《管理的实践》《成果管理》）。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 对“无效环境里如何自处”有限</h4>
+    <p>本书默认你有机会选择要事、能统一安排时间。若身处完全失控或强压制的环境，防御动作的可操作空间会大幅缩水。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">有效性不是天赋，是五种习惯的自我训练：记录时间、聚焦贡献、用人所长、要事优先、有效决策。</div>
+  <div class="takeaway">先问“如果还没做这件事，现在该不该开始？”——摆脱昨天，把最稀缺的资源投向未来的机会，而非沉没的过去。</div>
+  <div class="takeaway">决策始于冲突的意见而非一致共识；没有反面意见，就没有真正的决策，也没有退可守的第二方案。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自机械工业出版社华章分社《卓有成效的管理者》（珍藏版）中文全文（Peter F. Drucker, <em>The Effective Executive</em>, 1966）。内容依据封面要点、推荐序及第 1–8 章关键章节（时间、贡献、长处、要事优先、决策要素、有效决策、结论）逐段精读后提炼。如需严格学术引用，请以原书纸质版为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伟大工作方法论 · 一页精华</title>
+<style>
+  :root{
+    --red:#C8102E;
+    --red-soft:#FBE9EC;
+    --red-line:#E8B6BF;
+    --ink:#1A1A1A;
+    --muted:#6B6B6B;
+    --faint:#9A9A9A;
+    --line:#ECECEC;
+    --bg:#FFFFFF;
+    --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --nav-h:62px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);line-height:1.78;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  /* ---------- sticky nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 1px 0 var(--red-line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;gap:6px;
+    max-width:1000px;margin:0 auto;padding:10px 16px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .brand{
+    display:flex;align-items:center;gap:8px;flex:0 0 auto;
+    font-family:var(--serif);font-weight:700;font-size:15px;
+    color:var(--ink);margin-right:8px;white-space:nowrap;
+  }
+  .brand svg{color:var(--red);width:18px;height:18px;flex:0 0 auto;}
+  .nav-btn{
+    flex:0 0 auto;white-space:nowrap;cursor:pointer;
+    border:1px solid transparent;background:transparent;
+    font-family:var(--sans);font-size:13.5px;color:var(--muted);
+    padding:6px 12px;border-radius:999px;transition:all .18s ease;
+  }
+  .nav-btn:hover{color:var(--ink);background:var(--red-soft);}
+  .nav-btn.active{color:#fff;background:var(--red);border-color:var(--red);}
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 96px;}
+  header.hero{padding:54px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px;}
+  h1.title{
+    font-family:var(--serif);font-weight:700;letter-spacing:.5px;
+    font-size:clamp(28px,6vw,40px);line-height:1.25;margin:0 0 6px;
+  }
+  .subtitle{color:var(--muted);font-size:14px;letter-spacing:.3px;}
+  .subtitle b{color:var(--red);font-weight:600;}
+  section{padding-top:46px;scroll-margin-top:calc(var(--nav-h) + 12px);}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .sec-ico{
+    width:38px;height:38px;flex:0 0 auto;border-radius:10px;
+    background:var(--red-soft);color:var(--red);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sec-ico svg{width:20px;height:20px;}
+  .sec-title{
+    font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.5vw,25px);
+    margin:0;line-height:1.3;
+  }
+  .sec-kicker{
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--red);font-weight:600;margin:0 0 2px;
+  }
+  /* ---------- core statement ---------- */
+  .core{
+    border-left:3px solid var(--red);
+    background:linear-gradient(90deg,var(--red-soft),#fff 70%);
+    padding:22px 22px;border-radius:0 12px 12px 0;
+    font-family:var(--serif);font-size:clamp(17px,4vw,21px);
+    line-height:1.7;color:var(--ink);
+  }
+  .core .word{color:var(--red);font-weight:700;}
+  /* ---------- argument block ---------- */
+  .arg{border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px;margin-bottom:22px;}
+  .arg h3{
+    font-family:var(--serif);font-size:18px;margin:0 0 4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .arg h3 .num{
+    color:var(--red);font-size:14px;border:1px solid var(--red-line);
+    border-radius:6px;padding:1px 7px;font-family:var(--sans);font-weight:600;
+  }
+  .arg .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px;}
+  /* ---------- steps ---------- */
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;}
+  ol.steps li{
+    position:relative;padding:0 0 16px 38px;counter-increment:s;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--red);color:#fff;font-size:13px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--sans);
+  }
+  ol.steps li b{font-weight:600;color:var(--ink);}
+  ol.steps li p{margin:2px 0 0;color:var(--muted);font-size:14px;}
+  /* ---------- traps ---------- */
+  .trap{
+    display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);
+  }
+  .trap:last-child{border-bottom:none;}
+  .trap svg{flex:0 0 auto;color:var(--red);width:18px;height:18px;margin-top:3px;}
+  .trap .t-name{font-weight:600;color:var(--ink);font-size:14.5px;}
+  .trap .t-desc{color:var(--muted);font-size:13.5px;margin-top:2px;}
+  /* ---------- limits ---------- */
+  .limits{display:grid;gap:14px;}
+  .limit{
+    border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+    background:#fff;
+  }
+  .limit h4{margin:0 0 5px;font-size:15px;font-family:var(--serif);display:flex;align-items:center;gap:8px;}
+  .limit h4 svg{color:var(--red);width:16px;height:16px;flex:0 0 auto;}
+  .limit p{margin:0;color:var(--muted);font-size:14px;}
+  /* ---------- takeaways ---------- */
+  .take{display:grid;gap:14px;margin-top:6px;}
+  .take .row{
+    display:flex;gap:14px;align-items:flex-start;
+    border:1px solid var(--line);border-left:3px solid var(--red);
+    border-radius:0 12px 12px 0;padding:16px 18px;background:#fff;
+  }
+  .take .q{color:var(--red);flex:0 0 auto;width:22px;height:22px;}
+  .take .tx{font-family:var(--serif);font-size:16px;line-height:1.6;}
+  /* ---------- footer ---------- */
+  footer{
+    max-width:760px;margin:40px auto 0;padding:20px 20px 0;
+    border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;
+  }
+  footer b{color:var(--muted);font-weight:600;}
+  @media (max-width:560px){
+    .wrap{padding:0 16px 80px;}
+    .core{padding:18px 16px;}
+    .arg{padding:18px 16px 4px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="目录">
+  <div class="nav-inner">
+    <span class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.7.9 1.2 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      伟大工作 · 精华
+    </span>
+    <button class="nav-btn" data-target="sec-core">内核</button>
+    <button class="nav-btn" data-target="sec-1">选对方向</button>
+    <button class="nav-btn" data-target="sec-2">进入前沿</button>
+    <button class="nav-btn" data-target="sec-3">抵御摩擦</button>
+    <button class="nav-btn" data-target="sec-trap">陷阱反例</button>
+    <button class="nav-btn" data-target="sec-limit">局限边界</button>
+    <button class="nav-btn" data-target="sec-take">三句话</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <h1 class="title">如何做出伟大工作</h1>
+    <div class="subtitle">方法论精华 · 蒸馏自 Paul Graham《<b>How to Do Great Work</b>》· 一页可读完</div>
+  </header>
+
+  <!-- 内核 -->
+  <section id="sec-core">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.7.9 1.2 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">The Core</p>
+        <h2 class="sec-title">一句话内核</h2>
+      </div>
+    </div>
+    <div class="core">
+      伟大工作没有秘诀，只有一个被严重低估的词——<span class="word">好奇心</span>：选你有天赋且真正痴迷的方向，顺风而上抵达前沿去填补缺口，再用真诚与身体节律抵御一切摩擦。
+    </div>
+  </section>
+
+  <!-- 论点一 -->
+  <section id="sec-1">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Argument 01</p>
+        <h2 class="sec-title">选对方向</h2>
+      </div>
+    </div>
+
+    <div class="arg">
+      <h3><span class="num">1</span> 天赋 × 兴趣，双重过滤</h3>
+      <p class="lead">你选的工作要同时具备：你天生擅长、你深度感兴趣、且有做出伟大作品的空间。实践中第三点不用过度担心——雄心者往往过于保守。</p>
+      <ol class="steps">
+        <li><b>画交集。</b><p>列出你「有天赋 × 有强烈兴趣」的事，只在这交集里选题；别被「这事重不重要」吓退。</p></li>
+        <li><b>不知道做什么？先猜一个，立刻开干。</b><p>方向是在做中浮现的，不是空想出来的——「通过工作去发现自己要做什么」。</p></li>
+        <li><b>养一个「自己的项目」习惯。</b><p>不让「工作」等于别人交代的事。每周留一块只属于你的时间做真正想做的。</p></li>
+        <li><b>用「有趣度递增」检验。</b><p>一个领域应在你越了解后越有趣；若越学越无聊，它不是你的。</p></li>
+        <li><b>不忠诚于领域。</b><p>途中有更让你兴奋的方向，敢切换。领域不是人，你无需对它忠诚。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 论点二 -->
+  <section id="sec-2">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Argument 02</p>
+        <h2 class="sec-title">进入前沿 · Staying Upwind</h2>
+      </div>
+    </div>
+
+    <div class="arg">
+      <h3><span class="num">2</span> 四步通用配方</h3>
+      <p class="lead">从画家到物理学家，几乎所有做出伟大工作的人都是这么走的：选领域 → 学到前沿 → 发现缺口 → 探索有希望的缺口。</p>
+      <ol class="steps">
+        <li><b>选一个领域。</b><p>从你痴迷的方向里挑一个入口。</p></li>
+        <li><b>学到抵达前沿。</b><p>知识是分形扩张的，远看边缘平滑，靠近才发现布满缺口——学到足够近才能看见。</p></li>
+        <li><b>注意到缺口。</b><p>训练自己看见别人习以为常处的问题；多数发现源于对「理所当然」发问。</p></li>
+        <li><b>探索其中有希望的那个缺口。</b><p>别贪多，挑一个最有可能、最让你兴奋的往里钻。</p></li>
+      </ol>
+    </div>
+
+    <div class="arg">
+      <h3><span class="num">+</span> 顺风策略与复利</h3>
+      <p class="lead">别过度规划。每一步都做「当下最有趣、且给未来留最多选项」的事——这叫 staying upwind，站在上风口，风自会把你吹向机会。</p>
+      <ol class="steps">
+        <li><b>做能复利的事。</b><p>前段曲线很平，但坚持会得到指数增长——别因为开头看不到回报就停。</p></li>
+        <li><b>利用「无方向思考」。</b><p>散步、洗澡、躺床时的大脑漫游极具威力；但你得先用正常方式努力干活，才配得上这种红利。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 论点三 -->
+  <section id="sec-3">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Argument 03</p>
+        <h2 class="sec-title">抵御摩擦</h2>
+      </div>
+    </div>
+
+    <div class="arg">
+      <h3><span class="num">3</span> 把能量留在「做」上，而非「撑」上</h3>
+      <p class="lead">伟大工作是被摩擦一点点磨掉的——分心、拖延、虚耗的士气。以下做法直接对抗它们。</p>
+      <ol class="steps">
+        <li><b>抢大块时间。</b><p>尽量把工作拼成连续整块，别切碎；碎片时间做不出深度。</p></li>
+        <li><b>骗过「启动能」。</b><p>工作有激活能门槛。早上可对自己说个善意谎言——「只看一眼昨天的稿子」——来跨过启动。</p></li>
+        <li><b>识别两类拖延。</b><p>日常拖延可控；「项目级拖延」最危险：年复一年推迟那个雄心项目，因为「时机未到」。定期问自己：「我现在做的是我最想做的吗？」</p></li>
+        <li><b>守护分心阈值。</b><p>别让任何事把工作从你脑中的第一顺位挤下去——爱情除外。</p></li>
+        <li><b>保持真诚（earnest）。</b><p>用在「显得怎样」上的能量，会从「做得怎样」里扣掉。少装，省能量。</p></li>
+        <li><b>养护士气。</b><p>它是野心项目的地基：保持乐观、收集受众反馈、远离消耗你的人、规律运动与睡眠饮食。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 陷阱 -->
+  <section id="sec-trap">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Watch Out</p>
+        <h2 class="sec-title">常见陷阱与反例</h2>
+      </div>
+    </div>
+
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">被动漂流</div><div class="t-desc">假设问题会自己解决，随波逐流，从不起身掌舵。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">项目级拖延</div><div class="t-desc">伪装成忙碌——「你不是闲着，你在勤奋地做别的事」，唯独推迟了真正重要的项目。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">迎合想象受众</div><div class="t-desc">不做自己想要的，去做「某个更 sophisticated 的假想观众」想要的——一旦上路就迷失。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">装腔作势</div><div class="t-desc">假装是另一个人在做这份工作；用在「人设」上的功夫，都等于从作品里抽走。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">追逐时尚问题</div><div class="t-desc">从不在别处赶时髦的人，也会被「时髦的课题」吸进去，做别人都在做的题。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">学校式被动 / 投机取巧</div><div class="t-desc">把「上学」等同于「学习」，被动等投喂；或想绕过规则取胜——「你骗不过上帝」。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">无意识复制 / 误把怪癖当才华</div><div class="t-desc">像别人铺好的轨道上跑的列车，毫无察觉地照搬；或把名人的混蛋脾气当成才华的一部分。</div></div>
+    </div>
+    <div class="trap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><div class="t-name">恐慌回退</div><div class="t-desc">挫折别慌到过度回头。推论：永不放弃根节点（你最初想回答的真问题）。</div></div>
+    </div>
+  </section>
+
+  <!-- 局限 -->
+  <section id="sec-limit">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Boundaries</p>
+        <h2 class="sec-title">作者的局限与适用边界</h2>
+      </div>
+    </div>
+
+    <div class="limits">
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>前提假设：极度有野心</h4>
+        <p>这份食谱默认你「非常想做出伟大工作」。对只想安稳把事做好的人，它未必适用，也无需适用。</p>
+      </div>
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>运气无解</h4>
+        <p>能力 × 兴趣 × 努力 × 运气。运气定义上不可控，因此被主动忽略——你能调的只有前三项。</p>
+      </div>
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>「伟大工作」无精确定义</h4>
+        <p>作者宁可你专注发展兴趣，也别纠结它够不够「重要」。重要性焦虑本身就会扼杀好奇心。</p>
+      </div>
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>规划的天花板</h4>
+        <p>规划只对「能预先描述」的成就有效。自然选择这类发现，靠提前规划得不到——所以要 staying upwind。</p>
+      </div>
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>年龄与管理另有边界</h4>
+        <p>青年有能量/时间/乐观（但怕风险），老年有知识/效率，并非绝对。想带团队项目，要么学管理，要么避开——没有中间路线。</p>
+      </div>
+      <div class="limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>来源主观、可溯源</h4>
+        <p>「可夸大工作重要性」学自 Hardy，多产价值学自 Pauling，文末致谢多位建议者——内容非个人独断，可交叉验证。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三句话 -->
+  <section id="sec-take">
+    <div class="sec-head">
+      <span class="sec-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      </span>
+      <div>
+        <p class="sec-kicker">Takeaways</p>
+        <h2 class="sec-title">可以立刻带走的三句话</h2>
+      </div>
+    </div>
+
+    <div class="take">
+      <div class="row">
+        <svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+        <div class="tx">让好奇心做唯一的主宰：选你痴迷且有天赋的方向，别管它重不重要。</div>
+      </div>
+      <div class="row">
+        <svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+        <div class="tx">顺风而上——每步做最有趣且留最多选项的事，在知识前沿填补缺口，让复利替你长。</div>
+      </div>
+      <div class="row">
+        <svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+        <div class="tx">用真诚和身体节律抵御摩擦：大块时间、跨过启动能、守护士气，别让任何事把工作挤出脑中第一顺位。</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <b>蒸馏说明</b>：本页按「仓颉」方法论思路，从 Paul Graham《How to Do Great Work》(2023) 提取可执行精华，经「可佐证 / 有预测力 / 非常识」三重筛检后结构化为一页。所有样式、脚本、图标均内联，未引用任何外部资源。
+</footer>
+
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));
+  var sections = btns.map(function(b){ return document.getElementById(b.dataset.target); });
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.dataset.target);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  function setActive(id){
+    btns.forEach(function(b){
+      b.classList.toggle('active', b.dataset.target === id);
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ setActive(e.target.id); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ if(s){ io.observe(s); } });
+  }
+
+  // default active on load
+  if(btns.length){ setActive(btns[0].dataset.target); }
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

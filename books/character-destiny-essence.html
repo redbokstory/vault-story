@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《性格决定命运》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>《性格决定命运》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：移然《哈佛公开课：性格决定命运》</span>
+    <span>多年成塔 EPUB（当当出品，明文可读）</span>
+    <span>蒸馏：仓颉</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    性格不是命运的<strong>判决书</strong>，<br>而是可以被锻造的<strong>底层操作系统</strong>——<br>播种一种行为，收获一个习惯；<br>播种一种习惯，收获一种性格；<br>播种一种性格，<strong>收获与之相应的人生</strong>。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准“性格可塑 + 认识自己”坐标系
+  </h2>
+  <p class="section-sub">全书反复强调的第一性原理——性格不是天生的宿命，而是自我意识调控、可被主动提升的产物。还没想清“性格可塑、认识自己、避开两种极端”，所有努力都会按错公式。</p>
+
+  <div class="card">
+    <h3>四个必须校准的坐标</h3>
+    <p class="lead">“命运谁在掌舵？答案就在性格之中。”但性格本身是可以被塑造的：它是自我意识调控的结果，环境与经历塑造它，人也能主动发扬优良部分。</p>
+    <ol class="steps">
+      <li><strong>性格 ≠ 宿命，性格可塑：</strong> 书中明确点出“性格是自我意识调控的结果，不同环境与经历影响养成，加强巩固优势是主动提升”。这是全书的方法论根基——你不是被性格判决，而是可以改写它。</li>
+      <li><strong>先认识自己：</strong> 用“九型人格”（完美型 / 助人型 / 成就型 / 自我型 / 智慧型 / 忠诚型 / 开朗型 / 领袖型 / 和平型）测量自己与他人的不同，发现自己隐没的缺点与弱点，弥补短板。认识自己是掌控命运的前提。</li>
+      <li><strong>性格密码的底层坐标：</strong> 不屈服于命运 + 珍惜并善用天赋 + 信仰自己（拉里·埃里森“我信仰我自己”）+ 永不满足于当前完美（露丝·汉德勒创造芭比）。这四条是成功者共同的内核。</li>
+      <li><strong>避开两个极端：</strong> 既不要滑向“极端环境决定论”（华生，认为人是一张白纸、环境决定一切，忽略主观能动性），也不要陷入“性格宿命论”（认为天生定型、不可改变）。两端都是错的。</li>
+    </ol>
+    <div class="tags"><span class="tag">性格可塑</span><span class="tag">九型人格</span><span class="tag">信仰自己</span><span class="tag">避开两个极端</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：发现天赋 × 设目标 × 像水变通 × 从心改变
+  </h2>
+  <p class="section-sub">"staying upwind"在此书里 = 站在自己能够掌控、且藏有独特优势的位置，用变通和真心把性格优势发挥到极致。</p>
+
+  <div class="card">
+    <h3>可操作：四条路径同时推进</h3>
+    <ol class="steps">
+      <li><strong>发现并发挥独有天赋：</strong> “不要辜负你独有的天赋”——查普佩艾尔对数字敏感，被牧师点醒后成为美国首位黑人银行副总裁。上帝给每人独特设计，找到它，让它成为成功基石。</li>
+      <li><strong>设定坚定目标并积累：</strong> 目标坚定是性格中最必要的力量源泉。特朗普从搭积木到建特朗普大厦、唐·金做“别人认为不可能的事”、史密斯为梦想修赛道——成功轨迹虽曲折，方向从未改。</li>
+      <li><strong>像水一样变通：</strong> 曾水照“以水为师”——遭遇进口药禁令，不硬碰，改为引进技术建本土药厂；被诬陷含防腐剂，不忍受质疑，而是状告卫生局自证清白。变通是改变自己的核心智慧。</li>
+      <li><strong>从“心”改变 + 找到独特位置：</strong> 威廉·怀特练就“价值百万美元的笑容”，诀窍是“从心开始、像婴儿一样发自内心”；康拉德·希尔顿的秘诀是“发现自己最独特的地方”——把自己放到对的位置，胜过盯着“完美性格”。</li>
+    </ol>
+    <div class="tags"><span class="tag">独有天赋</span><span class="tag">坚定目标</span><span class="tag">像水变通</span><span class="tag">从心改变</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：低谷起飞 + 不奴役于诱惑 + 把挫折变动力
+  </h2>
+  <p class="section-sub">最大的摩擦不是对手，而是低谷时的放弃、顺境里的诱惑，以及把逆境当成终点的自我催眠。</p>
+
+  <div class="card">
+    <h3>扛住逆境与诱惑的四项操作</h3>
+    <ol class="steps">
+      <li><strong>从最低点起飞：</strong> 成功的轨迹线往往从意料之外的最低点爆发（荣恩·博培尔从菜贩到电视购物之父）。处于低点和困境不可怕，开发自身性格优势并发挥到最大即可。</li>
+      <li><strong>不放弃才能绝处逢生：</strong> 汤姆·莫纳甘 4 岁成孤儿、被骗光积蓄、披萨店被烧，却建成达美乐。放弃 = 掐灭希望火苗；让挫折激发性格中的不屈不挠，才长得出成功。</li>
+      <li><strong>不把逆境当逆境：</strong> 米奇尔·斯通盲人撑竿跳夺冠、琼尼双腿畸形却跑横穿全美、司各特带癌做球队精神支柱、海尔被盲老人换轮胎顿悟——“绝望才是真正的最低谷”，只要心怀希望就有路径。</li>
+      <li><strong>懂得放手才不被奴役：</strong> 施瓦布面对高薪挖角、百万合约、上亿红包统统放手，守住“为兴趣而非钱财”的轨道。顺境中的诱惑同样是考验，放手 = 不被奴役、不偏离目标。</li>
+    </ol>
+    <div class="tags"><span class="tag">低谷起飞</span><span class="tag">绝处逢生</span><span class="tag">不把逆境当逆境</span><span class="tag">放手抵御诱惑</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把逆境当成终点</h4>
+      <p>很多人撑不下去就放弃，这一放弃就真失去机会。反例：胜利曙光前放弃的人，无法让“最糟糕的遭遇”变成“美好的转弯”；斯塔福德从高峰跌到低谷，靠“不要因灰色期停下脚步”才二次崛起。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：被诱惑奴役</h4>
+      <p>顺境里膨胀的虚荣与享乐，比逆境更危险。反例：乡村歌手德克斯·本特利功成后沉溺酒精毒品、跌入谷底；唐·金早年赌博挥霍、一度锒铛入狱——诱惑会模糊目标、偏离轨道。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：滑向极端环境决定论</h4>
+      <p>华生“给我一打婴儿，我能把他们培养成任何人物”夸大环境、忽略人的主观能动性。人不是白纸——把失败全推给环境，等于放弃自我调控的责任。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：性格宿命论</h4>
+      <p>以为性格天生定型、不可改变，于是“就这样了”。书中反复用失足者逆袭、低谷者起飞证明：性格是自我意识调控的结果，优良部分可以主动巩固提升。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：成功全归性格、无视外部</h4>
+      <p>用成功者故事反推“性格决定一切”，容易陷入幸存者偏差——忽略时代机遇、资源、运气与系统性因素。性格是必要非充分条件。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    本书的局限与适用边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 案例多为二手励志转述</h4>
+    <p>22 个主人公故事高度故事化、细节文学化（对话、心理独白皆生动如小说），属“哈佛公开课”系列的通俗读物，非实证案例或学术研究，引用需谨慎。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 九型人格非严谨心理学</h4>
+    <p>书中“九型人格说”是流行的人格分类工具，心理学界对其信效度有争议，不能当作科学诊断。仅可作为自我觉察的参考框架。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 环境决定论片面</h4>
+    <p>书中专章介绍华生行为主义，但明确指出其“过分夸大环境作用、忽略主观能动性”，属被批判的偏激观点。引用时务必保留这个批判视角。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 流行说法有争议</h4>
+    <p>“成功 15% 靠专业技能、85% 靠人际关系与处世”（引戴尔·卡耐基）、“成就 80% 归情商”等均为经验性流行论断，学术界存在争议，不能当定论。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 幸存者偏差</h4>
+    <p>全书用成功者个案反推“性格决定命运”，因果未必单向。成功=性格×机遇×时代×资源，性格是必要非充分条件，不宜过度归因。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">性格不是命运的判决书，而是可锻造的底层操作系统——播种行为，收获命运；你不是被它判决，而是可以改写它。</div>
+  <div class="takeaway">成为命运掌舵者的密码：不顺服于逆境、不奴役于诱惑、在低谷起飞；绝望才是真正的最低谷，希望本身就是路径。</div>
+  <div class="takeaway">找到自己独特的位置并像水一样变通，比盯着“完美性格”更重要——从心改变，胜过从脸改变。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自移然《哈佛公开课：性格决定命运》（多年成塔 EPUB 合集，当当出品，明文可读）。核心依据 Part 01（命运谁在掌舵：不屈服者 / 珍惜馈赠 / 光芒降临 / 绝处逢生 / 信仰自己 / 完美人生 / 九型人格说）、Part 02（成功轨迹：最低点起飞 / 独有天赋 / 摩天大楼 / 不可能的事 / 赛车道 / 黑暗中彩虹 / 调色板 / 最失败的人）、Part 03（无避风港：黑暗里飞翔 / 一瞬间改变 / 4000 美元 / 司各特奖杯 / 逆境不当逆境 / 环境决定论）、Part 04（改变在即：放手 / 价值百万笑容 / 像水变通 / 独特之处），逐节精读后提炼。九型人格、环境决定论等理论观点已按原文批判性标注。如需严格引用，请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

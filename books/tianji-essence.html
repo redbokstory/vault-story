@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天机（全集） · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:16px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--ink);margin-bottom:5px}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-size:16px;color:var(--ink-2);margin:12px 0;line-height:1.9}
+.takeaway li b{color:var(--ink)}
+.tags{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.tags span{display:inline-block;font-family:"Kaiti SC",serif;font-size:14px;color:var(--red);background:#f2e6e2;padding:3px 11px;margin:4px 5px 0 0;letter-spacing:.05em}
+footer{margin-top:40px;padding-top:18px;border-top:3px double var(--line);color:var(--ink-2);font-size:13.5px;text-align:center;line-height:1.9}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 16px 64px}
+ header.hero{padding:46px 0 22px}
+ h1{font-size:29px}
+ h2{font-size:22px;gap:10px}
+ .lead{font-size:17px;padding:13px 15px}
+ .card{padding:16px 15px}
+ .card h3{font-size:18px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>天机（全集）</h1>
+<div class="by">蔡骏 著 · 悬疑长篇四部合集 · 四季 42 章 + 序 + 尾声</div>
+</header>
+
+<div class="warn"><b>边界一 · 这是长篇悬疑小说，不是纪实、不是案例、不是调查记录。</b>全书为作家蔡骏的虚构作品，书中「南明城」「罗刹之国」「龙卫视」「天机真人秀」及其人物、机构、事件<b>均为小说设定</b>。任何一章都不构成对任何真实案件、真实机构或真实个人的描述。本页只提炼它的<b>叙事结构与悬念工程</b>，不引其情节作为事实依据。</div>
+
+<div class="warn"><b>边界二 · 严禁把小说情节套进现实判断。</b>不得用本书的设定去解释、分析、影射任何真实的人、事、单位或组织；不得以小说框架代替事实调查与组织程序；<b>涉及干部评价、健康状况、纪律审查的一切事项，一律以客观证据（书证、物证、第三方记录）和既定程序为准，与本书无关。</b></div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移的四件事</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">五个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">
+一部好的悬疑长篇，卖的不是「真相」，是<b>读者的怀疑方向</b>。《天机》全集四十二章加尾声，真正被反复经营的不是谜底，而是同一件事：<b>把读者的注意力从「谁做的」挪到「谁在看」，再从「谁在看」挪到「看的装置还在不在」。</b>全书最狠的一步，是让读者在第二季中段就已经意识到——危险不在外面，而在信号里。
+</div>
+<p>所以它的结构可以概括成一句话：<b>每一次揭谜，都不结束谜，只是把谜的载体往后挪一格。</b>第一季解的是密室，第二季解的是“密室为什么存在”，第三季解的是“谁在播放密室”，第四季解的是“播放的装置是什么、谁在控制它”。<b>谜底永远落在下一层。</b></p>
+<div class="quote">全书最关键的一句自我命名在第四季：黑衣人面对“你是谁”的追问，只答三个字——<b>「我是我。」</b></div>
+<p>把这四个字当作解谜方法的注脚：<b>当一个人拒绝交代身份、只承认自己存在时，他说的其实是“我不需要是谁，我只需要在被问到时回答”</b>。全书大量谜底都靠这一句顶住：追问是没有出口的，机关是不需要动机的，装置是本来就开着的。</p>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+
+<div class="card">
+<h3><span class="num">1</span>悬念的载体必须持续升级：现场 → 记录 → 装置</h3>
+<p>第一季的悬念是<b>现场</b>：密室、断手、山间公墓，读者要判断“这件事怎么发生的”。到了第二季，电视里开始播放第一季里已经死掉的人的画面——<b>现场本身变成了记录，记录本身成了新的现场。</b>第四季彻底完成升级：全城电磁波信号、卫星直播、密室中的石匣，谜题从“发生了什么”变成“什么东西在替我们选择看什么”。</p>
+<div class="steps">
+<li>第一季：《南明日报》头版只是背景板，真正的钩子是“这栋楼里没有人了，为什么电器还全开着”。</li>
+<li>第二季：一台没有接电源的电视机亮起，播放的是本季之前已经发生过的湖边救援——<b>信号比事件先到。</b></li>
+<li>第三季：报纸把灾难写成连续的头版新闻，讨论、表决、预算——<b>制度语言第一次出现，危险第一次有了审批流程。</b></li>
+<li>第四季：电视画面里出现“此刻正在这个房间里的人”，观者与被观者同框——<b>悬念从“过去发生了什么”翻转成“现在正在被谁看着”。</b></li>
+</div>
+<p><b>可迁移的一点：</b>当一个议题反复解释不清、越说越乱时，往往不是议题本身复杂，而是你们一直盯着“现场”看。把它往后退一层，找那个“记录它、播放它、决定你们看到什么”的东西——问题往往在那里结冰。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>最好的谜底不是答案，是一次重新提问</h3>
+<p>全书结构最精巧处，是三扇门：<b>左边雕着穿古希腊服饰的老人，标注「过去」；中间雕着穿高跟鞋的美女，标注「现在」；右边雕着母腹中的胎儿，标注「未来」。</b>第二季已经交代过“现在”之门后藏着致命密室，第三季全书都困在这个门上。</p>
+<p>第四季给出的解法，不是打开某扇门——而是<b>有人从门里走出来</b>：一个年轻僧人，被问“你从哪里来”，他先用泰语、再用梵语念了一个词。孙子楚当场听出那是梵语“未来”。<b>至此，门的意义才彻底翻转：它不是一道需要被破解的门，而是一道需要被相信的门。</b></p>
+<div class="act"><b>可立刻用的一步：</b>遇到卡住的难题，先别加资源、加人手、加会议，改问一句：<b>「我们现在问的这个问题，是不是一开始就问错了层？」</b>把问题往前推一层（现象 → 机制）或往后推一层（现象 → 装置），往往比在原地加深追问更快破局。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>规模感来自“细节的密度”，不来自“事件的大小”</h3>
+<p>全书最有效的恐怖场面，几乎都不是大事。一篇写象群的小说，最恐怖的一笔是<b>一头大象的鼻子把人推倒，然后一只脚掌踩下来</b>——写的是力学，不是死亡。作者甚至借人物的意识写了最后一眼：<b>已经没有眼球了，但他仍然看到了一个人</b>，然后想起女儿还在等那几条活鱼。</p>
+<p>另一处更典型：全城新闻里死伤数字快速升级——一夜三具尸体，到后来一天<b>49 人遭动物攻击、32 人当场死亡</b>，攻击者包括家犬、猫、野鸟、蜜蜂、蚂蝗。<b>恐怖不来自总数，来自“连蜜蜂和蚂蝗都在名单里”这种清单式的失控。</b></p>
+<p><b>可迁移的一点：</b>写材料、写汇报、写情况说明时，把抽象判断换成一份<b>可数的清单</b>（几件、几类、几个时间点），说服力远高于形容词。清单本身就是密度，形容词不是。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可以立刻迁移的四件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>凡是“信号比事件先到”，先查通道</h3>
+<p>书里最惊悚的设计，是<b>一台没有插电源的电视播出了当事人几小时前的私密画面</b>。事件的先后顺序被颠覆了——不是“发生了什么”，而是“谁有能力让它被看见”。<b>信号先于事件，说明问题不在当事人身上，在通道上。</b></p>
+<p>可迁移的动作：遇到“消息走漏”“风向不对”“材料提前到位”这类现象，不要先查当事人说了什么，<b>先列出消息可能走的全部路径，逐条掐时间戳</b>。哪条路径在事件之前就已经通了，问题就在那条路径上。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>把“审批流程”当成风险信号来读</h3>
+<p>第三季最有意思的一段，是全城报纸连日的头版：先是一夜三具尸体的社会新闻，接着是“罗刹计划”正式发布，然后是市议会四小时的辩论——<b>一边是连环死亡，一边是旅游开发进入表决。</b>辩论本身写得很有质感：一边说“不开放唯有死路一条”，另一边说“打开潘多拉魔盒，全城会腐化堕落”。</p>
+<p><b>危险和决策同时出现在同一份报纸的同一周，这是全书最冷的细节。</b>可迁移的一点：当一项决策正在走程序，而另一类风险正在连续发生，<b>这两件事被排在同一期简报上，需要被当成一件事来读</b>，而不是各归各口。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>收尾要落在“未完成”，而不是落在“解释完”</h3>
+<p>全书尾声的处理非常克制：逃出的人各有下落，龙卫视破产清盘，童建国下落不明，秋秋成了孤儿。而全书的主角——<b>结局是一个谁也证实不了的传闻：有人说在上海见过他，他说“你认错人了”，随后消失在人海里。</b></p>
+<p>最后一段是作者站到书外：山顶酒店，悬崖边，一个自称年近六旬的男人问他，“是你写的《天机》？”作者答“是”。对方说<b>“谢谢”，理由是——“因为你的小说是虚构的。”</b></p>
+<div class="act"><b>可迁移的一点：</b>写材料也一样。<b>能证实的写清楚，不能证实的单列一节并注明“尚无结论、已核实范围”。</b>把结论收在半路上，比编一个圆满的收尾更可信，也更经得起复核。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">4</span>记住三扇门的排序法：过去 / 现在 / 未来</h3>
+<p>全书最凝练的一处设计就是那三扇门，而它的排序标准极简：<b>不是按重要性排，是按“你已经知道多少”排。</b>左门通向你已经查清的部分，中门埋着你此刻最痛的事，右门才是出口——而它从未被打开过。</p>
+<p><b>可迁移的动作：</b>任何复杂议题都可以这样分三栏——<b>已确认的（过去）·正在发生的（现在）·尚未触碰的（未来）</b>。多数人只写前两栏，于是把“未来”这一栏永远空着，方案也就永远缺一条腿。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+
+<div class="limitation">
+<h4>边界一 · 不要把「让阅读中断」的机关当成工作方法</h4>
+<p>本书的技术核心是打断叙事——信号乱入、播放别人不知情的画面、把读者放进直播镜头里。<b>这些是叙事技法，不是管理技法。</b>把“信息突然中断、来源不明、真伪难辨”当作日常工作状态，是把风险当成了效率。任何以“信息不通畅”为常态的组织，代价最终由最不知情的那部分人承担。</p>
+</div>
+
+<div class="limitation">
+<h4>边界二 · 不要用「我是我」式的沉默作为抗辩</h4>
+<p>小说里黑衣人那句“我是我”之所以有力，是因为读者知道他身负十条人命，而且作者随后用了一整季去证明他确有理由。<b>在现实中，这句话不成立。</b>凡涉及调查、审查、问责，“拒绝说明身份”不能被记作“态度个性”，只会被记作“未配合”。<b>配合说明是程序义务，不是可以保留的尊严。</b></p>
+</div>
+
+<div class="limitation">
+<h4>边界三 · 不要把投票、辩论、评估当成天然的正当性</h4>
+<p>第三季特意写了市议会的四小时辩论，也写了考古评估、外汇收益、就业机会的测算——<b>这些都写得很有说服力。</b>而结论仍然是灾难。这不是作者在反民主，是在提醒：<b>完备的程序与正确的结论之间没有等号。</b>看到“已经过会、已经评估、已经表决”就停止追问，是把程序当成了答案。</p>
+</div>
+
+<div class="limitation">
+<h4>边界四 · 猎奇情节不可迁移</h4>
+<p>全书含大量肢解、食人、兽化、密室桥段与私密影像的情节描写。<b>这些只属于类型文学的技法，不属于可引用的材料。</b>在任何汇报、简报、培训材料中引用本书情节，本质是以猎奇替代论证，既无证据价值，也会改变文种属性。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>五个陷阱</h2>
+
+<div class="trap">
+<h4>陷阱一 · 把「已经知道很多」当成「已经接近答案」</h4>
+<p>第二季的读者会积累大量线索，越读越自信，<b>而真相恰好在此时证明线索全被播放过</b>。信息量不等于接近度。当一个团队掌握了大量材料却始终无法定性，要先问一句：<b>这些材料是现场，还是记录？</b></p>
+</div>
+
+<div class="trap">
+<h4>陷阱二 · 把「每次都有进展」当成「方向是对的」</h4>
+<p>第一季到第四季，每一季都死人、都推进、都有新设定，读者始终觉得在接近结局。<b>这是叙事最有效的牵引手法，也是最容易让人误判的。</b>任何“每轮都有进展、每轮都推翻上一轮结论”的循环，都要单独检查：我们是在逼近，还是在原地换问法。</p>
+</div>
+
+<div class="trap">
+<h4>陷阱三 · 把「细节真实」当成「整体真实」</h4>
+<p>书中的力学、广播流程、卫星直播都经得起细看，但整体世界是虚构的。<b>这正是所有虚构作品的共同特征：局部经得起检验，整体不成立。</b>读材料时务必分清两件事——哪些是可核验的局部事实，哪些是叙述者搭起的整体框架。</p>
+</div>
+
+<div class="trap">
+<h4>陷阱四 · 把「设问」当成「结论前的礼节」</h4>
+<p>第四季有一章标题就叫《记忆补丁》，全书对“记忆是否可信”反复做手脚。<b>设问是小说制造不安的手法；材料里的设问应当走向结论。</b>如果一份材料通篇是问句、疑问句、反问句，读者拿不到任何可执行的东西，那不是深刻，是回避。</p>
+</div>
+
+<div class="trap">
+<h4>陷阱五 · 把「未完成的收尾」误解为「事情没做完」</h4>
+<p>作者在尾声里让主角生死成谜，最后用一句“因为你的小说是虚构的”点破整个性质。<b>虚构作品留下未完成，是设计；现实事项留下未完成，是失职。</b>把文学的收尾习惯带进工作文稿，等于给读者一个悬案而不是一个结果。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+
+<div class="limitation">
+<h4>作者与文本的定位</h4>
+<p>《天机（全集）》是蔡骏的长篇悬疑系列合集，共四季、四十二章，另有序、尾声与歌词。全书以“天机”真人秀节目为框架，把旅游、直播、真人秀、跨国司法与宗教传说熔在一起。<b>它的价值在叙事工程，不在事实供给。</b>作为类型文学读，它是国内相关品类里结构最完整的一套样本；作为信息来源，它一条也不能用。</p>
+</div>
+
+<div class="limitation">
+<h4>可以引用的</h4>
+<p>只有<b>结构层面</b>的东西可以带走：谜题载体的逐层升级、三扇门的分类法、“我是我”所代表的拒绝说明型角色的写法、以及清单式描写带来的密度感。<b>这四项都属于表达方法，与事实无关，迁移风险低。</b></p>
+</div>
+
+<div class="limitation">
+<h4>不可引用的</h4>
+<p>情节、人物、机构、地名、事件、数据、结论——<b>一律不可引用，也不可作为类比对象。</b>尤其不得用“罗刹计划”“沉睡之城”这类书中设定去影射任何真实工程、真实项目或真实决策。<b>虚构世界的类比是修辞，不是分析。</b></p>
+</div>
+
+<div class="limitation">
+<h4>本页能解决什么</h4>
+<p>能帮你识别三种常见误判：<b>把信息量当接近度、把程序正当性当结论、把局部可信当整体成立。</b>这三条在巡察整改、数据核对、材料审核中都极常见。</p>
+<p>本页不能解决什么：<b>不能提供任何调查方法、取证手段或事实认定依据。</b>涉及具体事项，一律回到原始材料与既定程序。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>解谜的诀窍不是更用力地看现场，<b>而是去找那个决定“你们能看见什么”的装置</b>；问题不在现场，问题在通道。</li>
+<li>当一个议题越研究越糊，先别加深追问，<b>先检查问题问错了层</b>——往前推一层看机制，往后推一层看通道，中间那一层往往不是答案所在。</li>
+<li>收在半路上的结论，<b>配一份可数的清单和一个明确的“未核实范围”</b>，比一个圆满的答案更经得起复核，也更有用。</li>
+</ol>
+</div>
+</section>
+
+<div class="tags">
+<span>谜题载体升级</span><span>信号先于事件</span><span>三扇门分类法</span><span>清单式密度</span><span>未完成收尾</span><span>程序不等于结论</span><span>信息量不等于接近度</span><span>拒绝说明不可美化为个性</span>
+</div>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自蔡骏《天机（全集）》· 全部人物、机构、地名与事件均为小说设定，不可作为事实依据引用</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

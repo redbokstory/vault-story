@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兔子什么都知道 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>兔子什么都知道</h1>
+<div class="by">夏正正 文 · Q歪歪 绘 · 时光森林里兔小白、兔小灰的温柔独白与哲思</div>
+</header>
+
+<div class="warn"><b>边界一 · 虚构治愈叙事</b> · 本书是纸上时光森林的<b>童话式随笔</b>，兔小白、兔小灰的对话是<b>拟人化的温柔寓言</b>，<b>不是现实关系指南</b>。读它当取那份轻盈与善意，<b>勿将童话情感代入现实人际与亲密关系的判断</b>。</div>
+
+<div class="warn"><b>边界二 · 情绪慰藉的限度</b> · 书中的等待、离别、思念写得温柔，<b>可作情绪抚慰</b>，但<b>不替代现实中真实的情绪支持与专业求助</b>；若你正陷在孤独或低落里，现实里的陪伴与求助，比纸上的兔子更可靠。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">在叫时光森林的地方，住着兔小白、兔小灰、兔小冷、兔小暖一群兔子。它们聊喜欢、聊等待、聊记忆、聊离别，把最轻的小情绪，说出最软的道理。这不是讲大道理的书，是一本把“喜欢一个人”“等一个人”“想念一个人”都轻轻接住的随笔绘本——读完像被晒过一阵午后的凉风。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有在喜欢里笨拙、在等待里发慌、在离别里不甘的人。它不教你怎样去爱，只提醒你：喜欢本身就是一件可以“喜欢下去”的事，不必先拿到幸福的保证书。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是把紧绷的情绪松一松——很多事“先喜欢了再说”，不必等想通；二是把无关的评价放下——背后的闲话，远不如背后的“大灰狼”值得在意。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你因为别人的眼光犹豫、因为“还没结果”而不敢喜欢时，停一秒——先喜欢了再说，幸福不靠等，靠你肯不肯先迈一步。</div>
+<div class="tags"><span>治愈绘本</span><span>温情随笔</span><span>喜欢与等待</span><span>思念与离别</span><span>拟人童话</span><span>情绪抚慰</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>兔小白：把喜欢说出口的单纯</h3>
+<p>“兔小灰，我喜欢上你了，怎么办？”“喜欢下去。”——它不纠结、不求证、不先要承诺，喜欢就是喜欢。这份单纯，是全书最被珍视的底色。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>兔小灰：用轻松接住沉重的那位</h3>
+<p>“找不找得到是以后的事了，先喜欢了再说。”“就算不能找到幸福，我也已经找到你了。”它把焦虑化成一句话，是关系里那个让人安心的人。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>兔小冷：讲冷笑话的旁观者</h3>
+<p>它总在旁边抛冷笑话，把过浓的情绪稀释一点。治愈不只有温柔，也有这样轻轻的、不着痕迹的逗你一笑。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>时光森林：装下所有小情绪的容器</h3>
+<p>月光、雪地、小溪、凉风——森林把“喜欢、等待、记忆、童话、分手、秘密、思念、微笑、离开”都安放得理所当然。它是一个允许你慢慢来的地方。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“因为当你叫我的名字时，我就知道我在哪里了。”——被一个人认认真真地叫名字，竟是一种归处。这句话，送给所有在人群里偶尔觉得自己“不在场”、需要被某个人轻轻定位的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你正在喜欢一个人</h3>
+<p>“先喜欢了再说”，是对“必须想清楚才敢开始”的温柔反驳。喜欢不必先领到幸福的通行证；很多美好，恰是从“说出口”那一刻才真正开始的。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你正在等待</h3>
+<p>书中把“深信有些幸福只要肯等待就一定会到来”写成一种“病征”，轻轻调侃了等待的执念。等待可以是温柔的，但不必把它供成信仰——幸福很少只因等待而到。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你正在想念或离开</h3>
+<p>“我不在你身边的时候你会常常想我吗？”“没什么事做时就会想你吧。”离别被说得这样轻，却最戳人。它让想念不必羞耻，离开也不必壮烈。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不把童话当现实关系指南</h4>
+<p>兔子的对话是<b>拟人化的温柔寓言</b>，不是处理真实亲密关系的操作手册。<b>不可把“喜欢下去”“先喜欢了再说”直接套用到现实关系判断</b>；现实里的喜欢，仍需边界、尊重与相互负责。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不替代真实情绪支持</h4>
+<p>书中的温柔可作<b>情绪抚慰</b>，但<b>不替代现实中真实的陪伴、情绪支持与专业求助</b>。若长期陷在孤独、低落或关系困境中，现实里的倾听者与专业帮助，比纸上的兔子更可靠。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成“幼稚的儿童读物”</h4>
+<p>只看见兔子卖萌，会漏掉它其实在谈喜欢、等待、离别这些成人也未必想得清的事。轻的形式里，装的是不轻的情绪。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把“等待”读成被动的浪漫</h4>
+<p>书里恰恰用“病征”调侃了“等幸福到来”的执念。把被动等待当成深情，是对自己的耽误；这句玩笑，是给“等待”的一记温柔醒拍。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 过度共情悲伤、忽视轻盈</h4>
+<p>只盯着“离别”“思念”伤感，会错过全书真正的礼物——把情绪接住后轻轻放下的能力。治愈不是更会哭，是更会“喜欢下去”。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>在喜欢与等待里给自己松绑；学习把无关评价放下、把真实威胁看清；把想念与离别说得轻一点、诚实一点；借童话的轻盈，安放成年人的小情绪。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作现实亲密关系的操作指南或承诺依据；替代真实情绪支持与专业求助；把“等待幸福”浪漫化而延误现实中的行动与决定。绘本是慰藉，不是答案，也不是处方。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>“先喜欢了再说”——幸福不必等想通才出发，喜欢本身就是可以喜欢下去的事。</li>
+<li>背后的闲话，远不如背后的“大灰狼”值得在意；放下无关评价，是成年人最省力的清醒。</li>
+<li>被一个人认真叫名字，就是一种归处；想念不必羞耻，离开也不必壮烈。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">因为当你叫我的名字时，我就知道我在哪里了。</div><div class="a">被一个人认认真真地叫名字，竟是一种归处。最轻的一句，写尽“被看见”的踏实——我们在人群里偶尔迷路，常被一个名字轻轻定位。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">喜欢下去。</div><div class="a">三个字，是对“我喜欢上你了，怎么办”的全部回答。不求证、不犹豫、不先要承诺——喜欢本身就是可以继续下去的事，这句是全书的温柔心脏。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">身为兔子，我们只要在意背后的大灰狼就可以了。</div><div class="a">把“背后的闲话”和“背后的大灰狼”轻轻一比，教人放下无关评价。真正的威胁才值得紧张，旁人的眼光，远没有那么要紧。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">找不找得到是以后的事了，先喜欢了再说。</div><div class="a">对“必须想清楚才敢开始”的温柔反驳。幸福不靠先领到保证书；很多美好，从说出口那一刻才真正开始。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">兔小白，对我来说，你比幸福还重要。</div><div class="a">把一个人放在“幸福”之前，是全书最重的情话。它提醒：我们追的常是抽象的好，却忽略了具体的人在身旁。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">这个病最大的病征，就是深信——有些幸福只要你肯等待，它就一定会到来。</div><div class="a">用“病征”调侃等待的执念，是治愈系里难得的清醒幽默。等待可以是温柔的，但不必供成信仰；幸福很少只因等待而到。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">想象力可是最好的调味品。</div><div class="a">一句轻巧的生活箴言。单调与重复里，想象力让日常有了滋味——这也是整本绘本自己就在做的事。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">因为我们实在太留恋自己的足迹了。</div><div class="a">温柔地点出人为什么难放下：不是放不下那人，是放不下自己走过的路。离别里最诚实的一笔，是承认这份留恋。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《兔子什么都知道》（夏正正 文，Q歪歪 绘；吉林出版集团有限责任公司 2011 年《叫一声我的名字好吗》，另有长江文艺出版社 2015 年、2018 年增订版《刚好有你在》）· 拟人化童话是温柔寓言而非现实关系指南，情绪慰藉不替代现实中的陪伴与专业求助　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

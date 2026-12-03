@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林肯《日常生活》可执行精华</title>
+<style>
+:root {
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --text: #2c2620;
+  --muted: #6b6155;
+  --red: #b52d38;
+  --red-light: #f9e6e7;
+  --border: #e2dcd0;
+  --shadow: 0 8px 30px rgba(44,38,32,0.08);
+  --serif: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+.hero .meta span {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,248,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.nav-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--sans);
+}
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  fill: none;
+  flex-shrink: 0;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.card .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.one-liner {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+.one-liner strong {
+  color: var(--red);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.trap {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.trap .icon {
+  width: 22px; height: 22px;
+  stroke: var(--red);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+.trap h4 { margin: 0 0 0.35rem; font-family: var(--serif); }
+.trap p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.limitation {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.limitation h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--muted); }
+.limitation p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.takeaway {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.takeaway::before {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 1.65rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.source-note {
+  margin-top: 3rem;
+  padding: 1.25rem;
+  background: rgba(181,45,56,0.05);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.source-note a { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 4.5rem 1rem 2.5rem; }
+  .container { padding: 2rem 1rem 3rem; }
+  .card { padding: 1.25rem; }
+  .section { scroll-margin-top: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>林肯《日常生活》<br><em>可执行精华</em></h1>
+  <p class="meta">
+    <span>源：Francis F. Browne《The Every-Day Life of Abraham Lincoln》(1913)</span>
+    <span>译读蒸馏：仓颉</span>
+    <span>内容语种：中文</span>
+  </p>
+</header>
+
+<nav class="sticky-nav" aria-label="目录">
+  <div class="inner">
+    <button class="nav-btn active" data-target="core">一句话内核</button>
+    <button class="nav-btn" data-target="direction">选对方向</button>
+    <button class="nav-btn" data-target="upwind">进入前沿</button>
+    <button class="nav-btn" data-target="friction">抵御摩擦</button>
+    <button class="nav-btn" data-target="traps">陷阱与反例</button>
+    <button class="nav-btn" data-target="limits">局限边界</button>
+    <button class="nav-btn" data-target="take">三句话</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<section class="section" id="core">
+  <div class="one-liner">
+    林肯的可执行内核不在于权谋，而在于<strong>把「诚实」与「公利」焊死在底层操作系统</strong>：<br>用讲故事化解对抗、用 team of rivals 收服对手、用耐心等来时机、用承担扛住决策——<br>他的力量来自<strong>不被权力腐蚀、也不被压力压垮</strong>的那颗恒定内核。
+  </div>
+</section>
+
+<section class="section" id="direction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+    选对方向：先校准「领导力坐标系」
+  </h2>
+  <p class="section-sub">很多人把领导力误解为「掌控他人」。林肯的底层坐标只有两个不动点：诚实（integrity）与公利（common good）。坐标定错，越努力越危险。</p>
+
+  <div class="card">
+    <h3>可操作：四步定下你的底层坐标</h3>
+    <ol class="steps">
+      <li><strong>划一条不可交易的原则红线：</strong> 林肯接案子前先问「这案子正义吗」——他替被欺负的老兵遗孀打抱不平、在别人不敢接时替逃奴辩护。先写下你「绝不做」的三件事，遇到诱惑时它就是刹车。</li>
+      <li><strong>用「对公利是否有利」替换「对我是否有利」：</strong> 组阁时他说「时局太严峻，容不下野心与私怨，我需要所有这些人的帮助」。做关键决定前，强制把默认问题从「这对我有什么好处」改成「这对我们要守护的东西有什么好处」。</li>
+      <li><strong>把「敌友标签」换成「能否共事」标签：</strong> 他故意任用曾公开蔑视自己的斯坦顿、政见迥异的蔡斯与西华德。列一份「我尊重其能力但不喜欢的人」名单，关键岗位优先考虑他们。</li>
+      <li><strong>拒绝被头衔异化：</strong> 身为总统，他极少自称「总统」，总说「这个位置」「这里」。拿到任何职位/权力后，刻意用「岗位」而非「我」来指称自己，能保住清醒。</li>
+    </ol>
+    <div class="tags"><span class="tag">诚实优先</span><span class="tag">公利过滤器</span><span class="tag">化敌为同僚</span><span class="tag">反头衔异化</span></div>
+  </div>
+</section>
+
+<section class="section" id="upwind">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    进入前沿：掌握几项高杠杆的「林肯式」能力
+  </h2>
+  <p class="section-sub">「staying upwind」在林肯这里 = 站在对抗的逆风处，用连接而非强攻化解阻力。以下四项是他反复使用、可复制的硬技能。</p>
+
+  <div class="card">
+    <h3>能力一：用讲故事与幽默当领导工具</h3>
+    <p class="lead">他自言「靠着幽默活着，没有它我早就死了」。故事不是消遣，而是他化解对抗、赢得信任、缓解紧张的主武器——立法会上一则轶事能让全场笑到失态、对手哑口。</p>
+    <ol class="steps">
+      <li><strong>建一个「恰当故事库」：</strong> 遇到棘手沟通前，先想一则能映射对方处境的短故事，用故事搭桥再谈正事。</li>
+      <li><strong>用幽默化解敌意，而非硬刚：</strong> 被挑衅时讲个笑话把气氛卸掉，比正面冲突更能让对方放下戒备。</li>
+      <li><strong>敢于拿自己开涮：</strong> 他常讲自己「被路人归还丑陋小刀」的段子。自嘲是最快的信任催化剂。</li>
+    </ol>
+    <div class="tags"><span class="tag">故事搭桥</span><span class="tag">幽默卸力</span><span class="tag">自嘲 trust</span></div>
+  </div>
+
+  <div class="card">
+    <h3>能力二：team of rivals —— 把对手纳入阵营</h3>
+    <p class="lead">他组的内阁几乎全是政敌：西华德、蔡斯、斯坦顿（后者曾恶毒攻击他）。他说「若成功，荣耀足够所有人分」。这不是宽恕表演，而是主动吸收最强大脑。</p>
+    <ol class="steps">
+      <li><strong>在关键岗位优先用「能力强但和你不对付」的人：</strong> 他们往往最不敢糊弄你，也带来你视野外的信息。</li>
+      <li><strong>公开给对手舞台：</strong> 让政敌在你麾下建功，比你亲自赢一次更能巩固大局。</li>
+    </ol>
+    <div class="tags"><span class="tag">吸收最强大脑</span><span class="tag">化敌为资源</span></div>
+  </div>
+
+  <div class="card">
+    <h3>能力三：共情式倾听 + 清晰书面表达</h3>
+    <p class="lead">白宫里他见所有人，被发现时「身体前倾、双手抱膝」地听。同时，重要决定他必写下来——给麦克莱伦的信、给格里利的回信、就职演说，字句克制而精准。</p>
+    <ol class="steps">
+      <li><strong>先听完再判断：</strong> 来人陈述时只听、只问、不急着反驳；用「我理解你的难处」开头。</li>
+      <li><strong>重大决策先落笔：</strong> 把想法写成一两页清晰文字，既理清自己，也留给历史与良知校验。</li>
+    </ol>
+    <div class="tags"><span class="tag">先听后断</span><span class="tag">落笔定念</span></div>
+  </div>
+</section>
+
+<section class="section" id="friction">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    抵御摩擦：守护内核不被权力腐蚀或压垮
+  </h2>
+  <p class="section-sub">权力会腐蚀人，压力会压垮人。林肯的可贵，是在四年炼狱里让内核反而更亮。四道防御动作：</p>
+
+  <div class="card">
+    <h3>守护内核的四项操作</h3>
+    <ol class="steps">
+      <li><strong>耐心等时机（bide his time）：</strong> 解放黑奴他顶住格里利「两千万人的祈祷」式催逼，坚持「等正确的时刻来临再落子」。给每个重大决策设「成熟条件」，条件不到不发。</li>
+      <li><strong>敢于独自担责：</strong> 在举国反对下复任麦克莱伦，他平静地说「命令是我下的，我向国家负责」。在争议中拍板后，把名字署上去，不甩锅给程序。</li>
+      <li><strong>道德勇气优先于政治安全：</strong> 他冲下楼板保护被围攻的友人、拎着斧柄独自去开路障；自认「肉体的怯懦或许有，道德上的怯懦我从未有过」。人群压力下，先护该护的人。</li>
+      <li><strong>谦逊自愈、当面认错：</strong> 对因丧妻而烦躁时粗暴待人的斯科特上校，他次晨登门：「我昨夜是个畜生，毫无借口。」承认错误要快、要当面，用自嘲代替防御。</li>
+    </ol>
+    <div class="tags"><span class="tag">等得起</span><span class="tag">敢担责</span><span class="tag">道德勇气</span><span class="tag">当面认错</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    常见陷阱与反例
+  </h2>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 1：把「好人」误读成「软弱」</h4>
+      <p>林肯年轻时被人断言「太诚实，成不了好律师」。反例：他偏偏靠诚实和替弱者出头赢得了信任与案件，诚实不是短板而是品牌。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 2：被头衔与权力异化</h4>
+      <p>多少人一坐上位就换成「我/本部门」的口吻。反例：林肯拒绝自称总统，用「这里」「这个位置」指代，权力越大越把自己当「临时看门人」。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 3：被舆论推着走、为表态而行动</h4>
+      <p>格里利以「二十 million 人」施压要他即刻废奴。反例：他回信定锚「我的首要目标是拯救联邦」，坚持按军事与宪法时机行事，不为讨好舆论提前出牌。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 4：把幽默当逃避责任</h4>
+      <p>幽默若用来回避，就成了伪善。反例：林肯用故事化解对抗，但事后粗暴待人会亲自登门道歉——幽默是连接工具，不是甩锅工具。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 5：只团结「喜欢自己的人」</h4>
+      <p>多数领导喜欢用顺手的人。反例：林肯刻意起用曾羞辱他的斯坦顿，且说「我要让林肯当上总统」——把最强对手变成最铁的执行者。</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    <div>
+      <h4>陷阱 6：把仁慈误当优柔</h4>
+      <p>对南方平民与将领宽容，不等于对叛乱手软。反例：他签署解放宣言、封锁南方港口、暂停人身保护令——内核柔软，手段毫不犹疑。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    林肯与这本传记的局限与边界
+  </h2>
+
+  <div class="limitation">
+    <h4>1. 轶事体的仰慕滤镜</h4>
+    <p>本书是 500 多位亲友回忆的汇编，成书于林肯去世近 50 年后，充满景仰与美化，不是中性学术史。凡涉及品格结论，都应意识到「追认效应」。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>2. 19 世纪美国内战的时代前提</h4>
+    <p>他的许多技能（公开讲故事、绅士决斗式勇气、奴隶制语境下的道德抉择）根植于特定时代。直接套用现代组织场景时，需重新翻译。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>3. 幸存者偏差</h4>
+    <p>成功者的品格被反复书写，并不等于「有这些品格就一定成功」，也不等于「缺这些品格就失败」。它提供的是可借鉴的操作，不是因果定律。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>4. 不适用于「效率/技巧速成」</h4>
+    <p>这不是一本教你怎么开会更高效、怎么写邮件更短的手册。它给的是长期可信度与内核稳定的方法，短期功利诉求会落空。</p>
+  </div>
+
+  <div class="limitation">
+    <h4>5. 来源说明</h4>
+    <p>本页蒸馏自 Francis F. Browne《The Every-Day Life of Abraham Lincoln》(Chicago: Browne &amp; Howell, 1913) 英文全文（公有领域）。内容依据第 I–VI、XV–XVI、XX–XXI 章及序言中代表人物的回忆提炼，部分记忆可能存在失真。如需严谨引用，请回到原书与 Nicolay &amp; Hay 等权威传记。</p>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    可以立刻带走的三句话
+  </h2>
+
+  <div class="takeaway">林肯的力量不来自权力，而来自把「诚实」和「公利」焊死在底层操作系统上——坐标对了，努力才不跑偏。</div>
+  <div class="takeaway">把敌人变成同僚（team of rivals），比把同僚变成敌人更需要勇气，也更划算。</div>
+  <div class="takeaway">真正的坚韧是四件事：等得到时机、扛得起责任、认得下错误、笑得出自己。</div>
+</section>
+
+<div class="source-note">
+  <strong>来源说明：</strong>本页蒸馏自 Francis F. Browne《The Every-Day Life of Abraham Lincoln》（1913，公有领域英文传记）。核心文本依据序言（编纂意图）、第 I–VI 章（早年诚实品格、讲故事、辩护逃奴）、第 XV–XVI 章（组阁、team of rivals、就职与内战开局）、第 XX–XXI 章（麦克莱伦复任担责、解放黑奴的耐心与时机）等关键章节精读。所有内容已译为中文。本传记为亲友回忆汇编，存在美化与年代失真，学术引用请以原书为准。
+</div>
+
+</main>
+
+<footer>
+  仓颉蒸馏 · 单文件自包含 · 无外部依赖
+</footer>
+
+<script>
+(function() {
+  const nav = document.querySelector('.sticky-nav');
+  const buttons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.section');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const active = document.querySelector('.nav-btn[data-target="' + entry.target.id + '"]');
+        if (active) {
+          active.classList.add('active');
+          active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

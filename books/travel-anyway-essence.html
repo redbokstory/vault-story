@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再穷也要去旅行 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>再穷也要去旅行</h1>
+<div class="by">黃愛琳（马来西亚）著 · 背包旅行随笔（非虚构 · 极简漂泊与随遇而安）</div>
+</header>
+
+<div class="warn"><b>边界一 · 旅行随笔≠客观攻略</b> · 本书为作者多年背包旅行的<b>主观体验与早年经历</b>，物价、签证、交通、安全环境均已变化，文中目的地信息非当下攻略，引用须回原书与年代，请勿当事实定论。</div>
+
+<div class="warn"><b>边界二 · 巡察适配</b> · 书中对各地风土、人群的个人化观察属作者视角，<b>不得迁移为对任何国家、地区、行业或干部的评价</b>；凡涉及评价须依规依纪、以客观证据为准，不得凭旅行叙事替代调查取证与组织程序。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">方法论骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">旅行不是有钱人的专利；背起一个包、放下周密计划、随遇而安，就能在路上遇见自由，也遇见天涯海角的同类。这不是穷游攻略，而是一个长期漂泊者用脚步写下的“轻装生活”样本。</div>
+<div class="card">
+<h3><span class="num">▍</span>方法论骨架：背包极简 → 随遇而安 → 互助网络 → 把意外当插曲</h3>
+<p><b>背包极简</b>：一个包走天下，饮食随当地变化。<b>随遇而安</b>：不订死计划，只画大概蓝图就出发。<b>互助网络</b>：背包客地盘、客栈、寺庙、朋友家落脚，信息互通。<b>把意外当插曲</b>：搭错车下一站下，被赶出来再找下家。<b>自由与漂泊</b>：把时间交还给自己，享受完全属于自己的空间。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一种“少带一点、多信一点”的姿态——把对确定性的执念放下，路反而更宽。随笔的细节可借，其路线与安全前提须放回当下重估。</p>
+</div>
+<div class="act"><b>当天能用：</b>下次计划被搅乱，先别恼——把它当“插曲”而非“事故”，往往拐个弯遇见更好的落脚处。</div>
+<div class="tags"><span>背包极简</span><span>随遇而安</span><span>漂泊</span><span>互助网络</span><span>自由</span><span>黃愛琳</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>方法论骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>背包极简 · 一个包走天下</h3>
+<p>① 作者长年在路上，一个背包装下全部家当，饮食也随当地习惯而改变。② 即使想念家乡菜，也只在偶遇同乡分享时才解馋，不为此破费。③ 轻装带来的是随时能走、随处能停的自由。</p>
+<div class="quote">像我这样的背包旅行者，即使真的很想吃，也只能画饼充饥。</div>
+<div class="act"><b>做法：</b>出行前列“不带清单”比“带清单”更有用——少一样非必需，路上就多一分从容。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>随遇而安 · 不订计划只画蓝图</h3>
+<p>① 欧洲之行“并没有为自己订下特别的计划，只是在心中画了一个大概的蓝图”。② 自助旅行充满刺激，“永远无法猜测下一步会发生什么事情”。③ 把未知当礼物，而非风险。</p>
+<div class="quote">我想，到时还是随遇而安吧！反正自助旅行是充满刺激的，永远无法猜测下一步会发生什么事情。</div>
+<div class="act"><b>做法：</b>给行程留白——只定首尾与关键节点，中间留出被偶遇改变的余地。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>互助网络 · 背包客地盘与落脚处</h3>
+<p>① 每到一地，背包客会聚在固定“地盘”（如曼谷 Kao Shan），客栈、酒吧、网吧密集，像漂泊者的“家”。② 借住寺庙、朋友家、客栈，都是低成本落脚点。③ 背包客一条心，谁发现物美价廉就互通有无。</p>
+<div class="quote">每次去到曼谷，都会到 Kao Shan……一眼望去客栈和酒店多得不得了，旅行者无处不在。</div>
+<div class="act"><b>做法：</b>到一个新环境，先找“同好聚集地”——信息、安全感和归属感，往往在那里最先拿到。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>把意外当插曲 · 搭错车下一站下</h3>
+<p>① 在伦敦买周票卡，“搭错车，下一站下就是了”，不必为失误焦虑。② 被客栈老板赶出来，天黑了也先走路再找下家，找到更舒服的反而值得。③ 进藏卡车、顺风车等波折，都被写成从容的小插曲。</p>
+<div class="quote">反正我买的是周票，搭错车，下一站下就是了。</div>
+<div class="act"><b>做法：</b>给“失误”设上限——多数错成本有限，认了、补一步，比停在懊恼里划算。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>自由与漂泊 · 把时间交还自己</h3>
+<p>① 作者反复“释放自己”，背起包开始新一段旅程，享受完全属于自己的空间。② 漂泊不是无根，而是主动选择流动。③ 在公园、街头、陌生人的善意里，重新确认“自由”的形状。</p>
+<div class="act"><b>做法：</b>定期做一件“不为任何产出”的事——把时间还给自己，是防止被日程吞掉的解药。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>轻装：少带非必需，多留从容</h3>
+<p>物质极简带来行动自由；这一条不只旅行，工作与决策里同样成立。</p>
+<div class="act"><b>拿走：</b>面对复杂任务，先砍掉“看起来重要其实不必”的环节，主干反而跑得动。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>留白：计划只到关键节点</h3>
+<p>过度排满会失去应变弹性；留白让偶遇和拐点有进入的空间。</p>
+<div class="act"><b>拿走：</b>排日程时强制留空档，把“突发”当成计划的一部分而非敌人。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>互助：先找到“同好地盘”</h3>
+<p>信息、安全感、归属感常在同类聚集处率先形成；主动接入比单打独斗省力。</p>
+<div class="act"><b>拿走：</b>进新环境先找社群／圈子，少走弯路的速度远超独自摸索。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>旅行随笔是主观体验，非攻略</h3>
+<p>书中为作者个人经历与感受，目的地信息停留在成书年代，引用须回原书语境，勿当当下攻略。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>作者女性独行有特定风险视角</h3>
+<p>书中多次提到“女生”“安全”考量（如不敢随便搭顺风车），其风险判断有性别与年代背景，不可直接套用他人。</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>物价、签证、安全环境均已变化</h3>
+<p>早年背包客的低成本与宽松环境，与今日大不相同；照搬路线与预算会失真。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>与巡察公务适配（同边界二）</h3>
+<p>书中对各国风土、人群的个人化观察不得迁移为对任何国家、地区、行业或干部的评价；评价须依规依纪、以客观证据为准。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 把穷游浪漫化，忽视安全与身体极限</h4><p>把“省钱＋冒险”当勋章，容易忽略真实风险与体力透支；自由的前提是平安回来。</p></div>
+<div class="trap"><h4>陷阱二 · 盲目模仿作者路线</h4><p>尤其女性独行、进藏卡车、路边拦顺风车等，作者的运气与年代不可复制，照搬可能危险。</p></div>
+<div class="trap"><h4>陷阱三 · 把“随遇而安”读成“不做任何准备”</h4><p>作者是“画了蓝图再随遇而安”，不是无脑上路；完全不准备只会放大风险。</p></div>
+<div class="trap"><h4>陷阱四 · 把漂泊当逃避现实与责任</h4><p>长期在路上若只为躲开工作、关系与难题，漂泊就成遁词；流动要有方向。</p></div>
+<div class="trap"><h4>陷阱五 · 过度依赖陌生人好意</h4><p>书中多受助经历，但把安全全押在他人善意上极不可靠；善意要接，底线要守。</p></div>
+<div class="trap"><h4>陷阱六 · 把省钱当唯一目标</h4><p>为省而省会错过体验，也易把自己逼到不安全境地；钱是手段不是目的。</p></div>
+<div class="trap"><h4>陷阱七 · 把主观随笔当客观目的地指南</h4><p>作者的感受、物价、路况都已过时，当“权威攻略”用会误事；查最新信息再决定。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>它是随笔，不是攻略手册</h4><p>可取的是“轻装、留白、互助、把意外当插曲”的生活姿态，不是任何具体地点的出行方案。</p></div>
+<div class="limitation"><h4>年代与风险已变</h4><p>书中多为作者早年经历，物价、签证、治安与今日不同；借鉴精神，重估前提。</p></div>
+<div class="limitation"><h4>女性独行风险不可忽略</h4><p>作者多次自陈性别带来的安全顾虑；他人出行须按自身情况重新评估，不照搬。</p></div>
+<div class="limitation"><h4>与公务硬界限</h4><p>对各国、各地区、各行业的评价必须抛开旅行滤镜，以书证／物证／第三方记录为准，不得凭随笔叙事替代调查取证与组织程序。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>一个包、一份随遇而安，就能上路——<b>自由不靠存款厚度，靠把执念放下</b>。</li>
+<li>把意外当插曲：<b>搭错车，下一站下就是了</b>；多数失误成本有限，认了补一步比懊恼划算。</li>
+<li>路上自有同类：<b>背包客地盘是漂泊者的“家”</b>；先找到同好聚集处，信息与安全感和归属感最快到手。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是省钱秘籍，而是一种姿态——<b>你看她背起包一次次出发，看的其实是你敢不敢把计划留白、把时间还给自己。</b></div>
+<div class="tags"><span>少带一点</span><span>计划留白</span><span>互助网络</span><span>意外是插曲</span><span>漂泊有方向</span><span>公务不类比</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《再穷也要去旅行》（黃愛琳，背包旅行随笔）· 书中为作者早年个人经历与主观体验，物价、签证、安全环境均已变化，引用须回原书与年代，请勿当客观攻略定论</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

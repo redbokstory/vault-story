@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复活 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .steps{counter-reset:s;list-style:none;margin:10px 0;}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin:9px 0;}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 世界文学经典 · 长篇小说</div>
+  <h1>复活</h1>
+  <div class="sub" style="margin-top:14px;color:var(--muted);font-size:14px;letter-spacing:.5px;">〔俄〕列夫·托尔斯泰 著 · 王景生 译 · 北京燕山出版社 2013 年 7 月版（“文学文库 040”，ISBN 9787540225360，416 页，25 元；王景生译本另有北京燕山 2001／2004 版、重庆出版社 2008 年“企鹅经典”版 ISBN 9787536691841、四川人民出版社 2021 年鲸歌版 ISBN 9787220119620；电子书所据版本未锁定，以版权页为准）· 原作 Воскресение · 仓颉蒸馏</div>
+  <div class="ribbon">忏悔 · 宽恕 · 精神复活 · 道德良知</div>
+  <p class="one-liner">一个人如何从上流社会的堕落中走回良知——托尔斯泰给的不是教条，而是一条“认识罪恶—承担责任—宽恕他人”的精神复活之路。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书为列夫·托尔斯泰的<b>长篇小说（文学虚构）</b>，王景生译本。人物聂赫留朵夫、玛丝洛娃及全部情节均为<b>文学创作</b>，或取材真实故事经艺术加工，<b>非史实、非案例记录</b>。书中对俄国社会、司法、教会的批判是<b>作者的时代观察与文学表达</b>，不作现实制度对号，不得据此评判任何现实机构与群体。</div>
+<div class="warn"><b>边界前置（二）：</b>书中大量涉及<b>东正教信仰、道德说教与“勿以暴力抗恶”思想</b>，均属人物的精神探索与作者的思想立场，<b>非宗教教义、非行为准则</b>。本页只萃取“反省—担责—宽恕”的可迁移精神骨架，不信奉、不宣扬任何具体宗教主张；对人生意义的思考属个人价值判断，读者须独立思考。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <h3>这本书在讲什么</h3>
+  <p>贵族青年聂赫留朵夫诱奸了姑姑家的养女卡秋莎（玛丝洛娃），后在法庭上作为陪审员重逢——她已被诬告为杀人犯。他良心发现，为她奔走申诉、跟随流放西伯利亚，在此过程中一步步认清自己的罪恶、贵族特权的虚伪与整个司法制度的荒谬，最终在精神上“复活”。玛丝洛娃也在与他及政治犯的接触中重拾尊严，获得新生。</p>
+  <div class="card">
+    <div class="ct"><span class="num">骨</span>方法论骨架：省—担—宽</div>
+    <ul>
+      <li><b>省（认识自我）：</b>从“灵魂扫除”到痛悔劣行，先承认自己才是问题的根源。</li>
+      <li><b>担（承担责任）：</b>不把过错推给环境或他人，用行动补偿——奔走、申诉、跟随流放。</li>
+      <li><b>宽（宽恕他人）：</b>悟到“不存在本身无罪的人”，从惩罚逻辑转向宽恕逻辑。</li>
+    </ul>
+  </div>
+  <p>本页取走的是一种“以良知为尺、以行动赎过、以宽恕解怨”的精神重建法。</p>
+  <div class="tags"><span class="tag">自我反省</span><span class="tag">承担责任</span><span class="tag">宽恕</span><span class="tag">精神成长</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+
+  <div class="card">
+    <div class="ct"><span class="num">1</span>反省诚实化：先认清自己</div>
+    <ul>
+      <li>聂赫留朵夫反复做“灵魂扫除”——定期检视自己，揭去自我美化。</li>
+      <li>他痛悔过去的劣行，放弃“我是一片好意”的自我开脱，直面动机中的自私。</li>
+      <li>对母亲的回忆中，他看到“盼望她死是为了让自己摆脱”的真相——反省要挖到真实动机。</li>
+    </ul>
+    <div class="quote">“他痛悔过去的劣行，开始走上精神“复活”的道路。”<span class="src">——译序概括：复活的起点，是痛悔而非辩解。</span></div>
+    <div class="act">可执行：复盘一件憾事时，先写下“我当时真正的动机是什么”，把自我美化剥离掉。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">2</span>担责行动化：用行动而非忏悔补偿</div>
+    <ul>
+      <li>认罪之后不止于内心愧疚，而是奔走申诉、探望、陪同流放，把愧疚变成持续的行动。</li>
+      <li>“正因为这事难办，才引起了他的责任感”——困难本身是责任的试金石。</li>
+      <li>拒绝在“玛丝洛娃已判苦役”的前提下追求自己的婚姻幸福——把他人处境置于个人幸福之上。</li>
+    </ul>
+    <div class="quote">“他感到他应当唤醒她的灵魂，又感到这是非常难办的；不过，正因为这事难办，才引起了他的责任感。”<span class="src">——责任感的分量，恰由事情的艰难程度衡量。</span></div>
+    <div class="act">可执行：把一次道歉写成“我具体做了什么来弥补”，而非停留在“对不起”。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="num">3</span>宽恕升级化：从惩罚他人到律己</div>
+    <ul>
+      <li>悟到“不存在本身无罪因而可以惩罚别人的人”——放弃裁判他人的资格感。</li>
+      <li>把道德标准从“高于别人”转向“高于自己公认的水平”——真正的优越是自我要求。</li>
+      <li>良心上的律令才是力所能及、可以真正把握的——把可控的做好，而非苛求结果。</li>
+    </ul>
+    <div class="quote">“要永远宽恕一切人，要无数次地宽恕人，因为不存在本身无罪因而可以惩罚和改造别人的那些人。”<span class="src">——全书道德核心：宽恕不是纵容，是放弃自以为纯洁的裁判权。</span></div>
+    <div class="act">可执行：与人冲突后，先问“我在这件事上完全无责吗”，再决定是否追究对方。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <h3>与什么共鸣</h3>
+  <p>与道德哲学、文学中的“忏悔意识”、责任伦理、宽恕研究同频；与一切“以良知面对自我、以行动承担后果”的立场共振。</p>
+  <h3>适合谁读</h3>
+  <p>思考责任与宽恕的读者；对俄国文学与托尔斯泰思想有兴趣者；在反思中获得成长的人。</p>
+  <div class="steps">
+    <div class="li">先读“反省诚实”：学会剥离自我美化、直面真实动机。</div>
+    <div class="li">再读“担责行动”：用可验证的行动代替空泛的忏悔。</div>
+    <div class="li">最后读“宽恕升级”：放下裁判他人的资格感，回到律己。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <h3>读了再蒸馏的纪律</h3>
+  <p>本书是文学作品，情节与人物服务于思想探索而非还原史实。本页金句均为原书句子（含译序评述）的摘取，<b>不可脱离文学语境当作现实准则或社会结论</b>；金句逐字回源核校，但不代表本页认同其全部宗教或社会立场。</p>
+  <h3>价值判断的硬界限</h3>
+  <p>关于信仰、道德、幸福与人生意义的思考属个人价值判断，无统一答案；本页只呈现“反省—担责—宽恕”的精神骨架，不提供标准答案，也不引导任何具体宗教或政治立场。读者须结合自身实际独立思考。</p>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <h3>误读此书的最危险方式</h3>
+  <div class="trap"><b>一、把小说当史实。</b>人物与情节是文学虚构，不能据此给俄国社会或司法下历史定论。</div>
+  <div class="trap"><b>二、把宗教说教当行为准则。</b>书中的信仰表达是人物与作者的探索，不作现实信条。</div>
+  <div class="trap"><b>三、把宽恕读成无原则纵容。</b>它针对的是“自以为无罪的裁判权”，不是放弃是非判断。</div>
+  <div class="trap"><b>四、把赎罪读成自我感动。</b>真正的复活靠持续行动（奔走、陪同流放），不是内心愧疚的自我消耗。</div>
+  <div class="trap"><b>五、只看爱情线不看思想线。</b>男女主人公的关系是载体，全书骨架是精神复活与道德自省。</div>
+  <div class="trap"><b>六、以文学批判对号现实。</b>作者对时代教会的批判属特定语境，不可移植为对现实的对号评判。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>体裁局限：</b>小说以情节和人物演绎思想，不宜当作道德论证或社会学结论来读。</div>
+  <div class="limitation"><b>时代局限：</b>作品反映特定时代的思想与制度，其宗教观、社会观带有历史印记，须批判性看待。</div>
+  <div class="limitation"><b>译本局限：</b>本页依据王景生中译本，金句为译者文字，不同译本表述有差异；赏析仅对应本译本。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <h3>如果只带三句话走</h3>
+  <div class="takeaway"><ol>
+    <li>复活的起点是痛悔，不是辩解——先承认自己才是问题的根源。</li>
+    <li>正因为难办才有责任感——把愧疚变成持续的补偿行动，而非自我感动。</li>
+    <li>不存在完全无罪的人——放下裁判他人的资格感，回到自己能把握的良心。</li>
+  </ol></div>
+  <h3>本页用法</h3>
+  <p>把本页当“良知复盘卡”：面对过错时依次自问——我真实动机是什么？我用什么行动弥补？我是否有资格裁判对方？</p>
+  <div class="tags"><span class="tag">反省</span><span class="tag">担责</span><span class="tag">宽恕</span><span class="tag">律己</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+  <div class="quote">“他痛悔过去的劣行，开始走上精神“复活”的道路。”<span class="src">——复活的起点：痛悔而非辩解。</span></div>
+  <div class="quote">“要永远宽恕一切人，要无数次地宽恕人，因为不存在本身无罪因而可以惩罚和改造别人的那些人。”<span class="src">——全书道德核心：放弃自以为纯洁的裁判权。</span></div>
+  <div class="quote">“履行铭刻在我良心上的这个主人的意志——却是我力所能及的，这一点我知道得清清楚楚。”<span class="src">——把可控的良知做好，而非苛求不可控的结果。</span></div>
+  <div class="quote">“他感到他应当唤醒她的灵魂，又感到这是非常难办的；不过，正因为这事难办，才引起了他的责任感。”<span class="src">——责任感的分量，由事情的难度衡量。</span></div>
+  <div class="quote">“他们比一般人优越的地方，是他们的道德标准高于一般人公认的道德标准。”<span class="src">——真正的优越是对自己要求更高，而非贬低他人。</span></div>
+  <div class="quote">“不论是谁，世上最紧要的东西，莫过于享乐，就是那种人人都追求的享乐。”<span class="src">——主人公反思上流社会的价值虚空：享乐成为唯一目标时的空洞。</span></div>
+  <div class="quote">“在世纪末的浮躁中，这位老人依然故我地在其精神世界中俯视俄国的社会，不辞辛劳地建造他的理想王国。”<span class="src">——译序写托尔斯泰晚年：在浮躁中坚守精神求索。</span></div>
+  <div class="quote">“《复活》作为托尔斯泰的“艺术遗嘱”，依旧不失为歌颂人类同情心的最华美的诗章之一。”<span class="src">——译序定评：全书落脚于人类同情心。</span></div>
+</section>
+
+<footer class="source-note">仓颉蒸馏 · 单文件零依赖 · 素材来源电子书本地提取，未上云 · 金句均回正文逐字核校　·　本书是世界文学经典长篇小说（文学虚构），人物与情节均属文学创作，非史实、非案例记录；书中对俄国司法、教会与土地制度的批判是作者的时代观察与文学表达，不作现实制度对号，不得据此评判任何现实机构、制度与国家；书中的东正教信仰、道德说教与“勿以暴力抗恶”均属人物的精神探索与作者的思想立场，非宗教教义、非行为准则，本页不宣扬任何宗教主张，我国坚持教育与宗教相分离、宗教活动须在法律法规范围内进行；对人生意义的思考属个人价值判断，读者须独立思考。</footer>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const btns=Array.from(nav.querySelectorAll('button'));
+const secs=btns.map(b=>document.getElementById(b.dataset.target));
+btns.forEach(btn=>btn.addEventListener('click',()=>{
+  document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#'+btn.dataset.target);
+}));
+const obs=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting) btns.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id));
+}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+secs.forEach(s=>s&&obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的搜主意比你多 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>你问得好，搜索引擎才能答得好</h1>
+<div class="by">《我的搜主意比你多》· 黄泰山 著 · 中国人民大学出版社 2014.9</div>
+</header>
+
+<div class="warn"><b>边界一 · 方法与工具都有强时效</b> · 书中案例、截图与语法说明基于二〇一一至二〇一四年的百度与谷歌，其中「百度空间」等服务已下线，界面与指令多有变更。<b>要学的是「怎么问」，不是照抄哪一步点哪里</b>；具体操作请以当下工具的官方说明为准。</div>
+
+<div class="warn"><b>边界二 · 检索他人信息有法律与伦理底线</b> · 书中「查清底细」的示范（用姓名、学校、手机、账号逐步检索）用于识别陌生人的风险尚可，<b>但绝不可用于人肉搜索、骚扰、侵犯隐私或非法获取个人信息</b>；检索所得须核源、辨伪、看时效，不能直接当作事实或证据使用。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">六层骨架</button>
+<button data-target="ally">可迁移</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">两个年轻人同时进公司。一个跑三趟才问清「有几家卖土豆」，一个四十分钟带回三家报价、质量比较、一位愿送货的农户，人还等在会议室。差别不在勤奋，在<b>搜商</b>——有效率地搜寻信息与资源的能力。黄泰山的判断很硬：<b>聪明加勤奋，不等于成功</b>。因为「知道」的人已经太多了，能迅速知道得深、找得到人、拿得到资源的人，才是少数。</div>
+
+<div class="card">
+<h3><span class="num">▍</span>这本书是什么</h3>
+<p>作者一九九九年毕业后做外贸营销，靠搜索开发海外买家起家，四年间公司客户数增长近六倍；二〇〇五年提出「搜商」概念，二〇一四年由中国人民大学出版社出版本书。全书八章：为什么需要搜商、搜商是什么、基本功（关键词与语法）、进阶（看透关键词／找专业人／查底细／筛选）、三维策略、被搜到、搜商改变人、搜索引擎版图。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页能帮你取走什么</h3>
+<p>一套可练的提问流程、一套可复用的关键词框架（主题词／限定词／专业词／资源词），以及一个最容易被忽略的反向能力——<b>让自己被搜到</b>。</p>
+</div>
+<div class="act"><b>当天能用：</b>把一个卡住你的问题写成三行——我要的是什么、它可能被谁用什么词描述过、我手上已有哪些线索。</div>
+<div class="tags"><span>搜商</span><span>信息检索</span><span>关键词</span><span>分解思维</span><span>职场方法</span><span>黄泰山</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>六层骨架</h2>
+
+<div class="card">
+<h3><span class="num">一</span>为什么 · 聪明加勤奋不够</h3>
+<p>买土豆的故事有续集：两年后，当年的赢家王杰升了经理，又来抱怨新人苏珊升得比他快。总经理讲了苏珊的做法——她没急着跑市场，先问了三个问题：<b>「公司里谁买土豆有经验，我能先和他交流吗？」「这次急不急？」「大概要多少、有什么特别要求？」</b>二十分钟办完，两个月后又交来一份「土豆可做五种以上菜肴、淡季多推可降本」的建议书，还靠检索找到竞争对手因高价被白领集体抗议、被迫撤换供应商的报道，帮公司拿下了几处楼宇食堂合同。</p>
+<p>差别只有一条：<b>她先定义问题，再动手找</b>。作者由此下判语：「学习不是优势，善于学习才是优势」，而「善于学习，在很大程度上等同于善于搜索加善于综合分析」。</p>
+<div class="act"><b>读点：</b>勤奋是分母，提问质量是分子。分母再大，分子小也白搭。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>是什么 · 搜商＝搜寻的意识与能力</h3>
+<p>作者特意把定义撑宽：<b>搜寻不止「搜索」，资源不止「信息」</b>。他举三例——管仲放老马带路出山谷（找的是「谁能带路」）；日本学者拍「一米一之视野」的片子，从儿童身高发现公共设施的设计盲区，意外推动产品人性化；一家人靠民警查户籍、再借电视台发寻亲启事，找回失散三十年的儿子。</p>
+<p>所以搜商包含两层：互联网的，与非互联网的。而真正的分水岭是<b>意识</b>——遇到问题，第一反应是「先搜一下」，还是「先问人、先抱怨、先凭经验猜」。</p>
+<div class="act"><b>读点：</b>最快的搜索，常常是问一个已经知道答案的人。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>基本功 · 关键词四类</h3>
+<p>作者把关键词分成四种，这是全书最耐用的框架：</p>
+<ul class="steps">
+<li><b>主题词</b>——你要找的对象本身。</li>
+<li><b>限定词</b>——对象的特征、属性、范围（地区、时间、价位、人群）。</li>
+<li><b>专业词</b>——该领域的行话，一般人不这么说话（找新办企业，用「开工」「动工」「奠基」「剪彩」「投产」「注册」）。</li>
+<li><b>资源词</b>——信息与资源集中的地方（论坛、文库、行业协会、招投标平台）。</li>
+</ul>
+<p>他的收窄示范是一条链：手机 → 智能手机 → 安卓手机 → 某品牌安卓手机 → 具体型号。范围一级级缩小，词一级级变专业。</p>
+<div class="act"><b>读点：</b>搜不到，多半不是网不好，是你用的词不是这个圈子里的词。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>语法 · 把问题问准</h3>
+<p>几条至今仍通用的：<b>停词会被忽略</b>（「的」「啊」这类虚词不参与检索，所以要按「词」而非按「句」构造关键词）；<b>引号</b>要求精确连写，避免搜「中国科技大学」跳出「中国北京科技大学」；<b>加号</b>要求同时出现几个词；<b>减号</b>排除干扰词；<b>站点限定</b>与<b>文件类型限定</b>把范围钉在某个网站或某种格式；<b>高级搜索</b>可限定时间、语言、关键词位置。</p>
+<p>他还提醒一个常被忽略的二分：<b>词搜索</b>用于「不确定」的知识，<b>短语搜索</b>用于「确定」的知识——查一句引文的出处、核一篇文章的真正来源、找现成译文，用短句比用词准得多。</p>
+<div class="act"><b>读点：</b>把「我想知道什么」翻译成「这句话在网页上会长成什么样」，搜索就成功了一半。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">五</span>三维策略 · 长度、深度、宽度</h3>
+<p>这是全书的方法论核心，也是「搜商」区别于「搜索技巧」的地方：</p>
+<ul class="steps">
+<li><b>分解搜索（长度）</b>——把复杂问题拆成子问题。拆解的钥匙词是一串：分类、步骤、环节、流程、要素、要点、标准、评估、选项、注意事项、清单。他写第一本书时，就是先问自己「写书分哪些步骤」「畅销的原因有哪些」「困难与陷阱有哪些」，再逐项搜。</li>
+<li><b>专题搜索（深度）</b>——对某个子问题深挖，向专业的人请教专业的事，做到「知道得比较深透」。</li>
+<li><b>跨界搜索（宽度）</b>——把视线放远、换资源地，跳出定式思维，去找别的行业怎么解同类问题。</li>
+</ul>
+<div class="act"><b>读点：</b>复杂问题不是「搜」出来的，是「拆」出来的；拆得对，每一步都变简单。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">六</span>反向 · 让自己被搜到</h3>
+<p>全书后半转了个身：不只你要搜到别人，还要让别人搜到你。做法是<b>关键词广告与搜索引擎优化配合</b>——让潜在客户在同一页面上看见你两次，一次是付费位，一次是自然结果，「这在很大程度上会加强客户的印象」。</p>
+<p>对企业是「众里寻他千百度」，对个人是「在人群里崭露头角」：把自己的作品、案例、观点放到能被检索到的地方，并且用别人会用的词来描述自己。</p>
+<div class="act"><b>读点：</b>搜商的一半是「找得到」，另一半是「被找到」——后者多数人从没练过。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可迁移的三件事</h2>
+
+<div class="card">
+<h3><span class="num">1</span>先定义问题，再动手找</h3>
+<p>苏珊赢在三问：谁有经验、急不急、要多少。这三问把「去买土豆」这个模糊任务，变成了可执行的检索条件。<b>绝大多数无效忙碌，都发生在定义问题之前</b>。</p>
+<div class="act"><b>拿走：</b>接任何任务，先写三行——目标是什么、约束是什么、谁已经做过。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">2</span>用「分解」把陌生领域变成清单</h3>
+<p>面对完全不懂的事，别问「怎么做」，问「它由哪些环节组成」。作者给出的十个钥匙词（分类、步骤、环节、流程、要素、标准、评估、选项、注意事项、清单）几乎可以套在任何陌生领域上。</p>
+<div class="act"><b>拿走：</b>把「我要学会某件事」，改写成「这件事的流程、要素、标准、常见坑分别是什么」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">3</span>建立自己的关键词词库</h3>
+<p>他的建议很朴素：把每次搜索中真正有效的关键词记在笔记本上，「这些搜索关键词是一笔宝贵的资源，它能在以后的搜索中为我们节约大量的时间和精力」。行话是门钥匙，攒得越多，进门越快。</p>
+<div class="act"><b>拿走：</b>每解决一个新领域的问题，留下五到十个该领域的「行话」，存进自己的词库。</div>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条边界</h2>
+<div class="card">
+<h3><span class="num">一</span>工具与案例有强时效</h3>
+<p>本书成于二〇一四年，案例多取自二〇一一至二〇一四年的百度界面，其中若干服务（如百度空间）已停止运营。<b>照抄操作步骤会失效，学提问方式才不过时</b>。</p>
+</div>
+<div class="card">
+<h3><span class="num">二</span>隐私与法律底线</h3>
+<p>书中用姓名、学校、手机号、账号逐步检索一个人的示范，本质上是<b>对他人的信息画像</b>。用于识别陌生人风险（如防诈骗）尚可，<b>用于人肉、骚扰、报复、商业窃密则越界违法</b>。凡涉及个人信息，先问三句：我有权查吗？我查了要做什么？公开会不会伤人？</p>
+</div>
+<div class="card">
+<h3><span class="num">三</span>搜到不等于为真</h3>
+<p>搜索结果只说明「网上有人这么写」。<b>须核源、看时间、辨动机、交叉验证</b>；作者自己也提醒「不能光看好评，更要看差评，因为给好评的有可能是托」。而今天的算法推荐与内容农场，使这条提醒比书里写的更要紧。</p>
+</div>
+<div class="card">
+<h3><span class="num">四</span>搜商不是万能</h3>
+<p>作者把「非互联网搜索」写进书里，正是承认：<b>有些东西搜不到</b>——隐性经验、信任、现场感、判断力。搜索能缩短「知道」的时间，缩短不了「会做」的时间。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个陷阱</h2>
+<div class="trap"><h4>陷阱一 · 只看第一页</h4><p>简单信息（天气、电话）看第一页够用；复杂问题往往在十几页之后才有真东西。书中那位高炉负责人，是在第十二页找到救命的线索。</p></div>
+<div class="trap"><h4>陷阱二 · 拿一整句话当关键词</h4><p>搜索引擎按「词」工作，虚词会被丢弃。写「我想找一个适合新手的跑步鞋推荐」不如写「跑步鞋 新手 推荐 评测」。</p></div>
+<div class="trap"><h4>陷阱三 · 只看好评，不看差评</h4><p>好评可能是托，差评才告诉你「能不能忍」。作者的原话是：看差评是看「你能否接受暴露出来的问题和毛病」。</p></div>
+<div class="trap"><h4>陷阱四 · 把「搜到」当「证实」</h4><p>同一个错误说法可以被转载一千次。搜到只是线索，不是结论；要么找到原始出处，要么找到互相独立的多个来源。</p></div>
+<div class="trap"><h4>陷阱五 · 不做分解，直接搜「怎么成功」</h4><p>问题太大，检索词就只能空泛，返回的必然是鸡汤。把「怎么成功」拆成「这个岗位的核心产出是什么、谁来评价、常见失败原因有哪些」。</p></div>
+<div class="trap"><h4>陷阱六 · 只搜互联网，忘了问人</h4><p>最快的搜索是问对的人。苏珊的第一个动作不是搜，是问「公司里谁有经验」。搜索与问人不是替代关系，是分工关系。</p></div>
+<div class="trap"><h4>陷阱七 · 不积累，每次从零开始</h4><p>搜到的好词、好站、好作者，不记下来就白搜。作者的忠告是建自己的关键词词库——这是复利最高的一件小事。</p></div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation"><h4>案例集中在二〇一一至二〇一四年</h4><p>以百度为主，兼及谷歌；服务与界面已多变更。当作「方法样本」读，不作「操作手册」用。</p></div>
+<div class="limitation"><h4>场景偏职场与外贸</h4><p>找客户、找供应商、找资料、找工作——这些场景写得很实；学术检索、法律检索、医疗检索等专业领域，书中未展开，须另学专门数据库与检索式。</p></div>
+<div class="limitation"><h4>未深谈信息甄别与算法偏见</h4><p>书成于推荐算法尚未主导信息分发之前。今天更要补一课：搜索结果被个性化排序、被商业推广挤压、被生成内容污染，如何识别。</p></div>
+<div class="limitation"><h4>是通俗方法书，不是信息科学理论</h4><p>「搜商」是作者提出的实践概念，未纳入学术体系，与情报学中的信息素养、检索策略研究可互相参看，但不可等同。</p></div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>你问得好，搜索引擎才能答得好——提问的质量，就是答案的上限。</li>
+<li>复杂问题不是「搜」出来的，是「拆」出来的；拆成清单，每一步都变简单。</li>
+<li>搜索能力的一半，是让别人搜得到你——多数人只练了前一半。</li>
+</ol>
+</div>
+<div class="onecore">这本书真正给的，不是一堆搜索技巧，而是一种<b>「先把问题变成可检索的形状」的习惯</b>：定义它、拆开它、找到这个圈子的行话、再核源辨伪。这套动作，用在搜索上省时间，用在做事上省力气。</div>
+<div class="tags"><span>搜商</span><span>提问能力</span><span>关键词</span><span>分解思维</span><span>信息甄别</span><span>被搜到</span></div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析 · 正文原句</h2>
+<div class="lead">以下摘取自本书前言与正文（回原文核校），逐句配一句赏析。这类实用书的句子不讲文采，讲的是「能不能立刻拿去做」。</div>
+
+<div class="jv">
+<div class="lab">其一 · 全书起点</div>
+<div class="q">光聪明和勤奋，够吗？答案是明显的——不够！</div>
+<div class="a"><b>赏析：</b>用一个反问把读者按在椅子上。它敢下这么硬的判断，是因为后面给了可操作的替代方案。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其二 · 为什么「知道」不值钱了</div>
+<div class="q">新时代要求我们对专业领域不能仅仅停留在「知道」的层面，因为知道的人很多。</div>
+<div class="a"><b>赏析：</b>一句话解释了整个职场焦虑：稀缺的不是信息，是深度与判断。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其三 · 人比机器早</div>
+<div class="q">搜索不是机器的专能，人的脑子才是鼻祖。</div>
+<div class="a"><b>赏析：</b>这句为全书撑开了格局：先有「找」的本能，才有搜索引擎，顺序不能倒过来看。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其四 · 搜索如查案</div>
+<div class="q">搜索有时就跟查案一样，只要能抓住一点线索，顺藤摸瓜，就能找到你要的东西。</div>
+<div class="a"><b>赏析：</b>「顺藤摸瓜」四字把复杂检索讲透了：不必一开始就知道答案，只要知道下一步往哪摸。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其五 · 核心比喻</div>
+<div class="q">你问得好，搜索引擎才能答得好，对吗？</div>
+<div class="a"><b>赏析：</b>全书最简洁的一句方法论。把责任从工具挪回提问者——这一挪，水平的差距就出来了。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其六 · 反对天赋论</div>
+<div class="q">所有的搜索技能都不是天生的，是在后天搜索实践中总结出来的。</div>
+<div class="a"><b>赏析：</b>一句反宿命的话，也是这本书能被「练」的前提：既然不是天赋，就有路径。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其七 · 分解的哲学</div>
+<div class="q">如果我们善于把复杂的问题分解为简单的问题，很多困难都能迎刃而解。</div>
+<div class="a"><b>赏析：</b>听着像常识，做起来极难。他引用笛卡尔的意思自况：只擅长两件事——拆开难题，和做好简单的事。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其八 · 三维之一</div>
+<div class="q">分解搜索就是拓展研究主题的长度。</div>
+<div class="a"><b>赏析：</b>用「长度」定义分解，用「深度」定义专题，用「宽度」定义跨界——三个维度一句话就立住了。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其九 · 反工具主义</div>
+<div class="q">搜索绝对不是简单地输入关键词，它是一件充满乐趣的创造性工作。</div>
+<div class="a"><b>赏析：</b>这句是给「搜索＝体力活」的偏见一记反手：同样一次检索，有人复制结果，有人重组答案。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十 · 一句时代判词</div>
+<div class="q">新时代的文盲，不再是不会识字的人，而是不会学习的人。</div>
+<div class="a"><b>赏析：</b>他借「学会生存」一书的判断来收束全书。识字是门槛，会学才是门票。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十一 · 方法之外的东西</div>
+<div class="q">没有什么比用心更有力量；没有什么比用心更能拉近和大家的距离；没有什么比用心更能为大家创造价值。</div>
+<div class="a"><b>赏析：</b>技术书的结尾忽然提到「用心」，并不突兀——他写书的十条方针里，最后一条就是这个。</div>
+</div>
+
+<div class="jv">
+<div class="lab">其十二 · 一句被作者自己纠正的话</div>
+<div class="q">当初你没输给我，你只是输给了一个搜索引擎而已。</div>
+<div class="a"><b>赏析：</b>作者紧接着自己改口：那人不是输给搜索能力，而是输在「搜索意识」。这句自我修正是全书最好的一课——连金句都要复核。</div>
+</div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《我的搜主意比你多》（黄泰山 著，中国人民大学出版社 2014.9）· 书中工具、界面与语法基于二〇一一至二〇一四年，多已变更；检索他人信息须守法守德，不得用于人肉、骚扰或侵犯隐私；检索结果须核源辨伪，不可径作事实或证据</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

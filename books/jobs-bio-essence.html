@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《活着就为改变世界（乔布斯传）》· 思维模型精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{background:var(--red); color:#fff; border-color:var(--red)}
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{width:26px; height:26px; color:var(--red); flex:0 0 auto}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+  .quote{
+    border-left:2px solid var(--border); padding:6px 0 6px 16px;
+    color:var(--muted); font-size:15px; margin:12px 0; font-style:italic;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+
+  .limitation{
+    border:1px dashed var(--border); padding:14px 18px; margin:12px 0;
+    border-radius:4px; background:#fffefb;
+  }
+  .limitation b{color:var(--red)}
+
+  .warn{
+    border:1px solid var(--red); background:var(--red-light);
+    padding:14px 18px; margin:14px 0; border-radius:4px; font-size:15.5px;
+  }
+  .warn b{color:var(--red)}
+
+  .takeaway{background:var(--red-light); border-radius:6px; padding:22px 24px}
+  .takeaway ol{margin:10px 0 0 20px}
+  .takeaway li{margin:10px 0; font-size:17px}
+
+  .source-note{
+    font-size:13.5px; color:var(--muted); line-height:1.8;
+    border-top:1px solid var(--border); padding-top:18px; margin-top:34px;
+  }
+  .source-note .mark{color:var(--red); font-weight:700}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:20px}
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    .wrap{padding:0 14px 70px}
+    header.hero{padding:44px 10px 30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">S T E V E　J O B S　·　J E F F R E Y　Y O U N G　&　W I L L I A M　S I M O N</div>
+    <h1>活着就为改变世界（乔布斯传）</h1>
+    <p class="sub">从被放逐者到三领域偶像——一套关于“聚焦、闭环、找人”的创新创业方法论</p>
+    <div class="ribbon">聚焦化 · 闭环化 · 人才化</div>
+  </header>
+
+  <nav class="sticky" id="nav">
+    <button data-target="core">一句话内核</button>
+    <button data-target="focus">聚焦化</button>
+    <button data-target="loop">闭环化</button>
+    <button data-target="talent">人才化</button>
+    <button data-target="traps">陷阱与反例</button>
+    <button data-target="limits">局限与边界</button>
+    <button data-target="take">带走三句</button>
+  </nav>
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这不是个人崇拜传记，是一套可迁移的创新创业方法论骨架</p>
+    <div class="one-liner">
+      乔布斯神话的内核，是一套关于“<b>做减法、建闭环、找对人</b>”的方法论：在众多机会里<b>聚焦</b>少数能掌控的战场（砍掉冗余产品线、终止无关研发）；把<b>硬件、软件、服务与品牌拧成一个生态闭环</b>（iPod+iTunes、皮克斯与迪士尼五五分账）；并坚持以<b>设计抓住产品灵魂</b>、把最贵的人才授权到一线、用产品本身去“布道”。它真正的可迁移之处，不在乔布斯的性格，而在“<b>少即是多 + 体验一体 + 人才优先</b>”这一组可复用的决策原则。
+    </div>
+    <div class="quote">
+      “苹果公司就是一支团队。”——被放逐 15 年“荒野”后重返苹果，他做的第一件事是砍产品线、止泄密、重塑“新的思想”标语；成熟期的标志，是 2000 年莫斯克尼中心放弃“临时 CEO”头衔、哽咽着说“我们都会改变的”。
+    </div>
+    <div class="card">
+      <h3><span class="num">读</span>这本书真正的骨架：一个人物，三类动作</h3>
+      <p>全书序＋三部（怒放与凋零／新的开始／东山再起）8 章＋尾声（源文件 1488 行、734KB，多年成塔 EPUB 合集明文转制、结构完整、无残损），作者杰弗里·扬与威廉·西蒙以编年体写乔布斯：被放逐 → NeXT／皮克斯 → 重返苹果 → iPod／iTunes → 与迪士尼／微软的较量 → 三领域偶像。本页不写传奇、不膜拜性格，只提炼那套让他从“被自己公司赶走”到“三个产业偶像”的<b>创新创业方法论</b>，并如实标注其管理风格的双刃性。</p>
+      <div class="act"><b>可执行：</b>读人物传记，先把“性格魅力”和“可复用方法”分开——前者不可学，后者可练。本页所有论点都落到“你下周能做的动作”，不落到“你要变成乔布斯”。</div>
+    </div>
+    <div class="tags">
+      <span class="tag r">聚焦少即是多</span>
+      <span class="tag r">生态闭环</span>
+      <span class="tag r">设计即灵魂</span>
+      <span class="tag">授权不微观</span>
+      <span class="tag">产品布道</span>
+      <span class="tag">自我迭代</span>
+    </div>
+  </section>
+
+  <section id="focus">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      论点一 · 聚焦化：在机会里做减法
+    </h2>
+    <p class="lead">多数失败不是因为机会少，而是因为战线太长——聚焦才是稀缺能力</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>砍产品线，把资源压到能赢的战场</h3>
+      <p>重返苹果时，公司产品散、各自为政、员工彼此拆台。乔布斯比前任<b>更大规模地削减研发方案</b>——他自述“把原先的方案削减了 70% 还多，剩下的 30% 几乎都是精品”（实际阿梅里奥已砍掉 80%，他接手时基本完成）。他的判断很硬：“在价格和功能无关的竞争里，苹果拼不过别人；用户买苹果，买的是风格与可操作性。”于是放弃全市场，守住设计驱动的差异化阵地。iMac 上市一年多卖出 200 万台，苹果重回长期赢利公司行列。</p>
+      <div class="quote">做 iPod 时，他直接取消与中心目标（MP3 播放器）不符的研发项目，连非由他创造的牛顿掌上电脑研发组也一并解散——“这不是追赶游戏，整个竞技场只有他才是最终的赢家。”</div>
+      <div class="act"><b>可执行（季度体检）：</b>列出你当前同时推进的 5 件事，按“是否真的能掌控胜局”划掉 3 件；把释放出的精力压到剩下 2 件，并给每件设一个“不做会怎样”的退出线。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>用“过程”代替“制度”，但要守纪律</h3>
+      <p>谈皮克斯管理时他说：“我们的制度就是没有什么制度——但这并不意味着我们没有一个过程。”过程代表自发、冒险与灵活；制度若变成官僚层，就会窒息创新。但“无制度”不等于无纪律：重返苹果后他严禁在公司外谈生意、取消公务舱特权、取消特殊违约赔偿，重塑平等主义的“同一条船”氛围。库存管理上他把阿梅里奥留下的 4 亿美元库存 9 个月内压到 7500 万美元——用机制而非口号控成本。</p>
+      <div class="act"><b>可执行：</b>审视你团队的规则——哪些在“防人”、哪些在“保过程”。保留能激发自发的流程，删掉只为管控而存在的审批；同时守住几条不可妥协的底线（保密、诚信、客户视角）。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>敢做现实妥协，换时间与生存</h3>
+      <p>聚焦不是硬扛。重返苹果后他<b>放弃苹果 GUI 知识产权、与微软签 1.5 亿美元投资协议</b>——前任阿梅里奥死守 GUI 优势不肯给，他却判断“没有微软支持，苹果在微软称霸的世界里走不出绝境”。妥协换来了现金、和平与喘息。同样，收购 NeXT 时他主动把每股报价从 12 美元降到 10 美元（最终 3.775 亿美元现金＋150 万股股票），理由是“并购价格对未来苹果无足轻重，相当于 3 天销售额”。</p>
+      <div class="act"><b>可执行：</b>遇到“守住面子 vs 换得生机”的取舍，先算“这项资产对两年后的胜负有多关键”。非核心知识产权／地盘可让，核心战场（产品体验、人才、品牌）不让。</div>
+    </div>
+  </section>
+
+  <section id="loop">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+      论点二 · 闭环化：硬件+软件+服务+品牌一体
+    </h2>
+    <p class="lead">单点产品易复制，闭环才构成护城河——而闭环的发动机是设计</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>把“设备—内容—账户”拧成一个环</h3>
+      <p>iPod 的胜负手不在播放器本身，而在 <b>iTunes 音乐商店</b>：99 美分／首、与五大唱片公司逐一签约、一键从电脑同步到口袋。乔布斯的逻辑是“iTunes 之中有 iPod，iPod 之中也有 iTunes”——硬件引流、软件留人、内容变现，三者互锁。此后又延伸到 iBook、iMovie、数码摄影，把电脑公司逐步扭成“数字中枢”公司。皮克斯对迪士尼更是把“品牌闭环”用到极致：要求所有衍生产品上皮克斯商标与迪士尼同等大小、电影收入五五分账。</p>
+      <div class="quote">“我们从不开玩笑地说，是音乐领域为苹果公司赢得了丰厚利润。”——iPod 销售额一度逼近麦金托什机，苹果从电脑公司转向音乐娱乐公司。</div>
+      <div class="act"><b>可执行：</b>做产品／项目时画一张“闭环图”：用户从哪来（硬件／入口）、沉淀在哪（软件／账户）、为何回来（内容／服务／品牌）。三环缺一，就先补那环，而非堆更多功能。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>设计不是外观，是“抓住产品的灵魂”</h3>
+      <p>设计师乔纳森·艾弗的信条：“设计是深入而全面地了解这种产品，抓住它的灵魂。”白机身 iPod、免软盘即连即用的体验，都来自这种“产品该自然得让人想不到是被设计出来的”追求。乔布斯以身作则的偏执：iMac 去掉软盘驱动器、为 iTunes 页面“3 平方英寸区域里几个词的排列”反复讨论；家里买洗衣机全家讨论两周——他把“设计”定义为深度理解，而非画皮。</p>
+      <div class="act"><b>可执行：</b>评审任何产出前先问“它的灵魂是什么、谁会为它心动”。把“用户第一次使用的 30 秒”当成设计的第一优先级，而不是把美观当最后一道油漆。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>保密与节奏，是闭环的隐形零件</h3>
+      <p>重返苹果后他“严厉止住泄密风气”——此前苹果“什么事都保密不久”，被解雇就向记者透料。保密让 iPod 在发布前保持对竞品的相对优势；而“蓄势—发布—迭代”的节奏把单次发布变成连续叙事（2001 年 iTunes 先麦金托什版、后 Windows 版；iPod 销量猛增）。产品即“布道”：发布会像艺术表演，标语“伟大的疯狂”“在世界上留下足迹”反复强化身份认同。</p>
+      <div class="act"><b>可执行：</b>重要动作分“蓄势—发布—迭代”三段排期，不在没准备好时亮底牌；对外传递用一个反复出现的短句（你的“新的思想”），而非每次换说辞。</div>
+    </div>
+  </section>
+
+  <section id="talent">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      论点三 · 人才化：找比自己强的人，并授权
+    </h2>
+    <p class="lead">神话的底座不是一个人，而是一群被放到对位置上的天才</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>找“能做我们做不了的事”的人，而非复读机</h3>
+      <p>皮克斯挑布拉德·伯德时，卡特穆尔说得很准：要找“<b>比我们更优秀、能做我们不能做的事的人，绝不是只会重复我们声音的人</b>”。伯德此前无电脑动画经验却拍出杰作，皮克斯把《超人特工队》交给他——打破所有模式、票房破纪录。乔布斯后期的成熟，正是“找人、给资源、不微观“；连最珍视的动画他也自称”不懂”，把创作交给拉塞特。</p>
+      <div class="act"><b>可执行：</b>招人／派人时，先写“这个人比我强在哪、补了团队哪块短板”，而不是“他和我合不合”。把关键任务交给那个“声音不同”的人，并公开把聚光灯让给他。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>区分“授权创意”与“死守标准”</h3>
+      <p>书里两条对照极鲜明：皮克斯／苹果对<b>创意</b>极少微观管理（乔布斯对设计只定标准、不替手），而对<b>体验标准</b>寸步不让（音质、菜单速度、按钮手感亲自挑）。反面是迪士尼的艾斯纳——连电视预告里“猫变狗”都要亲自下便条干预，被贴上“微观管理人”标签，最终在股东不信任投票（43% 反对）中被迫分权。说明：管得太细，既压制创意，也反噬自己。</p>
+      <div class="act"><b>可执行：</b>把决策分成两类——“怎么想”（授权给最懂的人）与“什么算好”（你定不可妥协的标准）。前者放手，后者用可核对的事实验收，中间不插手过程。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>自我迭代：从“傲慢”到“团队”</h3>
+      <p>序与终章反复强调那条转变弧：被赶出苹果 15 年“荒野”，让他从“傲慢无礼”变成“苹果是一支团队”。2000 年莫斯克尼中心，他放弃“临时 CEO”头衔、哽咽着说“我们都会改变的”；中年后的他仍敢作敢为，却“更富有人情味、心胸更宽广”。这是方法论能成立的前提——<b>人能改，方法才跟着升级</b>。皮克斯 IPO 后他坚持“不做过去的奴隶”，即便账面财富暴涨也不改长期下注。</p>
+      <div class="act"><b>可执行：</b>每季度做一次“我哪条旧判断该作废”的复盘。乔布斯的版本是“不做过去的奴隶”；你的版本可以是：列出 3 条一年前坚信、如今已证伪的假设，并写清是什么证据改变了你。</div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+    <p class="lead">这本书最易被误用的地方，恰恰在它最像“性格成功学”的那一刻</p>
+
+    <div class="trap"><b>把乔布斯式苛责当管理模板。</b>传记多处写他当众贬低员工、让人“几个星期信心全无”、员工宁愿走楼梯躲电梯。这是高强度驱动，也是团队损耗与人才恐惧。<b>复制他的标准，别复制他的脾气</b>；苛责能短期逼出成果，长期透支信任。</div>
+
+    <div class="trap"><b>神话个人、忽视体系。</b>苹果复苏的现金底子是前任阿梅里奥留下的 30 亿美元；iMac／低端电脑其实由阿梅里奥任内启动，iPod 的设计灵魂是乔纳森·艾弗、动画灵魂是拉塞特。书里也承认“史蒂夫又一次在别人栽好的树下乘凉”。<b>把一家公司归功一个人，会漏掉真正可学的体系。</b></div>
+
+    <div class="trap"><b>误读“现实妥协”为软弱。</b>放弃 GUI 知识产权给微软、向唱片公司让出发行费、NeXT 报价主动降价，看似让步，实则是“先活下来再谈主导”。把妥协当丢脸，才会死守非核心资产、错过窗口。</div>
+
+    <div class="trap"><b>反例：对阿梅里奥的不忠诚与攫取成就。</b>是吉尔把他拉回苹果、留下现金，他却暗中串联董事会（借埃德·伍拉德“造反”、与拉里·埃利森合谋诉讼威胁）逼宫赶走恩人，且“对攫取成就毫无愧疚”——iMac、低端电脑的功绩也被他占去。提醒：成就属于体系，抢功短期得利、长期失人心。</div>
+
+    <div class="trap"><b>反例：挤压合作方 C&G（“把幼崽吃了”）。</b>为做 iTunes，苹果用“要么卖专利要么被挤垮”逼 C&G 转让 SoundJam，挖走其核心人才，限 60 天停售，两年后 C&G 彻底关门。强势整合供应链可取，但以吞并小合作方为常态，会透支生态信任。</div>
+
+    <div class="trap"><b>反例：NeXT 的“完美主义死刑”。</b>他对 NeXT 电脑的完美要求“无异于宣判了这种电脑的死刑”——追求极致到错过市场，是聚焦的另一面陷阱。完美要服务于时机，不为完美牺牲上市。</div>
+
+    <div class="trap"><b>反例：把“封闭闭环”当万能。</b>iPod 只能播苹果商店音乐、AAC 加密防转投，短期锁住用户，也引来“价格高、生态窄”的反弹。闭环护城河有效，但别用它惩罚用户。</div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      作者的局限与适用边界
+    </h2>
+    <p class="lead">这本的边界比传奇更重要，请务必先看几条说明</p>
+
+    <div class="limitation"><b>传记含成功学叙事与作者视角。</b>杰弗里·扬与威廉·西蒙的写法带有“魅力人格崇拜”倾向，对乔布斯的负面面（苛责、对阿梅里奥不忠诚、攫取他人成就、挤压 C&G、对沃兹的疏离）虽多有提及，但整体仍服务于“神话”框架。本页提炼的是<b>可迁移的方法论骨架，不是对真实人物的定论</b>；个别事件细节为作者叙事，不宜当作史料硬证。</div>
+
+    <div class="limitation"><b>人物管理风格是双刃，不可整体照搬。</b>乔布斯的“高标准 + 零容忍 + 现实妥协”造就了苹果与皮克斯，也造成了团队恐惧与多位合作者反目。把“乔布斯式”当普适管理模板，会放大其损耗面、忽略其依赖的特定人才密度与时代窗口。<b>学其“聚焦／闭环／找人／迭代”的方法，不学其“脾气／抢功／苛责”的风格。</b></div>
+
+    <div class="limitation"><b>成败归因不等于普适规律。</b>一家公司的复兴由产品周期、市场窗口、对手失误、资本环境共同决定，书里把大半功劳归于个人叙事。迁移时须结合自身资源与时机，<b>不得用“乔布斯能做到你也能”的简单类比替代对本组织实际的诊断</b>。</div>
+
+    <div class="limitation"><b>本页精读范围。</b>源文件序＋三部 8 章＋尾声 / 1488 行 / 734KB（多年成塔 EPUB 合集明文转制、结构完整、无残损）。本页精读：序（被放逐 15 年→“苹果是一支团队”的转变弧）→ 第一部（早年、公司诞生、“让我们当海盗吧”、告别苹果）→ 第八章《重返“苹果”》（NeXT 收购、削减产品线、与微软妥协、重塑氛围、对阿梅里奥逼宫）→ 第三部（皮克斯 IPO、迪士尼 50/50 谈判、iMac/iPod/iTunes 生态闭环、数字中枢）。第二部皮克斯初创及部分章节细节未逐章精读，<b>不得以本页概括全书</b>。</div>
+
+    <div class="limitation"><b>适用边界：用其“方法”，不用其“神”。</b>本模型适用于产品、项目与创新型组织的决策参考——聚焦少数战场、建体验闭环、抓设计灵魂、授权创意而死守标准、持续自我迭代；<b>不适用于</b>把个人崇拜当管理哲学、用苛责替代辅导、用封闭惩罚用户，或作为对具体干部的评价模板。</div>
+
+    <div class="limitation"><b>给巡察公务的适配（可用与不可用）。</b><br>
+      <b>可用三条：</b>① <b>聚焦</b>——整改与督导中先抓主要矛盾、砍掉分散注意力的枝节；② <b>建闭环</b>——问题—措施—验证要成环，不只在“发了文”上停步；③ <b>找对人、授权一线</b>——把专业事交给懂行的人，自己守“什么算好”的标准。<br>
+      <b>硬界限三条：</b>① <b>不得</b>以本书为据对具体干部做定性或风格评判；② 对干部与组织的评价必须<b>依规依纪、以事实为依据、以客观证据为准</b>；③ 书中“现实妥协”“封闭闭环”等策略仅作方法启发，<b>不得</b>迁移为执纪执法的变通借口。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <p class="lead">读完这个神话，能改的只有这三件</p>
+    <div class="takeaway">
+      <ol>
+        <li><b>聚焦是稀缺能力：在机会里做减法，比在匮乏里找机会更难。</b>砍掉与“能赢的战场”无关的产品线、研发与审批（“削减 70%、剩下 30% 都是精品”），把资源压到少数差异化阵地——少即是多，不是口号是取舍。</li>
+        <li><b>单点易复制，闭环才护城河；闭环的发动机是设计。</b>把“设备—内容—账户—品牌”拧成互锁的环（iPod+iTunes、皮克斯与迪士尼五五分账），而设计不是外观，是“抓住产品灵魂”的深度理解——评审任何产出先问“它的灵魂是什么、谁会为它心动”。</li>
+        <li><b>神话的底座是一群被放对位置的天才，不是一个人。</b>找“能做我们做不了的事”的人、授权创意而死守标准、并保持自我迭代（“不做过去的奴隶”）；学其方法，不学其脾气与抢功。</li>
+      </ol>
+    </div>
+    <div class="tags">
+      <span class="tag r">聚焦少即是多</span>
+      <span class="tag r">生态闭环</span>
+      <span class="tag r">设计即灵魂</span>
+      <span class="tag">授权不微观</span>
+      <span class="tag">找对人</span>
+      <span class="tag">自我迭代</span>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：[美]杰弗里·扬、威廉·西蒙《活着就为改变世界（缔造苹果神话）》（源文件“乔布斯传_清洗.md”，多年成塔 EPUB 合集明文转制，全书序＋三部 8 章＋尾声 / 1488 行 / 734KB / 结构完整、无残损）<br>
+    精读覆盖：序（被放逐 15 年→“苹果是一支团队”的转变弧）→ 第一部（人生起步、公司诞生、“让我们当海盗吧”、告别苹果）→ 第八章《重返“苹果”》（NeXT 收购 3.775 亿美元、削减产品线、与微软 1.5 亿美元投资换 GUI 知识产权、重塑平等主义氛围、串联董事会逼宫阿梅里奥）→ 第三部《东山再起》（皮克斯 IPO、与迪士尼 50/50 分账及商标对等谈判、iMac/iPod/iTunes 生态闭环、数字中枢战略、挤压 C&G 获 SoundJam）<br>
+    说明：<b>本页为方法论精华，提炼“聚焦／闭环／找人”的创新创业骨架，非人物崇拜、非史料定论、非管理模板。</b>传记含成功学叙事与作者视角，乔布斯管理风格为双刃（苛责、对阿梅里奥不忠诚、攫取成就、挤压合作方），须辩证看待；对干部评价必须依规依纪、以事实为依据。<br>
+    备注：本文件与系列第 44 本《缔造苹果神话》为<b>同一本书</b>（同作者、同传主），本页是用“清洗版”更干净的文本做的精炼重蒸馏，建议作为该主题的规范本；若要合并，可据此更新第 44 本的云端 page。<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。源为全书序＋三部 8 章，本页仅精读核心篇章；人物成败归因不得简单类比、不得作为对干部的评价依据。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

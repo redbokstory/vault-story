@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穗子物语 · 严歌苓 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>穗子物语</h1>
+<div class="by">严歌苓 · 自传性小说集 · “少年时代的我”的印象派版本与成长记忆</div>
+</header>
+
+<div class="warn"><b>边界一 · 时代语境（“文革”底色）</b> · 本书以“文革”为时代背景，涉及动荡、人性扭曲与创伤。读它当看作<b>特定历史的文学记忆</b>，<b>不消费苦难、不对历史做轻飘的戏说</b>；史识与定论，须以史料与公论为准，小说是镜子不是史书。</div>
+
+<div class="warn"><b>边界二 · 不把儿童视角浪漫化苦难</b> · 穗子的天真、“以恶报善”与错位忠诚，是<b>特定处境的产物</b>，<b>不美化、不替时代创伤找轻松借口</b>。作者已自陈本书是“印象派版本”、故事含虚构比重，<b>不替代真实历史认知</b>。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">严歌苓自传性最浓的小说集，以“穗子”——作者“少年时代的我的印象派版本”——贯串十二个故事。成年后的作者像在画面外旁观童年的穗子：看她执迷去恋爱、背叛老外公、和“拖鞋大队”以恶报善。在“文革”的动荡底色上，一个女孩用天真与倔强丈量成人世界的残酷与温柔。书要我们看的，是记忆如何成为一个人最真、也最不可靠的历史。</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给我们每个人心里那个“少年的我”。严歌苓把成年的自己放在画面外，干着急却干涉不了——这个姿势，是所有回望童年者的共同困境：你看得清，却改不了。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走三层：一是看记忆——“印象派版本”比“客观事实”更接近一个人真正的来处；二是看成长——孩子在成人规则里如何学会以恶报善；三是看时代——动荡如何改写童年的形状。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你又想起童年某件“明明记得”的委屈或荒唐时，停一秒——记忆或许失真，但它塑造你的力道，是真切的。</div>
+<div class="tags"><span>严歌苓</span><span>自传性小说</span><span>成长记忆</span><span>文革底色</span><span>儿童视角</span><span>印象与真实</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>穗子＝“少年的我”的印象派版本</h3>
+<p>作者明言：故事并非全是穗子的经历，而是“她对那个时代的印象”。人物有原型，故事搀有不同比重的虚构，但印象真切——她忠实于印象，毫不在乎是否客观。这是整本书的方法论。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>成年我旁观童年我：爱莫能助</h3>
+<p>“看着童年的穗子抛弃老外公……以恶报恶，以恶报善，成年的我只能旁观。”回望者清，却介入不了；这份苍凉，是全书最深的情绪底。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>以恶报恶、以恶报善：畸形成长</h3>
+<p>“她绝不能背叛'拖鞋大队'。穗子已背叛了老外公，她已经只剩'拖鞋大队'这点患难友情了。”孩子在忠诚错位里学会站队，把背叛亲人当作保全——时代扭曲了是非的坐标。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>记忆的执念与变形</h3>
+<p>穗子成年后仍记得半周岁挨的那两脚；灰舞鞋里“失真变形的记忆，是小穗子这类人不幸的根源”。记忆既是最真的来处，也可能是最深的牢笼。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“穗子在成年之后对自己曾挨过的那两脚记得很清。”——我们谁没有几件“明明记得、却未必属实”的童年执念？这句话，送给所有反复回望、试图和童年的自己和解的人。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你也回望过童年的自己</h3>
+<p>成年的我们，都像在画面外旁观那个执迷不悟的少年。明知下场不妙却爱莫能助——这份距离感，是成长留给每个人的余震。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你信过“记忆比事实更真”</h3>
+<p>严歌苓把“印象派版本”摊开给你看：客观与否她毫不在乎，因为她忠实于印象。这给所有被记忆塑造、又被记忆困住的人，一个诚实的出口。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你见过孩子在成人规则里“学坏”</h3>
+<p>穗子的以恶报善、背叛老外公，不是天性坏，是时代把忠诚的坐标拧了。书让人看见：孩子的畸形成长，常常是大人的世界先动了手。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不消费“文革”苦难、不戏说历史</h4>
+<p>书中动荡与人性扭曲是特定历史的文学记忆。<b>不可当作对“文革”的轻飘戏说或情绪消费</b>；史识与定论须以史料与公论为准，小说是镜子，不是史书，也不是判决书。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不把儿童视角浪漫化</h4>
+<p>穗子的天真、“以恶报善”与错位忠诚，是<b>特定处境的产物</b>，<b>不美化、不替时代创伤找轻松借口</b>。作者已自陈本书含虚构比重，读它当与真实历史认知并行，不相互替代。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 读成怀旧甜美的“少女成长日记”</h4>
+<p>只看见轻快笔调与童年趣事，会漏掉“文革”底色与人性暗面。把书读成怀旧小品，恰恰辜负了它对时代与成长的沉重打量。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把穗子的“以恶报善”当童真可爱</h4>
+<p>把背叛老外公、站队“拖鞋大队”读成“孩子气的可爱”，是最危险的混淆。那是畸形成长，是时代拧歪了是非——不是天真，是伤。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把“印象派版本”当真实自传全记录</h4>
+<p>作者已明言故事有虚构比重、人物有原型。把它当严歌苓生平的逐字信史，会反过来误读她的诚实——她恰恰坦白：印象真切，客观与否不在乎。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思成长记忆与童年创伤；理解“印象/记忆”如何塑造一个人；在回望童年时，借成年旁观者的姿势找回对自我来处的复杂判断。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作对“文革”史实的完整来源或定论；当作儿童视角的浪漫化想象或时代创伤的轻松出口；替代对真实历史与时代创伤的现实认知。小说是镜子，不是史书，也不是赦免书。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>穗子是“少年的我”的印象派版本——记忆是真切的，客观与否作者毫不在乎，因为她忠实于印象。</li>
+<li>成年后的我们，都像在画面外旁观那个执迷不悟的自己，明知下场不妙，却爱莫能助。</li>
+<li>失真变形的记忆，是这类人不幸的根源——我们都是很久以后，才明白这一点。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">穗子是“少年的我”的印象派版本。</div><div class="a">一句话给整本书定性。不是自传，不是虚构，是“印象派”——作者把方法论摊开：她写的，是记忆里的自己，不是档案里的自己。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她和她年幼的伙伴们以恶报恶，以恶报善，成年的我只能旁观。</div><div class="a">全书最沉的一句。回望者清却介入不了——这份“只能旁观”的苍凉，是所有长大的人都尝过的无力。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">史学家都不能对历史有绝对发言权；他们呈现给我们的历史，其实是他们版本的历史。</div><div class="a">把文学记忆放在史学对面照一照：连史书都是“版本”，何况个人印象。这句，是严歌苓给“真实”下的谦卑注脚。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">所有的人物，都有一定的原型；所有的故事，难免搀有比重不同的虚构，但印象是真切的，是否客观我毫不在乎，我忠实于印象。</div><div class="a">作者的创作自白，也是读者的阅读契约：别逼它客观，它只对“印象”负责——而印象，恰恰是一个人最真的来处。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">穗子果真在母亲盛破烂的柳条筐里见到了这些物证。从此穗子就相信自己在半周岁时就有记忆了。</div><div class="a">一个女孩用“物证”给自己发明了一段记忆。荒诞又动人——我们谁没给自己的童年，补过几件“明明记得”的物证？</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">失真变形的记忆，是小穗子这类人不幸的根源，我们和小穗子本人都是在很久以后才明白了这一点。</div><div class="a">记忆既是来处，也是牢笼。严歌苓把“失真”写成不幸的根源——这句话，值得所有被回忆困住的人，贴在床头。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她绝不能背叛“拖鞋大队”。穗子已背叛了老外公，她已经只剩“拖鞋大队”这点患难友情了。</div><div class="a">忠诚的错位，是时代拧歪的坐标。孩子把背叛亲人当作保全——读来心惊，却正是动荡里最常见的成长畸变。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">穗子在成年之后对自己曾挨过的那两脚记得很清。</div><div class="a">记忆的执念，往往停在痛处。成年后仍清晰的那两脚，是一个人对童年最私人、也最不可证伪的历史。</div></div>
+</section>
+
+<footer>仓颉蒸馏 · 书摘精华 · 单文件离线可读 · 金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

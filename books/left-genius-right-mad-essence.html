@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天才在左疯子在右 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 思维模型精华</div>
+<h1>天才在左疯子在右</h1>
+<div class="by">高铭 著 · 原名《精神病人的世界》· 49 篇访谈实录</div>
+</header>
+
+<div class="warn"><b>边界一</b> · 这是一部<b>精神病人访谈实录</b>，不是精神科医学著作，也不是「天才被发现」的励志书。作者自己写得很清楚：「用词上我不想深究，<b>这也不是必交的工作报告</b>，就这么用吧」——他甚至不确定这些人是否真的属于精神病人，并使用了「至少在大多数人看来是精神病的人」这一表述。<b>本书的临床价值为零，不可用于诊断、评估或处置任何真实个案。</b></div>
+<div class="warn"><b>边界二</b> · 涉及精神健康的内容须严肃对待。凡与干部评价、组织处理、个人健康相关的事项，<b>严禁以本书的个案叙述、以「性格」「脾气」「偏执」等通俗概念替代医学诊断与组织程序</b>。对人的判断必须依规依纪、以事实为依据、以客观证据为准。干部健康信息属隐私，本页不涉及任何具体健康判断的可迁移结论。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">三个论点</button>
+<button data-target="ally">可迁移的做法</button>
+<button data-target="guard">四条边界</button>
+<button data-target="traps">七个陷阱</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">全书最重要的一句不是任何「天才」的宣言，而是作者的立场转换：<b>「其实精神病人很好沟通，没想象的那么难……所以，很多人认为精神病人是难以沟通的。实际上我觉得，跟正常人很难沟通。」</b></div>
+<p>他为了跟一位 17 岁少年谈四维生物，<b>跑了两个星期图书馆、拜访物理学家和生物学家、听自己会睡着的物理讲座、硬着头皮读量子物理基础</b>。第七次接触才有第一次对话。这就是这本书真正示范的东西：<b>当一个人的世界观与你不兼容时，先检查自己能不能听懂——而不是先判断对方是否讲得通。</b></p>
+<div class="quote">「我必须这么做，否则我没办法和他交流——因为听不懂。」</div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>三个论点</h2>
+<div class="card">
+<h3><span class="num">一</span>沟通的失败责任先归自己，不要先归对方</h3>
+<p>全书的时间线本身就是论证：<b>四次成功、一个 17 岁少年让他付出两周的「痛苦恶补」</b>。《三只小猪》里他 7 次接触失败，第 8 次才坐得下来。他把这些写在正文里，不是抱怨，是方法说明——<b>因为「听不懂」是接触失败的第一原因，而听不懂通常意味着准备不足。</b></p>
+<div class="steps">
+<li>接触前先做功课：<b>读对方会的东西、找会的人同行、准备录音设备、不带任何有尖儿的东西。</b>这些准备动作在《四维虫子》《颅骨穿孔》两篇里都明写出来了。</li>
+<li>把「他说得不对」和「我没听懂」分开：少年纠正他「三维是长度、温度、数量，不是长宽高」时，<b>他承认「他说的没错」并且承认自己紧张</b>——不是辩论，是校正。</li>
+<li>用「同频词」作敲门砖。他给孩子讲《长腿叔叔》讲《爱丽丝漫游奇境》，讲物理用「分形」「自相似」——<b>先进入对方的世界，再从那里往外说。</b></li>
+<li>把「理解」设成唯一目标，而不是「同意」。他反复写到「世界观坚不可摧」这类判断，同时继续听完整段对话。</li>
+</div>
+<div class="act"><b>可立刻用的一步：</b>任何一次沟通失败，先写一行「<b>我不懂的是：</b>____」。填不满这行，别急着换人、别急着定性、别急着写「沟通不畅」。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>一个人的内部一致性，比他的结论是否正确更重要</h3>
+<p>《第一篇　角色问题》里，患者坚称自己是「小说主角兼作者」，还能自洽地回答致命问题：<b>你写小说会把所有角色的家底身世说清楚给读者看吗？为什么不让时间跳过去？</b>他的回答是「我是主角，就必须忍受这点儿无聊」。作者的处理不是驳倒他，而是<b>承认「从他的角度讲，他的世界观坚不可摧」</b>，然后从内部提问。</p>
+<div class="steps">
+<li>先承认对方的<b>体系内部是自洽的</b>，而不是先说它错——否则对方只会加固防线。</li>
+<li>再问<b>它的推论</b>，而不是它的前提：前提通常无法被直接反驳，但推论往往可以。</li>
+<li>观察<b>在什么条件下体系会失效</b>：他自证「我无法证明你是角色」时，其实已经承认了<b>他人无法进入并验证</b>——这是体系外唯一诚实的开口。</li>
+<li>关键判断：<b>一个人是否为一个自洽的错误长期付出代价，是评估其风险最实用的信号。</b>本书里为此付出最重代价的（长期住院、婚姻破裂、失去工作）恰好是那些体系最坚固的人。</li>
+</div>
+<div class="act"><b>可立刻用的一步：</b>评估一个坚持自己看法的下属或同事时，不要只看他讲得通不通，<b>看他为这个看法付出了什么、付出了多久、还在不在付。</b>这比争论内容更能说明问题。</div>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>面对解释不了的，先承认不知道——这是唯一的诚信选项</h3>
+<p>作者在书里反复停在「我不懂」的位置上。他在《前言》里交代写作动机时说自己「是一个很懒的人」；他也承认有些患者「我是真的听不懂」。<b>而全书最有价值的一句怀疑，出自一位患者之口</b>——他在书末写道：长久以来「我一直都质疑这一切，总觉得好像有什么不对劲，但是却又发现不了什么不对劲」，一旦被点到死穴，「就算我快尿裤子了，也绝对不会动一步，我会一直听完，直到我有了自己的判断为止」。</p>
+<div class="steps">
+<li>遇到无法解释的现象，<b>允许答案停在「不知道」，并把不知道写下来</b>，而不是编一个能自圆其说的说法。</li>
+<li>区分<b>「我没理解」和「它没有解释力」</b>：前者是自己的功课，后者是判断。混为一谈会同时伤到诚实和判断力。</li>
+<li>不要用「无法解释」当免责——<b>「无法解释」只允许暂停判断，不允许停止核查。</b>核查手段仍然要继续。</li>
+<li>他的做法值得学：<b>把「我不懂」和「我查过什么」分开记录</b>。前者是对自己说的，后者是对别人负责的。</li>
+</div>
+<div class="act"><b>可立刻用的一一步：</b>材料里遇到讲不通的环节，写成「<b>此环节尚无结论，原因是：</b>____；已核实范围：____」<b>比补一个含糊的说法更有说服力</b>——因为前者可核查，后者不可核查。</div>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可以立刻迁移的四件事</h2>
+<div class="card">
+<h3><span class="num">1</span>接触前的「补课」成本，必须先付</h3>
+<p>他跟 17 岁少年谈上话，靠的不是耐心而是补课：<b>多达 7 次失败接触之后，他花了大约两周时间泡图书馆、拜物理学家和生物学家、听物理讲座、看量子物理基础书籍</b>——他自己说「我必须这么做，否则我没办法和他交流——因为听不懂」。<b>凡是要跟某个群体打交道，先付两周补课成本，比事后归因「沟通不畅」有效得多。</b></p>
+</div>
+<div class="card">
+<h3><span class="num">2</span>从对方的经验里找入口</h3>
+<p>他给孩子讲《长腿叔叔》与《爱丽丝漫游奇境》，讲分形用「随便找一棵树，看某枝树杈——那个分杈和整棵树很像」。<b>把抽象命题翻译成对方已有的经验，是本书里反复使用的一招。</b>讲制度、讲流程、讲考核，都可以照此办理：先找一个对方天天见、但从未往这个方向想的例子。</p>
+</div>
+<div class="card">
+<h3><span class="num">3</span>把「事实」和「解释」分开记</h3>
+<p>《永不停息的心脏》那段是最清楚的示范：那位生物学家看到「解剖外星人」的录像，只凭「外星人有四个手指」就判定是假的——<b>因为肌体组织生物的肢体末端映射应当齐全，四个手指意味着那是个残疾个体。</b>他的推理链是：先给规则（自相似性），再用规则排除（少数派必然有解释），而不是先下结论。<b>这正是核查工作应有的结构。</b></p>
+</div>
+<div class="card">
+<h3><span class="num">4</span>判断一个人的说服力，看他如何对待反对意见</h3>
+<p>书里最让人警觉的不是谁说了什么，而是<b>谁在遇到反对意见时立刻加固了</b>。作者的处理一律是「承认自洽 → 从内部追问 → 不强推结论」。<b>一个人若必须靠驳倒别人才能维持自己的看法，那么他的看法依赖的是压制，不是道理。</b></p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>四条不可跨越的边界</h2>
+<div class="trap">
+<h4>边界一 · 严禁把本书用作任何诊断或评价依据</h4>
+<p>本书是个人访谈实录，作者本人都不确定当事人的临床归属（他写的是「至少在大多数人看来是精神病的人」），并声明「这也不是必交的工作报告」。<b>任何健康状况、性格倾向、忠诚度、能力高低的判断，都必须依规依纪、以客观证据和规定的程序为准，不得以这本书的任何叙述为依据。</b></p>
+</div>
+<div class="trap">
+<h4>边界二 · 严禁以通俗心理概念替代医学结论</h4>
+<p>「偏执」「固执」「性格有问题」「想不开」都是日常语言，不是诊断。书中的「世界观不同」「逻辑清晰」等表述<b>是描述性的，不是评价性的</b>。把描述当评价，是这类材料最容易被误用的方式。<b>评价一个人只能用其行为记录、履职表现与可核查的事实。</b></p>
+</div>
+<div class="trap">
+<h4>边界三 · 不得把「难沟通」当成对方的过错</h4>
+<p>本书最核心的立场恰恰是反过来的：<b>「其实精神病人很好沟通」「跟正常人很难沟通」</b>。把这个原则反过来用——凡是你沟通不了的，先假定是自己没听懂——<b>这既符合本书精神，也避免了绝大多数冤枉。</b></p>
+</div>
+<div class="trap">
+<h4>边界四 · 隐私与场合：不宜在任何正式材料中引用具体个案</h4>
+<p>这些访谈包含大量个人经历、婚姻状况、疾病史与家庭细节。<b>干部健康信息属个人隐私</b>，不得用于任何形式的评价、汇报或交叉讨论；对外场合亦不宜引用具体个案。本页只提炼沟通方法，不复述任何具体个人情况。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>七个具体陷阱</h2>
+<div class="trap">
+<h4>陷阱一 · 把「善于沟通」当领导力</h4>
+<p>本书里的沟通能力<b>几乎全部来自高成本准备</b>——两周恶补、四次失败、找专家同行。<b>不是天赋，是工时。</b>把「他能和谁都聊得来」当能力特质，恰好会掩盖掉真正的要件：那部分被省略的准备时间。</p>
+</div>
+<div class="trap">
+<h4>陷阱二 · 把「我懂他」当说服成功</h4>
+<p>他做到了「同频沟通」，但从来没有做到「改变对方的看法」。<b>理解不等于认同，更不等于达成一致。</b>把「我讲得通、他点头了」记为工作成效，是常见误判。</p>
+</div>
+<div class="trap">
+<h4>陷阱三 · 把「自洽」当正确</h4>
+<p>《角色问题》里那位患者的体系在内部完全自洽，逻辑严密，还赢了作者好几回合。<b>自洽只说明它没有被自己的矛盾击倒，不说明它对。</b>核查工作必须另有外部证据标准。</p>
+</div>
+<div class="trap">
+<h4>陷阱四 · 把「无法解释」当免责</h4>
+<p>承认「不知道」是诚实的，<b>停止核查不是。</b>书里那位质疑一切的患者，态度是「我有了自己的判断为止」——<b>「有了自己的判断」是需要完成的动作，而不是拒绝完成的理由。</b></p>
+</div>
+<div class="trap">
+<h4>陷阱五 · 把「他不同意我」当风险</h4>
+<p>本书里最强固的体系，往往来自付出代价最多的人。<b>需要警惕的不是「反对我」，而是「反对我且毫无代价、还要求所有人跟着反对我」。</b>后者才是需要组织干预的情形。</p>
+</div>
+<div class="trap">
+<h4>陷阱六 · 把「患者视角」当可靠信息源</h4>
+<p>他们的世界观「令人匪夷所思」，而<b>同一套世界观里的自述内容同样可能失真</b>。本书的用法只能是<b>理解其体验与逻辑</b>，不能作为事实认定的依据——包括不能用来证明任何人做过或没做过什么。</p>
+</div>
+<div class="trap">
+<h4>陷阱七 · 把「沟通技巧」当管理替代品</h4>
+<p>本书解决的是「怎么开始对话」，不解决「这件事该不该做、对不对、谁来担责」。<b>沟通技巧不能替代判断。</b>把话说得更软，不会让错的决定变对，只会让错的决定更容易被通过。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>作者局限与适用边界</h2>
+<div class="limitation">
+<h4>局限一 · 作者不是医生，本书不构成医学材料</h4>
+<p>作者的自我定位是「因为某些原因，我接触过很多精神病人」，并明确「<b>这也不是必交的工作报告</b>」。他没有交代资质、接触渠道与时间跨度，<b>也不排除样本存在选择偏差</b>。本书可以用来学沟通，不可以用来学任何关于精神疾病的知识。</p>
+</div>
+<div class="limitation">
+<h4>局限二 · 2009—2010 年的素材，术语与认识已更新</h4>
+<p>本书成书于 2009 年前后。此后精神医学在诊断标准、术语与治疗手段上均有更新，书中的表述属<b>当事人自述与作者记录</b>，不代表现行专业共识。<b>涉及任何健康或处置问题，请以现行规范与专业意见为准。</b></p>
+</div>
+<div class="limitation">
+<h4>局限三 · 一个访谈者的视角，不是全局</h4>
+<p>这些是<b>单个访谈者单次或数次的对话记录</b>，不是长期随访，不是评估结论。书中多数人物只出现一次。<b>把一次对话中的表现当作一个人全部的样子，是最常见的误读。</b></p>
+</div>
+<div class="limitation">
+<h4>局限四 · 商业出版属性</h4>
+<p>本书原名《精神病人的世界》，出版时改名为《天才在左疯子在右》——<b>「天才」是发行标签，不是内容判断</b>。阅读时请注意：<b>这本书的卖点是猎奇，不是论证。</b>它没有提出任何可被检验的命题。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走的话</h2>
+<div class="takeaway">
+<ol>
+<li>任何一次沟通失败，先写一行「<b>我不懂的是：</b>____」；填不满这行，就不要写「沟通不畅」。</li>
+<li>面对一个坚持己见的人，先承认其体系<b>内部自洽</b>，再问<b>它的推论</b>；然后看<b>他为这个看法付出了什么、付了多久</b>。</li>
+<li>遇到解释不了的，写成「<b>尚无结论，原因是：</b>____；<b>已核实范围：</b>____」——<b>「不知道」允许暂停判断，不允许停止核查。</b></li>
+</ol>
+</div>
+<div class="onecore">这本书真正教的东西只有一件：<b>听不懂的时候，先怀疑自己——这是成本最低、也最容易被跳过的一步。</b></div>
+<div class="tags"><span>先补课再开口</span><span>承认自洽再追问</span><span>推论优先于前提</span><span>代价即信号</span><span>事实与解释分开</span><span>不知道不等于免责</span><span>健康信息不迁移</span><span>沟通不替代判断</span></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自高铭《天才在左疯子在右》（原名《精神病人的世界》）· 涉及精神健康内容的引用与事实请以原书及现行专业规范为准</footer>
+</div>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav.toc button'));
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) idx = i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===idx); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

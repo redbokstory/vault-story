@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《别跟我说你懂日本》· 方法论精华</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#fffdf8; --text:#2c2620; --muted:#6b6155;
+    --red:#b52d38; --red-light:#f9e6e7; --border:#e2dcd0;
+    --serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--serif);
+    line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 90px}
+  header.hero{
+    text-align:center; padding:64px 16px 40px;
+    border-bottom:1px solid var(--border); margin-bottom:8px;
+  }
+  .hero .kicker{
+    color:var(--red); letter-spacing:4px; font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.3;
+    margin-bottom:14px;
+  }
+  .hero .sub{color:var(--muted); font-size:15px; font-style:italic}
+  .hero .ribbon{
+    display:inline-block; margin-top:18px; padding:5px 16px; border-radius:2px;
+    background:var(--red-light); color:var(--red); font-size:13px; letter-spacing:1px;
+  }
+
+  nav.sticky{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0;
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav.sticky button{
+    font-family:var(--serif); font-size:14px; cursor:pointer;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+    padding:6px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav.sticky button:hover{color:var(--red); border-color:var(--red)}
+  nav.sticky button.active{
+    background:var(--red); color:#fff; border-color:var(--red);
+  }
+
+  section{
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:30px 30px; margin:26px 0; scroll-margin-top:70px;
+  }
+  section h2{
+    font-size:23px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section h2 .ico{
+    width:26px; height:26px; color:var(--red); flex:0 0 auto;
+  }
+  .lead{color:var(--muted); font-size:15px; margin-bottom:20px; font-style:italic}
+
+  .one-liner{
+    background:var(--red-light); border-left:4px solid var(--red);
+    padding:18px 22px; border-radius:4px; font-size:19px; line-height:1.7;
+    font-weight:600;
+  }
+
+  .card{
+    border:1px solid var(--border); border-radius:5px; padding:18px 20px;
+    margin:16px 0; background:#fffefb;
+  }
+  .card h3{
+    font-size:18px; color:var(--red); margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--red);
+    color:#fff; font-size:14px; flex:0 0 auto;
+  }
+  .steps{list-style:none; counter-reset:s; margin:10px 0 4px}
+  .steps li{
+    position:relative; padding:8px 0 8px 38px; border-bottom:1px dashed var(--border);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:8px; width:26px; height:26px;
+    border-radius:50%; border:1.5px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .steps li b{color:var(--text)}
+
+  .act{
+    margin-top:12px; padding:10px 14px; background:var(--bg);
+    border-left:3px solid var(--red); border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .act b{color:var(--red)}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag{
+    font-size:13px; padding:4px 12px; border-radius:14px;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.r{background:var(--red-light); color:var(--red); border-color:var(--red-light)}
+
+  .trap{
+    border-left:4px solid var(--red); background:#fff; padding:14px 18px;
+    margin:12px 0; border-radius:0 4px 4px 0;
+  }
+  .trap b{color:var(--red)}
+  .trap .counter{color:var(--muted); font-size:14px; margin-top:6px; font-style:italic}
+
+  .limitation{background:var(--bg); border:1px dashed var(--border); padding:16px 20px; border-radius:5px; margin:12px 0}
+  .limitation .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .warn{
+    background:var(--red-light); border:1px solid var(--red); border-radius:5px;
+    padding:16px 20px; margin:12px 0; font-size:15px;
+  }
+  .warn .label{color:var(--red); font-weight:700; font-size:14px; letter-spacing:1px; margin-bottom:6px}
+
+  .takeaway{background:var(--red); color:#fff; border-radius:6px; padding:26px 28px}
+  .takeaway ol{margin:10px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .takeaway li{
+    counter-increment:t; position:relative; padding:10px 0 10px 44px;
+    border-bottom:1px solid rgba(255,255,255,.25); font-size:16px;
+  }
+  .takeaway li:last-child{border-bottom:none}
+  .takeaway li::before{
+    content:counter(t); position:absolute; left:0; top:9px;
+    width:30px; height:30px; border-radius:50%; background:#fff; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .source-note{
+    margin-top:30px; text-align:center; color:var(--muted); font-size:13px;
+    font-style:italic; line-height:1.7;
+  }
+  .source-note .mark{color:var(--red); font-weight:700; font-style:normal}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 0}
+  @media(max-width:560px){
+    section{padding:22px 18px} body{font-size:16px}
+    nav.sticky button{padding:5px 11px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">方法论精华 · 仓颉蒸馏</div>
+  <h1>别跟我说你懂日本</h1>
+  <div class="sub">礼 · 絆 · 型 · 兩面 — 一本反向校正之书的三把刀</div>
+  <div class="ribbon">一句话内核 · 三大可执行论点 · 陷阱与边界</div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">内核</button>
+  <button data-target="direction">方向</button>
+  <button data-target="upwind">方法</button>
+  <button data-target="friction">博弈</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">边界</button>
+  <button data-target="take">带走</button>
+</nav>
+
+<div class="wrap">
+
+  <section id="core">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      一句话内核
+    </h2>
+    <p class="lead">这本书不是民族志，是一次反向校正——它要拆掉的，正是“我懂日本”这四个字。</p>
+    <div class="one-liner">
+      看懂日本的关键，不是多记几个“日本人如何如何”的标签，而是抓住那套<b>外礼内空、群强个弱、强者崇拜</b>的结构：礼貌与压抑同源（靠外部目光维持的礼，在没有目光的场合会归零），集团性与跟风同源（群体有罪则个人无罪），欺软怕硬与高度现实感同源。<b>任何只取一面的叙述，都是误判。</b>
+    </div>
+    <div class="tags">
+      <span class="tag r">礼 vs 心</span>
+      <span class="tag r">絆（kizuna）</span>
+      <span class="tag r">型文化</span>
+      <span class="tag">两面性</span>
+      <span class="tag">过度阐释</span>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      论点一 · 选对方向：先校准认知坐标系
+    </h2>
+    <p class="lead">作者的第一刀，是把“礼貌”“守时”“敬业”这些道德判断，还原成一种<b>结构机制</b>。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>先看清“礼”靠什么维持：荀子 vs 孔孟</h3>
+      <ol class="steps">
+        <li><b>中日道德观的分岔</b>：中国儒家讲孔孟之“仁”“义”、朱子之“理”、阳明之“心”——<b>重内在心性</b>；对日本影响最大的却是讲“礼”的荀子（李泽厚、韩东育《中日两国道德文化的形态比较》）。</li>
+        <li><b>荻生徂徕的“以外化内”</b>：道德灌输和内在良知的自我制御“是不能发挥实际作用的，实际上也是靠不住的”——社会公德的建立“需要的不是内在自觉，而是<b>外在训练</b>”。</li>
+        <li><b>两条相反的后果</b>：中国人重“心”，于是“许多人明明缺乏公德观念，却毫不怀疑自己内心良善，'心'成了简捷的托词”；日本人重“礼”，“哪怕流于虚伪做作，至于内心是否真诚并不注重，'礼'成了便利的装饰”。</li>
+        <li><b>最锋利的推论</b>：既然约束来自外部目光，那么“当身处可以<b>不计较别人反应</b>的社会环境时，'礼'的约束自然崩解，心中之恶就可毫无顾忌地倾泻而出了”。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>评价一个群体、一个组织的“规矩严不严”，先问一句：<b>这套规矩靠内在信念维持，还是靠外部目光维持？</b>靠目光的规矩，在没有目光的场合会归零——这是预判行为边界最省力的一把尺。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>再看“絆”：一个汉字里藏着的人际关系观</h3>
+      <ol class="steps">
+        <li><b>同一个字，两种感情色彩</b>：中文“绊”——绊脚石、绊马索、羁绊，全是阻碍与束缚；日语“絆”（kizuna）却用来形容夫妻、亲子、朋友之间“难以切断的联系”。</li>
+        <li><b>没说出口的台词</b>：“絆”的含义是“难以切断的联系”，但“没说出的台词却是对'<b>假如能够切断的话</b>'的暗暗肯定。哪里会有动物心甘情愿地被拴住操纵呢？”</li>
+        <li><b>两种不同的应对</b>：中国人“一下子就要深入内心，作最直接的善恶价值判断，所以只好遮掩或迁就人际关系的'絆'”；日本人“用表面化程式化的'礼'，将人际关系的交往多半停留在礼仪层面，<b>刻意地避免被'絆'</b>”。</li>
+        <li><b>代价与收益并存</b>：它“减少了社会群体中的人际关系摩擦，降低了由此而来的内在损耗，从集团性上增强了运行力量”；代价是“弃老、杀亲现象，其实就是人际关系的疏离淡漠”——2007 年日本杀人、杀人未遂 1052 起，其中家族内部 503 件，几乎占一半。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>看一个文化怎么<b>命名</b>一种关系，就能看出它怎么<b>处理</b>这种关系。作者给的判词很公道：中国人温情但有点理想化，日本人现实但失之冷淡，“其偏颇之处都会给社会带来不利影响”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>第三刀：两面性——不要去分真伪</h3>
+      <ol class="steps">
+        <li><b>作者的定性</b>：“两面性，这可能是日本文化最大的特点之一。”本尼迪克特《菊与刀》：一个日本人可能温和礼貌也可能粗野残暴，“这要看他所处的社会关系和扮演的角色”。</li>
+        <li><b>一枚棋子的隐喻</b>：日本将棋有一条中国象棋、西洋象棋都没有的规则——<b>被吃掉的棋子可以作为己方兵力再次投入棋盘</b>（“持子”）。“它很精辟地从侧面说明，日本文化在对'忠'的大力渲染之外，实际上还有着另一面的价值规范。”</li>
+        <li><b>历史佐证</b>：台大高明士称之为“两面性礼仪”——日本对隋唐帝国，在国内用“邻国”（藩国之意）指称，与隋唐打交道时则称“大国”。</li>
+        <li><b>正确用法</b>：“根本就不必去区分什么真伪多寡，任何一面都是日本人、日本文化的组成部分。或可以说，<b>日本就建立在这个两面、双重的基础之上</b>。”</li>
+      </ol>
+      <div class="act"><b>可操作：</b>遇到“这个说法和那个说法完全矛盾”的对象，先别急着断定谁真谁假——<b>两面可能同时为真，且各有其触发条件</b>。真正该问的是：哪一面在什么境遇下出现。</div>
+      <div class="tags">
+        <span class="tag r">外礼内空</span>
+        <span class="tag r">絆 = 想切断而不得</span>
+        <span class="tag">将棋“持子”</span>
+        <span class="tag">两面性礼仪</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="upwind">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      论点二 · 进入前沿：三条可复制的观察路径
+    </h2>
+    <p class="lead">不看标签，看机制——这一节的三条路，是可以迁移到任何观察对象上的。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>看数据，不看印象</h3>
+      <ol class="steps">
+        <li><b>日本人“什么都来排个榜”</b>：内阁府和总务省年年公布“全国各个都市车站附近停放的自行车数量，并且分正当和违章两类”；《日本经济新闻》副刊有“何でもランキング”（什么都能排个榜）；门户网站 goo 的排行榜栏目有 6000 多个榜。</li>
+        <li><b>从小抓起的情报意识</b>：表弟就读中学时学校发了一本《数据书》，全书由世界各国各种数据组成，在中国的那一节写着“马 1019 万匹，猪 46806 万头，鸡 30 亿只”——“却可见日本人对情报资讯的重视做到了从小抓起”。</li>
+        <li><b>对照黄仁宇</b>：黄仁宇把中国过去的落后归为缺乏“数目字管理”，作者承认这个观点新颖但含混，也承认以现代中国的客观条件根本做不到；但“中国人在数据资料上面的重视程度确实有所不足”——“涉及历史争议问题时，日本人往往会质疑中方的数据，并拿出己方详尽的资料作为对照……<b>数据有其直截简明的说服力，胜过长篇累牍的说理</b>”。</li>
+        <li><b>纵看的妙处</b>：单一榜单可能是噪音，<b>几十年连续的榜单是史料</b>。日本对外国好感度排行榜：20 世纪 70—80 年代对华好感度一般在 70%~80%；2008 年 Pew 民调，对中国持好感的日本民众 21%、厌恶的 69%，在 24 个候选国家中印象最差；同年内阁府调查 31.8%，创 1978 年开始调查以来最低点。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>判断一个社会或组织的成熟度，看它有没有把“看起来无聊的小事”也做成<b>长期连续</b>的数据库。横看一个榜是消遣，纵看几十年的榜能看出“世相的起伏、人心的嬗变、环境的迁移”。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>看最小的供应商，不看最大的招牌</h3>
+      <ol class="steps">
+        <li><b>现场</b>：大金为削减成本与中国格力合作，格力希望转让某项先进技术，导致大金高层激烈争执、有人提出辞职。合作后在格力工厂试生产，日方代表纷纷摇头，一位技术人员拿着多出毛刺和棱角的部件说：“<b>这就是金型的问题。</b>”（日语“金型”即金属模具。）</li>
+        <li><b>“型”的三层含义</b>：模式化、精确化、门类化。“日本工业规格”建立在对“型”的强调之上——买一台燃气灶，你不用担心灶台凹处的长宽能否容纳，它的“型”一定会恰恰好。</li>
+        <li><b>谁在支撑巨头</b>：日本的“金型”制造者“并非是那些声名显赫的大企业，<b>90% 是工作人员在 20 人以下的小厂</b>”；而小厂中的佼佼者会长成巨无霸，“如同本田当年只是为丰田供应活塞环的小分包商”。</li>
+        <li><b>两个具体的样本</b>：琦玉县一家体育用品制造企业，资本金 500 万日元、从业人员六名，却是世界上最优秀的铅球制造者——1996 年亚特兰大奥运以来，历届奥运会铅球项目金银铜牌得主全部指定使用其制品。山形县一家生产电源线圈的小公司，60 名员工、年销售额 30 亿日元，产品占日本市场 40%，是索尼、松下、三菱电机的供货商，正投入巨资研发世界第一的自动卷线机，已持续六年。</li>
+        <li><b>作者的判词</b>：“与其有一堆大而无当的'伪巨头'，不如出现一批日本式的中小企业，以坚强的技术能力和品质保证在国际市场上站稳脚跟。”</li>
+      </ol>
+      <div class="act"><b>可操作：</b>要判断一个产业、一条产线、一份交付的真水准，<b>去看它最不起眼的那道工序、最小的那批供应商</b>。巨头的光鲜是被托起来的，托它的东西决定上限。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>识别“过度阐释”：道即是空</h3>
+      <ol class="steps">
+        <li><b>茶道</b>：唐人称陆羽著《茶经》“于是茶道大行”——此一茶道是饮茶的习俗和品位。“如果茶真的有道，那么道应该在茗品、茶器、泉水和汤侯，而不在于居所、礼仪、姿态和服饰。”茶室入口（躙口）是个只容一人跪爬进去的小洞，据称寓意维摩诘斗室中的无限广大——可“那些形式上的拘泥却成了'<b>障</b>'，根本无法抵达它所鼓吹的境界”。而集大成者千利休，死于丰臣秀吉之手。</li>
+        <li><b>华道与面道</b>：日本插花艺术协会有 500 多个流派加盟，“看上去都是一样的煞有介事”；拉面被上升到“面道”，“用大剂量的褒美之词，佐以琐细的门类流派划分，加上自己信以为真的虔诚，就成了'道'”。</li>
+        <li><b>罗兰·巴特的直觉</b>：《符号帝国》中论日本饮食的两则，题目分别是《没有中心的菜肴》和《空洞》。季语是《书仪》的现代版——“使得过去人间交往的真情实感与舒卷自如的文人书札，变成了标准尺寸的零件装配”。</li>
+        <li><b>一个反证</b>：“拉面王”武内伸，第二届拉面王大赛冠军、日本拉面协会副会长，号称吃过 4000 碗拉面，48 岁死于肝硬化。医生问“你平时吃什么”，答曰拉面，医生警告不许再吃，他说“我是职业拉面评论家”，令医生哑口无言。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>当一套形式被冠以玄谈奥义、并划分出无数流派时，先问一句：<b>去掉形式，剩下的实体还在不在？</b>茶道丢了茶，面道丢了面——“饮茶就饮茶，插花就插花，至于'道'，还是免了吧。”</div>
+      <div class="tags">
+        <span class="tag r">金型 90% 是小厂</span>
+        <span class="tag r">六人造世界第一铅球</span>
+        <span class="tag">道即是空</span>
+        <span class="tag">《空洞》</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="friction">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      论点三 · 抵御摩擦：在引力场里不被带跑
+    </h2>
+    <p class="lead">这一节处理的是最容易被情绪带偏的三件事：强弱、历史、以及“我好像看得懂”。</p>
+
+    <div class="card">
+      <h3><span class="num">1</span>不示弱，但也不空喊：强弱是现实的</h3>
+      <ol class="steps">
+        <li><b>现场一</b>：满头白发的出租车老司机推不醒装睡的西装青年，连喊带推几十遍只好报警；警察三分钟赶到、上前查看的一刻，“奇迹发生了——男子双目睁开，生龙活虎地从座位上站起下车”。</li>
+        <li><b>现场二</b>：右翼在池袋高呼“支那人滚回去”，“但不管在日美军强奸了多少日本妇女，他们绝不会到美军基地前喊'美国佬滚回去'”。</li>
+        <li><b>制度化的根源</b>：已在日本中小学校园常态化的"いじめ"（恃强凌弱），文部省的定义是“对比自己弱小的一方进行持续的心理、身体上的攻击，因对方深刻的痛苦而感到快乐”——“被欺负的弱者没别的错，就错在弱”。</li>
+        <li><b>作者的平衡感（关键）</b>：“和日本往来，不宜轻易示弱，指望同情和理解更有点冒险。<b>当然，我也绝非在赞赏愤青，没有什么比战斗意志大于战斗力的人更虚弱了。</b>要想和日本这样的对手平等交流，还真没别的捷径，只要你不是弱者。”</li>
+      </ol>
+      <div class="act"><b>可操作：</b>强弱判断是现实的——但“示强”不是喊口号，是<b>让自己不再弱</b>。战斗意志大于战斗力，是最虚弱的状态；靠展示可怜换取强者施舍的同情，得到的只是礼节性的同情。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>别把历史的账，算成情绪的账</h3>
+      <ol class="steps">
+        <li><b>作者亲历</b>：自 20 世纪 90 年代后期起，中国民间人士就日本侵华战争中的暴行向日本国家或企业索赔的案件为数颇多，作者多次旁听庭审。就结果论，多数以“日方承认受害人陈述的事实但没有责任给予如数赔偿”告终。</li>
+        <li><b>冷峻的判断</b>：“日本社会的价值观是强者主导，<b>弱者与其抗争，不如显示出足够可怜以换得强者施舍的同情</b>。几无胜算的诉讼这种做法，恰恰强化了中国、中国人的弱者形象。“相识的日本人提起此事的回答通常是”本当に可哀相です（真可怜啊）”——“但这仅仅意味着表面上的、甚至是礼节性的同情”。</li>
+        <li><b>他的正面主张</b>：真正该打的，是起诉恶意诽谤的媒体。新加坡李光耀、吴作栋、李显龙等政要多次起诉《经济学人》《国际先驱论坛报》涉嫌诽谤，“每每以胜诉令对方道歉赔偿告终”。日本媒体涉及中国报道的水准“往往极其低下，缺乏良知的擅改、隐瞒与偏见和钳制新闻自由其实是一丘之貉”。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>区分<b>道义上该做的</b>与<b>策略上有效的</b>。明知无胜算却反复去做，在强者主导的价值体系里会被读成示弱；把资源投向能赢的战场（如起诉具体造谣、用可核查的证据正面回应），效果远好于重复姿态。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>越是“看起来懂”的地方，越要警惕</h3>
+      <ol class="steps">
+        <li><b>一个词的警示</b>：日语“間違い”（完全不对）。作者初见时联想到《论语》“君子无终食之间违仁”——中文原意被断句错拿，发展出“完全不对”这个词，“倒很符合这个词的来由”。他的定论是：“中国人看待日本，以这种'<b>完全不对</b>'的眼光望去，要比人云亦云或自以为是好得多。”</li>
+        <li><b>汉字是障眼法</b>：梁启超《和文汉读法》“充分表现出当时国人对日本的无知”——“和他相过往的日本人士普遍具备汉学修养，双方的粗浅交流确实没多大困难，但这个错觉称得上<b>贻害深远</b>”。</li>
+        <li><b>语言学的底牌</b>：日语和朝鲜语都属于黏着语，语法上与阿尔泰语系的通古斯语相近，而汉语属于汉藏语系。<b>“日文中的汉字，成了一个亲缘的障眼法。”</b></li>
+        <li><b>一个现场笑谈</b>：女排日本巡回赛赛场，中国记者对话——“去哪儿啊？”“木街儿。”（ホテル / Hotel）“怎么回去啊？”“毛撇钩一儿。”（モノレール / Monorail）</li>
+      </ol>
+      <div class="act"><b>可操作：</b><b>表面的可理解性会取消深入理解的意愿。</b>凡是“看字面就懂了”的地方，都要多问一层——尤其是跨境、跨专业、跨部门的沟通，“同文”往往是最大的误读来源。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span>看公开文件，不看友好表态</h3>
+      <ol class="steps">
+        <li><b>方法</b>：日本警察厅白皮书《公安维持与灾害对策》是公开发行的，其中对中国的定位、对“对日有害活动”的列举，写得一清二楚。</li>
+        <li><b>作者的提醒</b>：白皮书“提醒着日本公众注意中国的'对日工作'危险，却当然不会提及日本的'对华工作'”；它把右翼阻挠长野奥运火炬传递、抗议中国首脑访日的种种活动“都归在了'<b>和平运动</b>'的名下”——而这些现场作者都曾亲见。</li>
+        <li><b>他的态度</b>：“我提起这些并不带半点激烈的民族主义情绪，只不过实话实说中日两国关系的客观状态。'<b>世代友好</b>'的口号喊得震天响，但口号毕竟是口号，真相到底如何心里必须清楚。”</li>
+        <li><b>配套的自检</b>：“中国人的国民性好面子，好话吹捧和小恩小惠就容易飘飘然当真，所以正视这种坦诚很有必要。”白皮书统计 2008 年日本右翼针对外国的敌视活动，矛头指向中国者 3720 次居首。</li>
+      </ol>
+      <div class="act"><b>可操作：</b>判断对方的<b>真实定位</b>，读它写给内部看的公开文件（白皮书、年报、内部通报、预算科目），而不是读它对外的友好表态。文件把一件事归到哪个名目下，本身就是信息。</div>
+      <div class="tags">
+        <span class="tag r">間違い</span>
+        <span class="tag r">汉字是障眼法</span>
+        <span class="tag">口号 ≠ 文件</span>
+        <span class="tag">强弱是现实的</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      常见陷阱与反例
+    </h2>
+
+    <div class="trap">
+      <b>① 只取一面，各执一词</b>——称赞者与批判者“常常各自抓住一面滔滔不绝，仿佛真相在手，实则以偏赅全”。
+      <div class="counter">反例：作者原话——“遵纪、守时、严谨、细致、勤奋、敬业、居安思危、善于学习……这是日本；欺软怕硬、跟风、两面三刀、不近人情……这也是日本。”《菊与刀》的菊与刀是同一枚硬币，不是两个国家。</div>
+    </div>
+    <div class="trap">
+      <b>② 把礼貌当文明，把礼节当道德</b>——用“日本人有礼貌”直接推出“日本更文明”。
+      <div class="counter">反例：作者明言“中国之现状有特殊的成因和责任者，决不能据此便以为日本比中国更加'文明'”——差异源于“心”与“礼”的道德观分歧，不是文明程度的高下。而“礼”的约束崩解条件，前文已经给出。</div>
+    </div>
+    <div class="trap">
+      <b>③ 把“过度服务”当敬业典范</b>——野田圣子喝自己擦洗过的马桶水，在中文世界被反复传颂为励志故事。
+      <div class="counter">反例：作者称其为“过度服务”，“没必要也令人不舒服”。他亲历的一幕：搬家工人不借手边的桌椅，由级别稍低的瘦削工人跪倒俯身、另一人踏在他脊背上安装吊灯——“此举也封杀了我对他们的服务有什么不满的可能”。而所谓“日本跪式服务”在中文 Google 有 27 万余条，可跪姿在日本是正常坐姿，孩子从小学“正坐”：“他们恐怕要的不是服务员，而是奴才。”</div>
+    </div>
+    <div class="trap">
+      <b>④ 把跟风当共识</b>——把“大家都在做”误读为“大家都认同”。
+      <div class="counter">反例：2008 年一位女星在节目中谈香蕉减肥，随即引发抢购潮，超市有价无货、价格反涨，约半个月才平息；涉谷几十名男青年脱得只剩短裤喊励志口号，路过的陌生男青年陆续脱衣加入，“一个人做会被当做疯子，但数十人一起做，就俨然成了一场狂欢式的'祭り'”；2010 年涉谷因一条“某明星即将现身”的假短信聚集大批少女，导致踩踏多人受伤。更危险的：加藤智大秋叶原杀人案（7 死 10 伤）后几天内，宣称要“杀更多的人”的帖子多达 300 余件，一个月内东京警视厅发布 100 余次警报、33 人被捕。</div>
+    </div>
+    <div class="trap">
+      <b>⑤ 用情绪代替结构分析</b>——看到冒犯性言行，只停留在愤怒。
+      <div class="counter">反例：作者在长野亲见穿二战旧式军装的男子振臂高呼“杀死中国人”、中国留学生流血受伤，而警察厅白皮书把这些归在“和平运动”名下。他的处理方式是——“我提起这些并不带半点激烈的民族主义情绪，只不过实话实说中日两国关系的客观状态”。看清机制，比宣泄情绪更有用。</div>
+    </div>
+    <div class="trap">
+      <b>⑥ 把“美”当成“善”</b>——以为审美水准高，道德水准就高。
+      <div class="counter">反例：三岛由纪夫式的美“不带道德评断，在恶中追求美，甚至是愈堕落愈美丽”——《春雪》里“这是一种优雅的死，犹如把脱下的华丽的丝绸衣裳乱扔在桌面”，以及“一种多么恬静而优雅的挫折啊”；谷崎润一郎自诩“恶魔主义”，《春琴抄》中仆人佐助为保持毁容的春琴在自己心目中的美好形象，欣然刺瞎了自己的双眼。作者引戴季陶《日本论》“爱美的国民”一章并追问下去：“至美非但不一定意味着至善，相反，可能是以'恶'的面目出现。”</div>
+    </div>
+    <div class="trap">
+      <b>⑦ 把形式当实力</b>——把“国粹”的体量误认为竞争力。
+      <div class="counter">反例：相扑。明治时代力士平均身高 1.70 米、体重约 100 公斤；当代平均身高 1.84 米、体重 159 公斤（武双山 178 公斤，夏威夷出身的曙太郎 2.04 米、220 公斤）。1980—2002 年间去世的 100 名相扑高级选手平均寿命 63.6 岁，比同期日本男性的平均寿命 78 岁低了一大截。曙太郎改打自由搏击，两场皆惨败，第二场对手武藏身高矮他 19 厘米、体重仅 99.9 公斤。作者的判词：“不中看、也不中用的相扑，且就让日本人继续'国粹'吧。”</div>
+    </div>
+    <div class="trap">
+      <b>⑧ 用结果倒推动机</b>——因为结局惨败，就断定当初的动机必然荒唐。
+      <div class="counter">反例：“幸福的科学”号称 1100 万信徒、为选举砸下 100 亿日元、推出 337 名候选人，结果全军覆没（比例区 46 万票、小选区 100 余万票）。但真正值得警惕的不是“它输了”，而是上佑史浩以过来人身份给出的机制警告：奥姆真理教 1990 年组真理党参选一败涂地，导致教团内部矛盾丛生，走上激进化的反社会道路——<b>一旦教主的预言受挫破灭，信徒就会产生动摇，为了巩固支持，什么末世劫难即将来临之类的极端说辞就要出炉</b>。这叫“奥姆化”。</div>
+    </div>
+    <div class="trap">
+      <b>⑨ 把“内部空”误读为“有信仰”</b>——以为宗教繁盛等于精神坚定。
+      <div class="counter">反例：各宗教法人报上来的信徒总数两亿多，每个日本人身上要摊到至少两种宗教；“圣诞节去教堂，元旦参拜神社，时不时到佛寺施舍香火钱”。立正佼成会 1946—1950 年调查，入教动机是疾病的占 48%、贫困 18%、家庭不和 18%（学界概括为“病、贫、争”）。本尼迪克特指出日军俘虏转身就能变成配合盟军的模范士兵，原因是脑子里“完全没有行为准则”——作者由此推论：日本人的特点是<b>内在的“空”</b>，“自然就少了很多的艰难挣扎”，所以“才会轻易地被一种新兴宗教的玄谈灌了顶”。</div>
+    </div>
+    <div class="trap">
+      <b>⑩ 把小众当主流、把猎奇当深度</b>——为别人的文化产品强行注入“内涵”以显示自己看懂了。
+      <div class="counter">反例：深作欣二《大逃杀》在中国大陆的豆瓣上，三成半的人给五颗星、四成多给四颗星。作者的判断很干脆：“你的第一感本来是正确的，因为那些'内涵'全是自欺欺人。”而这类作品在海外的走红机制，和寿司一模一样——“本来并不算什么好东西，但因为被'嬉皮士'中意，给它赋予了上流社会、精英阶层的意义”；“小资人士以独特标榜，却是最乐于随波逐流的”。</div>
+    </div>
+    <div class="trap">
+      <b>⑪ 把标签当成异质性的替代</b>——用一个大词概括一群立场完全不同的人。
+      <div class="counter">反例：作者说“右翼”两个字“是个大箩筐，什么货色都能装”。三项基本原则（国体护持、反共、反左翼）之下，具体到现实“真是五花八门”——对外有的反美有的亲美，有的反韩有的主张“日韩友好”。最能说明问题的是：前公安调查官菅沼光弘称“街宣右翼”中在日朝鲜半岛人和受歧视的部落民后裔占了九成以上。社会心理解释是——“越是被压迫歧视，却越可能形成一种扭曲的身份认同，表现出比主流更偏激的保守意识。”</div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      作者的局限与适用边界
+    </h2>
+
+    <div class="warn">
+      <div class="label">首要提醒：这是一本“反向校正”之书，不是中立的民族志</div>
+      书名《别跟我说你懂日本》已经说明了它的立场与任务——作者的写作动机，是“看到国内绝大多数人依然在纠结的情感中挣扎”而“忍不住挥笔”。因此书中对日本社会问题的取材（自杀、杀亲、骚扰、性产业、新兴宗教、欺软怕硬）带有<b>明确的“破除滤镜”意图</b>。它最擅长的是<b>纠偏</b>：纠正“日本人素质高”“日本才是礼仪之邦”“日本服务世界第一”“寿司高级”这类流行印象。但<b>把一本以纠偏为任务的书，当作对日本的均衡描述来读，就是把它用反了。</b>
+    </div>
+
+    <div class="limitation">
+      <div class="label">一、时代局限（务必核对最新数据）</div>
+      本书出版于 <b>2010 年 7 月</b>，书中数据截止 2009 年前后（2008 年自杀 32249 人、2005 年国势调查一人独居老人家庭 386 万个、2008 年痴汉案 2201 件等）。此后日本经历了 2011 年东日本大地震与福岛核事故、长期通缩与日元大幅贬值、新冠疫情、人口结构进一步恶化等一系列重大变化，中日关系亦有起伏。<b>书中一切具体数字，引用前必须核对最新来源</b>；方法论部分不受影响。
+    </div>
+
+    <div class="limitation">
+      <div class="label">二、证据等级：个人见闻 + 媒体数据 + 二手研究</div>
+      全书 70 节随笔各自独立，主要证据形式有三种：<b>① 个人见闻</b>（“我见过”“我听说过”“我认识的人”——如赤羽车站的跃轨现场、琦京线上的痴汉、搬家工人的跪地）；<b>② 媒体与政府公开数据</b>（警察厅白皮书、内阁府调查、《朝日新闻》民调、文部省定义）；<b>③ 二手研究</b>（本尼迪克特《菊与刀》、李泽厚、韩东育《中日两国道德文化的形态比较》、黄仁宇“数目字管理”、罗兰·巴特《符号帝国》、伊恩·布鲁玛《镜像下的日本人》、约翰·道尔《拥抱战败》）。第一种证据的<b>代表性无法检验</b>，可作为观察线索，不宜作为事实结论。
+    </div>
+
+    <div class="limitation">
+      <div class="label">三、样本场域高度集中</div>
+      作者的观察范围集中在<b>东京首都圈</b>（琦京线、池袋、新宿、涉谷、赤羽、上野）与<b>琦玉县</b>，社会身份经历以学生、零工、餐饮服务业、普通公司职员为主。这意味着他对日本地方与农村、大企业核心层、官僚体系与政界的观察<b>大多是间接的</b>。书中“体力劳动者收入高于普通白领”一节的数据（清扫零工每周六天约 30 万日元、建筑熟练工 50~60 万、佐川急便司机 60~70 万，对照 2008 年大学教授平均基本月薪 66 万余、记者 49 万、律师 55 万）来自个人接触与统计，结论是趋势性的，不能当作精确的行业薪酬结论。
+    </div>
+
+    <div class="limitation">
+      <div class="label">四、“国民性”话语本身的危险</div>
+      全书以“日本人如何如何”的句式展开，这本身就是一种简化。作者本人对此有自觉——“不仅是日本人，任何人类的身上都带有程度不等的两面性”、“任何人类的各个文明里，也都存在表面现象和真实本质之间有所差距的状况”——但行文中仍频繁使用“日本人的劣根性”“日本文化最大的特点”这类全称判断。<b>把结构性现象归因为民族性，是最容易犯也最难自检的错误。</b>例如“跟风”一章里，作者自己也承认“新的通信手段和传播技术显然也有助于跟风”——也就是说，这是一种技术放大的人性，而非某一民族独有。读这本书时，应把每一个“日本人 XX”都自动改写为“在日本这个特定结构下更容易出现的 XX”。
+    </div>
+
+    <div class="limitation">
+      <div class="label">五、作者立场：旅日十余年的中国观察者</div>
+      作者自述对日情感经历了“纠结——平常心”的变化，“由于对日本社会从外到内的深刻了解”。这使他比游客深入得多，也带来三个特定偏向：<b>① 对国人“膜拜日本”的讥讽较多</b>（在日华人学茶道华道“归根结底是出于知识上的短板和对'先进文化'的自卑感”）；<b>② 对在日华人社群的观察带有同乡视角的亲疏</b>（无论是批评还是回护，都比较直接）；<b>③ 落点常常回到中国</b>——谈教育、谈美育、谈制造业、谈图书馆，最后总要“说回中国”（“中国的青年们，你们听到了吗？”）。这是它的价值所在，也是它需要被对读的原因。
+    </div>
+
+    <div class="limitation">
+      <div class="label">六、对巡察公务场景的适配提醒</div>
+      书中有四条方法对巡察工作有<b>直接迁移价值</b>：<b>① 看数据不看印象</b>——判断一项工作，看它有没有把基础台账做成长期连续、可比对的数据，而不是看汇报材料的漂亮程度；<b>② 看最小的供应商</b>——对应“不要只看被巡察单位的大项目和亮点工程，要看最基础、最不起眼的那道工序、那本原始台账、那个最小环节”，水准确实藏在这里；<b>③ 识别过度阐释</b>——当一项工作被冠以成套话语体系、划分出诸多“品牌”与“载体”时，问一句“去掉形式，剩下的实体还在不在”，这与力戒形式主义的要求内在一致；<b>④ 越是看起来懂的地方越要警惕</b>——跨部门、跨专业的沟通中，“同文”往往是最大的误读来源，凡“看字面就懂了”的判断都要多核一层。<br><br>
+      同时必须明确三条界限：<b>①</b> 书中对日本社会的具体批判性判断，<b>不得</b>直接移植为对国内组织或干部的评价；<b>②</b> “欺软怕硬”“不示弱”“强者主导”这类判断是国际关系与跨文化语境下的观察，巡察工作必须坚持<b>依规依纪、以事实为依据</b>，不得把“强弱博弈”的思维带入对被巡察单位和干部的评价；<b>③</b> 涉及民族、宗教、国别、历史认知的议题，一律按中央口径表述，本书相关内容<b>仅作文化观察参考，不作立论依据</b>。
+    </div>
+  </section>
+
+  <section id="take">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      可以立刻带走的三句话
+    </h2>
+    <div class="takeaway">
+      <ol>
+        <li>先分清“礼”是靠内在信念还是靠外部目光——<b>靠目光的规矩，在没有目光的场合会归零</b>；而“絆”这个字提醒你，任何关系都有“假如能切断的话”这一面。</li>
+        <li>别在标签上停留：<b>看数据不看印象，看最小的供应商不看最大的招牌</b>，看到被冠以“道”的形式，先问去掉形式还剩下什么。</li>
+        <li>越是“看起来懂”的地方越要警惕——<b>汉字是亲缘的障眼法</b>；用“間違い”（完全不对）这种眼光望去，比人云亦云或自以为是好得多。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="source-note">
+    <span class="mark">蒸馏来源</span>：王东《别跟我说你懂日本》（江苏文艺出版社，2010.7，232 页）<br>
+    精读：全书 70 节 + 附录出版删除部分（之二十九「表裏」、之三十三「吓住你」、之三十九「一瞬」、之九十八「暴力畸恋」、之八十三「右翼的成分」、之六十六「裕仁的责任」），重点章节包括——跃轨自杀与“不要迷惑他人”、还能有多压抑、日本才是礼仪之邦、跟的就是风、什么都来排个榜、缺乏人情味的日本、不可忽视的暗战、没实现的幸福、当信仰成为生意、日本人的“型”文化、走近她了解她原来如此、文士与武士、两面三刀的日本人、道即是空、拉面王之死、“美国养的狗”、欺软怕硬、寿司为什么这样红、哪怕附庸风雅、間違い、打官司、爱美的国民、图书馆、被割裂的古典、国技相扑<br>
+    说明：本书为随笔体观察，非学术民族志；数据截止 2009 年前后，引用须核对最新来源<br>
+    方法：仓颉蒸馏 · 读了再蒸馏 · 单文件自包含 · 零外部依赖
+  </div>
+  <footer>本页为方法论精华，非原著全文。书中涉及民族、宗教、国别与历史认知的内容仅作文化观察参考。</footer>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const buttons = Array.from(nav.querySelectorAll('button'));
+  const sections = buttons.map(b => document.getElementById(b.dataset.target));
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null,'','#'+btn.dataset.target);
+    });
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        buttons.forEach(b=> b.classList.toggle('active', b.dataset.target===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  sections.forEach(s=> s && obs.observe(s));
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

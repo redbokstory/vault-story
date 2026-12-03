@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画中情缘 · 伊莎贝尔·沃尔夫 · 精华</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#2b2721;--ink-2:#5d564a;--red:#b52d38;--red-soft:#c9585f;--line:#d9cfba;--card:#fbf8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Songti SC","SimSun",serif;line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header.hero{padding:64px 0 30px;border-bottom:3px double var(--line);position:relative}
+.ribbon{position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--red-soft) 32%,var(--red-soft) 62%,rgba(181,45,56,0) 62%)}
+.kicker{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-family:"Kaiti SC","KaiTi",serif;font-size:40px;line-height:1.3;letter-spacing:.04em;margin-bottom:12px}
+.by{color:var(--ink-2);font-size:14px;letter-spacing:.08em}
+.warn{background:#fdf6f2;border-left:4px solid var(--red);padding:14px 18px;margin:20px 0;font-size:15px;color:#6a3038;line-height:1.85}
+.warn b{color:var(--red)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin:30px 0 10px;display:flex;flex-wrap:wrap;gap:7px}
+nav.toc button{font-family:"Songti SC",serif;font-size:14px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 13px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.toc button:hover{border-color:var(--red-soft);color:var(--red)}
+nav.toc button.on{background:var(--red);border-color:var(--red);color:#fdf9f2}
+section.section{padding:38px 0 10px;border-bottom:1px dashed var(--line)}
+h2{font-family:"Kaiti SC","KaiTi",serif;font-size:27px;color:var(--red);letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:baseline;gap:13px}
+h2 .no{font-family:"Songti SC",serif;font-size:14px;color:var(--paper);background:var(--red);width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;letter-spacing:0}
+.lead{font-family:"Kaiti SC","KaiTi",serif;font-size:19px;line-height:1.95;color:#3a352d;background:var(--card);border-left:3px solid var(--red);padding:16px 20px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+.card h3{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.card h3 .num{color:var(--red);font-family:"Songti SC",serif;margin-right:9px;font-size:17px}
+.card p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.quote{font-family:"Kaiti SC","KaiTi",serif;color:#7a3a40;font-size:16px;border-left:2px solid var(--red-soft);padding:8px 0 8px 15px;margin:12px 0;line-height:1.9}
+.steps{margin:12px 0 0;padding-left:4px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:"Songti SC",serif;font-size:12px;color:var(--red);background:#f2e6e2;padding:1px 5px;letter-spacing:.04em}
+.steps li b{color:var(--ink)}
+.act{margin-top:13px;padding:11px 15px;background:#f3ece0;border:1px dashed var(--red-soft);font-size:15px;color:#5c4038}
+.act b{color:var(--red)}
+.trap{background:#fbf5f4;border:1px solid #e6d3d0;padding:16px 20px;margin:14px 0}
+.trap h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;color:var(--red);margin-bottom:5px}
+.trap p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.limitation{background:var(--card);border:1px solid var(--line);padding:17px 20px;margin:14px 0}
+.limitation h4{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;margin-bottom:5px;color:#4a4438}
+.limitation p{font-size:15.5px;color:var(--ink-2);margin-top:6px}
+.takeaway{background:#fdf6f2;border:1px solid var(--red-soft);padding:22px 24px;margin:18px 0}
+.takeaway ol{margin:0;padding-left:22px}
+.takeaway li{font-family:"Kaiti SC","KaiTi",serif;font-size:17.5px;color:#4a2b2e;line-height:1.95;margin:9px 0}
+.onecore{font-family:"Kaiti SC","KaiTi",serif;font-size:20px;line-height:1.9;color:#3a352d;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:18px 22px;margin:22px 0}
+.tags{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:4px 11px;letter-spacing:.06em}
+.jv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:15px 20px;margin:13px 0}
+.jv .lab{font-family:"Kaiti SC","KaiTi",serif;color:var(--red);font-size:13px;letter-spacing:.18em;margin-bottom:7px}
+.jv .q{font-family:"Kaiti SC","KaiTi",serif;font-size:18px;line-height:1.95;color:#3a352d;margin-bottom:8px}
+.jv .a{font-size:15px;color:var(--ink-2);line-height:1.85}
+.jv .a b{color:var(--red)}
+footer{text-align:center;color:var(--ink-2);font-size:13.5px;padding:36px 0 10px;letter-spacing:.08em}
+@media(max-width:640px){
+ body{font-size:16px}.wrap{padding:0 16px 60px}header.hero{padding:44px 0 24px}h1{font-size:29px}h2{font-size:22px}
+ .lead{font-size:17px}.card,.trap,.limitation,.takeaway{padding:15px 16px}
+ nav.toc button{font-size:13px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="ribbon"></div>
+<div class="kicker">仓颉蒸馏 · 书摘精华</div>
+<h1>画中情缘</h1>
+<div class="by">〔英〕伊莎贝尔·沃尔夫 著 · 张晶、王海铭 译 · 中信出版社 2013 年 1 月版（ISBN 9787508636955；原作 The Very Picture of You）· 当代情感长篇小说 · 身份、家庭秘密与“看见”的艺术</div>
+</header>
+
+<div class="warn"><b>边界一 · 不替代现实心理与身份议题</b> · 书中的身世之谜、长期隐瞒与信任危机是<b>虚构的文学设定</b>，<b>不替代现实中家庭关系、身份认同或心理困扰的专业认知与求助</b>。若你正面对相关的现实困顿，专业的评估与支持，远比小说的隐喻可靠。</div>
+
+<div class="warn"><b>边界二 · 不浪漫化“以爱为名的隐瞒”</b> · 母亲以“保护”为名长期隐瞒生父真相，是<b>关系的裂痕而非美德</b>，<b>不可读作深情的成全</b>。现实中以爱为名的隐瞒与隔离，须被清醒识别，而非文学化的谅解。</div>
+
+<nav class="toc">
+<button data-target="core">一句话内核</button>
+<button data-target="stand">核心坐标</button>
+<button data-target="ally">可共鸣</button>
+<button data-target="guard">两道护栏</button>
+<button data-target="traps">三个误区</button>
+<button data-target="limits">适用边界</button>
+<button data-target="take">三句带走</button>
+<button data-target="quotes">金句赏析</button>
+</nav>
+
+<section class="section" id="core">
+<h2><span class="no">一</span>一句话内核</h2>
+<div class="lead">埃拉是个以替人画肖像为生的画家。一天，一个素未谋面的男人寄来邮件：“我叫约翰·夏普，我是你的亲生父亲。”这封信撬动了母亲埋藏数十年的秘密，也迫使埃拉重新打量自己“以为熟知”的家人。与此同时，她为建筑师纳特画像，在画笔与凝视之间，看见别人，也照见自己。伊莎贝尔·沃尔夫用“画”这个动作，问一个朴素却尖锐的问题：我们究竟能否真正看见一个人——包括我们自己？</div>
+<div class="card">
+<h3><span class="num">▍</span>真正写给我们看的</h3>
+<p>写给所有曾以为“家人就是全部真相”的人，也写给所有在亲密关系里碰过“隐瞒”这块暗礁的人。它把身份、信任与“被真实地看见”，放进一段温润却暗涌的情感故事里。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>本页取走什么</h3>
+<p>取走两层：一是警觉——亲密关系里最危险的，往往不是争吵，而是“为你好”名义下的信息封锁；二是清醒——真正的亲密，建立在可被核验的诚实之上，而非被代笔的温柔叙事。</p>
+</div>
+<div class="act"><b>当天能用：</b>当你发现某段关系里“有些事没人告诉你，却人人都知道”时，停下来问一句：这是保护，还是隔离？是善意，还是控制？</div>
+<div class="tags"><span>伊莎贝尔·沃尔夫</span><span>当代情感小说</span><span>身份与身世</span><span>亲密关系信任</span><span>看见与被看见</span><span>家庭秘密</span></div>
+</section>
+
+<section class="section" id="stand">
+<h2><span class="no">二</span>核心坐标</h2>
+
+<div class="card">
+<h3><span class="num">一</span>埃拉：以画为镜的叙事者</h3>
+<p>肖像画家，习惯在画布上捕捉他人的“外在和内在”。她替别人“看见”，自己却被排除在家族真相之外——一个最擅长观察的人，恰恰最晚看见自己的来处。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">二</span>约翰·夏普：迟到的生父</h3>
+<p>一封邮件自报身份，把一个被抹去的父亲重新放回埃拉的人生坐标。他的出现不是温情团圆，而是揭穿：有些人“失去”，是被别人替你宣布的。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">三</span>母亲：以爱为名的隐瞒者</h3>
+<p>数十年来维持“你有一个父亲”的假象，把生父从女儿的生命里悄悄抹去。她不是恶人，却用一连串借口和对事实的扭曲，筑起一道温柔的墙。</p>
+</div>
+
+<div class="card">
+<h3><span class="num">四</span>纳特：被画者，也是镜面</h3>
+<p>建筑师，埃拉的作画对象，身处婚姻的边缘。在为他画像的过程中，埃拉练习着“看见另一个人”——这面镜子，反过来照出她对自己人生的盲区。</p>
+</div>
+</section>
+
+<section class="section" id="ally">
+<h2><span class="no">三</span>可共鸣</h2>
+<div class="onecore">“一幅好的肖像画应该反映出模特个性中的某些方面，它应该捕捉到外在和内在两方面的相似度。”——画如此，关系亦如此。我们渴望被“画”出内在的那个人看见，也该警惕：当我们只给人看自己的外在时，亲密不过是另一场肖像委托。</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾怀疑“我到底是谁”</h3>
+<p>埃拉接到生父邮件时只回了一句“我有一个父亲，谢谢”——是防御，也是茫然。书把这种“被重新告知自己身世”的眩晕写得真切：原来我以为的来处，可能只是别人讲给我的版本。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你曾被“为你好”包裹</h3>
+<p>母亲“竟能把假象维持这么长时间”。书撕开一种常见结构：以“不让你难过”为名的隐瞒，往往先把你隔离在真相之外，再把你锁在依赖之中。</p>
+</div>
+<div class="card">
+<h3><span class="num">▍</span>如果你珍视“被真实地看见”</h3>
+<p>“画肖像画时，是和另一个人在一起的，这常常令我着迷。”——被人认真看见，是一种稀缺的亲密。书用绘画这个隐喻，提醒我们：关系的深度，取决于双方愿否交出内在，而不只是摆好外在的姿态。</p>
+</div>
+</section>
+
+<section class="section" id="guard">
+<h2><span class="no">四</span>两道护栏</h2>
+<div class="trap">
+<h4>护栏一 · 不把小说当心理与身份依据</h4>
+<p>身世之谜、隐瞒与信任崩塌，是<b>戏剧化的文学装置</b>，<b>不可读作身份认同或心理困扰的真实样貌</b>；更不可借小说自行诊断或替代专业帮助。真实的家庭与自我议题，需要的是对话、时间与可及的支持。</p>
+</div>
+<div class="trap">
+<h4>护栏二 · 不浪漫化“以爱为名的隐瞒”</h4>
+<p>母亲的封锁被书写得克制而温柔，但本质仍是<b>对另一方知情权的剥夺</b>，<b>不可被“她只是想保护你”的叙事软化</b>。现实中，健康的亲密以诚实为前提，而非以善意之名替对方做主。</p>
+</div>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="no">五</span>三个误区</h2>
+<div class="trap">
+<h4>误区一 · 当轻言情治愈爽文读</h4>
+<p>只盯着“寻回生父、圆满相认”当温情高潮，会漏掉书真正想问的：当最亲的人替你保管了真相，你与她之间还剩下什么。把书读成治愈甜剧，是对它最浅的消费。</p>
+</div>
+<div class="trap">
+<h4>误区二 · 把母亲的隐瞒读成深情</h4>
+<p>把“她只是想保护你”当成美德，是对隐瞒的美化。书里“凭借着一连串的借口和对事实的扭曲”这句话，恰恰是要读者看清：温柔的墙后面，可能是长期的剥夺。</p>
+</div>
+<div class="trap">
+<h4>误区三 · 把“看见别人”当窥私猎奇</h4>
+<p>只消费“画家如何剥开模特秘密”的新奇感，而看不见它背后的孤独与信任，是把别人的承重墙当成了自己的娱乐。看见在这里是隐喻，不是卖点。</p>
+</div>
+</section>
+
+<section class="section" id="limits">
+<h2><span class="no">六</span>适用边界</h2>
+<div class="limitation">
+<h4>这套目光适用于</h4>
+<p>反思身份与自我的关系、亲密关系里的诚实边界；借文学装置，警觉“保护”与“控制”、“隐瞒”与“隔离”的模糊地带；练习对“别人讲述的自己”保持核验。</p>
+</div>
+<div class="limitation">
+<h4>不适用于</h4>
+<p>当作身份认同、家庭或心理议题的专业依据与自我诊断；替现实中的隐瞒、情感封锁开脱或美化；把窥探他人隐私当作可供消费的猎奇设定。小说是镜子，不是病历，也不是原谅的借口。</p>
+</div>
+</section>
+
+<section class="section" id="take">
+<h2><span class="no">七</span>三句带走</h2>
+<div class="takeaway">
+<ol>
+<li>亲密关系里最危险的，往往不是争吵，而是“为你好”名义下的信息封锁。</li>
+<li>真正的亲密建立在可被核验的诚实之上；最温柔的叙事，也可能是一座隔离的墙。</li>
+<li>有些“保护”是温柔的隔离，有些“失去”是被别人替你宣布的——核验，而非签收。</li>
+</ol>
+</div>
+</section>
+
+<section class="section" id="quotes">
+<h2><span class="no">八</span>金句赏析</h2>
+<div class="jv"><div class="lab">原文</div><div class="q">我们将要画的是脸，是脸上的表情，还是隐藏在背后的内心世界？</div><div class="a">全书题眼的叩问，借毕加索之口立起。画脸还是画心？这个问号贯穿全书——埃拉替人画像，也在替自己追问：被画的人，究竟愿不愿交出那张“背后的脸”。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我叫约翰·夏普，我是你的亲生父亲。</div><div class="a">撬动整本书的九个字。一封迟到的邮件，把一个被抹去的父亲重新放回女儿的人生坐标，也瞬间让“我以为的来处”成了疑问。平静的句式下，是身份地基的松动。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">我有一个父亲，谢谢。</div><div class="a">埃拉接到生父邮件时的回答。七个字，是防御，也是茫然——她不愿承认这封邮件撼动了什么。这句克制的回应，比任何哭喊都更写尽“被重新告知身世”的眩晕。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">她做到了，我想，并不是靠着接二连三的谎言——而是，我现在知道了——凭借着一连串的借口和对事实的扭曲。</div><div class="a">对母亲最清醒的判词。书不把母亲写成恶人，却点明：长期隐瞒很少靠一个个谎言，而靠一整套“借口与扭曲”织成的墙。这恰恰是最难拆穿的那种控制。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">竟能把假象维持这么长时间。</div><div class="a">一句轻轻的惊叹，藏着最沉的重量。时间不是真相的朋友——当假象被日复一日地维护，它就会长得像真的一样。这也是对“温柔的墙”最冷静的注脚。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">一幅好的肖像画应该反映出模特个性中的某些方面，它应该捕捉到外在和内在两方面的相似度。</div><div class="a">埃拉对“好画”的定义，也是全书对“好关系”的隐喻：只看外在的相似，是肖像委托；肯捕捉内在，才是看见。关系的深度，取决于双方愿否交出内在。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">画肖像画时，是和另一个人在一起的，这常常令我着迷。</div><div class="a">画家最私人的愉悦，也是她最稀缺的亲密体验。被人认真看见，是一种奢侈品。书用绘画这个动作，温柔地提醒：我们渴望的，从来是被“画”出内在的那个人真正看见。</div></div>
+<div class="jv"><div class="lab">原文</div><div class="q">当她告诉了我他的所作所为时，我觉得自己的世界一瞬间就坍塌了。</div><div class="a">真相降临的瞬间。不是轰然巨响，而是“一瞬间坍塌”——当隐瞒的墙被推倒，原来稳固的世界才显出它本是悬空的。这是所有身世秘密被揭开时，共有的失重感。</div></div>
+</section>
+
+<footer>本页为零外部依赖离线阅读版 · 蒸馏自《画中情缘》（〔英〕伊莎贝尔·沃尔夫 著，张晶、王海铭 译，中信出版社 2013 年 1 月版；原作 The Very Picture of You）· 书中的身世之谜、长期隐瞒与信任危机均为虚构的文学设定，不替代现实中家庭关系、身份认同或心理困扰的专业认知与求助；若正面对相关困顿，请以专业评估与支持为先　·　母亲以“保护”为名隐瞒生父真相，是关系的裂痕而非美德，不可读作深情的成全；现实中以爱为名的隐瞒与隔离，须被清醒识别而非文学化谅解　·　涉及亲子、婚姻、继承等现实议题时，应以法定程序、专业鉴定与法律咨询为准，不得据小说情节推断血缘、身份或权利义务　·　金句均回正文核校</footer>
+<script>
+const btns=[...document.querySelectorAll('nav.toc button')];
+const secs=[...document.querySelectorAll('section.section')];
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      btns.forEach(b=>b.classList.toggle('on', b.dataset.target===id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.target);
+  if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</div>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
