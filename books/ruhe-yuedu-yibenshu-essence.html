@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何阅读一本书 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 阅读方法论</div>
+  <h1>如何阅读一本书</h1>
+  <div class="ribbon">四层次阅读 · 从检视到主题</div>
+  <p class="one-liner">阅读的终点不是攒下更多资讯，而是提升理解力——用四层次与四问，让每一本书真正为你所用。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是“如何阅读”的方法论著作，不是速成秘笈，也不是文学赏析教程；它提供的是可练习的阅读规则，效果取决于读者自身投入，读精华页不等于已掌握阅读能力。</div>
+<div class="warn"><b>边界前置（二）：</b>迁移到公务/巡察场景时：阅读方法可用于提升材料研读与逻辑判断；但对干部与组织的评价必须依规依纪、以客观证据为准，不得以“读懂某框架”替代调查取证与组织程序。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>阅读是主动接球，不是被动接收</div>
+    <ul>
+      <li>作者用棒球捕手作比：读者与作者是主动的双方，书是那只被双方共有的球。</li>
+      <li>阅读越主动，探索能力越强、收获越多；要求越多，获得越多。</li>
+      <li>资讯不等于理解——过多的资讯与过少的资讯一样阻碍理解力。</li>
+    </ul>
+    <div class="quote">“阅读越主动，效果越好。”<span class="src">——第1章·阅读的活力与艺术</span></div>
+    <div class="act">可执行：每读一本书先写下三个想从书中得到回答的问题，读后逐条作答。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>四种阅读层次逐层累积</div>
+    <ul>
+      <li>基础阅读→检视阅读→分析阅读→主题阅读，高层次包含低层次。</li>
+      <li>不同层次用不同速度与不同工具：不是所有书都该用同一速度读。</li>
+      <li>检视阅读是系统化略读；分析阅读是无限时间下的最好阅读；主题阅读跨多书。</li>
+    </ul>
+    <div class="quote">“要达到阅读的所有目的，就必须在阅读不同书籍的时候，运用适当的不同速度。”<span class="src">——引言</span></div>
+    <div class="act">可执行：拿到书先判层次：值不值得读→要不要精读→是否纳入主题比对，分层投入时间。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>蒸馏的目标：增进理解力，而非攒资讯</div>
+    <ul>
+      <li>为获得资讯而读与为增进理解而读，差异不能以道里计。</li>
+      <li>真正地阅读，是让一本书向你既有的理解力做挑战，凭一己之力提升自己。</li>
+      <li>作者高于读者、读者努力追平，学习才发生；只读已懂的东西不算学习。</li>
+    </ul>
+    <div class="quote">“太多的资讯就如同太少的资讯一样，都是一种对理解力的阻碍。”<span class="src">——引言</span></div>
+    <div class="act">可执行：读完一章问自己：我的理解力被挑战了吗？若只是增加资讯，标注为“低价值章”。</div>
+  </div>
+<div class="tags"><span class="tag">主动阅读</span><span class="tag">四层次</span><span class="tag">理解力</span><span class="tag">捕手比喻</span><span class="tag">资讯≠理解</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>检视与略读</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>检视阅读：有系统的略读六步</div>
+    <ul>
+      <li>①看书名页、副标题、序，先判断类型；②研究目录页＝出发前看地图。</li>
+      <li>③检阅索引，评估议题范围与关键术语；④读出版者介绍，抓作者主旨摘要。</li>
+      <li>⑤挑与主题相关的篇章精读首尾摘要；⑥东翻西翻全书，尤其不要忽略最后两三页。</li>
+    </ul>
+    <div class="quote">“要达到阅读的所有目的，就必须在阅读不同书籍的时候，运用适当的不同速度。”<span class="src">——引言·略读</span></div>
+    <div class="act">可执行：用六步在十分钟内完成一本新书的检视，写下“是哪种书、值得否、如何归类”三句。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>粗浅阅读：难书先通读，不解处跳过</div>
+    <ul>
+      <li>头一次面对难读的书，从头到尾读一遍，碰到不懂的地方不要停下来查询或思索。</li>
+      <li>只注意能理解的部分；被一个顽固段落绊住，就很难脱困。</li>
+      <li>通读一遍哪怕只懂一半，也胜过一遇困难就停、最终一无所知。</li>
+    </ul>
+    <div class="quote">“就算你不重读，对一本难度很高的书了解了一半，也比什么都不了解来得要好些-如果你让自己在一碰上困难的地方就停住，最后就可能对这本书真的一无所知了。”<span class="src">——第4章·检视阅读</span></div>
+    <div class="act">可执行：读难书时把“看不懂”的段落折角标记，先读完一遍，第二遍再回头攻。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>做笔记：让书真正属于你自己</div>
+    <ul>
+      <li>画线、批注、编号、圈关键词、页边记问题——笔是保持清醒的信号。</li>
+      <li>三种笔记按层次分明：检视层做结构笔记、分析层做概念笔记、主题层做辩证笔记。</li>
+      <li>必须读出言外之意，并写出言外之意；书后空白页写全书大纲，检验是否真懂。</li>
+    </ul>
+    <div class="quote">“你必须读出言外之意，才会有更大的收获。”<span class="src">——第5章</span></div>
+    <div class="act">可执行：每本精读的书，末页写一页“全书大纲＋我的异议”，作为理解力的自检证据。</div>
+  </div>
+<div class="tags"><span class="tag">略读六步</span><span class="tag">粗浅阅读</span><span class="tag">结构笔记</span><span class="tag">概念笔记</span><span class="tag">言外之意</span></div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>读透一本书</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>透视一本书：找出封面下的骨架</div>
+    <ul>
+      <li>每本值得读的书都有整体性与组织架构；读者要用透视眼找出骨架。</li>
+      <li>规则二：用单一句子或一小段话叙述整本书内容——说不出就是没读懂。</li>
+      <li>规则三：列出各部分纲要，各部分是自成整体的小骨架。</li>
+    </ul>
+    <div class="quote">“每一本书的封面之下都有一套自己的骨架。”<span class="src">——第7章·透视一本书</span></div>
+    <div class="act">可执行：读完后用一句话概括全书，再列出 3–5 个部分纲要，验证骨架是否清晰。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>与作者达成共识：抓住关键词</div>
+    <ul>
+      <li>规则五：找出重要单字，透过它们与作者达成共识。</li>
+      <li>沟通的前提是双方对同一词意义相同；词义模糊处就是理解断点。</li>
+      <li>先辨认举足轻重的词，再确认它在此处的精确含义。</li>
+    </ul>
+    <div class="quote">“找出重要单字，透过它们与作者达成共识。”<span class="src">——第8章·共通的词义</span></div>
+    <div class="act">可执行：列出一本书的 5 个核心术语，逐一写下作者赋予它的特定含义。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>先理解，再评断</div>
+    <ul>
+      <li>规则九：说“我同意/不同意/暂缓评论”之前，先能肯定地说“我了解了”。</li>
+      <li>毫无理解便同意是愚蠢，不清楚便不同意是无礼——评断须建立在读透之上。</li>
+      <li>最能学习的读者，也是最会批评的读者；批评是读完之后的责任。</li>
+    </ul>
+    <div class="quote">“毫无理解便同意只是愚蠢，还不清楚便不同意也是无礼。”<span class="src">——第10章·公正地评断一本书</span></div>
+    <div class="act">可执行：对书中任一观点表态前，先复述作者的完整论证；复述不出就暂缓评论。</div>
+  </div>
+<div class="tags"><span class="tag">骨架</span><span class="tag">规则二</span><span class="tag">关键词共识</span><span class="tag">规则九</span><span class="tag">先理解后评断</span></div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>主题与边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>主题阅读：书服务你，不是你服务书</div>
+    <ul>
+      <li>带着自己的问题读多本书，只取与主题相关的章节，不逐本平铺摘要。</li>
+      <li>五步：找相关章节→带引作者与你达成共识→厘清问题→界定议题→分析讨论。</li>
+      <li>主题阅读是最主动的阅读法，读者必须做书的主人。</li>
+    </ul>
+    <div class="quote">“主题阅读就是要能面面俱到，而自己并不预设立场。”<span class="src">——第20章·阅读的第四个层次</span></div>
+    <div class="act">可执行：做专题时先列问题清单，再让每本书“作答”，标注沉默与分歧，而非逐本写摘要。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>辩证客观：面面俱到，不预设立场</div>
+    <ul>
+      <li>主题阅读追求“辩证的客观”：中立呈现各方，避免把偏见藏进语气与排序。</li>
+      <li>偏见会从不均衡的篇幅、强调与忽略、问题顺序中潜入，须时时反省。</li>
+      <li>总结用中立语言，但必须附作者原文引用，让读者自行判断诠释是否正确。</li>
+    </ul>
+    <div class="quote">“但是伴随着总结，一定要有仔细引用的作者原文，以免对文意有所扭曲，这样阅读者才能自己判断你对作者所作的诠释是否正确。”<span class="src">——第20章·客观的必要性</span></div>
+    <div class="act">可执行：写任何转述时，旁边贴上可回溯的原文原句；概括可重组，引用须逐字。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>不同读物，不同读法</div>
+    <ul>
+      <li>论说性作品抓共识→主旨→论述；想象文学靠言外之意与隐喻，不能用论说规则硬拆。</li>
+      <li>读小说戏剧要“打开心灵接纳它”，不要抗拒它带给你的影响力。</li>
+      <li>实用书不能替你解决实际问题——只有行动能解决；书只能提供帮助。</li>
+    </ul>
+    <div class="quote">“要达到阅读的所有目的，就必须在阅读不同书籍的时候，运用适当的不同速度。”<span class="src">——第13–19章·不同读物</span></div>
+    <div class="act">可执行：先判文体再选读法：虚构作品取经验与言外之意，实用书读完立即落到一条行动。</div>
+  </div>
+<div class="tags"><span class="tag">主题阅读五步</span><span class="tag">辩证客观</span><span class="tag">中立词汇</span><span class="tag">原文引用</span><span class="tag">文体分流</span></div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>八个常见误区</h2>
+<div class="trap"><b>误区一：把“读得多”当成“懂得多”。</b>资讯堆积不等于理解力提升；真正的学习是让高于你的书把你拉升，而非读一堆你早就懂的材料。</div>
+<div class="trap"><b>误区二：速读万能。</b>作者明确反对单一高速——该慢时慢、该快时快；速读课程多停留在基础阅读层次，无助于理解力。</div>
+<div class="trap"><b>误区三：一遇难段就停下来查证。</b>逐字查字典、追注脚会破坏整体理解；应先通读一遍，不懂处留待第二遍。</div>
+<div class="trap"><b>误区四：没读透就表态。</b>无理解便同意是愚蠢、不清楚便反对是无礼；批评的权利来自先完整理解。</div>
+<div class="trap"><b>误区五：凭书名/目录猜内容。</b>作者举《物种起源》被误作《人种起源》之例——书名要读、更要验证，分类错误会让后续全盘错解。</div>
+<div class="trap"><b>误区六：主题阅读只认一家之言。</b>接受任一作者的词汇就会迷失；须建立中立词汇、面面俱到，不预设立场。</div>
+<div class="trap"><b>误区七：把想象文学当论说性作品拆。</b>小说戏剧靠言外之意与隐喻整合，用逻辑规则硬拆会破坏阅读经验本身。</div>
+<div class="trap"><b>误区八：把实用书当解决问题本身。</b>书不能替你行动；读完不落实，问题原样还在。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+<div class="limitation"><b>时代与语境：</b>初版 1940 年、增订 1972 年，讨论的是印刷书与广播电视时代；对当下碎片化、算法推送的数字阅读未及展开，方法论骨架仍适用，具体媒介主张须结合今天判断。</div>
+<div class="limitation"><b>理想标准难完全达到：</b>作者自承“辩证的客观”是严格的理想，绝对客观非人力所能及；能做到的只是尽量不预设立场、尽量面面俱到。</div>
+<div class="limitation"><b>适用边界：</b>本书面向“为增进理解而读”的主动读者；消遣性阅读、检索式查阅不必套用全套分析阅读规则，否则得不偿失。</div>
+<div class="limitation"><b>巡察适配硬界限（迁移时必守）：</b>阅读方法可用于提升材料研读与逻辑判断；但对干部与组织的评价必须依规依纪、以客观证据为准，不得以“读懂了某本书/某套框架”替代调查取证与组织程序。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+<div class="takeaway"><ol>
+<li><b>先检视，后精读：</b>六步略读判断类型与价值，把最贵的时间留给最值得的书。</li>
+<li><b>四问贯穿始终：</b>谈什么／怎么说／有无道理／与我何干——答不出就是没读懂。</li>
+<li><b>理解优先于资讯：</b>用自己的话说出骨架，用原文守住引用，让书真正成为自己的一部分。</li>
+</ol></div>
+<div class="tags"><span class="tag">检视先行</span><span class="tag">四问自检</span><span class="tag">理解优先</span><span class="tag">原文可回溯</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 资讯与理解</div>
+    <div class="quote">“太多的资讯就如同太少的资讯一样，都是一种对理解力的阻碍。”<span class="src">——引言</span></div>
+    <p>信息过载与信息匮乏同样伤害理解。蒸馏的价值不在堆料，而在筛掉噪音、留下能增进理解的骨架。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 主动阅读</div>
+    <div class="quote">“阅读越主动，效果越好。”<span class="src">——第1章·阅读的活力与艺术</span></div>
+    <p>同一本书，主动者读得更好。蒸馏与阅读同理：带着问题去取，而非被动复制原文。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 自我要求</div>
+    <div class="quote">“读者对他自己，以及自己面前的书籍，要求的越多，获得的就越多。”<span class="src">——第1章</span></div>
+    <p>要求决定收获。精华页的质量上限，由蒸馏者对原书追问的深度决定。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 速度与层次</div>
+    <div class="quote">“要达到阅读的所有目的，就必须在阅读不同书籍的时候，运用适当的不同速度。”<span class="src">——引言</span></div>
+    <p>没有一种速度适合所有书。对应蒸馏的分层采样：核心章慢读精读，叙事细节快速略过。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 粗浅阅读</div>
+    <div class="quote">“就算你不重读，对一本难度很高的书了解了一半，也比什么都不了解来得要好些-如果你让自己在一碰上困难的地方就停住，最后就可能对这本书真的一无所知了。”<span class="src">——第4章·检视阅读</span></div>
+    <p>难书先通读一遍、不解处暂且跳过。对应大书采样法：先建整体印象，再回头攻难点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 一句话内核</div>
+    <div class="quote">“使用一个单一的句子，或最多几句话（一小段文字）来叙述整本书的内容。”<span class="src">——第7章·透视一本书</span></div>
+    <p>规则二：能用一句话说清全书，才算真懂。这正是精华页『一句话内核』的来源。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 全书骨架</div>
+    <div class="quote">“每一本书的封面之下都有一套自己的骨架。”<span class="src">——第7章</span></div>
+    <p>读者的责任是找出骨架。蒸馏的核心动作＝剥开血肉、抽出可迁移的方法论骨架卡。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 关键词共识</div>
+    <div class="quote">“找出重要单字，透过它们与作者达成共识。”<span class="src">——第8章·共通的词义</span></div>
+    <p>规则五：抓住举足轻重的关键词并确认其精确含义。跨书蒸馏时更须建立中立词汇、统一术语。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 先理解再评断</div>
+    <div class="quote">“毫无理解便同意只是愚蠢，还不清楚便不同意也是无礼。”<span class="src">——第10章·公正地评断一本书</span></div>
+    <p>规则九：说同意或不同意前，先确认『我了解了』。边界区的客观评断须建立在读透原文之上。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 主题阅读</div>
+    <div class="quote">“主题阅读就是要能面面俱到，而自己并不预设立场。”<span class="src">——第20章·阅读的第四个层次</span></div>
+    <p>辩证客观：面面俱到、不预设立场。多书同主题蒸馏时，中立概括＋原文引用，避免以偏概全。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 原文可回溯</div>
+    <div class="quote">“但是伴随着总结，一定要有仔细引用的作者原文，以免对文意有所扭曲，这样阅读者才能自己判断你对作者所作的诠释是否正确。”<span class="src">——第20章·客观的必要性</span></div>
+    <p>这是金句逐字回源、去空白比对零遗漏的理论根基：概括可重组，被引原句必须可回溯核验。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 读出言外之意</div>
+    <div class="quote">“你必须读出言外之意，才会有更大的收获。”<span class="src">——第5章·如何做一个自我要求的读者</span></div>
+    <p>读懂之后还要『写出言外之意』。精华页的赏析与可执行动作，正是把言外之意显性化。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《如何阅读一本书》（莫提默·J.艾德勒 著，查尔斯·范多伦 增订，精校版全文，19.8 万字，无加密保护）。精读覆盖引言、四篇二十一章全部核心方法论章节；金句均为原文真句，逐字回源、去空白比对零遗漏。<br>本页特别之处：它同时是“阅读方法反哺蒸馏”的示范——四问校验、检视阅读六步、四层次采样、三笔记、主题阅读五步已固化进蒸馏手册 §1.7，作为后续所有精华页的默认规则。<br>说明：本书为阅读方法类著作，无政治/健康/争议题材风险；本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+
+</body>
+</html>

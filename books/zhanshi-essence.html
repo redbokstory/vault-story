@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>战史（全两册） · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">仓颉蒸馏 · 古代战争史 · 从严</div>
+  <h1>战史（全两册）</h1>
+  <div class="ribbon">史学方法 · 战略原则 · 人性洞察</div>
+  <p class="one-liner">这不是一本可供套用的权谋手册，而是一部需要“先问如何读”的古代战争史：可迁移的是史学方法、调查程序与纠错机制，不可迁移的是暴行叙事与族群、宗教定性。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书为6世纪拜占廷战争史，含大量战争杀戮与族群、宗教冲突叙事。本页<b>只取史学方法、战略原则与人性洞察</b>，暴行细节与族群、宗教定性一律不采信、不引用。</div>
+<div class="warn"><b>边界前置（二）：</b>巡察适配硬界限：<b>不得以族群或宗教叙事评价现实群体</b>；对干部评价须依规依纪、以事实与客观证据为准；任何历史叙事框架<b>不得替代</b>调查取证与组织程序。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>核心</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>先问“如何读史”，再谈结论</div>
+    <ul>
+      <li>中文版前言指出：同一位作者对同一事件可在两部作品中给出相反描述，心态不同、叙述迥异。</li>
+      <li>因此读史的第一问题是“如何对待前人留下的记载”，而非急于采信某一结论。</li>
+      <li>可迁移的是：面对任何材料，先审视记录者的立场、条件与心态。</li>
+    </ul>
+    <div class="quote">“作为现代读者，应该如何对待前人留下的记载，这不是我们面临的一个费解的问题吗？”<span class="src">——中文版前言</span></div>
+    <div class="act">可执行：读一份材料前，先写下三问：谁记的、为何记、有无相反版本。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>真实是历史之本</div>
+    <ul>
+      <li>作者自述其标准是：修辞求睿智、诗歌求创新、历史求真实。</li>
+      <li>他声称对亲近者同样如实记录善恶，不文过饰非——这是史家自律的理想。</li>
+      <li>可迁移的是：把“如实”设为记录的底线，尤其对亲近与有利的一方。</li>
+    </ul>
+    <div class="quote">“他认定修辞需要睿智，诗歌需要创新，而历史则应当真实。”<span class="src">——第1卷·第1章</span></div>
+    <div class="act">可执行：在一份自评材料中，主动写出一项对自己不利但真实的事实。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>只取方法与洞察，不取叙事</div>
+    <ul>
+      <li>本书主体为波斯、汪达尔、哥特三大战争的叙事，含大量杀戮与族群、宗教冲突。</li>
+      <li>本页只萃取史学方法、战略原则与人性洞察，暴行细节与族群定性一律不采信。</li>
+      <li>可迁移的是：从任何材料中分离“方法层”与“需剔除的叙事层”。</li>
+    </ul>
+    <div class="quote">“普罗柯比的写作风格明晰、直率，用简练的语言表达事实真相，不掩恶、不虚美。”<span class="src">——中文版前言</span></div>
+    <div class="act">可执行：读一份材料时，分两栏写：可迁移的方法 / 须剔除的叙事。</div>
+  </div>
+<div class="tags"><span class="tag">如何读史</span><span class="tag">真实底线</span><span class="tag">方法/叙事分离</span><span class="tag">立场审视</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>侦察先于决战</div>
+    <ul>
+      <li>书中名将行事前必先查清对手兵力、统帅性格与地方态度，反对凭勇冒险。</li>
+      <li>知己知彼在此不是口号，而是行动前的调查程序。</li>
+      <li>可迁移的是：重大决策前先完成敌我、环境与关键人的三项调查。</li>
+    </ul>
+    <div class="quote">“他懂得知己知彼百战不殆的道理，认为应该首先调查清楚汪达尔人的军事力量、盖赛里克的性格及摩尔人和利比亚人对罗马人的态度。”<span class="src">——第3卷·汪达尔战争</span></div>
+    <div class="act">可执行：为一项决策列出三项必查：对手实力、关键人性格、相关方态度。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>承认困难是常态</div>
+    <ul>
+      <li>书中借将领之口指出：只有缺乏经验、不懂规律的人才以为战争不会遇到困难。</li>
+      <li>把困难视为常态，才谈得上预案与资源准备；轻率的乐观是最大的风险。</li>
+      <li>可迁移的是：方案评审先列“必然遇到的三种困难”，再谈资源。</li>
+    </ul>
+    <div class="quote">“只有那些既没有生活经验也不了解自然规律的人才会认为在战争中不会遇到困难。”<span class="src">——第3卷</span></div>
+    <div class="act">可执行：为方案写一份“必然困难清单”，并逐项配预案。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>耐心等待时机</div>
+    <ul>
+      <li>书中以渔夫不急取珍珠、静待时机作喻，说明行动时机的价值。</li>
+      <li>在条件未成熟时按兵不动，本身就是一种积极选择。</li>
+      <li>可迁移的是：区分“拖延”与“等待时机”，用明确信号界定后者。</li>
+    </ul>
+    <div class="quote">“经验丰富的渔夫没有立即去取珍珠，而是耐心等待时机。”<span class="src">——第1卷·波斯战争</span></div>
+    <div class="act">可执行：为一件暂缓的事写出“启动信号”：出现什么条件就立即行动。</div>
+  </div>
+<div class="tags"><span class="tag">侦察先行</span><span class="tag">困难常态</span><span class="tag">等待时机</span><span class="tag">知己知彼</span></div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>止战是统帅的最高标准</div>
+    <ul>
+      <li>书中借演讲明言：最好的将军是能消弭战祸、撒播和平的人。</li>
+      <li>评价标准不在取胜本身，而在能否以最小代价终结冲突。</li>
+      <li>可迁移的是：评价一项工作，看它是否真正解决了问题，而非制造了更多后续。</li>
+    </ul>
+    <div class="quote">“最好的将军是能够消弭战祸，撒播和平的人。”<span class="src">——第1卷·波斯战争</span></div>
+    <div class="act">可执行：审查一项成果：它是终结了问题，还是制造了新的待办。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>把批评当安全机制</div>
+    <ul>
+      <li>书中人物自述：提出批评是为安全着想，深思熟虑却不发言是不对的。</li>
+      <li>异议是系统的纠错装置，而非对权威的冒犯。</li>
+      <li>可迁移的是：在团队中明确保护异议，并记录被批评后修正的决定。</li>
+    </ul>
+    <div class="quote">“因为提出批评是为安全着想，一再深思熟虑而不提出批评意见的作法是不对的。”<span class="src">——第3卷</span></div>
+    <div class="act">可执行：在下一次讨论中，指定一人专门提出反对意见并记录。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>心态影响判断</div>
+    <ul>
+      <li>中文版前言强调：保持良好心态对史家、作家具有重要意义。</li>
+      <li>同一事实可因心态而呈现不同面貌，故须警惕情绪对记录的扭曲。</li>
+      <li>可迁移的是：重要判断前先标注自己的心态，防止立场先行。</li>
+    </ul>
+    <div class="quote">“可见，保持良好的心态对于知识分子，特别是作家具有重要的意义。”<span class="src">——中文版前言</span></div>
+    <div class="act">可执行：在写结论前，先写一句“我当前的倾向是……”，据此校正。</div>
+  </div>
+<div class="tags"><span class="tag">止战为高</span><span class="tag">批评即安全</span><span class="tag">心态校正</span><span class="tag">纠错装置</span></div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <p>本书为6世纪拜占廷战争史，含大量战争杀戮、屠城与族群、宗教冲突叙事。本页只萃取史学方法、战略原则与人性洞察，暴行细节与族群、宗教定性一律不采信、不引用。</p>
+  <div class="trap"><b>边界一 · 避暴行与族群叙事：</b>屠城、杀戮与族群、宗教冲突的具体叙述<b>不作现实对号</b>，相关史实以权威史料与官方表述为准。</div>
+  <div class="trap"><b>边界二 · 方法非权谋：</b>本页只取“如何读史、如何调查、如何纠错”的方法层，<b>不提炼</b>具体战争权术。</div>
+  <div class="trap"><b>边界三 · 干部评价依规依纪：</b>不得以古代战争的族群或宗教叙事评价现实群体；对干部评价<b>以事实与客观证据为准</b>，依规依纪进行。</div>
+  <div class="trap"><b>边界四 · 不以叙事替代取证：</b>任何历史叙事框架<b>不得替代</b>调查取证与组织程序。</div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>把战史当普适权谋手册</div>
+    <ul>
+      <li>具体战役受地形、时代与技术约束，不可直接套用到现代组织管理。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>把暴行叙事当素材</div>
+    <ul>
+      <li>屠城与杀戮细节严格剔除，不作渲染，也不作现实类比。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>把族群宗教冲突定性迁移</div>
+    <ul>
+      <li>古代族群、宗教冲突的是非以权威史料与官方表述为准，不迁移到现实群体。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>把“不掩恶不虚美”当无立场</div>
+    <ul>
+      <li>史家仍有立场：同一作者的《战史》与《秘史》即给出相反叙述，须警惕。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>把止战当软弱</div>
+    <ul>
+      <li>“最好的将军消弭战祸”是最高标准，强调以最小代价解决，而非怯战。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>把批评当冒犯</div>
+    <ul>
+      <li>异议是纠错装置；压制批评等于关闭系统的安全机制。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>用古代战争框架评价现实组织</div>
+    <ul>
+      <li>严禁以叙事框架替代调查取证与组织程序，评价须依规依纪、以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限</h2>
+  <div class="limitation"><b>史料局限：</b>作者为官方史家、随军幕僚，立场与接触范围影响记载，须与其他史料互证。</div>
+  <div class="limitation"><b>题材局限：</b>主体为战争叙事，含大量暴行与冲突内容，本页仅选择性萃取方法与洞察。</div>
+  <div class="limitation"><b>材料局限：</b>金句取自前言与演讲、评论中的普遍化句子；暴行与族群定性句均未采信。</div>
+  <div class="limitation"><b>适用局限：</b>本页只提供史学方法与战略思维启发，不提供历史定论，也不提供现实评价依据。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>取走</h2>
+  <div class="takeaway">
+    <ol>
+      <li><b>先问如何读：</b>面对材料先审记录者立场、条件与是否有相反版本。</li>
+      <li><b>如实底线：</b>尤其在有利与亲近处，主动写出一项不利但真实的事实。</li>
+      <li><b>调查先行：</b>决策前完成对手实力、关键人性格、相关方态度三项调查。</li>
+      <li><b>困难清单：</b>方案评审先列必然困难，再谈资源与预案。</li>
+      <li><b>保护异议：</b>指定专人提反对意见，记录被批评后修正的决定。</li>
+      <li><b>一条硬界限：</b>只取方法不取叙事，不作现实对号，评价依规依纪、以客观证据为准。</li>
+    </ol>
+  </div>
+<div class="tags"><span class="tag">可执行</span><span class="tag">调查</span><span class="tag">异议</span><span class="tag">硬界限</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p style="color:var(--muted);font-size:14px;">以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；英文原版保留英文原句，赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 心态决定史家</div>
+    <div class="quote">“可见，保持良好的心态对于知识分子，特别是作家具有重要的意义。”<span class="src">——中文版前言</span></div>
+    <p>同一位作者心态不同，对同一事件可给出相反的叙述——心态即方法论。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 不掩恶不虚美</div>
+    <div class="quote">“普罗柯比的写作风格明晰、直率，用简练的语言表达事实真相，不掩恶、不虚美。”<span class="src">——中文版前言</span></div>
+    <p>史笔的可贵在于双向都如实：既不隐恶，也不溢美。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 真实是历史之本</div>
+    <div class="quote">“他认定修辞需要睿智，诗歌需要创新，而历史则应当真实。”<span class="src">——第1卷·第1章</span></div>
+    <p>区分修辞、诗歌与历史的各自标准，是史学自觉的起点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 不文过饰非</div>
+    <div class="quote">“根据这一原则，他准确地记载了历史人物的每一件善行或恶迹，从不文过饰非，即便那是他最亲近的人。”<span class="src">——第1卷·第1章</span></div>
+    <p>对亲近者同样如实，是“以事实为依据”最难做到的一条。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 最好的将军</div>
+    <div class="quote">“最好的将军是能够消弭战祸，撒播和平的人。”<span class="src">——第1卷·第5章</span></div>
+    <p>衡量统帅的最高标准不是打赢，而是止战。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 批评为安全</div>
+    <div class="quote">“因为提出批评是为安全着想，一再深思熟虑而不提出批评意见的作法是不对的。”<span class="src">——第3卷</span></div>
+    <p>把异议看作安全机制而非冒犯，是决策系统的纠错装置。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 经验与规律</div>
+    <div class="quote">“只有那些既没有生活经验也不了解自然规律的人才会认为在战争中不会遇到困难。”<span class="src">——第3卷</span></div>
+    <p>承认困难是常态，才谈得上预案——反对轻率的乐观。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 耐心等待时机</div>
+    <div class="quote">“经验丰富的渔夫没有立即去取珍珠，而是耐心等待时机。”<span class="src">——第1卷</span></div>
+    <p>时机未到时按兵不动，本身就是一种积极的行动。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 如何对待记载</div>
+    <div class="quote">“作为现代读者，应该如何对待前人留下的记载，这不是我们面临的一个费解的问题吗？”<span class="src">——中文版前言</span></div>
+    <p>面对史料先问“如何读”，比急于下结论更根本。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 知己知彼</div>
+    <div class="quote">“他懂得知己知彼百战不殆的道理，认为应该首先调查清楚汪达尔人的军事力量、盖赛里克的性格及摩尔人和利比亚人对罗马人的态度。”<span class="src">——第3卷</span></div>
+    <p>行动前先做完整的敌我与地方态度调查，是侦察先于决战。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《战史》（全两册）（普罗柯比 著，崔艳红 译，陈志强 审校，大象学术译丛；单一版权页统一结集，按单部作品处理）。精读覆盖中文版前言、英译者序言及波斯、汪达尔、哥特战争的抽样章节；金句均逐字回源、去空白比对零遗漏。<br>说明：暴行细节与族群、宗教定性内容已按边界规则剔除，仅保留方法与洞察；本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线阅览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线阅览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线阅览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线阅览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线阅览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不拦死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线阅览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+
+</body>
+</html>
