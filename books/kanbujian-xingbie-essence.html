@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看不见的性别 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 考古人类学</div>
+  <h1>看不见的性别</h1>
+  <div class="ribbon">质疑臆断 · 证据分级 · 视角补全</div>
+  <p class="one-liner">科学是消减无知的方法而非真理——给每条论断标注证据等级，质疑心照不宣的臆断，补全被忽略的视角。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是史前考古与人类学学术普及著作（2007 年），对“史前女性角色”的重构属学术假说与讨论，非定论；本页只取“质疑臆断、证据分级、视角补全”的思维方法，不作性别本质化结论。</div>
+<div class="warn"><b>边界前置（二）：</b>迁移到公务/巡察场景时：证据分级与质疑方法可用于材料研判；但对干部与组织的评价必须依规依纪、以具体客观证据为准，不得以性别或群体标签替代调查取证与组织程序。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>科学是消减无知的方法，不是真理</div>
+    <ul>
+      <li>全书认识论基石：科学并非真理，而是一种消减无知的方法。</li>
+      <li>知与无知的边界始终变化，因此任何结论都带时代条件。</li>
+      <li>承认可错性，才可能纠错——这是辩证客观的起点。</li>
+    </ul>
+    <div class="quote">“一位著名的考古学家曾经说过，科学并非真理，而只是一种消减无知的方法。”<span class="src">——引言</span></div>
+    <div class="act">可执行：把任一“结论”标注为“当前证据下的最佳解释”，保留被修正的余地。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>识别未经检验的臆断</div>
+    <ul>
+      <li>科学家也是时代的产物，常无意识怀有那个时代心照不宣的偏见。</li>
+      <li>最隐蔽的偏见是“大家都这么认为”的那些默认前提。</li>
+      <li>“男人狩猎、女人畏缩”的史前想象，正是被本书拆解的靶心。</li>
+    </ul>
+    <div class="quote">“科学家生活在特定的时代，往往无意识地怀有那个时代许多根本的、大家都心照不宣的信仰或偏见。”<span class="src">——引言</span></div>
+    <div class="act">可执行：对任一“常识”，先找出它赖以成立的未经检验的前提。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>证据分级：证据/猜测/异想</div>
+    <ul>
+      <li>作者明言要厘清哪些是有说服力的证据、哪些是合理猜测、哪些只是异想天开。</li>
+      <li>把论断分成三级，是评估任何材料可信度的通用标尺。</li>
+      <li>“没有证据表明不存在”不等于“不存在”——识别举证责任。</li>
+    </ul>
+    <div class="quote">“我们会尽力厘清哪些是有说服力的证据，哪些是合理的猜测，哪些只是异想天开。”<span class="src">——引言</span></div>
+    <div class="act">可执行：读任一材料时，给每条关键论断标注“证据/猜测/异想”三级之一。</div>
+  </div>
+<div class="tags"><span class="tag">可错性</span><span class="tag">未经检验的臆断</span><span class="tag">证据分级</span><span class="tag">举证责任</span><span class="tag">辩证客观</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>易腐烂证据与“绳子革命”</div>
+    <ul>
+      <li>传统考古只关注矛尖等坚硬制品，忽略篮子、绳索、编织物等易腐烂证据。</li>
+      <li>到 26000 年前，旧石器时代已进入“绳子/纤维革命”，其技术突破影响深远。</li>
+      <li>换一种证据类型，就会看见完全不同历史画面。</li>
+    </ul>
+    <div class="quote">“不仅如此，那种认为女性在人类进化过程中从未猎捕过动物，也从未制造过石器的观念不过是未经证明的臆断。”<span class="src">——第二部分·女人制造</span></div>
+    <div class="act">可执行：分析一个被忽略的群体时，先问：哪种类型的证据被系统性排除了？</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>视角补全：建构“我们的历史”</div>
+    <ul>
+      <li>目标不是“她的历史”也不是“他的历史”，而是所有人参与的历史。</li>
+      <li>女性在高水平社会交往、线绳工具、食物供给、语言与农业上“居功至伟”。</li>
+      <li>视角的补全，常比观点的新颖更重要。</li>
+    </ul>
+    <div class="quote">“那么这本书的目标便是建构我们的历史——一部有各色人等参与的历史，他们生活，恋爱，狩猎，采集，学说话，烹调，缝补，造屋，给孩子们讲令其激动万分的奇妙的神灵故事，游戏，欢笑，生病，受伤，哀悼死者，发明宗教。”<span class="src">——引言</span></div>
+    <div class="act">可执行：写综述时主动检查：叙述里谁缺席了？补上被忽略者的角色。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>承认叙述是“幻灯片”</div>
+    <ul>
+      <li>全部故事不会有人知晓，本书更像一部留白的幻灯片而非完整电影。</li>
+      <li>许多空白留待未来的考古、遗传、语言等学科填补。</li>
+      <li>好的蒸馏也应标明边界与未知，而非假装完备。</li>
+    </ul>
+    <div class="quote">“全部的故事决不会有人知晓；我们今天所讲的不可能以一部完整的电影的形式来述说，相反，它更像一部幻灯片，许多空白要留待未来的考古学家、古生物学家、遗传学家、语言学家等去填补。”<span class="src">——引言</span></div>
+    <div class="act">可执行：在成品末尾加一段“本页未覆盖/仍未知”，诚实标注空白。</div>
+  </div>
+<div class="tags"><span class="tag">易腐烂证据</span><span class="tag">绳子革命</span><span class="tag">视角补全</span><span class="tag">留白待补</span><span class="tag">主体间依赖</span></div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>警告：流行叙事有害</div>
+    <ul>
+      <li>开篇即警告“这些故事对你理解人类历史是有害的”。</li>
+      <li>三个“男人狩猎、女人畏缩”的洞穴故事，是精心构造的流行想象。</li>
+      <li>敢于否定“都知道的故事”，是重新研究的起点。</li>
+    </ul>
+    <div class="quote">“警告：这些故事对你理解人类历史是有害的。”<span class="src">——第一章·我们听到的故事</span></div>
+    <div class="act">可执行：遇到“人人皆知”的叙事，先检查它依赖哪些未被证实的画面。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>证据沉默 ≠ 事实不存在</div>
+    <ul>
+      <li>绝无证据显示女性不是岩画参与者，也真的没有证据证明男人与画相关。</li>
+      <li>考古记录多是沉默、零碎的证据，不能据沉默下断语。</li>
+      <li>识别举证责任与证据沉默，是审慎判断的关键。</li>
+    </ul>
+    <div class="quote">“然而，绝无证据显示成年女性和女孩子不是参与者。”<span class="src">——第一章</span></div>
+    <div class="act">可执行：对“没有证据表明 X”的论断，追问：是证据证明非 X，还是证据本就缺失？</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>性别是文化现象</div>
+    <ul>
+      <li>性别与生物事实不同，是社会把期望、规范与文化意义赋予两性的标签。</li>
+      <li>区分生物事实与文化建构，避免把社会安排误当自然定论。</li>
+      <li>这是去本质化的核心，也是迁移到现实议题的硬边界。</li>
+    </ul>
+    <div class="quote">“性别是个完全不同的问题。如我们早已注意到的，性别是一种文化现象，社会通过性别标签把一系列期望、行为规范以及文化意义赋予生物学意义上的两性或不同的年龄群体。”<span class="src">——第三部分</span></div>
+    <div class="act">可执行：讨论任何群体差异时，先分清生物事实与文化标签两层。</div>
+  </div>
+<div class="tags"><span class="tag">质疑流行叙事</span><span class="tag">证据沉默</span><span class="tag">去本质化</span><span class="tag">文化建构</span><span class="tag">审慎判断</span></div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>学术假说，不当定论</div>
+    <ul>
+      <li>作者自陈：女性的具体角色多属“合理猜测”，细节仍有不确定性。</li>
+      <li>“女人发明一切关键物”是重建性假说，激发讨论而非终结讨论。</li>
+      <li>蒸馏取“如何质疑与重建”的方法，不取未经证实的结论。</li>
+    </ul>
+    <div class="quote">“今天，多数科学家（无论男女）已经意识到自己头脑中存在着这种未经检验的臆断，至少在从事科学工作时尽量考虑周详。”<span class="src">——引言</span></div>
+    <div class="act">可执行：引用争议性学术结论时，明确标注“假说/推测”，不当已证事实。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>去性别本质化，避免反向本质化</div>
+    <ul>
+      <li>本书挑战“男猎女畏”的刻板叙事，但不主张简单的性别颠倒。</li>
+      <li>承认群体内差异巨大，拒绝任何单一行为模式。</li>
+      <li>既反对贬低，也反对神化——保持辩证中立。</li>
+    </ul>
+    <div class="quote">“不仅如此，那种认为女性在人类进化过程中从未猎捕过动物，也从未制造过石器的观念不过是未经证明的臆断。”<span class="src">——第二部分</span></div>
+    <div class="act">可执行：处理性别议题时，拒绝任何“某性别天生如此”的断言，正反皆然。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>巡察适配硬界限</div>
+    <ul>
+      <li>证据分级与质疑臆断的方法，可用于材料研判。</li>
+      <li>不得用群体标签评价干部；评价须依规依纪、以客观证据为准。</li>
+      <li>不以“性别/群体”框架替代对具体人与事的调查取证。</li>
+    </ul>
+    <div class="quote">“我们会尽力厘清哪些是有说服力的证据，哪些是合理的猜测，哪些只是异想天开。”<span class="src">——引言</span></div>
+    <div class="act">可执行：把证据三级法用于材料研判，但结论落到具体证据，不落群体标签。</div>
+  </div>
+<div class="tags"><span class="tag">假说非定论</span><span class="tag">去本质化</span><span class="tag">拒绝颠倒</span><span class="tag">辩证中立</span><span class="tag">巡察适配</span></div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+<div class="trap"><b>误区一：把科学当真理。</b>作者开宗明义：科学是消减无知的方法，结论始终可修正。</div>
+<div class="trap"><b>误区二：忽视未经检验的臆断。</b>最危险的偏见是“心照不宣”的时代默认前提。</div>
+<div class="trap"><b>误区三：证据沉默当证据。</b>“没有证据表明女性没参与”不等于“证明女性参与了”——须辨明举证责任。</div>
+<div class="trap"><b>误区四：把假说当定论。</b>女性角色的细节多属合理猜测，作者自陈留白待补。</div>
+<div class="trap"><b>误区五：反向本质化。</b>挑战“男猎女畏”不等于主张“女猎男畏”；拒绝任何单一行为模式。</div>
+<div class="trap"><b>误区六：把群体标签用到个人评价。</b>性别是文化现象，不可据此评价具体干部。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+<div class="limitation"><b>证据性质：</b>史前材料多是沉默、零碎的化石与遗存，性别判定困难（露西的性别至今存疑）；书中大量结论属重建性推测。</div>
+<div class="limitation"><b>争鸣状态：</b>本书是 2007 年出版的学术普及著作，对“女性角色”的强调是对传统叙事的校正，学界仍有讨论，不宜当作定论。</div>
+<div class="limitation"><b>性别议题边界：</b>本页只取“质疑臆断、证据分级、视角补全”的方法；对任何群体的评价均须具体化、证据化，避免本质化。</div>
+<div class="limitation"><b>巡察适配硬界限：</b>对干部与组织的评价必须依规依纪、以客观证据为准，不得以性别或群体标签替代调查取证与组织程序。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+<div class="takeaway"><ol>
+<li><b>证据分级：</b>给每条论断标注“证据/猜测/异想”，把可错性写进结论。</li>
+<li><b>质疑默认前提：</b>找出“心照不宣”的臆断，尤其是那些“人人都这么认为”的。</li>
+<li><b>补全视角：</b>检查叙述里谁缺席了，同时诚实标注仍未填补的空白。</li>
+</ol></div>
+<div class="tags"><span class="tag">证据分级</span><span class="tag">质疑臆断</span><span class="tag">视角补全</span><span class="tag">去本质化</span><span class="tag">可错性</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 科学的定义</div>
+    <div class="quote">“一位著名的考古学家曾经说过，科学并非真理，而只是一种消减无知的方法。”<span class="src">——引言</span></div>
+    <p>把科学定义为「方法」而非「真理」，是全书认识论的基石：结论可修正，方法可积累。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 边界在变动</div>
+    <div class="quote">“科学考察的性质决定了知与无知间的边界总是处于不断的变化中，更不要说其他方法了。”<span class="src">——引言</span></div>
+    <p>知与无知的边界始终变动——因此任何结论都要标注其时代条件，不可绝对化。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 科学的人性</div>
+    <div class="quote">“科学是凡人所从事的事业，这些人身上常常也会有致命的弱点。”<span class="src">——引言</span></div>
+    <p>科学由人来做，人就有偏见与局限；承认可错性，才可能纠错——辩证客观的起点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 时代的偏见</div>
+    <div class="quote">“科学家生活在特定的时代，往往无意识地怀有那个时代许多根本的、大家都心照不宣的信仰或偏见。”<span class="src">——引言</span></div>
+    <p>最隐蔽的偏见是「大家都不言自明」的那些——识别时代默认前提，是批判性思维的核心动作。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 未经检验的臆断</div>
+    <div class="quote">“今天，多数科学家（无论男女）已经意识到自己头脑中存在着这种未经检验的臆断，至少在从事科学工作时尽量考虑周详。”<span class="src">——引言</span></div>
+    <p>「未经检验的臆断」是本书要拆解的靶心——蒸馏他人观点时，同样要先找出其未经检验的前提。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 证据的分级</div>
+    <div class="quote">“我们会尽力厘清哪些是有说服力的证据，哪些是合理的猜测，哪些只是异想天开。”<span class="src">——引言</span></div>
+    <p>把论断分为「证据/猜测/异想」三级——这是评估任何材料可信度的通用标尺。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 目标：我们的历史</div>
+    <div class="quote">“那么这本书的目标便是建构我们的历史——一部有各色人等参与的历史，他们生活，恋爱，狩猎，采集，学说话，烹调，缝补，造屋，给孩子们讲令其激动万分的奇妙的神灵故事，游戏，欢笑，生病，受伤，哀悼死者，发明宗教。”<span class="src">——引言</span></div>
+    <p>把被忽略者放回叙述，重建「所有人的历史」——视角的补全，往往比观点的新颖更重要。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 空白待补</div>
+    <div class="quote">“全部的故事决不会有人知晓；我们今天所讲的不可能以一部完整的电影的形式来述说，相反，它更像一部幻灯片，许多空白要留待未来的考古学家、古生物学家、遗传学家、语言学家等去填补。”<span class="src">——引言</span></div>
+    <p>诚实地承认叙述是「幻灯片」而非完整电影、留白待补——好的蒸馏也当标明边界与未知。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 警告的故事</div>
+    <div class="quote">“警告：这些故事对你理解人类历史是有害的。”<span class="src">——第一章·我们听到的故事</span></div>
+    <p>开篇即警告流行叙事有害——敢于否定「都知道的故事」，是重新研究的起点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 证据的沉默</div>
+    <div class="quote">“然而，绝无证据显示成年女性和女孩子不是参与者。”<span class="src">——第一章</span></div>
+    <p>「没有证据表明不存在」不等于「不存在」——识别举证责任与证据沉默，是审慎判断的关键。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 臆断的识破</div>
+    <div class="quote">“不仅如此，那种认为女性在人类进化过程中从未猎捕过动物，也从未制造过石器的观念不过是未经证明的臆断。”<span class="src">——第二部分·女人制造</span></div>
+    <p>把看似理所当然的「从未」还原为「未经证明」——这是全书解构偏见的典型句式。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 性别是文化</div>
+    <div class="quote">“性别是个完全不同的问题。如我们早已注意到的，性别是一种文化现象，社会通过性别标签把一系列期望、行为规范以及文化意义赋予生物学意义上的两性或不同的年龄群体。”<span class="src">——第三部分</span></div>
+    <p>区分生物事实与文化标签，避免把社会建构误当自然定论——这是去本质化的核心，也是迁移到现实议题时的硬边界。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《看不见的性别——揭示史前女性的真实角色》（［美］J·M·阿多瓦西奥、奥尔加·索弗、杰克·佩奇 著，李旭影 译，大象学术译丛，2010 年，单一版权页完整译本）。精读覆盖引言、作者序、三部分核心章节与结论；金句均为原文真句，逐字回源、去空白比对零遗漏。<br>说明：性别议题已按去本质化原则处理，学术假说已标注为推测而非定论；本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
