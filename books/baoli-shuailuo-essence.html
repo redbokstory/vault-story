@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暴力的衰落 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 历史分析</div>
+  <h1>暴力的衰落</h1>
+  <div class="ribbon">问题重构 · 结构杠杆 · 意义升维</div>
+  <p class="one-liner">战争从「不可避免」变成「不再被选择」——行为改变之前，先是前提假设瓦解与相互依存的结构约束。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本书是现代欧洲战争与和平史学术著作，含两次世界大战、族群冲突等大量叙事；本页只萃取「暴力为何衰落」的分析框架（观念瓦解、结构变迁、选择权、相互依存），全部战争暴行、族群宗教定性与现实政治评价已剔除，不作现实对号。</div>
+<div class="warn"><b>边界前置（二）：</b>迁移到公务/巡察场景时：问题重构与前提假设审查可用于改进研判；但对干部与组织的评价必须依规依纪、以客观证据为准，不得以历史类比或叙事框架替代调查取证与组织程序。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>重构问题：不是谁对谁错，而是手段是否成立</div>
+    <ul>
+      <li>全书开篇把焦点从「谁对谁错」转向「战争是否是答案」。</li>
+      <li>重构问题比选边站更重要——换一个问法，整个讨论空间随之改变。</li>
+      <li>一句话内核：战争从「不可避免」变成「不再被选择」，是观念与制度共同转变的结果。</li>
+    </ul>
+    <div class="quote">“对大部分人，真正的焦点不是谁对谁错，而是战争是否是答案。”<span class="src">——序</span></div>
+    <div class="act">可执行：遇到对立争论时，先问：能不能把「谁对谁错」换成「这个手段是否成立」。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>核心命题：传统要素发生改变</div>
+    <ul>
+      <li>发动战争的能力与意愿，曾是主权国家的传统必备要素。</li>
+      <li>这个传统在欧洲发生了改变——全书要解释「改变如何发生」。</li>
+      <li>抓住转折点，全书命题一句话锚定。</li>
+    </ul>
+    <div class="quote">“发动战争的能力和意愿是独立主权国家的传统必备要素，而这一传统已发生了改变。”<span class="src">——序</span></div>
+    <div class="act">可执行：研究任一制度时，先找「哪个曾被视为理所当然的要素正在改变」。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>答案：观念瓦解 + 结构变迁</div>
+    <ul>
+      <li>米勒指出：令战争不可避免的前提假设正在瓦解。</li>
+      <li>工业化织成相互依存的关系网，让战争代价变得不可承受。</li>
+      <li>行为改变之前，先是观念与前提假设的改变。</li>
+    </ul>
+    <div class="quote">“按米勒的观点，曾令战争成为人类事务中不可避免的组成部分的价值观和前提假设正在瓦解；人们不再相信战争是有效的政治手段，不再相信为“胜利”所付出的代价是值得的。”<span class="src">——序</span></div>
+    <div class="act">可执行：分析任何行为转变，先查其「前提假设」是否松动，再查物质结构是否改变。</div>
+  </div>
+<div class="tags"><span class="tag">问题重构</span><span class="tag">转折点</span><span class="tag">前提假设</span><span class="tag">相互依存</span><span class="tag">观念先导</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>让承担代价的人拥有选择权</div>
+    <ul>
+      <li>民主化带来一个信念：承受战争重负的普通人，应对是否战争有发言权。</li>
+      <li>有了选择权，人们会选择和平。</li>
+      <li>选择权结构的改变，会改变结果——这是制度设计的杠杆。</li>
+    </ul>
+    <div class="quote">“但民主化也鼓舞了一个信念，即那些总是承受着战争重负的普通人，应对国家是否、何时进行战争的问题拥有发言权；而有了战争与和平的选择权后，他们会选择后者。”<span class="src">——序</span></div>
+    <div class="act">可执行：检查一项决策：承受代价的人是否有发言权？没有，则结果往往偏向少数人。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>相互依存抑制暴力</div>
+    <ul>
+      <li>工业化拓宽联系，织成相互依存的关系网。</li>
+      <li>关系网要求并支持和平的交易关系——利益结构塑造行为。</li>
+      <li>这不是道德说教，而是物质条件的结构性约束。</li>
+    </ul>
+    <div class="quote">“但工业化也拓宽了人与人、国与国的联系，织成相互依存的关系网，要求并支持和平的交易关系。”<span class="src">——序</span></div>
+    <div class="act">可执行：要让长期合作稳定，就把各方的利益编织进同一张相互依存的网络。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>把习以为常之物还原为「被发明的」</div>
+    <ul>
+      <li>梅因：战争看似与人类一样古老，而和平是现代的发明。</li>
+      <li>和平不是天然状态，而是被建构出来的结果。</li>
+      <li>还原「发明过程」，才能理解它为何能维持、又为何脆弱。</li>
+    </ul>
+    <div class="quote">““战争看起来同人类一样古老，”亨利·梅因爵士在19世纪中期写道，“而和平是一个现代的发明。””<span class="src">——卷一</span></div>
+    <div class="act">可执行：对任何「自古以来」的说法追问：它其实是什么时候、被谁、如何建构出来的？</div>
+  </div>
+<div class="tags"><span class="tag">选择权结构</span><span class="tag">相互依存</span><span class="tag">去自然化</span><span class="tag">制度杠杆</span><span class="tag">利益约束</span></div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>大型组织靠「想象」维系</div>
+    <ul>
+      <li>现代国家是想象出来的共同体——太大太复杂，无法直接触摸。</li>
+      <li>文化象征与历史记忆，是构建集体认同的原材料。</li>
+      <li>组织的边界，存在于成员的认知之中。</li>
+    </ul>
+    <div class="quote">“每个现代国家都是一个想象出来的共同体，因为国家太庞大、太复杂，无法直接触摸。”<span class="src">——卷一</span></div>
+    <div class="act">可执行：维持大型组织，先经营共同的象征与叙事，让成员「想象」到自己属于其中。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>双向因果看制度共生</div>
+    <ul>
+      <li>蒂利：国家造就战争，反过来也一样。</li>
+      <li>用双向因果看制度共生——A 塑造 B，B 反过来塑造 A。</li>
+      <li>单向归因会遮蔽这种互相强化的机理。</li>
+    </ul>
+    <div class="quote">“战争深深铭刻到欧洲国家的遗传密码当中：“国家造就战争，”如美国社会学家查尔斯·蒂利的精辟之言，“反过来也一样。””<span class="src">——卷一</span></div>
+    <div class="act">可执行：分析两个长期共存的现象，强制画一条反向因果箭头，检查是否互相强化。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>洞见在含义，不在细节</div>
+    <ul>
+      <li>布洛赫的成就不在罗列武器，而在诠释武器如何改变战争的政治与社会含义。</li>
+      <li>真正有价值的分析，是从技术细节上升到意义层面。</li>
+      <li>新的立场建立在现实评估之上，而非道德口号。</li>
+    </ul>
+    <div class="quote">“布洛赫此书的伟大成就不在于对现代武器的详尽阐述——这方面的内容当时很多专业军事作品中都有——而在于他深刻诠释了这些武器会如何改变战争的政治和社会含义。”<span class="src">——卷一</span></div>
+    <div class="act">可执行：写完事实梳理后追问一句：这些事实改变了什么「意义」？说不出，就还没到洞见层。</div>
+  </div>
+<div class="tags"><span class="tag">想象共同体</span><span class="tag">双向因果</span><span class="tag">制度共生</span><span class="tag">意义升维</span><span class="tag">现实评估</span></div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>只取分析框架，不取战争叙事</div>
+    <ul>
+      <li>本书主体是两次世界大战前后的欧洲战争史，含大量暴行、伤亡与族群冲突叙事。</li>
+      <li>可迁移的是「暴力为何衰落」的分析框架：观念瓦解、结构变迁、选择权、相互依存。</li>
+      <li>具体战争暴行、族群宗教定性与现实政治评价一律不迁移。</li>
+    </ul>
+    <div class="quote">“事实上，布洛赫和安杰尔传播的是一种新的和平主义，牢固建立在对现代状况的现实评估之上。”<span class="src">——卷一</span></div>
+    <div class="act">可执行：每次套用前自问：我用的是分析框架，还是在复述某场战争的暴行与定性？</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>区分「共识」与「保障」</div>
+    <ul>
+      <li>作者提醒：若反战共识足以确保和平，一次世界大战就够了。</li>
+      <li>观念共识不等于制度保障——两者不能互相替代。</li>
+      <li>和平需要制度设计来承载，而非仅靠人们「不再相信战争」。</li>
+    </ul>
+    <div class="quote">“如果对战争无益的广泛共识足以确保和平，那么一次世界大战就应足够。”<span class="src">——序</span></div>
+    <div class="act">可执行：评估一项共识时追问：它有没有被制度化为可执行、可追责的机制？</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>巡察适配硬界限</div>
+    <ul>
+      <li>问题重构、前提假设审查、双向因果分析可用于提升研判能力。</li>
+      <li>对干部与组织的评价必须依规依纪、以客观证据为准。</li>
+      <li>不得以历史类比或叙事框架替代调查取证与组织程序。</li>
+    </ul>
+    <div class="quote">“发动战争的能力和意愿是独立主权国家的传统必备要素，而这一传统已发生了改变。”<span class="src">——序</span></div>
+    <div class="act">可执行：把「前提假设审查」用于研判惯性做法，但结论必须落到书证、物证、第三方记录。</div>
+  </div>
+<div class="tags"><span class="tag">只取框架</span><span class="tag">共识非保障</span><span class="tag">不迁叙事</span><span class="tag">巡察适配</span><span class="tag">客观证据</span></div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+<div class="trap"><b>误区一：陷入谁对谁错。</b>只顾选边站，忽略「手段是否成立」这个真正的问题。</div>
+<div class="trap"><b>误区二：以为共识等于保障。</b>观念转变若未制度化，不足以约束行为。</div>
+<div class="trap"><b>误区三：单向归因。</b>只看国家如何塑造战争，忽略战争也反过来塑造国家。</div>
+<div class="trap"><b>误区四：沉迷技术细节。</b>罗列武器参数，却说不出它改变了什么社会含义。</div>
+<div class="trap"><b>误区五：把「自古以来」当天然。</b>忽略和平等状态是被建构、可脆弱的。</div>
+<div class="trap"><b>误区六：把战争叙事当分析框架。</b>本书的暴行与族群叙事不可迁移到现实评价。</div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+<div class="limitation"><b>题材性质：</b>本书是斯坦福大学历史学家希恩的现代欧洲史著作（2011 年中译），主体为 20 世纪战争与和平的演变，含两次世界大战、族群冲突等大量叙事。</div>
+<div class="limitation"><b>从严处置：</b>本页只萃取「暴力为何衰落」的分析框架（观念瓦解、结构变迁、选择权、相互依存、双向因果），全部战争暴行细节与族群宗教定性已剔除。</div>
+<div class="limitation"><b>适用边界：</b>分析框架适用于理解制度与行为的长期转变；不适用于替代专业历史结论，也不适用于现实人事评价。</div>
+<div class="limitation"><b>巡察适配硬界限：</b>对干部与组织的评价必须依规依纪、以客观证据为准，不得以历史类比或叙事框架替代调查取证与组织程序。</div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+<div class="takeaway"><ol>
+<li><b>重构问题：</b>把「谁对谁错」换成「手段是否成立」，先审查前提假设是否松动。</li>
+<li><b>结构塑造行为：</b>相互依存与选择权结构是杠杆，共识必须制度化为机制才有保障。</li>
+<li><b>升维到意义：</b>不停留在技术细节，追问事实改变了什么含义；用双向因果看制度共生。</li>
+</ol></div>
+<div class="tags"><span class="tag">问题重构</span><span class="tag">结构杠杆</span><span class="tag">意义升维</span><span class="tag">只取框架</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 问题重构</div>
+    <div class="quote">“对大部分人，真正的焦点不是谁对谁错，而是战争是否是答案。”<span class="src">——序</span></div>
+    <p>重构问题比选边站更重要——把「谁对谁错」换成「手段是否成立」。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 核心命题</div>
+    <div class="quote">“发动战争的能力和意愿是独立主权国家的传统必备要素，而这一传统已发生了改变。”<span class="src">——序</span></div>
+    <p>抓住「传统要素发生改变」这一转折点，全书命题一句话锚定。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 观念瓦解</div>
+    <div class="quote">“按米勒的观点，曾令战争成为人类事务中不可避免的组成部分的价值观和前提假设正在瓦解；人们不再相信战争是有效的政治手段，不再相信为“胜利”所付出的代价是值得的。”<span class="src">——序</span></div>
+    <p>行为改变之前，先是前提假设瓦解——观念的转变是制度的先导。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 选择权</div>
+    <div class="quote">“但民主化也鼓舞了一个信念，即那些总是承受着战争重负的普通人，应对国家是否、何时进行战争的问题拥有发言权；而有了战争与和平的选择权后，他们会选择后者。”<span class="src">——序</span></div>
+    <p>让承担代价的人拥有选择权——选择权结构改变，结果随之改变。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 相互依存</div>
+    <div class="quote">“但工业化也拓宽了人与人、国与国的联系，织成相互依存的关系网，要求并支持和平的交易关系。”<span class="src">——序</span></div>
+    <p>相互依存织成关系网，和平成为维系网络的必要条件——利益结构塑造行为。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 和平是发明</div>
+    <div class="quote">““战争看起来同人类一样古老，”亨利·梅因爵士在19世纪中期写道，“而和平是一个现代的发明。””<span class="src">——卷一</span></div>
+    <p>把习以为常之事还原为「被发明的」——和平并非天然状态，而是建构结果。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 经济增长</div>
+    <div class="quote">“在19世纪，这一信念最丰沃和具影响力的土壤是改变了欧洲和世界很多地区的非凡经济增长，令战争看起来既无用又无必要。”<span class="src">——卷一</span></div>
+    <p>观念改变的土壤是物质条件——经济结构变化让旧手段显得无必要。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 想象共同体</div>
+    <div class="quote">“每个现代国家都是一个想象出来的共同体，因为国家太庞大、太复杂，无法直接触摸。”<span class="src">——卷一</span></div>
+    <p>大型组织靠「想象」维系——共同体的边界存在于成员认知中。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 记忆与象征</div>
+    <div class="quote">“欧洲各国一直都必须运用一切可以运用的文化象征和历史记忆来构成其公民的政治想象。”<span class="src">——卷一</span></div>
+    <p>文化象征与历史记忆是构建集体认同的原材料。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 国家与战争共生</div>
+    <div class="quote">“战争深深铭刻到欧洲国家的遗传密码当中：“国家造就战争，”如美国社会学家查尔斯·蒂利的精辟之言，“反过来也一样。””<span class="src">——卷一</span></div>
+    <p>用双向因果看制度共生——A 造就 B，B 反过来也造就 A。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 技术改变意义</div>
+    <div class="quote">“布洛赫此书的伟大成就不在于对现代武器的详尽阐述——这方面的内容当时很多专业军事作品中都有——而在于他深刻诠释了这些武器会如何改变战争的政治和社会含义。”<span class="src">——卷一</span></div>
+    <p>真正的洞见不在罗列技术细节，而在诠释技术如何改变事件的社会含义。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 评估现实</div>
+    <div class="quote">“事实上，布洛赫和安杰尔传播的是一种新的和平主义，牢固建立在对现代状况的现实评估之上。”<span class="src">——卷一</span></div>
+    <p>主张要建立在现实评估上——新的立场来自对当下条件的重新判断。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《暴力的衰落》（［美］詹姆斯·希恩 著，黄公夏 译，大象学术译丛，2011 年，单一版权页完整译本）。精读覆盖序、卷一至卷三核心章节与跋；金句均为原文真句，逐字回源、去空白比对零遗漏。<br>说明：战争暴行细节与族群宗教定性已按边界规则剔除，仅保留可迁移的分析框架；本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
