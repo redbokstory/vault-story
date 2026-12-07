@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维柯的哲学 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 哲学思想史</div>
+  <h1>维柯的哲学</h1>
+  <div class="ribbon">真理即创造 · 诗性智慧 · 划界批判</div>
+  <p class="one-liner">理解的深度等于能重建其生成过程；批判的精度等于能划定其适用范围。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏的对象是克罗齐对维柯哲学的评传式阐释（含柯林伍德英译序言），属哲学思想史研究，不是维柯原著《新科学》的通俗改写。书中涉及天意、神话、宗教与教会史的内容，仅作 18 世纪思想史语境下的哲学观念分析，不作神学信仰评价，也不作任何现实宗教事务的判断依据。</div>
+<div class="warn"><b>边界前置（二）：</b>维柯的历史循环、重演律、民族共同意识等学说，是特定思想史条件下的理论框架，学界对其评价长期存在争鸣；本页只萃取可迁移的认识论与治学方法（如「理解即能说明其生成原因」「区分确定性与证明」），不将具体历史哲学结论当作规律套用。干部评价、事实认定须依规依纪、以客观证据为准，不以任何哲学叙事替代调查取证。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>一句话内核</div>
+    <ul>
+      <li>这是一部哲学思想史评传：克罗齐借评维柯，示范了如何「理解一个思想」而不是「复述一个思想」。</li>
+      <li>最可迁移的方法论是维柯的「真理即创造」命题——理解一个对象，等于能重建它的生成过程。</li>
+      <li>全书主线：反笛卡儿自明标准 → 确立真理即创造 → 诗性智慧与共同意识 → 历史即哲学的重演律。</li>
+    </ul>
+    <div class="quote">“维柯解释说，“科学通过原因求真知”便是“真理即创造”这一说法的确切含义。”<span class="src">——第二章·知识论</span></div>
+    <div class="act">可执行：读任何理论，先问三句：它解决什么问题？它凭什么成立？它的适用范围到哪里？</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>四问速览</div>
+    <ul>
+      <li>谈什么：维柯哲学的认识论、美学与历史哲学，以及克罗齐的批判性阐释。</li>
+      <li>怎么说：以笛卡儿为对手，逐层拆解「自明性」，建立真理—创造—想象—历史的链条。</li>
+      <li>有无道理：方法层（生成即理解、分层批判）扎实；具体历史哲学结论带时代与宗教语境，须存疑。</li>
+      <li>与我何干：把「重建生成过程」作为理解力标准，把「划范围」作为批判的默认动作。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>真理即创造：理解的判据</div>
+    <ul>
+      <li>维柯的核心命题：人只能真正理解自己亲手构造的东西——数学之所以最确定，因为它是人构造的。</li>
+      <li>推论：对外部既成之物（物理世界、历史），不能演证，只能观察、推断与或然判断。</li>
+      <li>这不是否定外部世界，而是给「确定性」划出合法边界。</li>
+    </ul>
+    <div class="quote">“我们演证数学是因为我们创造了数学真理。”<span class="src">——第二章·数学本质</span></div>
+    <div class="act">可执行：区分两类对象：人造规则系统可求严密，经验事实系统只能求可靠。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>数学是建构，不是发现</div>
+    <ul>
+      <li>点、线、面是人从虚无中约定的要素；公理、公设由此推出永恒真理。</li>
+      <li>克罗齐同时警示：数学的确定性有「自说自话」成分，须以外部事实复核。</li>
+    </ul>
+    <div class="quote">“数学是一门建构（构造）性的科学；不仅仅数学问题是构造的，就连那些通常被认为是沉思玄想的唯一对象的数学定理也是构造出来的。”<span class="src">——第二章·数学本质</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>自明不等于真</div>
+    <ul>
+      <li>笛卡儿以「清楚明白」为终极标准；维柯反驳：错误的观念也可能自明。</li>
+      <li>确定性属于「意识」层面，不等于严格科学真理——但也绝不是谬误，有实用价值。</li>
+    </ul>
+    <div class="quote">“任何观念，即使是错误的观念也可能是自明的：我认为这种自明性也不会给这个观念以知识的力量。”<span class="src">——第一章·知识论</span></div>
+    <div class="act">可执行：把「我很确信」和「我已证明」分开记账，前者不自动升级为后者。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>诗性智慧：想象先于逻辑</div>
+    <ul>
+      <li>维柯的另一大贡献：把诗、神话、语言视为心灵的原初形式，先于抽象理智。</li>
+      <li>原始人「几乎只有躯体而无反思」，靠想象与隐喻构造意义世界。</li>
+    </ul>
+    <div class="quote">“诗是心灵的原始形式，先于理智并摆脱了反思和推理的束缚。”<span class="src">——第四章·诗与语言</span></div>
+    <div class="act">可执行：读神话、隐喻、仪式类文本，不要硬拆成逻辑命题——先还原其想象逻辑。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>共同意识：未反思的群体共识</div>
+    <ul>
+      <li>「共同意识」是整个阶级、民族、国家都能感觉到的未经反思的判断。</li>
+      <li>它是自然权利的源泉，先于理论表达——社会靠它运转，却未必说得清。</li>
+    </ul>
+    <div class="quote">“维柯说，这种共同意识是一种未经反思的判断，整个阶级，整个民族，整个国家和整个人类都能感觉到它。”<span class="src">——第六章·道德意识</span></div>
+    <div class="act">可执行：分析一个群体时，先找它「不讲自明却共同遵守」的默认前提。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>历史即哲学：从规范到生成</div>
+    <ul>
+      <li>维柯主张历史与哲学同质：没有思想参与，最微小的历史陈述都不可能成立。</li>
+      <li>他反对把法律、制度的「应然规范」误当作「不变标准」——规范是历史发展的产物，不是先验尺度。</li>
+    </ul>
+    <div class="quote">“既然原因是不需任何外部事物介入而能产生实际效果的东西，那么它就是事物的属或者样式：知道原因就是能够实现事物了，从事物的原因可以演绎并且创造出这个事物来。”<span class="src">——第二章·知识论</span></div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>批判的分寸：降格而非否定</div>
+    <ul>
+      <li>克罗齐评维柯的示范：不说「笛卡儿错了」，而是把他从「完全真理」降格为「部分真理」。</li>
+      <li>精确批判的要点是划清适用范围，而非宣判作废。</li>
+    </ul>
+    <div class="quote">“维柯很谨慎，他没有说笛卡儿的理论是错的：他的意图只是使其理论从完全真理降格到部分真理，从科学降格到意识。”<span class="src">——第一章·知识论</span></div>
+    <div class="act">可执行：写批评意见时，先写「在什么条件下成立」，再写「为什么不能外推」。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>双向边界</div>
+    <ul>
+      <li>理论层：真理即创造适用于人造系统，不可外推到全部经验世界。</li>
+      <li>态度层：维柯的历史循环论带宗教与时代色彩，学界长期争鸣，不作现实规律套用。</li>
+    </ul>
+    <div class="quote">“确定性这一意识的真相不是科学，但它也绝不是谬误。”<span class="src">——第一章·知识论</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>把「自明」当证据</div>
+    <ul>
+      <li>最常见的认知陷阱：因为「一想就通」就认定为真，跳过验证环节。</li>
+      <li>维柯明确：错误观念一样可以自明。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>把方法当实在</div>
+    <ul>
+      <li>数学的辉煌确定性来自方法自身的构造，不代表物理世界同样可被演证。</li>
+      <li>用错方法域，比不用方法更危险。</li>
+    </ul>
+    <div class="quote">“言过其实的确定性是由它自己自说自话获得的，然而这是以真理为代价的。”<span class="src">——第二章·数学本质</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>把历史结论当规律</div>
+    <ul>
+      <li>重演律是哲学隐喻，不是历史预测公式；把「循环」当宿命会取消人的能动性。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>这套方法的适用边界</div>
+    <ul>
+      <li>「理解即重建生成」最适合规则清晰的人造系统（数学、制度设计、流程）。</li>
+      <li>对历史、社会等开放系统，只能提供解释框架，不作预测工具。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>严肃声明</div>
+    <ul>
+      <li>本书为哲学思想史阐释，不是维柯原著通俗本，也不是任何现实政策或干部评价的依据。</li>
+      <li>思想史的价值在于训练判断力，不在于提供现成答案。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>带走三句话</div>
+    <ul>
+      <li>一、理解的判据是能重建生成过程——说不清来龙去脉，就不算真懂。</li>
+      <li>二、把「确信」与「证明」分层记账：前者有实用价值，但须经外部复核才能升级。</li>
+      <li>三、批判的精确形式是划范围，而不是下判决。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>一句话落地</div>
+    <ul>
+      <li>下次读到任何理论，先问「它凭什么成立、在哪里失效」，再决定信不信。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 真理即创造</div>
+    <div class="quote">“维柯解释说，“科学通过原因求真知”便是“真理即创造”这一说法的确切含义。”<span class="src">——第二章·知识论</span></div>
+    <p>理解的深度取决于能否说明其生成原因——能重建其形成过程，才算真正懂得一件事。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 演证数学</div>
+    <div class="quote">“我们演证数学是因为我们创造了数学真理。”<span class="src">——第二章·数学本质</span></div>
+    <p>对自己亲手构造的对象，可以达到最确定的知识；对外部既成之物，只能观察与推测。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 数学是建构</div>
+    <div class="quote">“数学是一门建构（构造）性的科学；不仅仅数学问题是构造的，就连那些通常被认为是沉思玄想的唯一对象的数学定理也是构造出来的。”<span class="src">——第二章·数学本质</span></div>
+    <p>区分「发现」与「构造」：有些确定性来自我们规定了规则，而非来自对象本身。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 自明不等于真</div>
+    <div class="quote">“任何观念，即使是错误的观念也可能是自明的：我认为这种自明性也不会给这个观念以知识的力量。”<span class="src">——第一章·知识论</span></div>
+    <p>「显得清楚」不等于「确实为真」——直觉的自明性不能充当验证标准。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 确定性非科学</div>
+    <div class="quote">“确定性这一意识的真相不是科学，但它也绝不是谬误。”<span class="src">——第一章·知识论</span></div>
+    <p>把「确信」与「证明」分层：确信有实用价值，但不能冒充严格知识。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 降格而非否定</div>
+    <div class="quote">“维柯很谨慎，他没有说笛卡儿的理论是错的：他的意图只是使其理论从完全真理降格到部分真理，从科学降格到意识。”<span class="src">——第一章·知识论</span></div>
+    <p>批判不是全盘否定，而是划定适用范围——指出「在什么范围内成立」比宣布「错了」更精确。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 问题在真理形式</div>
+    <div class="quote">“问题不在于原初真理，而在于哪一种真理的形式使我们不得不承认它是科学的或真正的真理。”<span class="src">——第一章·知识论</span></div>
+    <p>争论的焦点往往不是「有没有真理」，而是「凭什么算真理」——先把判定标准摆出来。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 物理不可演证</div>
+    <div class="quote">“物理科学是不可演证的：如果我们能演证物理世界，那么我们必能创造这个世界；但是我们没有创造物理世界，因此我们不能演证它。”<span class="src">——第二章·数学本质</span></div>
+    <p>方法的效力有边界：演绎适用于人造系统，经验世界只能靠观察与或然推断。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 言过其实的确定性</div>
+    <div class="quote">“经过更加严密的检验后，人们发现维柯归诸数学的高级的完美特性比实际看到的要明显得多；数学方法的言过其实的确定性是由它自己自说自话获得的，然而这是以真理为代价的。”<span class="src">——第二章·数学本质</span></div>
+    <p>警惕方法的自我背书：一种确定性若只由方法自身宣称，需以外部事实复核。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 诗性智慧</div>
+    <div class="quote">“诗是心灵的原始形式，先于理智并摆脱了反思和推理的束缚。”<span class="src">——第四章·诗与语言</span></div>
+    <p>想象先于逻辑：初级的意义构造靠形象与隐喻，抽象分析是后来的分层。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 共同意识</div>
+    <div class="quote">“维柯说，这种共同意识是一种未经反思的判断，整个阶级，整个民族，整个国家和整个人类都能感觉到它。”<span class="src">——第六章·道德意识</span></div>
+    <p>存在一种未被理论化的群体共识——它支配行为，但尚未被明确表述。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 重演律</div>
+    <div class="quote">“心灵，在穿越了它的进步历程之后，在从感觉顺利地上升到想象的和理性的共相之后，在从暴力上升到平等之后，它遵循自己永恒的本性义无反顾地再次经历这一过程，沉陷于暴力和感觉之中，因此，它重新开始了自己的上升运动，重演出现了。”<span class="src">——第十一章·重演律</span></div>
+    <p>发展非线性：上升之后可能回落重演，把「循环」纳入模型比假定直线进步更贴近现实。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《维柯的哲学》（克罗齐 著，柯林伍德 英译，陶秀璈、王立志 译，大象学术译丛；全文约 18.7 万字，无加密）。精读覆盖柯林伍德序、克罗齐前言、知识论诸章、诗性智慧、历史哲学与重演律等核心章节；金句均逐字回源、去空白比对零遗漏。本页为本地中间产物，未经授权不上云。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
