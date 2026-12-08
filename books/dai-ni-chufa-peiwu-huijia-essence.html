@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>带你出发陪我回家 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 旅行与成长</div>
+  <h1>带你出发陪我回家</h1>
+  <div class="ribbon">二手人生 · 独立选择 · 出发与归来</div>
+  <p class="one-liner">自省的价值在于揭出不想面对的真相；照搬他人经验的人生是二手的，第一手要靠自己选择。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏的对象是一对夫妻 13 个月美洲旅行的散文纪实，属个人成长与旅行反思，不是旅行攻略或地域介绍。书中涉毒、族群冲突、地区社会问题等叙事，本页一律不取、不作任何现实判断依据；只萃取「从盲从到自省、从出发到回归」的可迁移反思方法。</div>
+<div class="warn"><b>边界前置（二）：</b>旅行体验高度个人化，书中「辞职远行」的选择不适用于所有处境，也非对生活的普遍建议。本页只保留其反思方法（自省、独立选择、完整呈现经验），不推广具体生活方式。干部评价、事实认定须依规依纪、以客观证据为准，不以个人叙事替代调查取证。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>一场「出发」最终的意义不在看过的风景，而在回家后重新认识了自己——从「二手人生」的盲从，到独立选择、完整经历，再带着改变回到日常。</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>自省是旅行真正的起点</div>
+    <ul>
+      <li>离开熟悉环境，才看得见被日常掩盖的自己。</li>
+      <li>深度自省会带来不安——因为发现过去的「选择」多是沿袭。</li>
+    </ul>
+    <div class="quote">“经验告诉我，旅行是独立地重新认识自己、重新认识世界的不二良方。”<span class="src">——出发</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>拒绝二手人生</div>
+    <ul>
+      <li>照搬老师、长辈、社会的经验，人生就是「二手」的。</li>
+      <li>第一手的人生要靠自己重新认识世界后选择。</li>
+    </ul>
+    <div class="quote">“每个人本该按照自己对这个世界的认知去选择今后的道路，而不该靠老师、长辈和社会的经验去选择，因为那样的人生是“二手”的。”<span class="src">——出发</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>出发与归来意义不同</div>
+    <ul>
+      <li>出发时以为是流浪，归来才明白是改变人生的旅行。</li>
+      <li>结论常在过程终点才显现——别用出发时的判断定义全程。</li>
+    </ul>
+    <div class="quote">“出发前我们以为这是一次归期未定的流浪，回家时才明白其实这是一场改变人生的旅行。”<span class="src">——序</span></div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>自省如体检</div>
+    <ul>
+      <li>深度自省需要心理准备，它可能揭出不想面对的真相。</li>
+      <li>正是这种不适，构成自我认识的起点。</li>
+    </ul>
+    <div class="quote">“自省很好，但在这种状态下自省是件可怕的事情，就如同从未认真做过体检的人要做全面检查一样，你将面对的很可能是个坏消息。”<span class="src">——出发</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>归属感可超越地点</div>
+    <ul>
+      <li>重新接入自然时，「家」的边界会扩展。</li>
+      <li>归属感不必绑定固定住所或社会角色。</li>
+    </ul>
+    <div class="quote">“那一刻，天地便是家，而我们就是从迷途中回归的大自然的孩子……”<span class="src">——奇境·大峡谷</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>意义感改变体验</div>
+    <ul>
+      <li>同样的工作，有无内在目标决定了体验。</li>
+      <li>为梦想而付出，能把苦役变成铺垫。</li>
+    </ul>
+    <div class="quote">“前面说到我在“卖”，单纯为钱而“卖”是痛苦的，但为梦想而“卖”就还凑合。”<span class="src">——出发</span></div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>警惕善意提醒的枷锁</div>
+    <ul>
+      <li>他人的「为你好」可能是规范的软性束缚。</li>
+      <li>守住选择需要抵抗的勇气。</li>
+    </ul>
+    <div class="quote">“有多少人就是被这样“善意”的提醒慢慢杀死的。我想，有时候，我们需要抵抗和坚持。”<span class="src">——回家</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>苟且会伪装成舒适</div>
+    <ul>
+      <li>妥协的危险在于它貌似亲切而无害。</li>
+      <li>察觉这种惯性，才可能真正改变。</li>
+    </ul>
+    <div class="quote">“因为苟且会成为习惯，会成为貌似亲切而无害的生活本身，直到成为你身体里无法分离的一部分。”<span class="src">——回家</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>选择性记忆美化经历</div>
+    <ul>
+      <li>只呈现高光，会让经验失去参考价值。</li>
+      <li>真实包含纠结、争吵与迷茫，才有借鉴意义。</li>
+    </ul>
+    <div class="quote">“所以，相比一份被阉割过的“选择性记忆”，我们更愿意呈上一份未删节版的“婚后脱产长旅报告”。”<span class="src">——序</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>把旅行当逃避</div>
+    <ul>
+      <li>出发不是目的，回来后的改变才是。</li>
+      <li>「把生活搬到路上」是形式，重心是重新选择生活。</li>
+    </ul>
+    <div class="act">可执行：蒸馏时只取反思方法，不取「辞职远行」的具体形式，避免把个人选择普遍化。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>个人化局限</div>
+    <ul>
+      <li>旅行体验高度个人化，不可简单复制。</li>
+      <li>书中对各地社会与族群的叙述带个人视角，本页一律不取。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>文体特征</div>
+    <ul>
+      <li>本书为想象文学／散文，按「言外之意」理解，不硬拆为论据说教。</li>
+      <li>金句取自我反思的真句，不取具体地域叙事。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>自省的价值在于揭出不想面对的真相。</li>
+      <li>照搬他人经验的人生是二手的，第一手要靠自己选择。</li>
+      <li>出发的意义在归来时显现——别用起点定义全程。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>巡察适配硬界限</div>
+    <ul>
+      <li>个人叙事只作反思参照，不作工作判断依据。</li>
+      <li>干部评价与事实认定，须依规依纪、以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 流浪变旅行</div>
+    <div class="quote">“出发前我们以为这是一次归期未定的流浪，回家时才明白其实这是一场改变人生的旅行。”<span class="src">——走出去，走回来</span></div>
+    <p>同一段经历，出发时与归来时的意义完全不同——结论往往在过程的终点才显现。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 盲中度过</div>
+    <div class="quote">“我的坏消息就是：我发现自己之前的人生几乎都是在盲从中度过的。”<span class="src">——出发·自省</span></div>
+    <p>真正的自省会带来不安——因为发现过去的「选择」其实大多是沿袭。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 二手人生</div>
+    <div class="quote">“每个人本该按照自己对这个世界的认知去选择今后的道路，而不该靠老师、长辈和社会的经验去选择，因为那样的人生是“二手”的。”<span class="src">——出发</span></div>
+    <p>照搬他人经验的人生是二手的——第一手的人生要靠自己重新认识世界后选择。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 旅行是重认自己</div>
+    <div class="quote">“经验告诉我，旅行是独立地重新认识自己、重新认识世界的不二良方。”<span class="src">——出发</span></div>
+    <p>离开熟悉环境，才能看见被日常掩盖的自己——「换个场域」本身就是一种认知工具。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 自省如体检</div>
+    <div class="quote">“自省很好，但在这种状态下自省是件可怕的事情，就如同从未认真做过体检的人要做全面检查一样，你将面对的很可能是个坏消息。”<span class="src">——出发</span></div>
+    <p>深度自省需要心理准备——它可能揭出你不想面对的真相，这正是它的价值所在。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 天地便是家</div>
+    <div class="quote">“那一刻，天地便是家，而我们就是从迷途中回归的大自然的孩子……”<span class="src">——奇境·大峡谷</span></div>
+    <p>归属感不必绑定固定的地点——当人重新接入自然，「家」的边界会扩展。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 不删节版报告</div>
+    <div class="quote">“所以，相比一份被阉割过的“选择性记忆”，我们更愿意呈上一份未删节版的“婚后脱产长旅报告”。”<span class="src">——序</span></div>
+    <p>呈现完整经验而非筛选后的高光——真实包含纠结与迷茫，才有参考价值。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 把生活搬到路上</div>
+    <div class="quote">“”这不是折腾，只不过是把生活搬到路上，只有按部就班地生活才行吗？”<span class="src">——出发·争论</span></div>
+    <p>「按部就班」不是唯一正确生活方式——挑战常规前，先问清自己要什么。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 铺天盖地的自由</div>
+    <div class="quote">“而我们将要拥抱的，是一种铺天盖地的自由！”<span class="src">——自由·开篇</span></div>
+    <p>主动放弃旧角色，才能腾出空间接纳新的可能——自由首先意味着卸下。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 为梦想而卖</div>
+    <div class="quote">“前面说到我在“卖”，单纯为钱而“卖”是痛苦的，但为梦想而“卖”就还凑合。”<span class="src">——出发</span></div>
+    <p>同样的工作，有无内在目标决定了体验——意义感能把苦役变成铺垫。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 苟且成为习惯</div>
+    <div class="quote">“因为苟且会成为习惯，会成为貌似亲切而无害的生活本身，直到成为你身体里无法分离的一部分。”<span class="src">——回家·为了更好地生活</span></div>
+    <p>妥协的危险在于它会伪装成舒适——察觉「亲切而无害」的惯性，才可能改变。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 抵抗与坚持</div>
+    <div class="quote">“有多少人就是被这样“善意”的提醒慢慢杀死的。我想，有时候，我们需要抵抗和坚持。”<span class="src">——回家·为了更好地生活</span></div>
+    <p>他人的「为你好」可能是规范的枷锁——守住选择需要抵抗的勇气。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《带你出发，陪我回家》（陈嘉、田婷婷 著，中信出版社；全文约 8 万字，无加密）。精读覆盖序、出发、自由、迷茫、距离、重逢、享乐、回家诸篇；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>

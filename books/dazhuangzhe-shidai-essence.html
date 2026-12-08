@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大转折时代 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 社会趋势</div>
+  <h1>大转折时代</h1>
+  <div class="ribbon">变化成为环境 · 三种力量 · 背景为王</div>
+  <p class="one-liner">变化成为环境时，要改的是思维方式而非应对技巧；看复杂变迁，先抓主导力量，再看背景结构。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏的对象是未来学家霍尔 2013 年出版的社会趋势著作，书中大量具体年份预测（如 2020 年与 2033 年的情景）是作者当时的推演，属一家之言，部分已被后续现实修正。本页只萃取其「如何识别时代转折」的分析方法，不把任何具体预测当作已发生的事实，也不采信其对民族国家、国际格局的趋势判断。</div>
+<div class="warn"><b>边界前置（二）：</b>书中关于中国崛起、全球秩序、电子邮件与社交媒体普及等宏论，带有 2013 年美国未来学家的视角与价值预设，本页一律不作现实政治判断的依据，也不迁移为工作结论。干部评价、事实认定须依规依纪、以客观证据为准；趋势分析只作认识工具，不作决策替代。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>当变化快到成为「环境因素」而非偶发事件，理解世界的方式本身就必须改写——本书提供的不是对未来的断言，而是一套识别时代转折的分析框架：抓主导力量、看背景结构、破惯常思维、借代际透镜。</p></section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>变化从变量变成环境</div>
+    <ul>
+      <li>工业时代的逻辑是「计划内更新换代」：变化是可管理的例外。</li>
+      <li>转折时代的逻辑是「变化本身即社会环境」：它无处不在、持续加速，无从回避。</li>
+      <li>判断一个时代是否转折，标志不是变化的大小，而是变化是否已成为常态背景。</li>
+    </ul>
+    <div class="quote">“在转折时代，变化速度如此之快，以至于它已经成为一种环境因素。”<span class="src">——第1章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>三种主导力量框架</div>
+    <ul>
+      <li>全球化浪潮（宏观到宏观）：联通与一体化扩张。</li>
+      <li>个体化浪潮（微观到微观）：组织权力缩小、个体选择增多。</li>
+      <li>加速发展的电子联通性：以前所未有的速度放大前两者。</li>
+    </ul>
+    <div class="quote">“事实上，转折时代将由三种力量铸就：”<span class="src">——第3章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>从内容为王到背景为王</div>
+    <ul>
+      <li>信息时代的核心竞争力是「拥有什么信息」。</li>
+      <li>转折时代的核心竞争力是「在什么背景与语境中理解信息」。</li>
+      <li>分析顺序：先识别背景结构，再判断具体信息的意义。</li>
+    </ul>
+    <div class="quote">“信息时代的陈词滥调是“内容为王”，而转折时代的现状是“背景为王”。”<span class="src">——第四部分</span></div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>宏观趋势优先</div>
+    <ul>
+      <li>先看重塑世界的最大力量，再解释局部事件。</li>
+      <li>层级顺序错了，细节再多也拼不出全貌。</li>
+      <li>作者以「宏观趋势」为全书视角，这是其方法的核心取舍。</li>
+    </ul>
+    <div class="quote">“本书毕竟是关于宏观趋势的，这是重塑人类世界的最大力量。”<span class="src">——第3章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>代际作为分析透镜</div>
+    <ul>
+      <li>用「千禧一代」「数字土著」等代际划分观察权力与价值观的更替。</li>
+      <li>透镜同时是遮蔽——用代际看世界时，要补上它照不到的维度。</li>
+    </ul>
+    <div class="quote">“透过代际交替这个镜头观察历史和世界，我们的视野将受到限制。”<span class="src">——第14章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>理解现实优于精确预测</div>
+    <ul>
+      <li>不确定性年代，框架比结论可靠。</li>
+      <li>先获得「怎么看」的方法，再谈「看到什么」。</li>
+    </ul>
+    <div class="quote">“在一个以不确定性为特征的年代，掌握一种理解现实的思路，即使不能为你带来一定的信用或者稳定的工作，至少也提供了一种思考问题的方法。”<span class="src">——第1章</span></div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>惯常思维是最大阻力</div>
+    <ul>
+      <li>旧经验在新环境下从资产变负债。</li>
+      <li>识别「曾经有效、现在失效」的观念，是转型的第一步。</li>
+    </ul>
+    <div class="quote">“人类（特别是发达国家的居民）带着各种固定的观念跨入新世纪，这些观念不会照亮未来，不会引发变革，只会产生阻力和风险。”<span class="src">——第7章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>认知受物质环境固化</div>
+    <ul>
+      <li>周边物质环境会把人锁定在旧时代的思维方式里。</li>
+      <li>换环境往往比换观念更容易带来换思维。</li>
+    </ul>
+    <div class="quote">“从某种意义上说，周边环境迫使我们按照20世纪的状况理解现状，并且仍然保留当时的情况下形成的思维方式。”<span class="src">——第7章</span></div>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>把预测当事实</div>
+    <ul>
+      <li>书中 2020/2033 年情景是 2013 年的推演，不是已验证结论。</li>
+      <li>使用趋势判断时，一律标注其时点与不确定性。</li>
+    </ul>
+    <div class="act">可执行：蒸馏时把一切预测性表述标注为「作者当时推演」，只保留分析方法，不采信具体断言。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>用旧地图导航新大陆</div>
+    <ul>
+      <li>人类倾向以过去认识现在——但过去框架可能正是盲点来源。</li>
+      <li>把「我们如何知道」纳入分析对象，而不只是分析「知道了什么」。</li>
+    </ul>
+    <div class="quote">“人类以一种独特的方式认识过去，以此理解现在。”<span class="src">——第6章</span></div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>视角局限</div>
+    <ul>
+      <li>作者为美国未来学家，样本与判断带有明显的 2013 年美国视角。</li>
+      <li>对中国崛起、民族国家、全球秩序的判断属一家之言，不作现实依据。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>方法可用、断言慎用</div>
+    <ul>
+      <li>可迁移：三种力量框架、背景优先、惯常思维识别、代际透镜。</li>
+      <li>不可迁移：具体年份预测、国别趋势判断、文明走向断言。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>变化成为环境时，要改的是思维方式，不是应对技巧。</li>
+      <li>看复杂变迁，先抓少数主导力量，再看背景结构。</li>
+      <li>任何透镜都同时遮蔽——用框架时主动补它照不到的地方。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>巡察适配硬界限</div>
+    <ul>
+      <li>趋势框架可作认识工具，不作巡察结论来源。</li>
+      <li>干部评价与事实认定，须依规依纪、以客观证据为准，不以任何趋势叙事替代调查取证。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 变化即环境</div>
+    <div class="quote">“在转折时代，变化速度如此之快，以至于它已经成为一种环境因素。”<span class="src">——第1章·进入转折时代</span></div>
+    <p>当变化从「偶发事件」变成「生存环境」，就不能再靠适应性应对，而要重构思维方式本身。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 变化成为常态</div>
+    <div class="quote">“转折时代的大门就此打开，在这样的时代，变化本身已是社会环境的一部分。”<span class="src">——第3章·20年发端期</span></div>
+    <p>把变化纳入常态假设，而非当作需要消除的扰动——这是判断时代性质的第一道分水岭。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 理解现实优于预测</div>
+    <div class="quote">“在一个以不确定性为特征的年代，掌握一种理解现实的思路，即使不能为你带来一定的信用或者稳定的工作，至少也提供了一种思考问题的方法。”<span class="src">——第1章</span></div>
+    <p>不确定年代里，框架比结论更可靠：先获得「怎么看」的方法，再谈「看到什么」。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 三种力量</div>
+    <div class="quote">“事实上，转折时代将由三种力量铸就：”<span class="src">——第3章·三种力量</span></div>
+    <p>把复杂变迁归因于少数主导力量——先抓主要矛盾，再解释次要变量。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 力量重塑一切</div>
+    <div class="quote">“我们经历过的大多数破坏性变化和感受到的令人不知所措的变化速度很大程度上可以归因于这三种力量。”<span class="src">——第3章</span></div>
+    <p>解释浪潮先找驱动力：能归因于少数根本力量的变化，才谈得上系统把握。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 内容为王到背景为王</div>
+    <div class="quote">“信息时代的陈词滥调是“内容为王”，而转折时代的现状是“背景为王”。”<span class="src">——第四部分·开篇</span></div>
+    <p>价值重心会从「有什么内容」转向「在什么语境中」——分析先看背景结构，再看具体信息。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 惯常思维阻碍</div>
+    <div class="quote">“人类（特别是发达国家的居民）带着各种固定的观念跨入新世纪，这些观念不会照亮未来，不会引发变革，只会产生阻力和风险。”<span class="src">——第7章·惯常思维的消失</span></div>
+    <p>旧经验在新环境下从资产变负债——识别「曾经有效、现在失效」的观念，是转型的第一步。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 认知受制于环境</div>
+    <div class="quote">“从某种意义上说，周边环境迫使我们按照20世纪的状况理解现状，并且仍然保留当时的情况下形成的思维方式。”<span class="src">——第7章</span></div>
+    <p>人所处的物质环境会固化其认知框架——换环境往往比换观念更容易带来换思维。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 人类以过去识现在</div>
+    <div class="quote">“人类以一种独特的方式认识过去，以此理解现在。”<span class="src">——第6章</span></div>
+    <p>理解现在必须借助历史的透镜——但须警惕用旧地图导航新大陆。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 代际透镜</div>
+    <div class="quote">“透过代际交替这个镜头观察历史和世界，我们的视野将受到限制。”<span class="src">——第14章·代际交替</span></div>
+    <p>任何分析透镜都同时是遮蔽——用一个视角看世界时，要主动补上它照不到的地方。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 宏观趋势最大力量</div>
+    <div class="quote">“本书毕竟是关于宏观趋势的，这是重塑人类世界的最大力量。”<span class="src">——第3章</span></div>
+    <p>先看宏观趋势，再看局部事件——层级顺序错了，细节再多也拼不出全貌。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 变化中认识世界</div>
+    <div class="quote">“我们生活的方式、思考的方式、认识世界的方式，甚至我们的意识，都在发生变化。”<span class="src">——引言</span></div>
+    <p>当认知方式本身也在变，就要把「我们如何知道」纳入分析对象，而不只是分析「知道了什么」。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《大转折时代——生活与思维方式的大转折》（戴维·霍尔 著，熊祥 译，中信出版社；全文约 13.6 万字，无加密）。精读覆盖中文版序、转折时代定义、20 年发端期、三种力量、惯常思维、代际交替及背景为王等核心章节；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
