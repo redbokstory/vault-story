@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当人类决战机器人：海伯利安 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 科幻叙事（想象文学）</div>
+  <h1>当人类决战机器人：海伯利安</h1>
+  <div class="ribbon">自愿抉择 · 多声部叙事 · 有限真相</div>
+  <p class="one-liner">七名各怀隐情的朝圣者自愿远赴时间之坟，以各自的故事拼合真相；只取叙事结构与思维骨架，不把科幻设定当史实。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是长篇科幻小说（想象文学），按「言外之意不硬拆」原则处理，只萃取叙事结构与可迁移的思维骨架（自愿抉择、多声部叙事、悬置预设、有限真相），不把书中的科幻设定、未来史、宗教信仰或人物命运当作事实或现实推演。「设定」不等于史实，小说中的世界不是对现实的预测。</div>
+<div class="warn"><b>边界前置（二）：</b>原著含较多涉性、暴力、宗教与死亡描写，本页一律不取，只保留叙事方法与主题意涵；本页只覆盖该系列第一部，结局与后续作品无关。干部评价与事实认定须依规依纪、以客观证据为准，不以虚构叙事、人物评价替代调查取证。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>七名各怀隐情的朝圣者自愿远赴时间之坟，以各自的故事拼合真相——叙事的内核是「自愿抉择下的多声部讲述」。<strong>不是</strong>未来史预言、不是机器人战争推演、不是可套用的调查案例；它是一份关于「如何在有限视角中逼近真相」的叙事范本。</p><p><strong>方法论骨架：</strong>横向＝七个彼此独立的故事声部，各自补足同一谜题的一角；纵向＝「启程—讲述—遭遇—结算」的朝圣推进线；多维＝自愿与被选、人类逻辑与他者逻辑、已知与来龙去脉未明，三组张力贯穿全书。</p><div class="tags"><span class="tag">自愿抉择</span><span class="tag">多声部叙事</span><span class="tag">悬置预设</span><span class="tag">有限真相</span><span class="tag">言外之意</span><span class="tag">框架叙事</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>自愿立骨：抉择界定身份</div>
+    <ul>
+      <li>书中明言：只有自己作出决定、打算去寻找伯劳的人，才能成为朝圣者。</li>
+      <li>「被选中」与「自愿前往」相互张力，构成人物的责任起点。</li>
+      <li>身份不是被贴上的标签，而是由决定确认。</li>
+    </ul>
+    <div class="quote">“只有自己作出决定，打算去寻找伯劳的人，才能成为一名朝圣者。”<span class="src">——第一章</span></div>
+    <div class="act">可执行：可执行：复盘角色分工时区分「被指派」与「主动承担」，后者才对应真正的责任。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>多声并置：以故事拼合真相</div>
+    <ul>
+      <li>同行者约定分享各自故事，作为互相了解的方式。</li>
+      <li>每个故事只提供一角，全部来龙去脉无人独知。</li>
+      <li>真相须在多份有限叙述的交叉中逼近。</li>
+    </ul>
+    <div class="quote">“我建议，大家在余下的几天中分享自己的故事。”<span class="src">——引子</span></div>
+    <div class="act">可执行：可执行：复杂事项访谈多个独立信源，逐份标注「亲历／转述／推测」，不依赖单一叙述。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>寻找主线：从零散经历中读结构</div>
+    <ul>
+      <li>书中借人物之口提出：从经历中找出一条主线，看是什么把众人命运绑在一起。</li>
+      <li>读者面对多线叙事，同样要主动织出结构。</li>
+      <li>主线是理解的工具，不是预设的结论。</li>
+    </ul>
+    <div class="quote">“只要我们足够聪明，也许能从我们的经历中找到一条主线，看看是什么将我们所有人的命运与反复无常的伯劳绑在一起。”<span class="src">——引子</span></div>
+    <div class="act">可执行：可执行：读多线索材料先画关系图，写一句「把各部分连起来的是什么」，再验证。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>孤独底色：远行中的内在沉淀</div>
+    <ul>
+      <li>领事在狩猎快感之外，体会到独处时同样刻骨的慰藉：孤独。</li>
+      <li>孤独不是逃避所得，而是穿越痛楚与梦魇之后的沉淀。</li>
+      <li>远行既是空间迁移，也是向内的整理。</li>
+    </ul>
+    <div class="quote">“领事想起狩猎的铭心快感，以及独处时同样刻骨的慰藉：孤独。”<span class="src">——序</span></div>
+    <div class="act">可执行：可执行：重大决策前留一段独处时间做整理，但以事实为依据，不以情绪代替判断。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>悬置预设：承认他者逻辑不同</div>
+    <ul>
+      <li>书中一句点破：对方「已经不再按照人类的逻辑行事」。</li>
+      <li>面对异质对象，先承认其逻辑差异，再谈评价。</li>
+      <li>把人类中心的预设悬置起来，是理解的前提。</li>
+    </ul>
+    <div class="quote">“他们已经不再按照人类的逻辑行事了。”<span class="src">——引子</span></div>
+    <div class="act">可执行：可执行：分析陌生对象先写「我默认的前提是什么」，逐条检验后再下结论。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>有限真相：接受全知视角的缺席</div>
+    <ul>
+      <li>书中直陈：没有人会了解这次朝圣全部的来龙去脉。</li>
+      <li>全知视角的缺席，正是多声部叙事的认识论前提。</li>
+      <li>承认真相有限，反而促成更审慎的判断。</li>
+    </ul>
+    <div class="quote">“没有人会了解这次朝圣全部的来龙去脉。”<span class="src">——引子</span></div>
+    <div class="act">可执行：可执行：形成结论时标注「已确认／待补证／存疑」，把不确定性写进结论本身。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>虚构边界：设定不等于史实</div>
+    <ul>
+      <li>书中的未来史、机器人战争与宗教信仰均为虚构设定。</li>
+      <li>不作现实预测、不作历史推演、不作社会定性。</li>
+      <li>只取叙事方法与主题意涵。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>内容边界：不取涉性暴力宗教</div>
+    <ul>
+      <li>原著涉性、暴力、宗教与死亡描写一律不取。</li>
+      <li>本页仅覆盖第一部，不涉及后续作品结局。</li>
+      <li>干部评价须依客观证据，不以虚构叙事替代调查。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>把科幻当预言</div>
+    <ul>
+      <li>现象：把书中未来社会当作对现实的预测或隐射。</li>
+      <li>科幻是思想实验，设定服务于主题。</li>
+    </ul>
+    <div class="act">可执行：可执行：引用科幻设定时标注「虚构思想实验」，不作事实论据。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>单一叙述定真伪</div>
+    <ul>
+      <li>现象：只凭一名朝圣者的讲述给全局下结论。</li>
+      <li>书中刻意让真相分散在多份有限叙述里。</li>
+    </ul>
+    <div class="act">可执行：可执行：至少两条独立信源交叉印证，冲突处保留并标注。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>以己度人</div>
+    <ul>
+      <li>现象：用自己的逻辑直接解释异质对象的行为。</li>
+      <li>书中提醒对方已不按人类逻辑行事。</li>
+    </ul>
+    <div class="act">可执行：可执行：先描述观察到的行为，再写解释，避免解释先行。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>借虚构人物作现实评价</div>
+    <ul>
+      <li>现象：由小说人物命运引出对现实群体的定性。</li>
+      <li>本页严格只取叙事方法，不取任何现实评价。</li>
+    </ul>
+    <div class="act">可执行：可执行：写作时把「方法句」与「现实评价句」分开，后者一律不取。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>体裁与覆盖局限</div>
+    <ul>
+      <li>本书为长篇科幻小说，本页按想象文学处理，只取言外之意与叙事骨架。</li>
+      <li>仅覆盖系列第一部；尾部译注已剥离，注释性知识不在本页范围。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：自愿抉择、多声部叙事、悬置预设、有限真相意识。</li>
+      <li>不可迁移：科幻设定当史实、涉性暴力宗教内容、以虚构人物作现实评价。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>身份由自主决定确认，「被选中」须经「自愿承担」才成责任。</li>
+      <li>真相散在多份有限叙述里，交叉印证比单一全知更可靠。</li>
+      <li>承认来龙去脉未明，把不确定性写进结论，才是审慎。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>巡察适配硬界限</div>
+    <ul>
+      <li>叙事方法可作分析训练，不进入干部评价与事实认定。</li>
+      <li>干部评价须依规依纪、以客观证据为准，不以虚构叙事或人物评价替代调查。</li>
+    </ul>
+  </div>
+<div class="tags"><span class="tag">自愿抉择</span><span class="tag">多声叙事</span><span class="tag">悬置预设</span><span class="tag">有限真相</span><span class="tag">证据为准</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 自主朝圣</div>
+    <div class="quote">“只有自己作出决定，打算去寻找伯劳的人，才能成为一名朝圣者。”<span class="src">——第一章</span></div>
+    <p>朝圣的身份由自主抉择界定——全书的叙事起点是「自愿」。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 分享故事</div>
+    <div class="quote">“我建议，大家在余下的几天中分享自己的故事。”<span class="src">——引子</span></div>
+    <p>以「讲故事」作为同行者互相认识的方式，是全书的结构装置。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 互相了解</div>
+    <div class="quote">“讲述我们自己的故事，起码能取悦我们，让我们这些同路人互相了解，能知道多少是多少。”<span class="src">——引子</span></div>
+    <p>故事先取悦与联结，再谈真相——点明叙事的认识功能。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 寻找主线</div>
+    <div class="quote">“只要我们足够聪明，也许能从我们的经历中找到一条主线，看看是什么将我们所有人的命运与反复无常的伯劳绑在一起。”<span class="src">——引子</span></div>
+    <p>把零散经历读成一条主线，正是读者面对多线叙事的方法。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 孤独慰藉</div>
+    <div class="quote">“领事想起狩猎的铭心快感，以及独处时同样刻骨的慰藉：孤独。”<span class="src">——序</span></div>
+    <p>以「孤独」作为远行的底色，定下全书的存在主义基调。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 痛楚后的孤独</div>
+    <div class="quote">“那是他在海伯利安忍受无数痛楚和梦魇之后，得到的孤独。”<span class="src">——序</span></div>
+    <p>孤独不是逃避所得，而是穿越痛楚后的沉淀。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 不以人类逻辑</div>
+    <div class="quote">“他们已经不再按照人类的逻辑行事了。”<span class="src">——引子</span></div>
+    <p>面对异质他者，先承认其逻辑不同——悬置人类中心预设。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 来龙去脉</div>
+    <div class="quote">“没有人会了解这次朝圣全部的来龙去脉。”<span class="src">——引子</span></div>
+    <p>全知视角的缺席：真相须由多份有限叙述拼合。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 为何是我</div>
+    <div class="quote">“为什么要选择我，让我遭受他们的命运？”<span class="src">——牧师的故事</span></div>
+    <p>被选中者的追问，把命运从偶然推向责任。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《当人类决战机器人：海伯利安》（〔美〕丹·西蒙斯 著，潘振华、官善明、李懿 译，江苏文艺出版社，2012 年；原书写名见版权页，全文约 16.1 万字，无加密）。用户引用的是该系列第一部，非第二部、非四部曲套装。精读覆盖序、七名朝圣者远赴时间之坟的框架叙事及牧师、士兵、诗人等故事；尾部译注已剥离；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
