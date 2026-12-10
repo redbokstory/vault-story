@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当卢浮宫遇见紫禁城 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 艺术文明互鉴</div>
+  <h1>当卢浮宫遇见紫禁城</h1>
+  <div class="ribbon">比较视野 · 误读反思 · 传统创新</div>
+  <p class="one-liner">以当代眼光让两座博物馆相遇，在艺术对照中互相解读、辨识误读、从传统中再造创新；相遇的价值不在比高下，而在重新创造意义。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是东西方艺术文明比较的大型纪录片解说词，属论说性文化随笔。原片涉及大量历史、宗教、政治与国别叙事，本页一律只作文化—艺术语境处理，只萃取可迁移的思维方法（比较视野、误读反思、传统创新、文明对话），不采信、不引用其中对任何现实制度、政策、民族宗教或群体的定性判断。</div>
+<div class="warn"><b>边界前置（二）：</b>本页不作现实政治评价，不把「文明对话」「文化复兴」等表述与当下具体政策、制度或国际事件对号入座。源包为画册型纪录片图书，含大量图片，图版与作品细节未能从文本完整抽取，本页只讲方法逻辑。对干部的评价与事实认定须依规依纪、以客观证据为准，不以文化评论或价值判断替代调查取证。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>以当代眼光让两座博物馆「相遇」，在艺术与文明的对照中互相解读、辨识误读，并从传统中再造创新——相遇的价值不在比高下，而在重新创造意义。<strong>不是</strong>艺术史通史、不是文物图录、不是文明优劣论；它是一套跨文化比较与互鉴的思维方法。</p><p><strong>方法论骨架：</strong>横向＝多条文明对照轴（两河与甲骨、埃及与汉、希腊与中国、罗马与汉、中世纪圣像与大唐观音、文艺复兴与文人画、伦勃朗与八大山人）；纵向＝「相遇—误读—反省—再认识」的接触链条；多维＝传统保存与创新突破、他者眼光与自我身份，在同一框架内辩证展开。</p><div class="tags"><span class="tag">比较视野</span><span class="tag">文明互鉴</span><span class="tag">误读反思</span><span class="tag">传统创新</span><span class="tag">当代立场</span><span class="tag">辩证呈现</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>相遇立骨：以对照打开意义</div>
+    <ul>
+      <li>全片以「一种辉煌遇见另一种辉煌」立意，相遇即开启对话。</li>
+      <li>比较不是比高低，而是借他者反观自身文明的独特与共通。</li>
+      <li>观看被重新定义为「文化互相解读的机遇」。</li>
+    </ul>
+    <div class="quote">“卢浮宫遇见紫禁城，一种辉煌遇见另外一种辉煌，这是一条文明对话的道路，也是重新创造意义的可能。”<span class="src">——遇见</span></div>
+    <div class="act">可执行：可执行：做跨领域比较时先列「各自解决什么问题」，再比方法差异，不先排优劣。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>误读反思：识破主动误取</div>
+    <ul>
+      <li>中西彼此认识不足，不只因距离隔绝，更因解读者「选我所爱、弃我所恶」的主动误取。</li>
+      <li>误读未必只有负面，也可能激出奇特的再创造。</li>
+      <li>把误解当作可分析的对象，而非简单纠错。</li>
+    </ul>
+    <div class="quote">“遥远的距离，充满险阻的航线，极少数人代言的交流，种种限制导致18世纪东西方对彼此的认识不足，而更重要的原因来自于解读者的一种主动误取。”<span class="src">——东西对望</span></div>
+    <div class="act">可执行：可执行：复盘误判时区分「信息不足」与「选择性取舍」，后者才是更常见的根因。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>创新本义：返回传统找新可能</div>
+    <ul>
+      <li>片中引述：创新的原义是返回并利用过去的资源找到新的可能性。</li>
+      <li>普桑、大卫、安格尔与赵孟頫、董其昌，都以临仿古典为创新策略。</li>
+      <li>保存传统与突破传统不是对立，而是同一策略的两面。</li>
+    </ul>
+    <div class="quote">“而它的原义不是指创新，而是指返回和利用过去的资源找到一个新的可能性，或者说回到古希腊、古罗马的一个气氛当中，在这个返回的过程当中，你用你的智慧，你的想象力，你的表现力，这个叫做创新。”<span class="src">——再造往昔</span></div>
+    <div class="act">可执行：可执行：做方案创新先回查已有做法与旧资源，写明「继承什么、改写什么」，不空谈从零创造。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>双轴并置：以多组对照织成网</div>
+    <ul>
+      <li>文字、生死观、造型、绘画、权力表达等议题都设中西两组以上对照。</li>
+      <li>对照揭示文明起源相似而后来越走越远的分岔。</li>
+      <li>多轴并置避免单一案例以偏概全。</li>
+    </ul>
+    <div class="quote">“源头不同、发展历程各异，看待卢浮宫的中国眼光使我们更增对世界文明的深切认识；对待卢浮宫的现代立场激励着中国进行文化复兴。”<span class="src">——人间关切</span></div>
+    <div class="act">可执行：可执行：比较分析至少取三组独立样本，某组出现反例时保留并解释，不删去。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>他者眼光：看别人即照见自己</div>
+    <ul>
+      <li>「带着汉朝的眼光看罗马」，他者视角成为重新认识自身的镜子。</li>
+      <li>中国眼光增益对世界文明的认识，现代立场又回过头激励自身。</li>
+      <li>理解与自我更新在他者对照中同时发生。</li>
+    </ul>
+    <div class="quote">“看待卢浮宫的中国眼光使我们更增对世界文明的深切认识；对待卢浮宫的现代立场激励着中国进行文化复兴。”<span class="src">——人间关切</span></div>
+    <div class="act">可执行：可执行：调研外部做法后写两栏——「对方为何这样做」「可迁移到我这里的是什么」，防止照搬。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>应变创新：守成之外须更新</div>
+    <ul>
+      <li>两座博物馆都面临与新时代的适应、变化与创新。</li>
+      <li>传统送入馆精心保存，同时打破既有传统不断创造。</li>
+      <li>传承的落点是「以当代艺术的创造延续文明」。</li>
+    </ul>
+    <div class="quote">“同时，它们都面临与新时代的适应，面临变化，面临创新。”<span class="src">——序二</span></div>
+    <div class="act">可执行：可执行：每年为既有的成熟做法设一次「是否仍适用」复核，明确淘汰项与更新项。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>文化语境边界：不作现实对号</div>
+    <ul>
+      <li>片中历史、宗教、政治叙事只作文化—艺术语境处理。</li>
+      <li>「文明对话」「文化复兴」等是原片的表达，不搬作现实政策评价。</li>
+      <li>不取任何民族宗教或群体的定性判断。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>评价边界：图录残损与证据原则</div>
+    <ul>
+      <li>画册型图书图版未能完整抽取，具体作品细节须回查原书。</li>
+      <li>干部评价与事实认定须依规依纪、以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>文明优劣论</div>
+    <ul>
+      <li>现象：把艺术差异读成文明高低，给对照排名次。</li>
+      <li>原片立意是互相解读，不是比高下。</li>
+    </ul>
+    <div class="act">可执行：可执行：比较结论一律写成「差异＋各自适配的问题」，不写优劣排序。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>把误读当纠错</div>
+    <ul>
+      <li>现象：发现文化误读即简单纠正，忽略其再创造的一面。</li>
+      <li>片中强调误读也会产生奇特效果。</li>
+    </ul>
+    <div class="act">可执行：可执行：分析误读时分两栏——「失真之处」与「激发的新意」，辩证保留。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>把解说词当艺术史定论</div>
+    <ul>
+      <li>现象：把纪录片解说当权威艺术史结论直接引用。</li>
+      <li>解说词为大众传播文本，服务于叙事与观感。</li>
+    </ul>
+    <div class="act">可执行：可执行：专业结论回查艺术史专著，解说词只作问题线索。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>借文化评论作现实评价</div>
+    <ul>
+      <li>现象：从历史文明叙事引出对现实制度或群体的定性。</li>
+      <li>本页严格只取方法论，不取任何现实评价。</li>
+    </ul>
+    <div class="act">可执行：可执行：写作时把「方法句」与「事实评价句」分开，后者一律不取。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>源与本页局限</div>
+    <ul>
+      <li>源包为纪录片同名图书，图版丰富而文本抽取有限，作品视觉细节不完整。</li>
+      <li>论点集中于方法层，不覆盖艺术史与各文明的知识细节。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：比较视野、误读反思、传统创新、他者眼光、辩证呈现。</li>
+      <li>不可迁移：文明优劣论、现实政治对号、把解说当艺术史定论。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>相遇的价值不在比高下，而在借他者重新创造意义。</li>
+      <li>误读的根因常是主动取舍，不只是信息不足。</li>
+      <li>创新的本义是返回传统找到新可能——保存与突破本是一体。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>巡察适配硬界限</div>
+    <ul>
+      <li>文化比较方法只作认知训练，不进入干部评价与事实认定。</li>
+      <li>对干部评价须依规依纪、以客观证据为准，不以文化评论或价值判断替代调查。</li>
+    </ul>
+  </div>
+<div class="tags"><span class="tag">比较视野</span><span class="tag">误读反思</span><span class="tag">传统创新</span><span class="tag">他者眼光</span><span class="tag">证据为准</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 文明对话</div>
+    <div class="quote">“卢浮宫遇见紫禁城，一种辉煌遇见另外一种辉煌，这是一条文明对话的道路，也是重新创造意义的可能。”<span class="src">——遇见</span></div>
+    <p>全片总纲：相遇不是比高下，而是打开重新创造意义的可能。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 包容理解</div>
+    <div class="quote">“尤其当下东方和西方需要更多的包容和理解。”<span class="src">——序一</span></div>
+    <p>序一开宗明义，点出互鉴的时代前提。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 应变创新</div>
+    <div class="quote">“同时，它们都面临与新时代的适应，面临变化，面临创新。”<span class="src">——序二</span></div>
+    <p>两座博物馆的共同处境：守成之外更须应变。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 主动误取</div>
+    <div class="quote">“遥远的距离，充满险阻的航线，极少数人代言的交流，种种限制导致18世纪东西方对彼此的认识不足，而更重要的原因来自于解读者的一种主动误取。”<span class="src">——东西对望</span></div>
+    <p>误读不仅源于隔绝，更源于「选我所爱」的主动取舍——反思互鉴的关键。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 误读的奇特</div>
+    <div class="quote">“无论是18世纪的布歇还是生活在今天的谷文达，他们都在用作品向我们展示着，文化之间的误读会产生多么奇特的效果。”<span class="src">——东西对望</span></div>
+    <p>误读未必只有负面，也可能激出新的创造——辩证看文化接触。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 从传统中创新</div>
+    <div class="quote">“普桑、大卫、安格尔效法古代，赵孟𫖯、董其昌临仿古代经典，他们只是整个人类学习传统，从传统中创新这样的文化策略中的一个缩影。”<span class="src">——再造往昔</span></div>
+    <p>中西共同的共性：以临仿古典为创新策略，不是各自孤例。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 创新本义</div>
+    <div class="quote">“而它的原义不是指创新，而是指返回和利用过去的资源找到一个新的可能性，或者说回到古希腊、古罗马的一个气氛当中，在这个返回的过程当中，你用你的智慧，你的想象力，你的表现力，这个叫做创新。”<span class="src">——再造往昔</span></div>
+    <p>创新的本义是「返回并激活传统资源」——全书最可迁移的方法论。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 中国眼光</div>
+    <div class="quote">“源头不同、发展历程各异，看待卢浮宫的中国眼光使我们更增对世界文明的深切认识；对待卢浮宫的现代立场激励着中国进行文化复兴。”<span class="src">——人间关切</span></div>
+    <p>看别人即是看自己：他者眼光与当代立场共同构成认知与创造。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 传承创新</div>
+    <div class="quote">“用当代艺术的创造，传承和创新人类的文明。”<span class="src">——结语</span></div>
+    <p>结语落点：传承不是保存旧物，而是以创造延续文明。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 互鉴机遇</div>
+    <div class="quote">“当卢浮宫遇见紫禁城，是在一个世界里，文化互相解读的机遇。”<span class="src">——结语</span></div>
+    <p>把相遇重新定义为「互相解读的机遇」——中立、辩证的互鉴观。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《当卢浮宫遇见紫禁城》（中央电视台纪录片同名图书，朱青生等撰稿；全文约 7.7 万字，无加密）。精读覆盖序一、序二及「遇见、逐荡两河、永恒天沙、典雅千古、铁血长风、神圣无上、完美人生、激越内心、东西对望、再造往昔、生于浪漫、人间关切」各集与结语；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
