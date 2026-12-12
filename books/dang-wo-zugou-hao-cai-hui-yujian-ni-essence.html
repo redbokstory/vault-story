@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当我足够好，才会遇见你 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 励志言情（想象文学）</div>
+  <h1>当我足够好，才会遇见你</h1>
+  <div class="ribbon">自我成长 · 尊严底线 · 向内求</div>
+  <p class="one-liner">从情感与阶层攀升中把「遇见什么人」还原为「成为什么样的人」；只取成长反思言外之意，避涉性拜金投资。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是网络连载励志言情小说（作者据自身经历与网友追文整理成书），属想象文学，不是自传实录、成功学教材或投资指南。书中人物、财富数字与情感经历为文学化叙述，「遇见更好的人先让自己变好」是主题表达，不构成可验证的因果规律。</div>
+<div class="warn"><b>边界前置（二）：</b>原著含露骨性描写、具体股票投资操作与拜金化叙事，本页一律不取。本页只萃取自我成长、尊严与独立反思的言外之意，不提供任何投资建议，不把物质成功等同于人生价值。对干部的评价与事实认定须依规依纪、以客观证据为准，不以小说情节或人物选择替代调查。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>一个普通女孩在情感与阶层的金字塔攀升中，最终把「遇见什么人」还原为「成为什么样的人」，以尊严与自我成长穿越物质迷雾。<strong>不是</strong>爱情必胜的鸡汤、不是理财教程、不是阶层跃迁操作手册；它是一套「自省—立尊严—守底线—向内求」的成长反思。</p><p><strong>方法论骨架：</strong>横向＝金字塔四层（底层仰望—中层成长—高层权衡—顶层找回）构成境遇阶梯；纵向＝「欲望—受挫—自省—选择」循环，每次受挫都回到自我定位；多维＝物质与精神、尊严与情感、独立与依附三组张力贯穿。</p><div class="tags"><span class="tag">自我成长</span><span class="tag">尊严底线</span><span class="tag">向内求</span><span class="tag">精神价值</span><span class="tag">关系反思</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>坦白欲望但不卖底线</div>
+    <ul>
+      <li>作者自述喜欢钱、喜欢地位，但不愿放下梦想和尊严。</li>
+      <li>把欲望写在明处，同时给底线留位置。</li>
+      <li>「战战兢兢如履薄冰」是自我警醒，而非道德标榜。</li>
+    </ul>
+    <div class="quote">“喜欢钱喜欢地位但又不愿意放下梦想和尊严，经常在心灵的底线上过得战战兢兢如履薄冰。”<span class="src">——缘起不灭</span></div>
+    <div class="act">可执行：可执行：做价值澄清时同时写下「我想要什么」与「我绝不交换什么」，两栏并存。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>不可预测仍倾力投入</div>
+    <ul>
+      <li>人生的关键点无法预测结局，因为生活比故事精彩。</li>
+      <li>承认不可预测，反而为持续投入提供理由。</li>
+      <li>不是算准再行动，而是尽力后接受开放结局。</li>
+    </ul>
+    <div class="quote">“我们永远都无法预测我们的结局，因为生活远比故事本身要精彩。”<span class="src">——缘起不灭</span></div>
+    <div class="act">可执行：可执行：立项时写「已知／未知／待验证」三栏，不因未知就否定行动价值。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>精神世界决定差别</div>
+    <ul>
+      <li>结语把价值锚点从物质拉回精神。</li>
+      <li>贫苦者被纪念、富足者失去平静，构成对照。</li>
+      <li>善待人生先问「为什么活」，再谈怎么活。</li>
+    </ul>
+    <div class="quote">“物质是最不需要在意的东西，精神世界决定了人和人的差别。”<span class="src">——结语</span></div>
+    <div class="act">可执行：可执行：复盘一段时期时，先问「精神上是否更踏实」，再算物质账。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>输不起的向上爬</div>
+    <ul>
+      <li>主人公自陈一旦不努力就粉身碎骨，输不起。</li>
+      <li>把努力追溯到生存处境，而非抽象上进心。</li>
+      <li>理解动力来源，也理解它的代价。</li>
+    </ul>
+    <div class="quote">“因为我知道自己一旦不努力，我就会粉身碎骨，我输不起。”<span class="src">——金字塔中</span></div>
+    <div class="act">可执行：可执行：分析他人奋斗动机时先看处境约束，不作道德高下判断。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>尊严与诚实的两难</div>
+    <ul>
+      <li>书中直接发问：爱情里尊严重要还是诚实重要。</li>
+      <li>把两难命名，比含糊的委屈更有辨识力。</li>
+      <li>结局无法控制，姿态可以收回自己手里。</li>
+    </ul>
+    <div class="quote">“在爱情里，到底是尊严重要，还是诚实重要？”<span class="src">——尊严与诚实</span></div>
+    <div class="act">可执行：可执行：遇到价值冲突时先写清「是哪两种价值冲突」，再作取舍。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>心有多大舞台多大</div>
+    <ul>
+      <li>读者来信以朴素口语点出格局与舞台的关系。</li>
+      <li>不局限在小圈子里纠结，是全书对读者的嘱托。</li>
+      <li>身为读者留言而非作者箴言，保留民间力量。</li>
+    </ul>
+    <div class="quote">“心有多大，舞台就有多大。”<span class="src">——读者来信</span></div>
+    <div class="act">可执行：可执行：复盘困局时先问「我把自己框在了多大的范围里」。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>虚构边界：小说不是实录</div>
+    <ul>
+      <li>人物、财富与情感经历为文学化叙述，不是自传或成功规律。</li>
+      <li>「先变好才遇见好人」是主题表达，非可验证因果。</li>
+      <li>只取成长反思的言外之意。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>内容边界：不取涉性与投资</div>
+    <ul>
+      <li>原著露骨性描写、具体股票操作与拜金叙事一律不取。</li>
+      <li>本页不提供任何投资建议，不把物质成功等同人生价值。</li>
+      <li>干部评价须依客观证据，不以小说情节替代调查。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>把言情当成功学</div>
+    <ul>
+      <li>现象：把人物财富跃迁当作可复制的成功路径。</li>
+      <li>小说为文学叙述，环境与机遇不可复制。</li>
+    </ul>
+    <div class="act">可执行：可执行：引用情节时标注「文学叙事」，不作方法论推广。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>把物质等同价值</div>
+    <ul>
+      <li>现象：以财富多寡衡量人物与自身的成功。</li>
+      <li>结语明确把精神世界置于物质之上。</li>
+    </ul>
+    <div class="act">可执行：可执行：评价进展时并列精神与物质两项，不让单一指标主导。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>照搬投资情节</div>
+    <ul>
+      <li>现象：把书中股票操作当作投资参考。</li>
+      <li>本页不取任何投资内容，且不构成投资建议。</li>
+    </ul>
+    <div class="act">可执行：可执行：遇到投资话题一律回避，转介专业渠道。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>以爱情定义自我</div>
+    <ul>
+      <li>现象：把自我价值系于是否被爱、被谁爱。</li>
+      <li>全书落脚点是「成为什么样的人」而非「遇见谁」。</li>
+    </ul>
+    <div class="act">可执行：可执行：自我评估先列与关系无关的独立指标。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>体裁与样本局限</div>
+    <ul>
+      <li>本书为网络连载小说结集，叙事服务于情感主题，非纪实或研究。</li>
+      <li>作者经历与网友来信为个人叙述，不具统计代表性。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：自省、尊严底线、向内求、精神取向。</li>
+      <li>不可迁移：投资操作、拜金尺度、露骨内容、以财富定义价值。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>坦白欲望同时守住底线，比假装无欲更可靠。</li>
+      <li>结局不可预测，仍可倾力投入；姿态永远收在自己手里。</li>
+      <li>先问为什么活，再算物质账——精神世界决定人的差别。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>巡察适配硬界限</div>
+    <ul>
+      <li>成长反思可用于个人修养，不进入事实认定与责任判断。</li>
+      <li>干部评价须依规依纪、以客观证据为准，不以小说叙事替代调查。</li>
+    </ul>
+  </div>
+<div class="tags"><span class="tag">自我成长</span><span class="tag">尊严底线</span><span class="tag">向内求</span><span class="tag">精神价值</span><span class="tag">证据为准</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。英文原版保留原句。</p>
+
+  <div class="card">
+    <div class="ct">1 · 梦想与尊严</div>
+    <div class="quote">“喜欢钱喜欢地位但又不愿意放下梦想和尊严，经常在心灵的底线上过得战战兢兢如履薄冰。”<span class="src">——缘起不灭</span></div>
+    <p>坦白欲望而不放弃底线，是全书自我叙述里最诚实的一句。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 无法预测结局</div>
+    <div class="quote">“也许，在人生的每一个关键点都倾尽心力去体悟的时候，我们永远都无法预测我们的结局，因为生活远比故事本身要精彩。”<span class="src">——缘起不灭</span></div>
+    <p>承认不可预测，恰恰为持续投入提供了理由——不是算准，而是尽力。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 精神决定差别</div>
+    <div class="quote">“物质是最不需要在意的东西，精神世界决定了人和人的差别。”<span class="src">——结语</span></div>
+    <p>在全书物质密度极高的叙事里，这句收束把价值锚点拉回精神。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 善待人生</div>
+    <div class="quote">“我们要善待自己的人生。想想自己为什么活着，想想自己的梦想。”<span class="src">——结语</span></div>
+    <p>把「为什么活」置于具体选择之前，是避免被境遇牵着走的定盘星。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 贫苦与被纪念</div>
+    <div class="quote">“有的人过着贫苦的生活，却依然被大家纪念，坦然面对人生。”<span class="src">——结语</span></div>
+    <p>以被纪念对抗被遗忘，指出衡量一生的尺度并非账户余额。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 输不起</div>
+    <div class="quote">“因为我知道自己一旦不努力，我就会粉身碎骨，我输不起。”<span class="src">——金字塔中</span></div>
+    <p>从「输不起」出发的向上爬，解释了努力的原始动力，也限定了它的代价。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 尊严与诚实</div>
+    <div class="quote">“在爱情里，到底是尊严重要，还是诚实重要？”<span class="src">——尊严与诚实</span></div>
+    <p>把两难直接命名，比含糊的委屈更有辨识力——问题清晰才有选择。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 有尊严地离开</div>
+    <div class="quote">“即使分手，即使你对我的一切都不过是玩玩而已，我依然要固执地优雅地有尊严地离开。”<span class="src">——尊严与诚实</span></div>
+    <p>结局无法控制，姿态可以；这句话把主动权收回自己手里。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 心有多大</div>
+    <div class="quote">“心有多大，舞台就有多大。”<span class="src">——读者来信</span></div>
+    <p>身为读者留言而非作者箴言，保留了民间口语的朴素力量。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《当我足够好，才会遇见你》（作者署名莉迪亚，中南博集天卷授权发行；全文约 19.6 万字，旧式电子书格式无加密）。精读覆盖三年后的话、缘起不灭、金字塔四层结构与结语金玉良言；露骨描写与股票投资段落不取，金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
