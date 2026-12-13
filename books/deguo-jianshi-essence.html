@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>德国简史 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 学术通史（世界史图书馆）</div>
+  <h1>德国简史</h1>
+  <div class="ribbon">总问题意识 · 比较史学 · 多角度诠释</div>
+  <p class="one-liner">以「民族成长如何与世界同步」为总问题，把千年史写成反复寻求定位的过程；只取史学视野，不取政治定性。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是学术通史《德国简史》（孟钟捷著，北京大学出版社，世界史图书馆丛书），属西方史学流派介绍，不是对任何现实国家或民族的判断。原著对特定历史阶段的论述均为学术叙述，本页只萃取历史观与方法视野的一般原理，不取其具体政治定性。</div>
+<div class="warn"><b>边界前置（二）：</b>原著涉及特定政权、战争与族群宗教的历史叙事，本页一律不取，仅作学术语境注记；尾部大事年表、皇室与领导人列表、译名对照等附录已剥离。对干部的评价与事实认定须依规依纪、以客观证据为准，不以通史叙事作定性结论，不作现实对号。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>以「一个民族的成长如何与世界历史同步」为总问题，把千年德意志史写成民族主义与世界主义之间反复寻求定位的过程。<strong>不是</strong>政治宣传、不是现实定性、不是战争史；它是一套「总问题—定位—多角度」的比较史学视野。</p><p><strong>方法论骨架：</strong>横向＝十章按时代递进展开政治、经济、文化多线；纵向＝「提问—定位—诠释」三步，先立总问题，再看民族在世界中如何自处，最后以多视角诠释；多维＝民族与世界、自尊与自卑、统一与分裂三组张力贯穿。</p><div class="tags"><span class="tag">总问题意识</span><span class="tag">比较史学</span><span class="tag">民族与世界</span><span class="tag">多角度诠释</span><span class="tag">定位视角</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>反对单一结局叙事</div>
+    <ul>
+      <li>德国历史不只是国家或民族的个体成长史。</li>
+      <li>更不可被压缩为通往某一独裁的单向过程。</li>
+      <li>拒绝以结局倒推全程，是全书首要立场。</li>
+    </ul>
+    <div class="quote">“笔者认为，在一千余年的历史中，德国的历史不仅仅是一个国家或一个民族的个体成长史，更不是所谓“通往希特勒独裁”的历史。”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：复盘事件时避免以已知结局倒推全部因果，先还原当时的多种可能。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>以总问题统摄全书</div>
+    <ul>
+      <li>核心问题是一个民族的成长如何与世界历史同步。</li>
+      <li>以问题统摄材料，而非以年代平铺事实。</li>
+      <li>问题意识决定叙述的组织方式。</li>
+    </ul>
+    <div class="quote">“关于德国历史发展的核心问题是：一个民族的成长如何才能与世界历史的发展同步？”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：动笔前先写出一个贯穿全文的核心问题，所有材料围绕它取舍。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>在民族主义与世界主义间定位</div>
+    <ul>
+      <li>德意志人在两种主义之间反复寻求自身定位。</li>
+      <li>以「定位问题」替代单向进程叙述。</li>
+      <li>展示比较史学的提问方式。</li>
+    </ul>
+    <div class="quote">“在历史的长河中，德意志人是如何在民族主义与世界主义之间寻求自身定位的？”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：分析对象时同时写「自身诉求」与「外部环境」两栏，看其如何自处。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>以张力解释心态</div>
+    <ul>
+      <li>民族自尊与文化自卑形成巨大张力。</li>
+      <li>用「张力」而非「缺陷」解释群体心态。</li>
+      <li>描述克制，避免简单褒贬。</li>
+    </ul>
+    <div class="quote">“在此期间，民族的自尊与文化的自卑形成了巨大张力，构成了德意志人的矛盾心态。”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：描述群体心态时并列两组相反力量，避免单一归因。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>文化交流与误读</div>
+    <ul>
+      <li>商品与思想在交流中碰撞。</li>
+      <li>文化误读可造成双方失之交臂。</li>
+      <li>以克制语气陈述判断，不夸大。</li>
+    </ul>
+    <div class="quote">“但中国人对德意志文化的漠视却不无遗憾地造成了双方最终失之交臂。”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：分析沟通失败时区分「信息缺失」与「认知偏差」，分别对策。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>研究须由描述走向深入</div>
+    <ul>
+      <li>早期研究以描述为主，缺乏深入分析。</li>
+      <li>断代史、专题史带来多角度诠释。</li>
+      <li>承认本国研究短板，是学术自省。</li>
+    </ul>
+    <div class="quote">“在中国对德国历史的研究中，早期作品均以描述为主，缺乏深入研究。”<span class="src">——导言</span></div>
+    <div class="act">可执行：可执行：自检成果是否停留在描述层，补写「为什么」的分析段。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>定性边界：不作现实对号</div>
+    <ul>
+      <li>原著对历史阶段的论述系学术叙述。</li>
+      <li>本页只取史学方法视野的一般原理。</li>
+      <li>不据此对任何现实国家或民族作判断。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>内容边界：不取政权战争叙事</div>
+    <ul>
+      <li>特定政权定性、战争叙事与族群宗教内容一律不取。</li>
+      <li>尾部大事年表与领导人列表等附录不在本页范围。</li>
+      <li>干部评价须依客观证据，不以通史叙事作结论。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>以结局倒推全程</div>
+    <ul>
+      <li>现象：把漫长历史压缩成通向某一结局的单线。</li>
+      <li>原书明确反对这种目的论叙事。</li>
+    </ul>
+    <div class="act">可执行：可执行：叙述历史时保留当时人的多种选择空间，不写「必然」。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>描述代替分析</div>
+    <ul>
+      <li>现象：罗列年代与事件却无解释。</li>
+      <li>原书批评早期研究「以描述为主，缺乏深入」。</li>
+    </ul>
+    <div class="act">可执行：可执行：每列一组事实，追问一句「何以如此」。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>单一视角定论</div>
+    <ul>
+      <li>现象：只从一个维度解释复杂历史。</li>
+      <li>原书示范政治、经济、军事、文化多角度并置。</li>
+    </ul>
+    <div class="act">可执行：可执行：重要结论至少从三个角度交叉检视。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>借通史作现实评价</div>
+    <ul>
+      <li>现象：由历史评价引出对现实群体的定性。</li>
+      <li>本页严格只取方法，不取任何现实评价。</li>
+    </ul>
+    <div class="act">可执行：可执行：写作时把「方法句」与「现实评价句」分开，后者一律不取。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>体裁与视角局限</div>
+    <ul>
+      <li>本书为学术通史，作者视角属当代西方史学流派，存在其时代与取材局限。</li>
+      <li>导言的方法论视野与总问题意识为本页取材范围，具体政治定性一概不取。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：总问题意识、比较视野、多角度诠释、描述与分析分离。</li>
+      <li>不可迁移：政权定性、战争叙事、族群宗教判断、现实对号。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>先立贯穿全文的总问题，再取舍材料。</li>
+      <li>拒绝以结局倒推全程，还原当时的多种可能。</li>
+      <li>描述之后必追问「何以如此」，并多角度交叉检视。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>巡察适配硬界限</div>
+    <ul>
+      <li>比较史学视野可作分析训练，不进入干部评价与事实认定。</li>
+      <li>干部评价须依规依纪、以客观证据为准，不以通史叙事作定性结论。</li>
+    </ul>
+  </div>
+<div class="tags"><span class="tag">总问题意识</span><span class="tag">比较史学</span><span class="tag">多角度诠释</span><span class="tag">描述分析分离</span><span class="tag">证据为准</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 非通往独裁</div>
+    <div class="quote">“笔者认为，在一千余年的历史中，德国的历史不仅仅是一个国家或一个民族的个体成长史，更不是所谓“通往希特勒独裁”的历史。”<span class="src">——导言</span></div>
+    <p>反对把整段历史压缩成单一结局——这是全书最重要的史学立场声明。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 核心问题</div>
+    <div class="quote">“关于德国历史发展的核心问题是：一个民族的成长如何才能与世界历史的发展同步？”<span class="src">——导言</span></div>
+    <p>把德国史放进「民族与世界」的关系中提问，而非孤立叙述。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 民族与世界</div>
+    <div class="quote">“在历史的长河中，德意志人是如何在民族主义与世界主义之间寻求自身定位的？”<span class="src">——导言</span></div>
+    <p>以「定位问题」统摄全书，展示比较史学的提问方式。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 自尊与自卑</div>
+    <div class="quote">“在此期间，民族的自尊与文化的自卑形成了巨大张力，构成了德意志人的矛盾心态。”<span class="src">——导言</span></div>
+    <p>用「张力」而非「缺陷」解释民族心态，保持描述的克制。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 文化交流</div>
+    <div class="quote">“东西各国的商品在这里交流，天南地北的思想在此处碰撞。”<span class="src">——导言</span></div>
+    <p>以「交流—碰撞」给德国定位，把地理写成方法而非背景。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 失之交臂</div>
+    <div class="quote">“但中国人对德意志文化的漠视却不无遗憾地造成了双方最终失之交臂。”<span class="src">——导言</span></div>
+    <p>以「失之交臂」描述文化误读的代价，语气克制而判断清晰。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 研究需深入</div>
+    <div class="quote">“在中国对德国历史的研究中，早期作品均以描述为主，缺乏深入研究。”<span class="src">——导言</span></div>
+    <p>直指本国研究「重描述轻分析」的短板，是自我反思的学术态度。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 多边诠释</div>
+    <div class="quote">“断代史、专题史的论著及译著不断出现，从政治、经济、军事和文化等各种角度诠释了德国历史发展的特点。”<span class="src">——导言</span></div>
+    <p>以「多角度诠释」概括史学进展，示范多元视角的并置。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 定位欧洲</div>
+    <div class="quote">“然而正是在这种无奈中，两个德国不约而同地把自己定位于“欧洲的德国”。”<span class="src">——第十章</span></div>
+    <p>把「无奈」转化为「主动定位」，展示国家身份的重新表述。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《德国简史》（孟钟捷 著，北京大学出版社，2012 年，世界史图书馆丛书；全文约 13.9 万字，旧式电子书格式无加密）。导言正文起，尾部大事年表与译名对照等附录已剥离；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
