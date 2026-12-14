@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地心游记 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 科幻小说（想象文学）</div>
+  <h1>地心游记</h1>
+  <div class="ribbon">好奇驱动 · 密码推证 · 行动验证</div>
+  <p class="one-liner">教授由一封密码信推断地心可入，率队历险而终返地面，把未知写成可被好奇与实证逼近的对象；只取想象骨架。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是科幻小说《地心游记》（凡尔纳著），属想象文学，不是地质学教材、探险实录或科学史著作。书中的地心旅行、地下海与史前生物均为文学想象，本页只萃取叙事骨架与言外之意，不把这些设定当作科学事实或考察结论。</div>
+<div class="warn"><b>边界前置（二）：</b>原著译序含十九世纪科学争论的评价，本页只作思想史语境注记，不取其中的时代判断与立场评判；原著的自然描写有时代印记，不作地质结论引用。对干部的评价与事实认定须依规依纪、以客观证据为准，不以文学叙事或时代观念替代调查取证。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>一位教授由一封密码信推断地心可入，率队历险而终返地面，把「未知」写成可被好奇与实证逼近的对象。<strong>不是</strong>地质报告、不是探险指南、不是科学定论；它是一套「好奇—推证—历险—归返」的想象骨架。</p><p><strong>方法论骨架：</strong>横向＝译序立评价、正文四十五章展开准备—探险—新生；纵向＝「解谜—验证—收获」三步，先从符号猜出规律，再以行动验证假设，最后带着新知返回；多维＝科学与幻想、理性与激情、已知与未知三组张力贯穿。</p><div class="tags"><span class="tag">好奇驱动</span><span class="tag">密码推证</span><span class="tag">科学想象</span><span class="tag">行动验证</span><span class="tag">归返新知</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>科学与文学结合</div>
+    <ul>
+      <li>科幻以科学为骨、文学为肉。</li>
+      <li>想象须浪漫而又合乎科学。</li>
+      <li>二者结合才成其为科幻文学。</li>
+    </ul>
+    <div class="quote">“凡尔纳正是把科学和文学巧妙结合起来的科幻文学之父。”<span class="src">——译序</span></div>
+    <div class="act">可执行：可执行：写方案时并列「事实依据」与「表达呈现」两栏，检查二者是否互相支撑。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>密码即推理</div>
+    <ul>
+      <li>答案藏在符号的排列规律里。</li>
+      <li>先假设原文正确，再寻找变换规则。</li>
+      <li>解码是认知过程的缩影。</li>
+    </ul>
+    <div class="quote">“我敢肯定，作者最初写下的是正确的句子，然后他根据某种有待发现的规律将字母重新排列。”<span class="src">——正文</span></div>
+    <div class="act">可执行：可执行：面对杂乱信息先设「其本来有序」，再找变换规律，而非直接判定混乱。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>信念支撑行动</div>
+    <ul>
+      <li>坚定的信念与顽强的意志是探险的前提。</li>
+      <li>相信科学、相信数字。</li>
+      <li>人物缺点与优点并存，反显真实。</li>
+    </ul>
+    <div class="quote">“但是，这位固执得有时显得可笑的教授，却有着坚定的信念和顽强的意志，他相信科学、相信数字，尽管有时他也会犯一些低级愚蠢的错误。”<span class="src">——译序</span></div>
+    <div class="act">可执行：可执行：评估同行者看其「核心信念是否可靠」，而非只看性格是否讨喜。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>好奇开启探索</div>
+    <ul>
+      <li>好奇心与求知欲是探索的原始驱动。</li>
+      <li>把远行归为认知冲动，而非逐利。</li>
+      <li>好奇者被作品召唤走上科学之路。</li>
+    </ul>
+    <div class="quote">“今天，世界上许多科学家都坦言，自己是受到了凡尔纳的启迪，才走上科学探索之路的。”<span class="src">——译序</span></div>
+    <div class="act">可执行：可执行：立项时先问「想知道什么」，把认知目标与功利目标分开写。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>想象须合科学</div>
+    <ul>
+      <li>浪漫想象以合乎科学为边界。</li>
+      <li>幻想世界建立在可理解的原理上。</li>
+      <li>情节波澜与科学严谨并不冲突。</li>
+    </ul>
+    <div class="quote">“整部小说就像凡尔纳以后的所有作品一样，不仅文笔幽默流畅、情节波澜起伏，而且有着浪漫而合乎科学的非凡想像力，把读者带进了一个超越时空的幻想世界。”<span class="src">——译序</span></div>
+    <div class="act">可执行：可执行：创意评审设两问——「想象力够不够」「依据站不站得住」，两者缺一不可。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>专注成就深度</div>
+    <ul>
+      <li>极致的专注会越过日常尺度。</li>
+      <li>为分类工作废寝忘食。</li>
+      <li>痴迷感是作品幽默与动人的来源。</li>
+    </ul>
+    <div class="quote">“那是几年前，当时叔叔正致力于他那伟大的矿物分类工作，他有四十八小时没吃饭，全家人被迫陪他一起为科学而禁食。”<span class="src">——正文</span></div>
+    <div class="act">可执行：可执行：识别团队的「痴迷点」，据此安排任务，而非平均分配。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>虚构边界：设定不是事实</div>
+    <ul>
+      <li>地心旅行、地下海与史前生物均为文学想象。</li>
+      <li>不作地质结论或探险实录解读。</li>
+      <li>只取叙事骨架与好奇/验证的方法意涵。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>内容边界：不取时代评判</div>
+    <ul>
+      <li>译序中的科学争论立场仅作思想史语境注记。</li>
+      <li>不作时代判断与立场评判。</li>
+      <li>干部评价须依客观证据，不以文学叙事替代调查。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>把科幻当报告</div>
+    <ul>
+      <li>现象：把书中地心设定当作科学事实引用。</li>
+      <li>本书为科幻小说，设定服务于想象。</li>
+    </ul>
+    <div class="act">可执行：可执行：引用小说情节时标注「文学想象」，不作事实论据。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>只取奇境忽略推理</div>
+    <ul>
+      <li>现象：只记得地下奇观，忽略密码推证过程。</li>
+      <li>全书最可迁移的是「解谜—验证」的方法。</li>
+    </ul>
+    <div class="act">可执行：可执行：读科幻时单列「其中的推理方法」，与猎奇情节分开。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>以时代观念作定论</div>
+    <ul>
+      <li>现象：把译序的十九世纪判断当作今日结论。</li>
+      <li>时代立场有时效，须放在思想史语境看。</li>
+    </ul>
+    <div class="act">可执行：可执行：引用时代评价时标注年代与语境，不作当下定论。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>重结果轻同行</div>
+    <ul>
+      <li>现象：只看是否到达地心，忽略同行者的作用。</li>
+      <li>向导汉斯的沉稳与阿克赛尔的成长同为关键。</li>
+    </ul>
+    <div class="act">可执行：可执行：复盘时列出每位成员的贡献，不只记领队。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>体裁与时代局限</div>
+    <ul>
+      <li>本书为科幻小说，译序带有十九世纪科学争论的立场印记。</li>
+      <li>想象方法与好奇/验证骨架为本页取材范围，地质设定与时代评判一概不取。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：好奇驱动、密码推证、行动验证、科学想象、归返新知。</li>
+      <li>不可迁移：地质结论、探险实操、时代立场、以科幻作事实。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>先问「想知道什么」，再谈「能得到什么」。</li>
+      <li>面对杂乱信息，先假设其本来有序，再找规律。</li>
+      <li>好奇须由验证收口，想象须以科学为边界。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>巡察适配硬界限</div>
+    <ul>
+      <li>好奇与验证方法可作分析训练，不进入干部评价与事实认定。</li>
+      <li>干部评价须依规依纪、以客观证据为准，不以文学叙事替代调查。</li>
+    </ul>
+  </div>
+<div class="tags"><span class="tag">好奇驱动</span><span class="tag">密码推证</span><span class="tag">行动验证</span><span class="tag">科学想象</span><span class="tag">证据为准</span></div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为提炼、非原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 科学文学双栖</div>
+    <div class="quote">“凡尔纳正是把科学和文学巧妙结合起来的科幻文学之父。”<span class="src">——译序</span></div>
+    <p>给科幻定位：科学提供骨架，文学赋予血肉，二者结合才成立。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 想象合于科学</div>
+    <div class="quote">“整部小说就像凡尔纳以后的所有作品一样，不仅文笔幽默流畅、情节波澜起伏，而且有着浪漫而合乎科学的非凡想像力，把读者带进了一个超越时空的幻想世界。”<span class="src">——译序</span></div>
+    <p>点出科幻的判据——想象必须「合乎科学」，浪漫与严谨并不冲突。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 坚持科学真理</div>
+    <div class="quote">“儒尔·凡尔纳是一位敢于坚持科学真理的勇士，更是一位善于刻画人物的文学大师。”<span class="src">——译序</span></div>
+    <p>把「坚持真理」与「刻画人物」并举，是评价凡尔纳的双重尺度。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 信念与意志</div>
+    <div class="quote">“但是，这位固执得有时显得可笑的教授，却有着坚定的信念和顽强的意志，他相信科学、相信数字，尽管有时他也会犯一些低级愚蠢的错误。”<span class="src">——译序</span></div>
+    <p>写人物不回避缺点——信念与错误并存，恰使其可信。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 源于启迪</div>
+    <div class="quote">“今天，世界上许多科学家都坦言，自己是受到了凡尔纳的启迪，才走上科学探索之路的。”<span class="src">——译序</span></div>
+    <p>以科学家的自述衡量作品价值——好科幻能召唤真实的探索者。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 好奇与求知</div>
+    <div class="quote">“他自幼喜欢旅游和航海，酷爱科学和幻想。”<span class="src">——译序</span></div>
+    <p>一句话勾勒作者的底色：行走、好奇、幻想，是探险叙事的源头。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 密码与规律</div>
+    <div class="quote">“我的脑海里突然闪过一道灵光；这些词让我隐约看到了真实的答案；我发现了密码的规律。”<span class="src">——正文</span></div>
+    <p>把密码破译写成认知的缩影——答案藏在规律里，而非灵感之外。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 推理求解</div>
+    <div class="quote">“我敢肯定，作者最初写下的是正确的句子，然后他根据某种有待发现的规律将字母重新排列。”<span class="src">——正文</span></div>
+    <p>先假设「原本正确」，再寻找变换规律——这是解码也是治学的基本方法。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 为科学禁食</div>
+    <div class="quote">“那是几年前，当时叔叔正致力于他那伟大的矿物分类工作，他有四十八小时没吃饭，全家人被迫陪他一起为科学而禁食。”<span class="src">——正文</span></div>
+    <p>以夸张笔法写专注——科学的痴迷感是全书幽默与动人的来源。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《地心游记》（儒尔·凡尔纳 著，陈伟 译，译林出版社，2012 年，凡尔纳经典科幻系列；全文约 12.8 万字，旧式电子书格式无加密）。译序含创作方法价值予以保留，尾部总目录已剥离；金句均逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
