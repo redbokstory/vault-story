@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一财经周刊·知乎为什么 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 方法论蒸馏</div>
+  <h1>第一财经周刊·知乎为什么</h1>
+  <div class="ribbon">创业自述 · 价值锚点与质量优先</div>
+  <p class="one-liner">一本创业自述，本页只萃取价值锚点、需求定义与质量优先的方法骨架。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《第一财经周刊·知乎为什么》（周源著，第一财经周刊策划，2014）。这是知乎创始人应媒体之邀撰写的创业自述，兼谈其从程序员到记者再到创业者的经历与旅行见闻。本页只萃取其中可迁移的创业与组织方法（需求定义、价值锚点、质量优先、团队建设），不取对具体公司、行业与人物的评价性判断，不作投资建议。</div>
+<div class="warn"><b>边界前置（二）：</b>书中经验来自特定互联网创业语境，其做法不构成普适管理准则，也不构成对企业经营状况的事实认定。文中涉及的第三方公司、产品与人物仅作叙事背景，本页不作评价、不作推荐、不作对号入座。对任何组织与个人的评价，须依规依纪、以客观证据为准。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>一位创始人把创业写成”成为让事情发生的人”——<strong>以知识传播为价值锚点，以真实需求为起点，以质量优先对抗规模冲动，以团队为最终沉淀</strong>。</p><p><strong>方法骨架：</strong>横向＝需求、用户、资本、技术、规则、声音、团队、利润全链条；纵向＝价值定义（为何）→ 需求切入（做啥）→ 质量取舍（不牺牲什么）→ 组织迭代（怎么带人）；多维＝初心与商业、规模与质量、计划与试错、个人与团队，四组张力反复权衡。</p><div class="tags"><span class="tag">价值锚点</span><span class="tag">需求定义</span><span class="tag">质量优先</span><span class="tag">团队沉淀</span><span class="tag">主动创造</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>价值锚定在知识传播</div>
+    <ul>
+      <li>把产品意义系于信息传播效率。</li>
+      <li>知识与见闻的分享具有伟大价值。</li>
+      <li>价值定义决定后续取舍。</li>
+    </ul>
+    <div class="quote">“让信息以空前的效率被人们自由传播和使用，是互联网带给人类最大的福音。在这个过程中，知识的传播尤其具有最伟大的价值。”<span class="src">——前面的话</span></div>
+    <div class="act">可执行：立项前先写一句”为谁创造什么价值”，作为后续需求取舍的判据。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>从真实需求切入</div>
+    <ul>
+      <li>不知道给谁用、有何价值，是最挫败的事。</li>
+      <li>没切入要害，再好的技术也无价值。</li>
+      <li>闭门造车会走进死胡同。</li>
+    </ul>
+    <div class="quote">“对于程序员来说，不知道做出来的产品可以给谁用，提供什么样的价值，这是最挫败的打击。”<span class="src">——正文</span></div>
+    <div class="act">可执行：技术方案评审先过”用户与价值”两问，再谈架构与实现。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>创业是全链条</div>
+    <ul>
+      <li>从需求到利润，环环相扣。</li>
+      <li>找钱不是最难的，判断机会才是。</li>
+      <li>任何短板都会反噬全局。</li>
+    </ul>
+    <div class="quote">“发现需求、寻找目标用户、获得资本、解决技术问题、设计规则、聆听或抵挡住用户的声音、建设和培养团队、追求利润……等等。”<span class="src">——前面的话</span></div>
+    <div class="act">可执行：用全链条清单逐项自查，避免只盯技术或只盯资源。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>质量优先于规模</div>
+    <ul>
+      <li>认真、专业、友善是反潮流的选择。</li>
+      <li>宁可慢，也不牺牲社区质量。</li>
+      <li>需求未被满足处正是机会。</li>
+    </ul>
+    <div class="quote">“不过，让我们乐观的是，这不正意味着分享和获取高质量信息的需求一直没有得到很好的满足吗？这是机会。”<span class="src">——正文</span></div>
+    <div class="act">可执行：面对扩张压力，先定”不可牺牲的质量底线”，再决定是否放量。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>留存靠内容供给</div>
+    <ul>
+      <li>持续产生有价值信息才能留下。</li>
+      <li>规模不是目的。</li>
+      <li>一年数据验证了这一点。</li>
+    </ul>
+    <div class="quote">“只有那些能持续产生足够数量有价值信息的网络才能够留下来，知乎上线第一年里证明了这一点”<span class="src">——正文</span></div>
+    <div class="act">可执行：评估平台价值，看单位时间产出多少有效内容，而非注册数。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>主动者创造规则</div>
+    <ul>
+      <li>无助意味着被动。</li>
+      <li>被动遵循规则，而非创造规则。</li>
+      <li>总搞得掂是一种主动姿态。</li>
+    </ul>
+    <div class="quote">“无助意味着被动。无助者被环境击打——被动遵循规则，而不是创造规则。”<span class="src">——正文</span></div>
+    <div class="act">可执行：复盘时区分”被环境推动”与”主动设定议题”，把后者作为改进方向。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>经验有语境</div>
+    <ul>
+      <li>来自特定互联网创业阶段。</li>
+      <li>不构成普适管理准则。</li>
+      <li>不构成投资建议。</li>
+    </ul>
+    <div class="quote">“远大的航线不是靠纸上谈兵出来的。”<span class="src">——正文</span></div>
+    <div class="act">可执行：借鉴他人经验先标明其适用语境，不直接照搬做法。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>不作评价与推荐</div>
+    <ul>
+      <li>第三方公司产品仅作叙事背景。</li>
+      <li>不对具体企业作事实认定。</li>
+      <li>评价须依规依纪、以证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>三个常见陷阱</div>
+    <ul>
+      <li>陷阱一：把个人自述当作客观行业结论。</li>
+      <li>陷阱二：只看融资与规模，忽略价值锚点。</li>
+      <li>陷阱三：把失败经历等同于方法论错误。</li>
+    </ul>
+    <div class="quote">“第一次创业，最大的收获，是这支团队。”<span class="src">——正文</span></div>
+    <div class="act">可执行：读失败复盘，先找可复用的资产（人、认知、流程），而非简单归因。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>旅行与创业的边界</div>
+    <ul>
+      <li>旅行启发可作视角，不作决策依据。</li>
+      <li>承认路径的反复性。</li>
+      <li>计划不能替代试错。</li>
+    </ul>
+    <div class="quote">“创业和旅行，有些地方很相似，需要走很长的路，有时候也不只走一遍。”<span class="src">——正文</span></div>
+    <div class="act">可执行：把”多轮次往返修正”写进计划，避免一次性到位的幻觉。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>来源与视角局限</div>
+    <ul>
+      <li>单一创始人自述，视角有限。</li>
+      <li>只取方法，不取对具体公司行业的评价。</li>
+    </ul>
+    <div class="quote">“建立它的初心，是为了让人们分享彼此的知识、经验和见解。”<span class="src">——正文</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：需求切入、质量优先、团队沉淀、主动创造。</li>
+      <li>不可迁移：具体公司评价、融资细节、行业判断。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>先问为谁创造什么价值，再谈技术。</li>
+      <li>质量是底线，规模不是目的。</li>
+      <li>无助者被动遵循规则，主动者创造规则。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>巡察适配硬界限</div>
+    <ul>
+      <li>需求—价值—质量的追问框架可作调研工具。</li>
+      <li>不作企业评价与投资判断，评价须以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法论提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 知识之福</div>
+    <div class="quote">“让信息以空前的效率被人们自由传播和使用，是互联网带给人类最大的福音。在这个过程中，知识的传播尤其具有最伟大的价值。”<span class="src">——前面的话</span></div>
+    <p>把产品价值锚定在知识传播效率上，而非流量规模，价值定义决定产品取舍。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 创业全程</div>
+    <div class="quote">“发现需求、寻找目标用户、获得资本、解决技术问题、设计规则、聆听或抵挡住用户的声音、建设和培养团队、追求利润……等等。”<span class="src">——前面的话</span></div>
+    <p>创业不是单点突破，而是需求到利润的全链条，任何一环短板都会反噬全局。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 初心</div>
+    <div class="quote">“建立它的初心，是为了让人们分享彼此的知识、经验和见解。”<span class="src">——正文</span></div>
+    <p>一句话锚定产品目的，成为后续所有规则与改版的判据。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 价值之痛</div>
+    <div class="quote">“对于程序员来说，不知道做出来的产品可以给谁用，提供什么样的价值，这是最挫败的打击。”<span class="src">——正文</span></div>
+    <p>把挫败感定位在价值无着落而非辛苦，判断产品好坏先问为谁解决什么。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 创业与旅行</div>
+    <div class="quote">“创业和旅行，有些地方很相似，需要走很长的路，有时候也不只走一遍。”<span class="src">——正文</span></div>
+    <p>承认路径的反复性：创业不是直线抵达，而是长距离、多轮次的往返修正。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 要害优先</div>
+    <div class="quote">“这里的失误是，如果没有切入要害，再好的技术也没有价值。”<span class="src">——正文</span></div>
+    <p>技术优越不能替代问题定义，先中要害，再谈方案精度。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 团队是收获</div>
+    <div class="quote">“第一次创业，最大的收获，是这支团队。”<span class="src">——正文</span></div>
+    <p>把失败项目的沉淀落在人身上，可复用资产往往是团队默契而非产品本身。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 质量优先</div>
+    <div class="quote">“在这样的背景下，做一个提倡认真、专业和友善的社区有点像是“找死”。”<span class="src">——正文</span></div>
+    <p>反潮流选择的质量标准：宁可慢，也不牺牲社区的认真与友善。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 稀缺即机会</div>
+    <div class="quote">“不过，让我们乐观的是，这不正意味着分享和获取高质量信息的需求一直没有得到很好的满足吗？这是机会。”<span class="src">——正文</span></div>
+    <p>把供给不足读作机会而非抱怨，需求未被满足的地方正有产品空间。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">10 · 留存判据</div>
+    <div class="quote">“只有那些能持续产生足够数量有价值信息的网络才能够留下来，知乎上线第一年里证明了这一点”<span class="src">——正文</span></div>
+    <p>网络能否留存取决于持续产生有价值信息的能力，规模不是目的，内容供给才是。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">11 · 主动与被动</div>
+    <div class="quote">“无助意味着被动。无助者被环境击打——被动遵循规则，而不是创造规则。”<span class="src">——正文</span></div>
+    <p>把总搞得掂定义为主动性：规则的执行者与制定者，是两种生存状态。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">12 · 航线非纸上</div>
+    <div class="quote">“远大的航线不是靠纸上谈兵出来的。”<span class="src">——正文</span></div>
+    <p>判断与机会只能在行动中验证，计划不能替代试错。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《第一财经周刊·知乎为什么》（周源著，浙江出版集团数字传媒有限公司，2014）。源包为旧式电子书格式、无加密；已剥离目录、英文题记与尾部版权页，正文自”前面的话”起。金句均逐字回源、去空白比对零遗漏。本页为方法论蒸馏，不构成投资建议或对企业经营的评价。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
