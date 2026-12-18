@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇宙的琴弦 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 科学方法论蒸馏</div>
+  <h1>宇宙的琴弦</h1>
+  <div class="ribbon">弦论科普 · 统一追求与以简驭繁</div>
+  <p class="one-liner">一本理论物理科普，本页只萃取科学方法与认知框架，学派之争中立框定、不站队、不作物理学定论。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《宇宙的琴弦》（格林著，第一推动丛书·物理系列）。这是一部弦理论科普，作者对统一理论抱有明显的期待与热情，书中关于弦理论成就的表述属作者立场；作者本人亦坦承该理论「尚未完成、未经严格实验验证、未被完全接受」。本页只萃取可迁移的认知框架——统一理论的追求、以简驭繁、类比理解、两次冲突推动认知革命，不对弦理论的正确性作结论。</div>
+<div class="warn"><b>边界前置（二）：</b>本书为科普读物，不是物理学教材，书中的类比与比喻只为帮助理解，不等于严格定义或事实认定。其中「大与小定律统一」「还原论世界观」等表述是作者及学派的立场，读者应并读批评意见，不得据此对特定理论或学者作价值判断，更不得迁移到组织管理或干部评价。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>一部以「宇宙交响曲」为喻的弦论科普，真正可带走的不是某个理论结论，而是一种<strong>追求统一与以简驭繁的认知方式</strong>：把大与小的定律缝合成整体，用类比与比喻把艰深概念变得可感，并在两次基本冲突中看到认知革命的动力。</p><p><strong>方法骨架：</strong>横向＝统一追求＋以简驭繁＋类比理解＋冲突驱动；纵向＝从「为何要统一」→「如何统一」→「如何让人理解」→「检验与边界」；多维＝把理论追求同时看作审美（和谐）、认识（可理解）与证据（待检验）三重维度。</p><div class="tags"><span class="tag">统一追求</span><span class="tag">以简驭繁</span><span class="tag">类比理解</span><span class="tag">冲突驱动</span><span class="tag">证据边界</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>追求统一</div>
+    <ul>
+      <li>把分散定律缝成整体。</li>
+      <li>大与小遵循同一原理。</li>
+      <li>以简驭繁是认知理想。</li>
+    </ul>
+    <div class="quote">“这个理论统一了大与小的定律，大到统领宇宙的尽头，小到深入物质的核心。”<span class="src">——序</span></div>
+    <div class="act">可执行：整理复杂材料时，先寻找能贯通各部分的少数共同原理，而非分头罗列。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>类比作桥梁</div>
+    <ul>
+      <li>比喻让艰深概念可感。</li>
+      <li>类比通向直观理解。</li>
+      <li>避开术语与方程的门槛。</li>
+    </ul>
+    <div class="quote">“他的比喻常常使那些原本艰深的概念变得美妙而活泼。”<span class="src">——封底评语</span></div>
+    <div class="act">可执行：讲解复杂概念时，先找一个贴切类比，再补上它的适用边界。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>宇宙可以理解</div>
+    <ul>
+      <li>相信世界有可理解的结构。</li>
+      <li>信念驱动探索。</li>
+      <li>以和谐为美的追求。</li>
+    </ul>
+    <div class="quote">“终极理论将为我们树立一座不朽的和谐的纪念碑，它让人们相信，宇宙是可以理解的。”<span class="src">——第6章</span></div>
+    <div class="act">可执行：面对复杂问题，先假设「存在可理解的结构」，再动手拆解，而非预设不可知。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>冲突驱动认知革命</div>
+    <ul>
+      <li>清晰陈述两个理论的矛盾。</li>
+      <li>冲突是突破的起点。</li>
+      <li>解决一个又会带来下一个。</li>
+    </ul>
+    <div class="quote">“简单地说，根据牛顿的运动定律，谁如果跑得足够快，就能赶上远去的光束；而根据麦克斯韦的电磁学定律，谁也跑不过光。”<span class="src">——第5章</span></div>
+    <div class="act">可执行：遇到方案争执，把双方矛盾写成可检验的命题，让冲突转化为突破点。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>先熟悉再判断</div>
+    <ul>
+      <li>反常识框架需要时间熟悉。</li>
+      <li>先了解了再评断。</li>
+      <li>在一定水平上理解后作结论。</li>
+    </ul>
+    <div class="quote">“弦理论的这些特征要求我们极大地改变对空间、时间和物质的认识，所以我们需要花一些时间来熟悉它，在一定水平上理解它。”<span class="src">——序</span></div>
+    <div class="act">可执行：对看不懂的新框架，先投入时间掌握基本观念，再决定是否评价。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>图景改变想象</div>
+    <ul>
+      <li>理解了思想，图景随之刷新。</li>
+      <li>科普的价值在于转译。</li>
+      <li>认知更新改变世界观。</li>
+    </ul>
+    <div class="quote">“理解了这些思想，一个惊人的革命性的宇宙图景将展现在面前。”<span class="src">——序</span></div>
+    <div class="act">可执行：把抽象结论转译为一幅可描述的图景，检验自己是否真的理解。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>立场与未完成声明</div>
+    <ul>
+      <li>作者坦承理论未完成、未严格验证。</li>
+      <li>成就表述属作者立场。</li>
+      <li>须并读批评意见，不作定论。</li>
+    </ul>
+    <div class="quote">“与其他科学发展的报道不同的是，我们这里讲的理论还没有完成，没有经过严格的实验验证，也没有完全被科学界接受。”<span class="src">——第6章</span></div>
+    <div class="act">可执行：引用前沿理论时，连同其「未完成、待验证」状态一并注明。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>不迁移到组织与干部</div>
+    <ul>
+      <li>还原论世界观不作管理信条。</li>
+      <li>不作组织类比与干部评价。</li>
+      <li>专业判断以领域权威证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>三个认知陷阱</div>
+    <ul>
+      <li>陷阱一：把假说当定论。</li>
+      <li>陷阱二：把类比当严格定义。</li>
+      <li>陷阱三：把审美偏好当证据。</li>
+    </ul>
+    <div class="quote">“将广义相对论与量子力学和谐地统一起来，是它的主要成功。”<span class="src">——第6章</span></div>
+    <div class="act">可执行：区分「理论声称的成功」与「经验证的事实」，前者不作后者使用。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>警惕以美代真</div>
+    <ul>
+      <li>和谐与精美不等于正确。</li>
+      <li>再漂亮的框架也要过检验。</li>
+      <li>审美是动力，不是判据。</li>
+    </ul>
+    <div class="quote">“根据超弦理论，“大”定律与“小”定律的结合，不但是幸福的，也是注定了的。”<span class="src">——第1章</span></div>
+    <div class="act">可执行：面对「优雅的结论」，追问它有没有独立证据支持，而非因漂亮就采信。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>题材与立场局限</div>
+    <ul>
+      <li>本书为弦论支持者所写科普，含明确期待。</li>
+      <li>只取认知框架，理论成就表述一概不作定论。</li>
+    </ul>
+    <div class="quote">“与其他科学发展的报道不同的是，我们这里讲的理论还没有完成，没有经过严格的实验验证，也没有完全被科学界接受。”<span class="src">——第6章</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：统一追求、以简驭繁、类比理解、冲突驱动、证据边界。</li>
+      <li>不可迁移：弦论成就结论、还原论世界观、对学派的褒贬。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>把分散的定律缝成整体，以简驭繁。</li>
+      <li>把矛盾写成可检验命题，让冲突成为突破点。</li>
+      <li>再漂亮的框架，也要过检验这一关。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>巡察适配硬界限</div>
+    <ul>
+      <li>统一追求与冲突驱动可作分析框架工具。</li>
+      <li>不作组织类比与干部评价，判断须以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法论提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 统一框架</div>
+    <div class="quote">“这个理论统一了大与小的定律，大到统领宇宙的尽头，小到深入物质的核心。”<span class="src">——序</span></div>
+    <p>统一理论的理想：用同一框架解释极宏大与极精微——这是「以简驭繁」的认知追求。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 认知图景</div>
+    <div class="quote">“理解了这些思想，一个惊人的革命性的宇宙图景将展现在面前。”<span class="src">——序</span></div>
+    <p>科普的价值在于把抽象进展转译为可理解的图景——理解能改变对整个世界的想象。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 大小结合</div>
+    <div class="quote">“根据超弦理论，“大”定律与“小”定律的结合，不但是幸福的，也是注定了的。”<span class="src">——第一章 同一根弦</span></div>
+    <p>作者观点：宏观与微观定律需要统一。此为一家之言须与批评者立场并读，不作定论。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 认知重置</div>
+    <div class="quote">“弦理论的这些特征要求我们极大地改变对空间、时间和物质的认识，所以我们需要花一些时间来熟悉它，在一定水平上理解它。”<span class="src">——序</span></div>
+    <p>面对反常识的新框架，先投入时间熟悉其基本观念再作判断——符合「先了解了再评断」的原则。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 认知冲突</div>
+    <div class="quote">“简单地说，根据牛顿的运动定律，谁如果跑得足够快，就能赶上远去的光束；而根据麦克斯韦的电磁学定律，谁也跑不过光。”<span class="src">——第5章 渴望新理论</span></div>
+    <p>以两个理论的可检验冲突呈现「问题如何诞生」——清晰的矛盾陈述是理论突破的起点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 可理解信念</div>
+    <div class="quote">“终极理论将为我们树立一座不朽的和谐的纪念碑，它让人们相信，宇宙是可以理解的。”<span class="src">——第6章 万物都是音乐</span></div>
+    <p>科学的深层信念：世界具有可被理解的结构——这一信念驱动着对统一理论的追寻（作者立场的一家之言）。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 未完成声明</div>
+    <div class="quote">“与其他科学发展的报道不同的是，我们这里讲的理论还没有完成，没有经过严格的实验验证，也没有完全被科学界接受。”<span class="src">——第6章 万物都是音乐</span></div>
+    <p>作者难得的自我限定：明确交代理论的未完成性与未经严格验证——此句须与批评者看法并读，不作定论。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 主要成功</div>
+    <div class="quote">“将广义相对论与量子力学和谐地统一起来，是它的主要成功。”<span class="src">——第6章 万物都是音乐</span></div>
+    <p>作者对该理论成就的陈述；读者宜与批评者的检验标准并读，把它当有待检验的进展而非定论。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 类比的力量</div>
+    <div class="quote">“他的比喻常常使那些原本艰深的概念变得美妙而活泼。”<span class="src">——媒体评语（封底）</span></div>
+    <p>肯定类比与比喻在科普中的作用：把艰深概念转译为可感的想象，是理解复杂理论的桥梁。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《宇宙的琴弦》（【美】格林著，李泳译，湖南科学技术出版社，第一推动丛书·物理系列）。源包为旧式电子书格式、无加密；已剥离封底书目广告、版权页、科学名词解释、索引与尾部总目录，正文自序起、至科学名词解释前止。金句均逐字回源、去空白比对零遗漏。本页为认知框架蒸馏，不含物理学结论。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
