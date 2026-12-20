@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无知的博弈 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 阅读方法蒸馏</div>
+  <h1>无知的博弈</h1>
+  <div class="ribbon">博弈论通俗读物 · 有限信息决策方法</div>
+  <p class="one-liner">一本需从严处理的读物，本页只萃取可迁移的方法骨架，具体事件、情节、立场与人物评价一概不取。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《无知的博弈：有限信息下的生存智慧》（董志强著，机械工业出版社，2009 年），为一本面向大众的不完全信息博弈论通俗读物。本页只萃取其中可迁移的决策与机制设计方法，书中历史故事、政治举例与官场暗喻不作事实采信或现实比附。</div>
+<div class="warn"><b>边界前置（二）：</b>本书为特定学科视角下的通俗讲解，举例服务于说明原理，不构成对具体事件、人物或组织的判断。本页把各例视为「一家之言」的方法载体，只取其中可迁移的思维骨架。任何现实判断，须以自身实际条件与客观证据为准，不得由本书替代。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>现实决策几乎都在有限信息下进行，这本书把杂乱表象收敛为「机遇、信号、真相」三个词：先分清信息不足的自然与人为来源，再看人们如何操纵信息、又如何被信息反制，最终用信号传递与机制甄别在不确定中做出更优选择。</p><p><strong>方法骨架：</strong>横向＝概率决策＋逆向选择／道德风险＋信号传递＋信息甄别；纵向＝从「我掌握多少信息」→「对手掌握多少」→「如何设计机制让真相浮现」层层推进；多维＝把一次互动同时读作信息博弈、信念更新与成本权衡。</p><div class="tags"><span class="tag">博弈之道</span><span class="tag">机遇信号真相</span><span class="tag">有限信息两因</span><span class="tag">一枚硬币两面</span><span class="tag">细节即甄别</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>先分信息从何而来</div>
+    <ul>
+      <li>有限信息有自然与人为两因。</li>
+      <li>自然因是不确定，人为因是谋略。</li>
+      <li>两类来源对策完全不同。</li>
+    </ul>
+    <div class="quote">“这种有限信息约束既有自然的原因，也有人为的原因。”<span class="src">——引言 理解有限信息</span></div>
+    <div class="act">可执行：遇到信息缺口先分类：是客观无法确知，还是有人刻意隐藏或释放干扰，再决定用概率估算还是设计甄别。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>表象背后有真相</div>
+    <ul>
+      <li>看似不合理往往另有隐情。</li>
+      <li>还原信息与约束再评价。</li>
+      <li>别急于贴不合理标签。</li>
+    </ul>
+    <div class="quote">“特别是，我们从历史和现实中见到的许多看似不合理的现象，一旦考虑有限信息和策略行为，它们可能恰恰是非常合理的。”<span class="src">——前言</span></div>
+    <div class="act">可执行：评价一个反常做法前，先还原当事人当时掌握的信息与面临的约束，再下判断，避免轻率归因。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>操纵与信念的循环</div>
+    <ul>
+      <li>言行本身也是信号。</li>
+      <li>对方会据新信息更新信念。</li>
+      <li>要看行动与信念是否一致。</li>
+    </ul>
+    <div class="quote">“因为有限信息对人们的理性推理提出了更高的要求；人们也总会不断地通过操纵信息来谋取更大的好处；而就在人们操纵信息的行为中，又往往蕴涵着某些信息，使得他们的对手可以根据这些新增的信息更新其信念；对手信念更新导致的策略变化反过来又会影响人们的信息操纵行为……最终，人们行为在均衡状态不仅需要满足策略的均衡，也需要满足信念的均衡。”<span class="src">——有限信息下的策略行为</span></div>
+    <div class="act">可执行：观察一场博弈时同时记录双方行动与信念变化，警惕把表态当作事实，重点看行动是否付出代价。</div>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>信号与甄别是两面</div>
+    <ul>
+      <li>主动发信号与主动甄别同源。</li>
+      <li>一手承担发送成本，一手设计抽取。</li>
+      <li>两种思路按需选用。</li>
+    </ul>
+    <div class="quote">“信号传递和信息甄别，是同一个问题的两个方面，是一枚硬币的两面。”<span class="src">——信息甄别 友好提示</span></div>
+    <div class="act">可执行：想让对方识别自己，可主动释放有成本的可信信号；想识别对方，就设计让其自我暴露的机制。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>激励兼容是关键</div>
+    <ul>
+      <li>让不同类型自动分开。</li>
+      <li>设计对方自我选择的菜单。</li>
+      <li>比直接追问更接近真相。</li>
+    </ul>
+    <div class="quote">“信息甄别的关键是要设计出激励兼容的合同菜单，使得对方产生自我选择或自我归类的行为，从而识别对方的真实类型。”<span class="src">——信息甄别 友好提示</span></div>
+    <div class="act">可执行：需要了解真实类型时，别只靠直接询问，设计一套让不同类型的人自愿做出不同选择的安排。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>细节不易伪装</div>
+    <ul>
+      <li>表态易饰，细节难掩。</li>
+      <li>细节本身就是甄别机制。</li>
+      <li>看那些不经意的痕迹。</li>
+    </ul>
+    <div class="quote">“因为要在细节上掩饰自己的类型常常更困难，所以，我们也就可以利用细节作为甄别机制。”<span class="src">——信息甄别 友好提示</span></div>
+    <div class="act">可执行：判断真实状态时重点看不易刻意修饰的细节，比听笼统的自我陈述更可靠。</div>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>代价里藏着信号</div>
+    <ul>
+      <li>信号须有代价才可信。</li>
+      <li>空口承诺不足以取信。</li>
+      <li>有限信息的效率损失不可避免。</li>
+    </ul>
+    <div class="quote">“几乎所有的有限信息博弈，都伴随着因为信息有限而导致的额外代价。”<span class="src">——结束语 有限信息的代价</span></div>
+    <div class="act">可执行：识别可信度时看对方是否付出了真金白银或时间成本，把「代价」当作验证信号的关键。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>边界声明</div>
+    <ul>
+      <li>只取可迁移的决策方法。</li>
+      <li>历史故事与政治举例不作事实采信。</li>
+      <li>判断须以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>三个决策陷阱</div>
+    <ul>
+      <li>陷阱一：只看表态不看代价。</li>
+      <li>陷阱二：信息越多就越贪多不失焦。</li>
+      <li>陷阱三：遇反常现象急于贴标签。</li>
+    </ul>
+    <div class="quote">“重视质量毕竟是有额外代价的，这种额外代价常常需要长期声誉的收益来平衡。”<span class="src">——读者与我之间的博弈</span></div>
+    <div class="act">可执行：复盘一个判断时逐条查：是否被无成本表态误导、是否淹没在信息里、是否跳过了信息还原就下结论。</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>别急着做决定</div>
+    <ul>
+      <li>多候选时先等一看。</li>
+      <li>比较能提升选中最优的概率。</li>
+      <li>仓促选择源于不耐烦。</li>
+    </ul>
+    <div class="quote">“存在多个候选对象的时候，没有必要仓促做决定，等一等，看一看，比较比较，可以提高获得最佳对象的概率。”<span class="src">——与上帝博弈 概率决策</span></div>
+    <div class="act">可执行：面对多个方案时先设观察期与比较维度，避免在第一印象下仓促拍板，尤其在高不确定场景。</div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>题材局限</div>
+    <ul>
+      <li>本书为博弈论通俗讲解，非操作手册。</li>
+      <li>只取方法骨架，历史政治举例不作事实采信。</li>
+    </ul>
+    <div class="quote">“本书的核心内容可以概括在“机遇、信号、真相”这三个词中。”<span class="src">——前言</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>可迁移与不可迁移</div>
+    <ul>
+      <li>可迁移：概率决策、逆向选择／道德风险、信号传递、机制甄别、代价识真。</li>
+      <li>不可迁移：历史政治举例、官场暗喻、具体人物事件的现实比附。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>有限信息有自然与人为两因，对策不同。</li>
+      <li>信号与甄别是一枚硬币的两面。</li>
+      <li>细节与代价比表态更接近真相。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>岗位适配硬界限</div>
+    <ul>
+      <li>决策与机制识别方法可作思维训练。</li>
+      <li>不作历史比附与人物定性，判断须以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 博弈之道</div>
+    <div class="quote">“博弈之道，在于让人们学会在一个互动的社会里如何尊重他人，如何影响他人，如何遵守游戏规则，如何做一个理性的现代公民。”<span class="src">——前言</span></div>
+    <p>把博弈论从「术」提升到「道」：理解互动规则、尊重与影响他人。可迁移为：制度与监督工作的深层目标是塑造遵守规则的理性行为，而非权谋算计。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 三个关键词</div>
+    <div class="quote">“本书的核心内容可以概括在“机遇、信号、真相”这三个词中。”<span class="src">——前言</span></div>
+    <p>用三个词锚定整本书的认知框架。可迁移为：面对复杂领域先提炼少数核心概念作为思维抓手，比罗列细节更利于形成整体判断。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 背后有真相</div>
+    <div class="quote">“许多看似简单的现象，其背后可能都另有真相。”<span class="src">——前言</span></div>
+    <p>提示表象与真相的落差。可迁移为：发现异常现象时不要停在表面解释，要追问背后的动因与信息结构，这正是深挖问题的起点。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 看似不合理恰合理</div>
+    <div class="quote">“特别是，我们从历史和现实中见到的许多看似不合理的现象，一旦考虑有限信息和策略行为，它们可能恰恰是非常合理的。”<span class="src">——前言</span></div>
+    <p>把「不合理」重新理解为信息约束下的理性结果。可迁移为：评价一个做法前先还原当事人掌握的信息与面临的约束，避免轻率归因。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 有限信息两因</div>
+    <div class="quote">“这种有限信息约束既有自然的原因，也有人为的原因。”<span class="src">——引言 理解有限信息</span></div>
+    <p>区分信息不足的两类来源。可迁移为：分析信息缺口时先问是客观不确定，还是有人刻意隐藏或释放干扰，两者对策完全不同。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 操纵与信念均衡</div>
+    <div class="quote">“因为有限信息对人们的理性推理提出了更高的要求；人们也总会不断地通过操纵信息来谋取更大的好处；而就在人们操纵信息的行为中，又往往蕴涵着某些信息，使得他们的对手可以根据这些新增的信息更新其信念；对手信念更新导致的策略变化反过来又会影响人们的信息操纵行为……最终，人们行为在均衡状态不仅需要满足策略的均衡，也需要满足信念的均衡。”<span class="src">——有限信息下的策略行为</span></div>
+    <p>揭示信息操纵与信念更新的相互作用。可迁移为：观察博弈中的言行本身也是信号，判断要同时看行动是否一致、信念是否被更新，而非只看单一表态。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 一枚硬币两面</div>
+    <div class="quote">“信号传递和信息甄别，是同一个问题的两个方面，是一枚硬币的两面。”<span class="src">——信息甄别 友好提示</span></div>
+    <p>把主动发信号与主动甄别视为同一机制的两端。可迁移为：既可主动释放可信信号，也可设计机制让对方自我暴露，两种思路按需选用。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 激励兼容</div>
+    <div class="quote">“信息甄别的关键是要设计出激励兼容的合同菜单，使得对方产生自我选择或自我归类的行为，从而识别对方的真实类型。”<span class="src">——信息甄别 友好提示</span></div>
+    <p>用机制设计让对方自我分类以识别真实类型。可迁移为：想了解真实情况，与其直接询问，不如设计一套让不同类型的人自动做出不同选择的机制。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 细节即甄别</div>
+    <div class="quote">“因为要在细节上掩饰自己的类型常常更困难，所以，我们也就可以利用细节作为甄别机制。”<span class="src">——信息甄别 友好提示</span></div>
+    <p>细节比表态更难伪装。可迁移为：判断真实状态时看那些不易刻意修饰的细节，比听笼统的自我陈述更可靠。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《无知的博弈：有限信息下的生存智慧》（董志强著，机械工业出版社，2009 年）。源包为旧式电子书格式、无加密；已剥离前置版权页、目录与尾部附录技术说明及重复目录，正文自献词与前言起、至结束语止。专业术语已作中文化处理，金句均逐字回源、去空白比对零遗漏。本页为决策方法的蒸馏，不取历史政治举例与现实比附。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
