@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>读透人生 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 阅读方法蒸馏</div>
+  <h1>读透人生</h1>
+  <div class="ribbon">心灵哲学 · 自律方法（宗教仅文化语境）</div>
+  <p class="one-liner">一本需从严处理的读物，本页只萃取可迁移的方法骨架，具体情节、立场与人物评价一概不取。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《读透人生》（詹姆斯·爱伦著，三册结集），为心灵哲学与自我修养随笔。书中大量使用宗教与神学语汇，本页仅将其作为文化语境对待，只萃取「思想—行为—命运」的因果律与自律方法，不作神学断言、不作医疗或科学结论。</div>
+<div class="warn"><b>边界前置（二）：</b>本书对苦难采取宿命化解释，带有特定时代与信仰背景，不构成对现实问题的科学分析。本页取其自我约束与责任意识的可用部分，摒弃宿命论与自责倾向。心理健康问题须求助专业渠道，不以本书自断。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>人以思想为因、以境遇为果——境况不造就人，只是把人展示出来。全书反复申明人是自身品质、境遇与命运的塑造者，改变的起点在于转变自己的思想。</p><p><strong>方法骨架：</strong>前提层＝思想是因、境遇是果；机制层＝思想经习惯外化为境况；行动层＝自我控制、目标一致、先内后外。</p><div class="tags"><span class="tag">思想为因</span><span class="tag">境遇为果</span><span class="tag">自我控制</span><span class="tag">习惯外化</span><span class="tag">先内后外</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>思想因果律</div>
+    <ul>
+      <li>行为是思想的花，苦乐是思想的果。</li>
+      <li>思想是因，境遇是果；改变境遇先改变思想。</li>
+      <li>可迁移：先审视可控的内在，再应对外在。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>境况之镜</div>
+    <ul>
+      <li>境况并没有造就人，它只是把自己展示给人。</li>
+      <li>同样的处境，不同的人读出不同意义。</li>
+      <li>可迁移：境遇是检验，不是判决。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>主体性立场</div>
+    <ul>
+      <li>人是自身品质、人生与命运的构筑者。</li>
+      <li>把外因拉回内因，是主动改变的第一步。</li>
+      <li>可迁移：聚焦可控因素，而非怨天尤人。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>习惯外化</div>
+    <ul>
+      <li>思想很快在习惯中具体表现出来。</li>
+      <li>内在思想经习惯沉淀为外在境况。</li>
+      <li>可迁移：改变习惯，是改变结果的落点。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>目标一致</div>
+    <ul>
+      <li>要培养与目标和谐一致的思想与欲望。</li>
+      <li>目标与念头冲突，行动就会内耗。</li>
+      <li>可迁移：检查日常选择是否与目标同向。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>转变的顺序</div>
+    <ul>
+      <li>先努力转变思想，境况随后跟着转变。</li>
+      <li>先内后外，而非期待外境自动改善。</li>
+      <li>可迁移：从可改变处着手，循序推进。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>宗教语境的处理</div>
+    <ul>
+      <li>书中神学语汇仅作文化语境理解。</li>
+      <li>不作神学目的论断言。</li>
+      <li>可迁移：取其自律伦理，不取其信仰前提。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>避免宿命自责</div>
+    <ul>
+      <li>应将责任理解为可控范围内的担当。</li>
+      <li>不可把一切苦难归咎于个人思想。</li>
+      <li>可迁移：区分可控与不可控，避免自责过度。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>宿命化误读</div>
+    <ul>
+      <li>把因果律读成「一切皆自取」是偏颇的。</li>
+      <li>现实中结构性因素同样起作用。</li>
+      <li>不可据以责备受害者或简化问题成因。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>以修身代解决</div>
+    <ul>
+      <li>个人修养不能替代制度与事实层面的解决。</li>
+      <li>心理健康问题须求助专业渠道。</li>
+      <li>不以本书自断，不作医疗建议。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>时代与信仰背景</div>
+    <ul>
+      <li>本书带特定时代的道德与宗教色彩。</li>
+      <li>部分表述与现代观念存在距离。</li>
+      <li>取其自律精神，不取其全部结论。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>适用边界</div>
+    <ul>
+      <li>适用于自我管理与责任意识的启发。</li>
+      <li>不适用于解释复杂社会问题。</li>
+      <li>心理健康与医学问题不在本书范围。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>带走三句话</div>
+    <ul>
+      <li>思想是因，境遇是果；改变先从内在着手。</li>
+      <li>境遇是检验，不是判决。</li>
+      <li>取自律伦理，不取宿命论与神学断言。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>岗位适配硬界限</div>
+    <ul>
+      <li>聚焦可控因素可迁移为工作方法。</li>
+      <li>干部评价与问题成因须依规依纪、以证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 思想因果</div>
+    <div class="quote">“行为是思想的花，欢乐与悲伤则是思想的果；一个人到底能收获甜蜜的果实，还是收获苦涩的果实，都取决于播下的种子。”<span class="src">——第一篇·人生的思考</span></div>
+    <p>花与果的隐喻点明因果律：思想是因，境遇是果；改变境遇先从改变思想入手。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 自我构筑</div>
+    <div class="quote">“人是自己品质的培养者，人生的塑造者，以及命运的构筑者。”<span class="src">——第一篇·人生的思考</span></div>
+    <p>把人定位为自身命运的构筑者，强调主体性；可迁移为对「可控因素」的聚焦。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 境况之镜</div>
+    <div class="quote">“境况并没有造就人，它只是把自己展示给人。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>境遇是检验而非决定：同样的处境，不同的人读出不同的意义。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 思想主人</div>
+    <div class="quote">“我们完全可以说，人就是自己思想的主人，是自身的创造者，是境况的塑造者。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>重申主体性：与其抱怨环境，不如经营自己的思想与选择。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 双刃隐喻</div>
+    <div class="quote">“思想与行动是命运监狱的看守——它们监禁着人，使人卑贱；它们也是自由的天使——它们让人获得解放，使人高尚。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>同一机制可束缚也可解放；关键在于用以指导行动的思想品质。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 转变力量</div>
+    <div class="quote">“让一个人去努力地转变他的思想，随后他就能够吃惊地看到，这种转变将给自己人生的境况带来极大的转变。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>可操作结论：思想转变在先，境况转变得其后；先内后外。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 善恶有果</div>
+    <div class="quote">“好的思想自然收获好的果实，坏的思想当然只能收获恶果。”<span class="src">——第一篇·兴盛之路</span></div>
+    <p>因果律的道德表达；可迁移为对长期积累方向的重视。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 境况之因</div>
+    <div class="quote">“我在此讲述这三个例子，只是想阐明一条真理：人是造成所处境况的“因”（尽管许多人平常并没有意识到它）。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>把「外因」拉回「内因」，是主动改变的第一步；但需避免滑向宿命化自责。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 学以致用</div>
+    <div class="quote">“当他学会了“任何境况其实就是其思想作用的结果”这一精神课程之后，他就能够把它广泛地应用在自己的现实生活中。”<span class="src">——第一篇·命运的主宰</span></div>
+    <p>道理的价值在于能被广泛应用于现实；从领悟到应用，才算真正掌握。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《读透人生》（詹姆斯·爱伦著，三册结集）。源包为旧式电子书格式、无加密；已剥离总目录与重复目录，正文自序言起、至末篇止；策划人联系方式已清理。金句逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
