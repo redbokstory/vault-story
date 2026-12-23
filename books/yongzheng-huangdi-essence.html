@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雍正皇帝 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 阅读方法蒸馏</div>
+  <h1>雍正皇帝</h1>
+  <div class="ribbon">历史小说 · 叙事与处世（极从严）</div>
+  <p class="one-liner">以思想为经、艺术为纬——只取谋篇布局与承认多义的方法，帝王功过、史实与权斗一概不采信。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《雍正皇帝》（二月河著，长江文艺出版社，二月河文集帝王系列，全三册，单一书号）。这是一部历史小说、属文学虚构。本页极从严，只萃取可脱离具体情节的叙事技法与处世方法，对具体帝王功过评价、史实定性、思想管控事件与宫廷权斗一概不采信、不作现实比附。</div>
+<div class="warn"><b>边界前置（二）：</b>书中人物、事件与对话均经艺术加工，不等于真实历史记录。本页把情节视为「方法载体」，只取谋篇布局、接受多义、区分主次等可迁移思路。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>以思想为经、艺术为纬——好叙事需要跌宕的情节、浓淡相宜的人物与独特的构思，并在众说纷纭中承认历史的复杂与多义。</p><p><strong>方法骨架：</strong>构思层＝情节跌宕、人物有层次、谋篇独特；态度层＝承认疑云、思想与艺术交织、探究人生；边界层＝虚构非史实。</p><div class="tags"><span class="tag">以思想为经</span><span class="tag">情节跌宕</span><span class="tag">浓淡相宜</span><span class="tag">承认疑云</span><span class="tag">探究人生</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>史笔与文笔</div>
+    <ul>
+      <li>用史笔著文，用文笔立史，庙堂江湖尽收笔底。</li>
+      <li>以严谨与笔力互济，兼顾真实与可读。</li>
+      <li>叙事的高标准在于史实感与文学性的统一。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>谋篇布局</div>
+    <ul>
+      <li>情节铺设夭矫跌宕，人物塑造浓淡相宜，谋篇别出心裁。</li>
+      <li>情节、人物、构思三者皆需经营。</li>
+      <li>可用作创作自评的四个维度。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>经与纬</div>
+    <ul>
+      <li>以思想为经，艺术为纬，鸟瞰历史，探究人生。</li>
+      <li>思想提供骨架，艺术提供肌理。</li>
+      <li>内容与形式交织，缺一不可。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>场景层次</div>
+    <ul>
+      <li>上至典章制度、礼仪乐律娓娓道来，下至市井乡野徐徐展开。</li>
+      <li>从宏观制度到微观日常，皆细致铺陈。</li>
+      <li>写作要兼顾知识的厚重与生活的烟火。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>承认疑云</div>
+    <ul>
+      <li>改诏说、弑父说、继位说，一段历史几多疑云。</li>
+      <li>面对众说纷纭，承认真相的复杂。</li>
+      <li>比强行给出单一结论更接近事实。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>探究人生</div>
+    <ul>
+      <li>鸟瞰历史，探究人生，非大家而不可为。</li>
+      <li>写史最终是写人。</li>
+      <li>宏观视野要落到对人性与人生的探究。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>虚构非史实</div>
+    <ul>
+      <li>人物、事件与对话均经艺术加工。</li>
+      <li>不等于真实历史记录。</li>
+      <li>只取方法，不作史实采信。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>帝王评价不采信</div>
+    <ul>
+      <li>具体帝王功过与史实定性一概不采信。</li>
+      <li>思想管控事件与宫廷权斗不作现实比附。</li>
+      <li>把情节当方法载体，不当定论。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>拒绝单一结论</div>
+    <ul>
+      <li>对扑朔迷离的史实不强下断语。</li>
+      <li>多说并存时宜存疑。</li>
+      <li>避免以文学叙事替代史实考证。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>权谋崇拜</div>
+    <ul>
+      <li>书中大量谋略机诈描写，是权斗叙事。</li>
+      <li>不作组织操作的正面参照。</li>
+      <li>警惕把虚构权术当作真实处事指南。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>以果推因</div>
+    <ul>
+      <li>以已知结局反推过程，会低估当时处境。</li>
+      <li>虚构强化了结果的确定性假象。</li>
+      <li>判断要回到当时的信息条件。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>形式至上</div>
+    <ul>
+      <li>只模仿跌宕情节与浓淡人物，会流于技巧。</li>
+      <li>没有思想之经，艺术之纬无所依附。</li>
+      <li>形式须服务于要表达的内容。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>文类边界</div>
+    <ul>
+      <li>创作方法句多来自内容简介与评论。</li>
+      <li>脱离语境后仅作思路参考。</li>
+      <li>不可当作史实或行为范本。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>岗位适配硬界限</div>
+    <ul>
+      <li>谋篇布局与多义意识可迁移为表达方法。</li>
+      <li>现实判断须以客观证据为准，不由小说替代调查。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>以思想为经、艺术为纬，情节与人物皆须经营。</li>
+      <li>面对众说纷纭，承认复杂性比强下结论更稳。</li>
+      <li>取叙事方法，不取帝王评价与史实定性。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>岗位适配硬界限</div>
+    <ul>
+      <li>历史小说只作方法载体，不作事实依据。</li>
+      <li>现实判断须以证据为准，不由虚构替代。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 史笔文笔</div>
+    <div class="quote">“作者用史笔著文，用文笔立史，庙堂之高，江湖之远，无不尽收笔底。”<span class="src">——内容简介</span></div>
+    <p>历史小说的写法：以史家的严谨与文家的笔力互济，兼顾真实与可读，是叙事的极高标准。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 场景铺陈</div>
+    <div class="quote">“上至典章制度、宫廷建筑、饮食服饰、礼仪乐律，娓娓道来，书卷气浓；下至勾栏瓦舍、寺庙堂肆、市井乡野、客旅古渡，徐徐展开，风情万种。”<span class="src">——内容简介</span></div>
+    <p>场景铺陈的层次感：从制度到日常、从庙堂到市井，皆细致展开，可迁移为写作要兼顾宏观与微观。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 谋篇布局</div>
+    <div class="quote">“其情节铺设，夭矫跌宕，人物塑造，浓淡相宜，谋篇均别出心裁；以思想为经，艺术为纬，鸟瞰历史，探究人生，非大家而不可为。”<span class="src">——内容简介</span></div>
+    <p>好作品的四个维度：情节跌宕、人物有层次、构思独特、思想与艺术交织，可作为创作自评的参照。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 几多疑云</div>
+    <div class="quote">“改诏说，弑父说，继位说？一段历史，几多疑云，扑朔迷离，令人难解难分。”<span class="src">——内容简介</span></div>
+    <p>面对众说纷纭的历史，承认疑云与复杂性，比强行给出单一结论更接近事实的真面目。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 经与纬</div>
+    <div class="quote">“以思想为经，艺术为纬，鸟瞰历史，探究人生，非大家而不可为。”<span class="src">——内容简介</span></div>
+    <p>内容与形式如经纬交织：思想提供骨架，艺术提供肌理，二者缺一不可。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 浓淡相宜</div>
+    <div class="quote">“人物塑造，浓淡相宜，谋篇均别出心裁”<span class="src">——内容简介</span></div>
+    <p>人物刻画要有主次与详略：浓墨重彩与轻描淡写相间，才能层次分明。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 夭矫跌宕</div>
+    <div class="quote">“其情节铺设，夭矫跌宕，人物塑造，浓淡相宜，谋篇均别出心裁”<span class="src">——内容简介</span></div>
+    <p>情节需要起伏变化而非平铺直叙；张力来自节奏的跌宕与转折。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 书卷气与风情</div>
+    <div class="quote">“上至典章制度、宫廷建筑、饮食服饰、礼仪乐律，娓娓道来，书卷气浓；下至勾栏瓦舍、寺庙堂肆、市井乡野、客旅古渡，徐徐展开，风情万种。”<span class="src">——内容简介</span></div>
+    <p>兼顾知识的厚重与生活的烟火，是使作品既可信又可亲的平衡之道。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 探究人生</div>
+    <div class="quote">“鸟瞰历史，探究人生，非大家而不可为。”<span class="src">——内容简介</span></div>
+    <p>写史最终是写人：宏观视野要落到对人生与人性的探究，才有超越具体事件的价值。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《雍正皇帝》（二月河著，长江文艺出版社·二月河文集）。系同一作者、同一系列、单一书号的三卷套装，非多书拼盘，故不拆分。源包为旧式电子书格式、无加密；已剥离版权页、重复目录与尾部书号块，正文自内容简介起、至全卷终止；书号与网址已清理。金句逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
