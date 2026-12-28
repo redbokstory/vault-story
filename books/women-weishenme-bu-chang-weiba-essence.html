@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们为什么不长尾巴 · 仓颉蒸馏精华</title>
+<style>
+  :root{--bg:#f5f1e8;--card:#fffdf8;--text:#2c2620;--muted:#6b6155;--red:#b52d38;--red-light:#f9e6e7;--border:#e2dcd0;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.85;font-size:17px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px 80px;}
+  header.hero{padding:52px 0 24px;border-bottom:3px double var(--red);margin-bottom:12px;}
+  .kicker{color:var(--red);font-size:13px;letter-spacing:3px;font-family:"Heiti SC","SimHei",sans-serif;}
+  header h1{font-size:36px;letter-spacing:3px;color:var(--red);margin-top:8px;}
+  .ribbon{display:inline-block;margin-top:12px;background:var(--red);color:#fff;font-size:13px;padding:3px 14px;border-radius:2px;letter-spacing:1px;}
+  .one-liner{font-size:19px;font-weight:bold;color:var(--text);margin:20px 0 6px;line-height:1.7;}
+  nav.sticky{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;font-family:"Heiti SC","SimHei",sans-serif;font-size:13px;}
+  nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:14px;cursor:pointer;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--red);color:#fff;border-color:var(--red);}
+  .warn{background:var(--red-light);border-left:5px solid var(--red);padding:12px 16px;margin:18px 0;font-size:14.5px;color:#8a3327;}
+  .warn b{color:var(--red);}
+  section.section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px;}
+  section h2{font-size:23px;color:var(--red);letter-spacing:1px;margin-bottom:16px;font-family:"Heiti SC","SimHei",sans-serif;display:flex;align-items:center;gap:10px;}
+  section h2 .num{font-size:14px;background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h3{font-size:17px;color:var(--text);margin:18px 0 8px;font-family:"Heiti SC","SimHei",sans-serif;}
+  p{margin:10px 0;text-align:justify;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin:14px 0;}
+  .card .ct{font-size:17px;font-weight:bold;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .num{font-size:13px;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .card ul{margin:8px 0 0 4px;list-style:none;}
+  .card ul li{margin:7px 0;padding-left:18px;position:relative;}
+  .card ul li:before{content:"·";color:var(--red);position:absolute;left:2px;font-weight:bold;}
+  .act{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;color:#4a4136;font-size:15.5px;}
+  .quote{border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:12px 0;font-style:normal;color:#4a4136;background:#faf6ec;}
+  .quote .src{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .trap,.limitation{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:11px 15px;margin:10px 0;font-size:15.5px;}
+  .trap b,.limitation b{color:var(--red);}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--red-light);color:#8a3327;font-size:12.5px;padding:3px 11px;border-radius:12px;font-family:"Heiti SC","SimHei",sans-serif;}
+  .takeaway ol{margin:8px 0 0 22px;}
+  .takeaway li{margin:9px 0;}
+  footer.source-note{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;}
+  @media(max-width:600px){header h1{font-size:28px;}body{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">思维模型精华 · 阅读方法蒸馏</div>
+  <h1>我们为什么不长尾巴</h1>
+  <div class="ribbon">科普随笔 · 科学思维（争议立场不采信）</div>
+  <p class="one-liner">科学的威力在观察、实验与推理——只取可迁移的科学思维方法，相关争议议题的立场一概不采信。</p>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-target="core">核心</button>
+  <button data-target="stand">立骨</button>
+  <button data-target="ally">共振</button>
+  <button data-target="guard">边界</button>
+  <button data-target="traps">陷阱</button>
+  <button data-target="limits">局限</button>
+  <button data-target="take">取走</button>
+  <button data-target="quotes">金句</button>
+</nav>
+
+<div class="warn"><b>边界前置（一）：</b>本页蒸馏对象是《我们为什么不长尾巴？》（方舟子著），为一部博物学与时事科普随笔集。只萃取可迁移的科学思维与实证方法；书中涉及的相关争议议题，仅作立场背景，一概不作定论采信、不作现实比附。</div>
+<div class="warn"><b>边界前置（二）：</b>书中关于宗教、进化与社会的个人立场属作者观点，不代表定论。科学结论须以可核验证据与专业意见为准；本页不构成对任何具体产品或政策的评价。</div>
+
+<section class="section" id="core">
+  <h2><span class="num">壹</span>一句话内核</h2>
+<p><strong>一句话内核：</strong>科学的威力不在结论，而在观察、实验与推理的方法——从具体现象抽象出机制，用证据划定已知的边界。</p><p><strong>方法骨架：</strong>观察层＝描述现象与提出机制；验证层＝对照实验与比较法；态度层＝承认未知、不轻信也不虚无。</p><div class="tags"><span class="tag">观察与命名</span><span class="tag">对照实验</span><span class="tag">比较法</span><span class="tag">证据边界</span><span class="tag">怀疑有度</span></div>
+</section>
+
+<section class="section" id="stand">
+  <h2><span class="num">贰</span>立骨</h2>
+  <div class="card">
+    <div class="ct"><span class="num">1</span>从现象到机制</div>
+    <ul>
+      <li>先描述可观察的相互作用，再给出命名与分类。</li>
+      <li>独特的发光密码被命名为生殖隔离，是观察上升为概念的例子。</li>
+      <li>机制解释比现象罗列更有迁移价值。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">2</span>对照实验</div>
+    <ul>
+      <li>用线条、圆圈、同心圆逐一对照，看哪种图案能吓退鸟类。</li>
+      <li>让证据决定结论，而非凭想象推断。</li>
+      <li>可重复、可对照，是实证区别于猜测的关键。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">3</span>比较法</div>
+    <ul>
+      <li>把孤立的习性放进同类谱系中对照，还原其演变路径。</li>
+      <li>发现了许多不同习性的近缘种，才看得清一步步如何进化。</li>
+      <li>横向比较，是破解单一现象之谜的通用工具。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="ally">
+  <h2><span class="num">叁</span>共振</h2>
+  <div class="card">
+    <div class="ct"><span class="num">4</span>预测来自机制</div>
+    <ul>
+      <li>敢做出令人惊骇的预测，源于对机制威力的深刻把握。</li>
+      <li>判断推断是否可靠，先看其依据的理论是否过硬。</li>
+      <li>预测不是猜，而是理论的检验。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">5</span>协同演化</div>
+    <ul>
+      <li>兰花与授粉者在自然选择下一起进化。</li>
+      <li>分析相互作用，要看双方彼此塑造，而非单方适应。</li>
+      <li>可迁移为任何关系都要看双向影响，而非单向归因。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">6</span>渐进累积</div>
+    <ul>
+      <li>复杂行为的起点往往很简单，经逐步叠加而成。</li>
+      <li>理解复杂制度或习惯，先找它最初的功能雏形。</li>
+      <li>把演化看成连续过程，避免凭空设想一步到位。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="guard">
+  <h2><span class="num">肆</span>边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">7</span>争议立场不采信</div>
+    <ul>
+      <li>书中对相关争议议题的表态属作者立场。</li>
+      <li>只取科学思维方法，不采信具体结论。</li>
+      <li>不作定论、不作产品与政策评价。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">8</span>证据的边界</div>
+    <ul>
+      <li>实验室里成立，野外是否如此仍是未知。</li>
+      <li>严格区分已证实与待验证，是严谨的标志。</li>
+      <li>承认未知不削弱结论，反而增强可信度。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">9</span>不作现实比附</div>
+    <ul>
+      <li>不把生物学类比套用到社会与人事判断。</li>
+      <li>自然现象的描述不等于价值倡导。</li>
+      <li>现实决策须以证据与专业意见为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="traps">
+  <h2><span class="num">伍</span>常见陷阱</h2>
+  <div class="card">
+    <div class="ct"><span class="num">10</span>想当然</div>
+    <ul>
+      <li>三个昆虫学家各执一词，说明凭直觉猜测易错。</li>
+      <li>同一现象可被多种猜想解释，须靠观察裁决。</li>
+      <li>先问证据，再下判断。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">11</span>轻信与虚无</div>
+    <ul>
+      <li>抱怀疑一切的态度，认为科学结论都靠不住，是另一种极端。</li>
+      <li>成熟结论有确凿证据支撑，前沿争议才需谨慎。</li>
+      <li>在轻信与虚无之间取中道。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">12</span>以偏概全</div>
+    <ul>
+      <li>单一观察不足以推出普遍规律。</li>
+      <li>需多样本、多物种比较，才能还原演变路径。</li>
+      <li>看到孤例先问是否可推广。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2><span class="num">陆</span>局限与适用边界</h2>
+  <div class="card">
+    <div class="ct"><span class="num">13</span>语境边界</div>
+    <ul>
+      <li>科学随笔取材于特定议题与年代。</li>
+      <li>具体事实与数据须自行复核最新来源。</li>
+      <li>方法可迁移，结论不可照搬。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">14</span>岗位适配硬界限</div>
+    <ul>
+      <li>观察、实验、比较与证据意识可作通用思维工具。</li>
+      <li>不替代专业判断，不作现实决策依据。</li>
+      <li>判断须以客观证据为准。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="take">
+  <h2><span class="num">柒</span>带走三句话</h2>
+  <div class="card">
+    <div class="ct"><span class="num">15</span>带走三句话</div>
+    <ul>
+      <li>从现象抽象出机制，用证据划定边界。</li>
+      <li>对照实验与比较法，是破解疑难的利器。</li>
+      <li>既不高估确定性，也不陷入虚无。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="num">16</span>岗位适配硬界限</div>
+    <ul>
+      <li>只取科学思维方法，不采信争议立场。</li>
+      <li>不作定论与现实比附。</li>
+      <li>边界之外不作判断。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="quotes">
+  <h2><span class="num">捌</span>金句赏析</h2>
+<p>以下金句均逐字取自原书正文并核对回源，去空白比对零遗漏；赏析为方法提炼，非原书原文。</p>
+
+  <div class="card">
+    <div class="ct">1 · 生殖隔离</div>
+    <div class="quote">“独特的发光密码使同种雌雄能相互识别，避免出现有害的杂交，进化生物学将这种现象称为“生殖隔离”机制。”<span class="src">——有趣的小世界</span></div>
+    <p>从具体现象提炼出机制概念，是科学观察的第一步：先描述可验证的相互作用，再给出命名与分类。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">2 · 协同进化</div>
+    <div class="quote">“在自然选择的作用下，兰花和授粉者之间会一起进化。”<span class="src">——达尔文的兰花</span></div>
+    <p>把两个物种的适应关系看成共同演化的结果，提示分析相互作用时须看双方彼此塑造，而非单方适应。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">3 · 预测的威力</div>
+    <div class="quote">“达尔文之所以敢于做出这个令人惊骇的预测，是因为他深知自然选择的威力。”<span class="src">——达尔文的兰花</span></div>
+    <p>大胆预测的背后是对机制的深刻把握：可迁移为判断一个人的推断是否可靠，先看其依据的理论是否经得起检验。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">4 · 实验辨真伪</div>
+    <div class="quote">“实验发现，如果是一对线条或十字图案，不会对鸟类产生什么影响，如果是一对圆圈，则会把鸟类吓跑，一对同心圆的效果更好，而惊吓效果最好的是把图案涂上阴影产生立体效果，让它们看上去像是一对真实的眼睛。”<span class="src">——翅膀上的眼睛</span></div>
+    <p>用对照实验逐一排除假设，让证据决定结论。这是实证精神的核心：不凭想象，靠可重复的观察逼近真相。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">5 · 比较出真知</div>
+    <div class="quote">“我们今天能够得出这些结论，是因为昆虫学家们后来又发现了许多种有着不同习性的舞虻，相互比较后，可以知道这种奇特的习性是如何一步步进化而来。”<span class="src">——舞虻的结婚礼物</span></div>
+    <p>比较法是进化生物学的利器：把孤立现象放进同类谱系中对照，才能还原其演变路径。可迁移为用横向比较破解疑难。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">6 · 证据的边界</div>
+    <div class="quote">“在实验室里，绿光萤火虫雄虫会捕食黄光萤火虫雄虫，在野外是否也会如此，则还是个谜。”<span class="src">——有趣的小世界</span></div>
+    <p>明确区分已证实与待验证的边界，是严谨思维的标志。承认未知不削弱结论，反而增强可信度。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">7 · 渐进演化</div>
+    <div class="quote">“进化的起点，是雄虫不向雌虫献礼。”<span class="src">——舞虻的结婚礼物</span></div>
+    <p>复杂行为往往有简单的起点，经逐步叠加而成。可迁移为理解复杂制度或习惯时，先找其最初的功能雏形。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">8 · 怀疑有度</div>
+    <div class="quote">“我们对科学要有信心。大多数科学结论都是建立在确凿的证据基础上的，都是非常可靠的，有争议的是一些比较前沿、比较模糊的区域。”<span class="src">——墨守成规与怀疑一切</span></div>
+    <p>在轻信与虚无之间取中道：对成熟结论保持信心，对前沿争议保持开放。是理性态度的实用刻度。</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">9 · 推理链条</div>
+    <div class="quote">“因此兰花的繁衍离不开这些授粉者，不管它有着什么样奇怪的形状、构造，也都是为了适应授粉者。”<span class="src">——达尔文的兰花</span></div>
+    <p>任何看似怪异的特征，都可能在某个功能关系中得到解释。可迁移为遇到反常现象先追问它服务于什么，而非先判定荒谬。</p>
+  </div>
+
+</section>
+
+<footer class="source-note">
+蒸馏来源：《我们为什么不长尾巴？——带你走近科学》（方舟子著）。源包为旧式电子书格式、无加密；已剥离版权页、目录与尾部索引；脱氧核糖核酸等专业缩写已中文化。金句逐字回源、去空白比对零遗漏。
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+<!-- QW-READ-LOCK v1 -->
+<style>
+  .qw-lock-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+    background-repeat:repeat;opacity:.055;mix-blend-mode:multiply;}
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;}
+  input,textarea,select{-webkit-user-select:text;user-select:text;}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none;}
+  .qw-share-pill{position:fixed;right:16px;bottom:18px;z-index:2147483001;
+    display:flex;align-items:center;gap:8px;
+    font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:12.5px;letter-spacing:.02em;
+    background:rgba(18,58,99,.94);color:#f2e8d5;
+    border:1.5px solid #ffc20e;border-radius:999px;padding:9px 15px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;
+    -webkit-user-select:none;user-select:none;}
+  .qw-share-pill:hover{background:rgba(24,74,125,.97);}
+  .qw-share-pill .qw-dot{width:7px;height:7px;border-radius:50%;background:#7dffc0;flex:0 0 auto;
+    box-shadow:0 0 8px rgba(125,255,192,.9);}
+  .qw-note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:2147483002;display:none;max-width:86vw;
+    background:#fffdf6;color:#1a1a1a;border:2px solid #c8102e;border-radius:12px;
+    padding:22px 24px;font-family:-apple-system,BlinkMacSystemFont,“Segoe UI”,“PingFang SC”,“Microsoft YaHei”,sans-serif;
+    font-size:14px;line-height:1.75;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;}
+  .qw-note b{color:#c8102e;}
+  .qw-note button{margin-top:14px;font:inherit;font-weight:600;cursor:pointer;
+    background:#c8102e;color:#fff;border:0;border-radius:8px;padding:9px 20px;}
+  @media print{
+    body>*:not(.qw-print-stop){display:none !important;}
+    .qw-print-stop{display:block !important;position:static !important;
+      font-family:serif;font-size:20px;line-height:2;text-align:center;padding-top:20vh;}
+  }
+</style>
+<div class="qw-lock-layer" id="qwLockLayer" aria-hidden="true"></div>
+<div class="qw-print-stop" style="display:none">
+  本页内容仅供「避难所故事墙」在线浏览，不支持打印或另存。<br>
+  喜欢的话，欢迎把网站推荐给朋友：<br>
+  <b>https://redbokstory.github.io/vault-story/</b>
+</div>
+<div class="qw-note" id="qwNote">
+  <b>本文仅供本站在线浏览</b><br>
+  为保护原创蒸馏笔记，已关闭复制与另存。<br>
+  想把内容带走？最好的方式是把网站转给朋友——<br>
+  他们能读到完整原文，您也不用背转发的锅。
+  <br><button id="qwNoteShare">复制链接，推荐给朋友</button>
+</div>
+<div class="qw-share-pill" id="qwSharePill" title="复制网站链接">
+  <span class="qw-dot"></span>在线浏览中 · 推荐给朋友
+</div>
+<script>
+(function () {
+  var SITE = 'https://redbokstory.github.io/vault-story/';
+  var note = document.getElementById('qwNote');
+  var layer = document.getElementById('qwLockLayer');
+
+  /* 隐形水印：平铺“在线浏览专用”，截图/打印时可见，提高转载成本 */
+  try {
+    var c = document.createElement('canvas');
+    c.width = 260; c.height = 170;
+    var x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate(-Math.PI / 7);
+    x.font = 'bold 15px sans-serif';
+    x.fillStyle = '#000';
+    x.textAlign = 'center';
+    x.fillText('在线浏览专用 · 请勿转载', 0, -6);
+    x.font = '11px sans-serif';
+    x.fillStyle = '#333';
+    x.fillText('redbokstory.github.io/vault-story', 0, 14);
+    layer.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+
+  function showNote() {
+    if (note) { note.style.display = 'block'; clearTimeout(note._t); note._t = setTimeout(hideNote, 5200); }
+  }
+  function hideNote() { if (note) note.style.display = 'none'; }
+
+  function copyLink() {
+    var text = '我在「避难所故事墙」读到一篇很好的读书笔记，全站 40+ 本蒸馏藏书免费在线看：' + SITE;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(); }, function () { done(fallback()); });
+    } else { done(fallback()); }
+    function done() {
+      var pill = document.getElementById('qwSharePill');
+      if (pill) {
+        var old = pill.innerHTML;
+        pill.innerHTML = '<span class="qw-dot"></span>已复制，感谢推荐！';
+        setTimeout(function () { pill.innerHTML = old; }, 2200);
+      }
+      hideNote();
+    }
+  }
+
+  var pill = document.getElementById('qwSharePill');
+  if (pill) pill.addEventListener('click', copyLink);
+  var nb = document.getElementById('qwNoteShare');
+  if (nb) nb.addEventListener('click', copyLink);
+
+  /* 1) 右键菜单、文本选择、图片拖拽 */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); showNote(); });
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* 2) 复制：不括死，改写成“带出处的推荐文案”——让摘录本身变成引流 */
+  document.addEventListener('copy', function (e) {
+    if (!e.clipboardData) return;
+    var tn = (e.target && e.target.tagName) || '';
+    if (tn === 'TEXTAREA' || tn === 'INPUT' || tn === 'SELECT') return;
+    e.clipboardData.clearData();
+    e.clipboardData.setData('text/plain',
+      '（内容受保护，仅供在线浏览。原文与 40+ 本蒸馏藏书都在「避难所故事墙」：' + SITE + '）');
+    e.preventDefault();
+    showNote();
+  });
+
+  /* 3) 快捷键：保存/打印/查看源码/复制/开发者工具 */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var meta = e.ctrlKey || e.metaKey;
+    var block = false;
+    if (k === 'f12') block = true;
+    else if (meta && k === 's') block = true;
+    else if (meta && k === 'p') block = true;
+    else if (meta && k === 'u') block = true;
+    else if (meta && k === 'c' && window.getSelection && String(window.getSelection())) block = true;
+    else if (meta && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    if (block) { e.preventDefault(); showNote(); }
+  });
+
+  /* 4) 打印：走 @media print 的拦截页 */
+  window.addEventListener('beforeprint', function () { showNote(); });
+})();
+</script>
+<!-- /QW-READ-LOCK -->
+</body>
+</html>
